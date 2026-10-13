@@ -165,6 +165,14 @@ et `data-table-read` élident « de » devant une voyelle (`deElide`) et mettent
 dérivée à `maxValue` (plus de note de 39 sur 20) ; `place-value` en `ask: 'value'` ne demande que des chiffres non nuls ; `aire-rectangle` ne tire plus un
 carré ; `fraction-operation` en addition écarte le dénominateur 2 (`1/2 + 1/2`).
 
+¹⁷ Ajustements de la passe « Mineurs du CM2 » (v4.69.0). **Un paramètre facultatif nouveau** (les deux validateurs et `data/engine-registry.json`
+sont à jour) : `fraction-build` accepte `hideCount: true` (booléen) — la consigne ne donne plus le nombre de parts à toucher (« Construis la fraction 3/11 :
+touche les parts qui la représentent. » au lieu de « Touche 3 parts sur 11… »), de sorte que l'enfant doit lire la fraction ; sans le paramètre, la consigne
+historique est conservée. **Sans nouveau paramètre** : `operation-posed` avec `decimals > 0` retire du tirage un opérande affiché à zéro final (« 12,50 » ;
+jusqu'à 50 reprises) ; `proportionnalite` écrit « combien d'euros » quand l'unité est « € » ; `shape-classify` dessine en plus le parallélogramme, le
+triangle rectangle, le triangle obtus, le pentagone et l'hexagone ; la frise (`timeline-order`, `timeline-place`) accentue ses consignes ; la carte de QCM
+documentaire (`.factual-card`) prend les fonds du thème sombre.
+
 **Alias normalisés en entrée** (`js/engines.js`) : `compare`/`choice` → `choice-engine` ;
 `oiseau` → `math-input` + `type:oiseau-math`.
 
