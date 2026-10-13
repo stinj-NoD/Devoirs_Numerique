@@ -73,7 +73,7 @@
         "angle-classify": { "sourceKind": "pool", "params": ["dataFile", "category"] },
         "angle-measure": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "answerDegrees 0-360, choices contient la réponse" },
         "construction-report": { "sourceKind": "pool", "params": ["dataFile", "category"] },
-        "fraction-build": { "sourceKind": "generator", "params": [], "note": "seul type board sans dataFile" },
+        "fraction-build": { "sourceKind": "generator", "params": ["minDenom", "maxDenom", "hideCount"], "note": "seul type board sans dataFile ; hideCount:true (booléen) : la consigne ne donne que la fraction à construire, pas le nombre de parts à toucher" },
         "number-line-place": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "graduations discrètes indexées (board.tickCount), pas de placement continu ; task.targetIndex" },
         "number-line-frame": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "encadrement : 2 graduations attendues dans targetIndices" }
       }

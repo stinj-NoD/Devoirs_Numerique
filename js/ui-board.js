@@ -404,7 +404,12 @@ const UIBoard = {
             cercle: '<circle cx="24" cy="19" r="15" />',
             triangle: '<polygon points="6,33 41,29 16,5" />',
             'triangle-equilateral': '<polygon points="24,5 42,34 6,34" />',
-            'triangle-isocele': '<polygon points="24,3 36,35 12,35" />'
+            'triangle-isocele': '<polygon points="24,3 36,35 12,35" />',
+            parallelogramme: '<polygon points="9,32 35,32 43,8 17,8" />',
+            'triangle-rectangle': '<polygon points="9,5 9,33 40,33" />',
+            'triangle-obtus': '<polygon points="4,31 30,31 43,9" />',
+            pentagone: '<polygon points="24,3 40,15 34,34 14,34 8,15" />',
+            hexagone: '<polygon points="7,19 16,4 32,4 41,19 32,34 16,34" />'
         };
         const dessin = formes[String(shape || '')];
         if (!dessin) return '';

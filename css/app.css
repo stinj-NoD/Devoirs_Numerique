@@ -4355,6 +4355,45 @@ button,
     --factual-glow: rgba(154, 61, 122, 0.16);
 }
 
+/* Thème sombre : la carte documentaire (Histoire, Géographie, Sciences, EMC) codait son fond blanc en dur alors
+   que la question suit --dark, clair en thème sombre : texte clair sur fond blanc, quasi invisible (mesuré sur
+   « Où trouve-t-on généralement des éco-quartiers ? », Géographie CM2). La carte prend les fonds du thème et les
+   accents des matières sont éclaircis en gardant leur teinte ; le gris clair sert de repli sans color-mix. */
+#app.theme-dark .factual-card {
+    background:
+        radial-gradient(circle at top right, var(--factual-glow), transparent 34%),
+        linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
+    border-color: var(--color-border-strong);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+#app.theme-dark .factual-card::after {
+    opacity: 0.16;
+}
+
+#app.theme-dark .factual-badge {
+    background: var(--color-surface-muted);
+    background: color-mix(in srgb, var(--factual-accent) 26%, var(--color-surface));
+    color: #dfe7ee;
+    color: color-mix(in srgb, var(--factual-accent) 30%, #ffffff);
+}
+
+#app.theme-dark .factual-context-label,
+#app.theme-dark .factual-question-label {
+    color: #dfe7ee;
+    color: color-mix(in srgb, var(--factual-accent) 30%, #ffffff);
+}
+
+#app.theme-dark .factual-context-block {
+    background: var(--color-surface-muted);
+    border-color: var(--color-border-strong);
+    box-shadow: none;
+}
+
+#app.theme-dark .factual-context {
+    color: var(--color-text);
+}
+
 .timeline-card {
     display: flex;
     flex-direction: column;

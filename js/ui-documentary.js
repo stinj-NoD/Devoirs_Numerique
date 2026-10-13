@@ -23,7 +23,7 @@ const UIDocumentary = {
             <div class="timeline-card timeline-card--order">
                 <div class="timeline-badge">FRISE</div>
                 <div class="timeline-title">${this._escape(d.title || "Remets dans l'ordre")}</div>
-                <div class="timeline-helper">Selectionne un repere puis deplace-le avec les fleches.</div>
+                <div class="timeline-helper">Sélectionne un repère puis déplace-le avec les flèches.</div>
                 <div class="timeline-order-list">
                     ${orderedCards.map((card, index) => `
                         <button class="timeline-event-card ${selectedId === card.id ? 'is-selected' : ''}" data-val="timeline-order:${this._safeAttr(card.id)}">
@@ -35,7 +35,7 @@ const UIDocumentary = {
                 </div>
                 <div class="timeline-controls">
                     <button class="btn btn--soft key timeline-control" data-val="timeline-move-left">\u2190 Plus ancien</button>
-                    <button class="btn btn--soft key timeline-control" data-val="timeline-move-right">Plus recent \u2192</button>
+                    <button class="btn btn--soft key timeline-control" data-val="timeline-move-right">Plus r\u00e9cent \u2192</button>
                 </div>
             </div>`;
     },
@@ -54,9 +54,9 @@ const UIDocumentary = {
                 <div class="timeline-title">${this._escape(d.title || "Place sur la frise")}</div>
                 <div class="timeline-target">
                     <span class="timeline-target-icon">${this._escape(d.icon || '\u{1F4CD}')}</span>
-                    <span class="timeline-target-label">${this._escape(d.prompt || "Repere historique")}</span>
+                    <span class="timeline-target-label">${this._escape(d.prompt || "Repère historique")}</span>
                 </div>
-                <div class="timeline-helper">Choisis la date juste sur la graduation. La bonne reponse est parmi les dates affichees.</div>
+                <div class="timeline-helper">Choisis la date juste sur la graduation.</div>
                 <div class="timeline-ruler">
                     <div class="timeline-ruler-ends">
                         <span>${start}</span>

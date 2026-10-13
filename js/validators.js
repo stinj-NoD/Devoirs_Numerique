@@ -636,6 +636,9 @@
                 if (exercise.params.maxDenom !== undefined && (!Number.isFinite(Number(exercise.params.maxDenom)) || Number(exercise.params.maxDenom) < 2)) {
                     return { valid: false, reason: 'maxDenom invalide pour fraction-build.' };
                 }
+                if (exercise.params.hideCount !== undefined && typeof exercise.params.hideCount !== 'boolean') {
+                    return { valid: false, reason: 'hideCount invalide pour fraction-build.' };
+                }
             }
             if (exercise.params.type === 'map-locate') {
                 if (!this.isMapFilePath(exercise.params.mapFile)) {

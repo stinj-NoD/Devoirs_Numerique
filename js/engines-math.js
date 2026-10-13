@@ -206,8 +206,10 @@ const EnginesMath = {
                 // accorde le libellé avec la quantité et élide « de » devant une voyelle.
                 const nom = (n) => (n === 1 ? ctx.singular : ctx.label);
                 const deMot = deElide;
+                // « combien de € » se lit mal : le prix en euros se demande en toutes lettres.
+                const uniteMot = ctx.unit === '€' ? 'euros' : ctx.unit;
                 const question = askPrix
-                    ? `Pour ${baseQty} ${nom(baseQty)}, c'est ${basePrix} ${ctx.unit}.<br>Pour ${qty2} ${nom(qty2)}, combien ${deMot(ctx.unit)} ?`
+                    ? `Pour ${baseQty} ${nom(baseQty)}, c'est ${basePrix} ${ctx.unit}.<br>Pour ${qty2} ${nom(qty2)}, combien ${deMot(uniteMot)} ?`
                     : `${basePrix} ${ctx.unit} pour ${baseQty} ${nom(baseQty)}.<br>${prix2} ${ctx.unit} pour combien ${deMot(nom(qty2))} ?`;
                 const propExplanation = askPrix
                     ? `${qty2} ${nom(qty2)}, c'est ${coef} fois plus que ${baseQty} : ${basePrix} × ${coef} = ${prix2} ${ctx.unit}.`
@@ -339,11 +341,17 @@ const EnginesMath = {
                     }
                 };
                 const tirerOperandesMixtes = () => {
-                    tirerOperandes();
-                    aDecimals = decimals;
-                    if (p.mixed === true && decimals === 2 && operator !== 'mult' && rnd(0, 1) === 1) {
-                        const arrondi = Math.floor(opA / 10) * 10;
-                        if (operator === 'add' || arrondi > opB) { opA = arrondi; aDecimals = 1; }
+                    // Un terme décimal à zéro final (« 273,0 », « 8,0 × 7 ») est un entier déguisé :
+                    // on tire de nouveau. Seul le terme volontairement raccourci par `mixed` y échappe.
+                    for (let essai = 0; essai < 50; essai++) {
+                        tirerOperandes();
+                        aDecimals = decimals;
+                        if (p.mixed === true && decimals === 2 && operator !== 'mult' && rnd(0, 1) === 1) {
+                            const arrondi = Math.floor(opA / 10) * 10;
+                            if (operator === 'add' || arrondi > opB) { opA = arrondi; aDecimals = 1; }
+                        }
+                        const zeroFinal = decimals > 0 && ((aDecimals === decimals && opA % 10 === 0) || (operator !== 'mult' && opB % 10 === 0));
+                        if (!zeroFinal) break;
                     }
                 };
                 tirerOperandesMixtes();

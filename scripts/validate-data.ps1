@@ -416,6 +416,9 @@ function Validate-Exercise($path, $themeId, $exercise) {
                     Add-Issue("${path}: maxDenom invalide pour fraction-build ($($exercise.id))")
                 }
             }
+            if ($null -ne $exercise.params.hideCount -and $exercise.params.hideCount -isnot [bool]) {
+                Add-Issue("${path}: hideCount invalide pour fraction-build ($($exercise.id))")
+            }
         }
         if ($exercise.params.type -eq 'map-locate') {
             if (-not (Is-MapFilePath $exercise.params.mapFile)) {

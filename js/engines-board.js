@@ -390,8 +390,13 @@ const EnginesBoard = {
         const denominator = rnd(Math.max(2, minDenom), Math.max(2, maxDenom));
         const numerator = rnd(1, denominator - 1);
 
+        // `hideCount: true` : la consigne ne donne que la fraction, pas le nombre de parts à toucher
+        // (sinon l'élève n'a pas à lire le numérateur).
+        const consigne = p.hideCount === true
+            ? `Construis la fraction ${numerator}/${denominator} : touche les parts qui la représentent.`
+            : `Touche ${numerator} part${numerator > 1 ? 's' : ''} sur ${denominator} pour construire la fraction ${numerator}/${denominator}.`;
         return {
-            question: SecurityUtils.escapeHtml(`Touche ${numerator} part${numerator > 1 ? 's' : ''} sur ${denominator} pour construire la fraction ${numerator}/${denominator}.`),
+            question: SecurityUtils.escapeHtml(consigne),
             answer: String(numerator),
             inputType: 'board',
             isVisual: true,
