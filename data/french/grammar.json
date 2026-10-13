@@ -1179,6 +1179,30 @@
             "gender": "féminin",
             "article": "une",
             "icon": "⚖️"
+        },
+        {
+            "word": "BONHEUR",
+            "gender": "masculin",
+            "article": "un",
+            "icon": "😊"
+        },
+        {
+            "word": "AMITIÉ",
+            "gender": "féminin",
+            "article": "une",
+            "icon": "👭"
+        },
+        {
+            "word": "SILENCE",
+            "gender": "masculin",
+            "article": "un",
+            "icon": "🤫"
+        },
+        {
+            "word": "JUSTICE",
+            "gender": "féminin",
+            "article": "une",
+            "icon": "🧑‍⚖️"
         }
     ],
     "gender_cm2_elision": [
@@ -1881,11 +1905,11 @@
             "answer": "Le"
         },
         {
-            "sentence": "___ univers est immense.",
+            "question": "___ océan Atlantique borde l'ouest de la France.",
             "choices": [
+                "L'",
                 "Le",
-                "La",
-                "L'"
+                "La"
             ],
             "answer": "L'"
         },
@@ -1909,6 +1933,42 @@
         },
         {
             "sentence": "___ navire quitte le port.",
+            "choices": [
+                "Le",
+                "La",
+                "L'"
+            ],
+            "answer": "Le"
+        },
+        {
+            "question": "___ rivière déborde après les pluies de printemps.",
+            "choices": [
+                "La",
+                "Le",
+                "L'"
+            ],
+            "answer": "La"
+        },
+        {
+            "question": "___ fleuve traverse la ville de part en part.",
+            "choices": [
+                "Le",
+                "La",
+                "L'"
+            ],
+            "answer": "Le"
+        },
+        {
+            "question": "___ île est reliée au continent par un pont.",
+            "choices": [
+                "L'",
+                "Le",
+                "La"
+            ],
+            "answer": "L'"
+        },
+        {
+            "question": "___ désert s'étend à perte de vue.",
             "choices": [
                 "Le",
                 "La",
@@ -1964,13 +2024,13 @@
             "answer": "ux"
         },
         {
-            "sentence": "Des cheveu___ restent sur la brosse.",
+            "sentence": "Les journa___ annoncent la nouvelle.",
             "choices": [
+                "ux",
                 "x",
-                "s",
-                ""
+                "s"
             ],
-            "answer": "x"
+            "answer": "ux"
         },
         {
             "sentence": "Les vitra___ brillent au soleil.",
@@ -1989,6 +2049,42 @@
                 "x"
             ],
             "answer": "ls"
+        },
+        {
+            "sentence": "Des animau___ sauvages traversent la plaine.",
+            "choices": [
+                "x",
+                "s",
+                "ls"
+            ],
+            "answer": "x"
+        },
+        {
+            "sentence": "Les chevau___ galopent dans le pré.",
+            "choices": [
+                "x",
+                "s",
+                "ls"
+            ],
+            "answer": "x"
+        },
+        {
+            "question": "___ oiseaux migrent vers le sud à l'automne.",
+            "choices": [
+                "Les",
+                "Le",
+                "La"
+            ],
+            "answer": "Les"
+        },
+        {
+            "question": "___ arbres perdent leurs feuilles en automne.",
+            "choices": [
+                "Les",
+                "L'",
+                "La"
+            ],
+            "answer": "Les"
         }
     ],
     "word_class_choice_cm2": [
@@ -2029,7 +2125,7 @@
             "answer": "un verbe"
         },
         {
-            "sentence": "Dans Ils avanceront demain, demain est...",
+            "question": "Dans « Ils avanceront demain », le mot « demain » est…",
             "choices": [
                 "un adverbe",
                 "un nom",
@@ -2038,16 +2134,16 @@
             "answer": "un adverbe"
         },
         {
-            "sentence": "Dans Cette décision juste, juste est...",
+            "question": "Dans « Un vent froid souffle », le mot « froid » est…",
             "choices": [
                 "un adjectif",
-                "un pronom",
-                "un déterminant"
+                "un nom",
+                "un verbe"
             ],
             "answer": "un adjectif"
         },
         {
-            "sentence": "Dans Je les regarde, les est...",
+            "question": "Dans « Je les regarde », le mot « les » est…",
             "choices": [
                 "un pronom",
                 "un nom",
@@ -2056,13 +2152,49 @@
             "answer": "un pronom"
         },
         {
-            "sentence": "Dans Le vent souffle, souffle est...",
+            "question": "Dans « Le vent souffle », le mot « souffle » est…",
             "choices": [
                 "un verbe",
                 "un adverbe",
                 "un nom"
             ],
             "answer": "un verbe"
+        },
+        {
+            "question": "Dans « Les enfants chantent joyeusement », le mot « joyeusement » est…",
+            "choices": [
+                "un adverbe",
+                "un adjectif",
+                "un nom"
+            ],
+            "answer": "un adverbe"
+        },
+        {
+            "question": "Dans « Ma voisine arrose les fleurs », le mot « arrose » est…",
+            "choices": [
+                "un verbe",
+                "un nom",
+                "un adjectif"
+            ],
+            "answer": "un verbe"
+        },
+        {
+            "question": "Dans « Un ciel orageux menace », le mot « orageux » est…",
+            "choices": [
+                "un adjectif",
+                "un verbe",
+                "un nom"
+            ],
+            "answer": "un adjectif"
+        },
+        {
+            "question": "Dans « Il lui parle doucement », le mot « lui » est…",
+            "choices": [
+                "un pronom",
+                "un déterminant",
+                "un adverbe"
+            ],
+            "answer": "un pronom"
         }
     ],
     "sentence_function_choice_cm1": [
@@ -2141,76 +2273,76 @@
     ],
     "sentence_function_choice_cm2": [
         {
-            "question": "Dans « Le citoyen respecte les lois », quel est le complément (ce qui est respecté) ?",
+            "question": "Dans « Chaque matin, le facteur dépose le courrier dans les boîtes », quel groupe est le complément d'objet direct (COD) ?",
             "choices": [
-                "Le citoyen",
-                "respecte",
-                "les lois"
+                "le courrier",
+                "dans les boîtes",
+                "Chaque matin"
             ],
-            "answer": "les lois"
+            "answer": "le courrier"
         },
         {
-            "question": "Dans « Les élus votent une loi », quel est le sujet ?",
+            "question": "Dans « Hier soir, les élus ont voté une loi importante », quel est le sujet du verbe « ont voté » ?",
             "choices": [
-                "Les élus",
-                "votent",
-                "une loi"
+                "les élus",
+                "Hier soir",
+                "une loi importante"
             ],
-            "answer": "Les élus"
+            "answer": "les élus"
         },
         {
-            "question": "Dans « La maîtresse corrige les cahiers », quel est le verbe ?",
+            "question": "Dans « Le jeune apprenti répare patiemment la vieille horloge », quel est le verbe de la phrase ?",
             "choices": [
-                "La maîtresse",
-                "corrige",
-                "les cahiers"
+                "répare",
+                "patiemment",
+                "la vieille horloge"
             ],
-            "answer": "corrige"
+            "answer": "répare"
         },
         {
-            "question": "Dans « Le conseil municipal décide du budget », quel est le sujet ?",
+            "question": "Dans « Chaque printemps, le conseil municipal décide du budget de la ville », quel est le sujet du verbe « décide » ?",
             "choices": [
-                "Le conseil municipal",
-                "décide",
-                "du budget"
+                "le conseil municipal",
+                "Chaque printemps",
+                "du budget de la ville"
             ],
-            "answer": "Le conseil municipal"
+            "answer": "le conseil municipal"
         },
         {
-            "question": "Dans « Les bénévoles aident les familles », quel est le complément (ceux qui sont aidés) ?",
+            "question": "Dans « Les bénévoles de l'association aident les familles du quartier », quel groupe est le complément d'objet direct (COD) ?",
             "choices": [
-                "Les bénévoles",
-                "aident",
-                "les familles"
+                "les familles du quartier",
+                "Les bénévoles de l'association",
+                "aident"
             ],
-            "answer": "les familles"
+            "answer": "les familles du quartier"
         },
         {
-            "question": "Dans « Le journaliste écrit un article », quel est le verbe ?",
+            "question": "Dans « Ce matin, le journaliste écrit un article sur la tempête », quel est le verbe de la phrase ?",
             "choices": [
-                "Le journaliste",
                 "écrit",
-                "un article"
+                "Ce matin",
+                "un article sur la tempête"
             ],
             "answer": "écrit"
         },
         {
-            "question": "Dans « Le maire inaugure la nouvelle école », quel est le complément (ce qui est inauguré) ?",
+            "question": "Dans « Pendant les vacances, le maire inaugure la nouvelle école », quel groupe est le complément d'objet direct (COD) ?",
             "choices": [
-                "Le maire",
-                "inaugure",
-                "la nouvelle école"
+                "la nouvelle école",
+                "Pendant les vacances",
+                "le maire"
             ],
             "answer": "la nouvelle école"
         },
         {
-            "question": "Dans « Les pompiers éteignent l'incendie », quel est le sujet ?",
+            "question": "Dans « Dans la nuit, les pompiers éteignent l'incendie de l'entrepôt », quel est le sujet du verbe « éteignent » ?",
             "choices": [
-                "Les pompiers",
-                "éteignent",
-                "l'incendie"
+                "les pompiers",
+                "Dans la nuit",
+                "l'incendie de l'entrepôt"
             ],
-            "answer": "Les pompiers"
+            "answer": "les pompiers"
         }
     ],
     "passe_simple_recognition_cm2": [
@@ -3667,14 +3799,14 @@
             "explanation": "Avec être, le participe passé s'accorde avec le sujet : « elles » est féminin pluriel → parties."
         },
         {
-            "sentence": "Nous avons ___ la lettre.",
+            "sentence": "La lettre que Léo a ___ est arrivée.",
             "choices": [
-                "écrit",
                 "écrite",
+                "écrit",
                 "écrits"
             ],
-            "answer": "écrit",
-            "explanation": "Avec avoir, le participe passé ne s'accorde pas avec le sujet → écrit."
+            "answer": "écrite",
+            "explanation": "Avec avoir, le participe s'accorde avec le COD placé avant le verbe : « que » reprend « la lettre » (féminin singulier) → écrite."
         },
         {
             "sentence": "Il est ___ trop tôt.",
@@ -3697,14 +3829,14 @@
             "explanation": "Avec avoir, le participe passé ne s'accorde pas avec le sujet → fini."
         },
         {
-            "sentence": "Les enfants sont ___ à l'école.",
+            "sentence": "Les garçons sont ___ à l'école.",
             "choices": [
-                "allé",
                 "allés",
+                "allé",
                 "allées"
             ],
             "answer": "allés",
-            "explanation": "Avec être, le participe passé s'accorde avec le sujet : « les enfants » (masculin pluriel si mixte) → allés."
+            "explanation": "Avec être, le participe passé s'accorde avec le sujet : « les garçons » est masculin pluriel → allés."
         },
         {
             "sentence": "La maison a ___ brûler.",
@@ -3747,14 +3879,14 @@
             "explanation": "Avec être, le participe passé s'accorde avec le sujet : « ma sœur » est féminin singulier → née."
         },
         {
-            "sentence": "Ils ont ___ un gâteau.",
+            "sentence": "Les fleurs que j'ai ___ sentent bon.",
             "choices": [
-                "mangé",
-                "mangée",
-                "mangés"
+                "cueillies",
+                "cueilli",
+                "cueillie"
             ],
-            "answer": "mangé",
-            "explanation": "Avec avoir, le participe passé ne s'accorde pas avec le sujet → mangé."
+            "answer": "cueillies",
+            "explanation": "Avec avoir, le participe s'accorde avec le COD placé avant le verbe : « que » reprend « les fleurs » (féminin pluriel) → cueillies."
         }
     ],
     "passe_simple_recognition_cm1": [
@@ -4023,14 +4155,14 @@
             "explanation": "« Tandis que » met en parallèle deux préférences opposées."
         },
         {
-            "sentence": "Relis ta copie ___ de la rendre au maître.",
+            "sentence": "___ il pleuvait à verse, nous sommes restés à la maison.",
             "choices": [
-                "avant",
-                "après",
-                "loin"
+                "Comme",
+                "Pourtant",
+                "Afin que"
             ],
-            "answer": "avant",
-            "explanation": "La relecture doit précéder la remise de la copie !"
+            "answer": "Comme",
+            "explanation": "« Comme » introduit la cause : la pluie explique pourquoi on est resté à la maison."
         },
         {
             "sentence": "Les rivières sont très basses ; ___, il n'a pas plu depuis deux mois.",
@@ -4226,8 +4358,8 @@
             "question": "Quel début de récit situe le mieux le lecteur ?",
             "choices": [
                 "Par une nuit d'hiver, dans un village de montagne, un étrange visiteur frappa à la porte.",
-                "Alors voilà, quelqu'un frappe.",
-                "Il frappa. C'était quelque part, un jour."
+                "Un jour, quelqu'un frappa à une porte d'une maison quelque part, à un moment donné.",
+                "Il frappa à la porte, il faisait nuit, c'était l'hiver, voilà tout."
             ],
             "answer": "Par une nuit d'hiver, dans un village de montagne, un étrange visiteur frappa à la porte."
         },
@@ -4253,8 +4385,8 @@
             "question": "Quelle phrase conclut le mieux un récit ?",
             "choices": [
                 "Depuis ce jour, plus personne n'osa s'aventurer dans la forêt.",
-                "Et puis c'est tout, voilà.",
-                "Le lendemain, il se passa d'autres choses."
+                "Et puis c'est tout, voilà, c'est la fin de toute cette histoire.",
+                "Le lendemain, il se passa d'autres choses sans importance."
             ],
             "answer": "Depuis ce jour, plus personne n'osa s'aventurer dans la forêt."
         },
@@ -4262,8 +4394,8 @@
             "question": "Quelle phrase est la plus précise et la plus correcte ?",
             "choices": [
                 "Une pluie fine glaçait les épaules des voyageurs.",
-                "Il faisait pas très beau sur les gens.",
-                "La météo était un truc mouillé."
+                "Il faisait pas très beau sur les gens qui marchaient.",
+                "La météo était un truc tout mouillé et pas très chouette."
             ],
             "answer": "Une pluie fine glaçait les épaules des voyageurs."
         },
@@ -4588,7 +4720,7 @@
             "answer": "un nom"
         },
         {
-            "question": "Dans « Ils les attendent devant l’école », le mot « les » est…",
+            "question": "Dans « Ils les attendent devant l'école », le mot « les » est…",
             "choices": [
                 "un pronom",
                 "un déterminant",
@@ -4608,27 +4740,27 @@
         {
             "question": "Dans « Marine écrit une lettre », quelle est la fonction de « une lettre » ?",
             "choices": [
-                "complément d’objet direct (COD)",
+                "complément d'objet direct (COD)",
                 "sujet",
                 "complément circonstanciel"
             ],
-            "answer": "complément d’objet direct (COD)"
+            "answer": "complément d'objet direct (COD)"
         },
         {
             "question": "Dans « Il parle à sa voisine », quelle est la fonction de « à sa voisine » ?",
             "choices": [
-                "complément d’objet indirect (COI)",
-                "complément d’objet direct (COD)",
+                "complément d'objet indirect (COI)",
+                "complément d'objet direct (COD)",
                 "sujet"
             ],
-            "answer": "complément d’objet indirect (COI)"
+            "answer": "complément d'objet indirect (COI)"
         },
         {
             "question": "Dans « Le soir, Paul lit un roman », quelle est la fonction de « Le soir » ?",
             "choices": [
                 "complément circonstanciel de temps",
                 "sujet",
-                "complément d’objet direct (COD)"
+                "complément d'objet direct (COD)"
             ],
             "answer": "complément circonstanciel de temps"
         },
@@ -4636,8 +4768,8 @@
             "question": "Dans « Les élèves de la classe préparent un exposé », quel est le sujet du verbe « préparent » ?",
             "choices": [
                 "Les élèves de la classe",
-                "un exposé",
-                "la classe"
+                "un exposé sur les volcans",
+                "la classe de CM2"
             ],
             "answer": "Les élèves de la classe"
         },
@@ -4645,7 +4777,7 @@
             "question": "Dans « Nous rangeons nos affaires dans le couloir », quelle est la fonction de « dans le couloir » ?",
             "choices": [
                 "complément circonstanciel de lieu",
-                "complément d’objet direct (COD)",
+                "complément d'objet direct (COD)",
                 "sujet"
             ],
             "answer": "complément circonstanciel de lieu"
@@ -4653,17 +4785,17 @@
         {
             "question": "Dans « Léa téléphone à son grand-père », le verbe se construit avec…",
             "choices": [
-                "un complément d’objet indirect (COI)",
-                "un complément d’objet direct (COD)",
+                "un complément d'objet indirect (COI)",
+                "un complément d'objet direct (COD)",
                 "aucun complément"
             ],
-            "answer": "un complément d’objet indirect (COI)"
+            "answer": "un complément d'objet indirect (COI)"
         },
         {
             "question": "Dans « Le vent souffle », quelle est la fonction de « Le vent » ?",
             "choices": [
                 "sujet",
-                "complément d’objet direct (COD)",
+                "complément d'objet direct (COD)",
                 "complément circonstanciel"
             ],
             "answer": "sujet"
@@ -4678,14 +4810,14 @@
                 "voles"
             ],
             "answer": "volent",
-            "explanation": "Le sujet « les premières hirondelles » est placé après le verbe (sujet inversé) : le verbe s’accorde au pluriel."
+            "explanation": "Le sujet « les premières hirondelles » est placé après le verbe (sujet inversé) : le verbe s'accorde au pluriel."
         },
         {
             "sentence": "Au fond de la classe ___ une grande armoire.",
             "choices": [
                 "se trouve",
                 "se trouvent",
-                "se trouvez"
+                "se trouves"
             ],
             "answer": "se trouve",
             "explanation": "Le sujet inversé « une grande armoire » est au singulier : le verbe reste au singulier."
@@ -4708,7 +4840,7 @@
                 "sembles"
             ],
             "answer": "semble",
-            "explanation": "Le sujet est « le panier » (singulier) ; « rempli de pommes » ne commande pas l’accord."
+            "explanation": "Le sujet est « le panier » (singulier) ; « rempli de pommes » ne commande pas l'accord."
         },
         {
             "sentence": "Paul et Léa ___ à la piscine.",
@@ -4748,7 +4880,7 @@
                 "joues"
             ],
             "answer": "jouent",
-            "explanation": "Sujet inversé « les enfants de maternelle » : le verbe s’accorde au pluriel."
+            "explanation": "Sujet inversé « les enfants de maternelle » : le verbe s'accorde au pluriel."
         },
         {
             "sentence": "Mon frère, comme mes cousins, ___ le football.",
@@ -4758,7 +4890,7 @@
                 "adores"
             ],
             "answer": "adore",
-            "explanation": "Le sujet est « mon frère » ; « comme mes cousins », placé entre virgules, ne commande pas l’accord."
+            "explanation": "Le sujet est « mon frère » ; « comme mes cousins », placé entre virgules, ne commande pas l'accord."
         },
         {
             "sentence": "Le bruit des vagues ___ les promeneurs.",
@@ -4768,17 +4900,17 @@
                 "apaises"
             ],
             "answer": "apaise",
-            "explanation": "C’est « le bruit » qui apaise (singulier), pas « des vagues »."
+            "explanation": "C'est « le bruit » qui apaise (singulier), pas « des vagues »."
         },
         {
-            "sentence": "Demain ___ mes grands-parents et ma tante.",
+            "sentence": "Derrière la porte ___ les invités.",
             "choices": [
-                "arriveront",
-                "arrivera",
-                "arriveras"
+                "attendent",
+                "attend",
+                "attends"
             ],
-            "answer": "arriveront",
-            "explanation": "Les sujets inversés « mes grands-parents et ma tante » imposent le pluriel."
+            "answer": "attendent",
+            "explanation": "Le sujet « les invités » est placé après le verbe (sujet inversé) : le verbe s'accorde au pluriel."
         },
         {
             "sentence": "La bande de copains ___ vers le stade.",
@@ -4788,7 +4920,7 @@
                 "marches"
             ],
             "answer": "marche",
-            "explanation": "Le sujet est « la bande » (singulier) : le verbe s’accorde avec « la bande », pas avec « copains »."
+            "explanation": "Le sujet est « la bande » (singulier) : le verbe s'accorde avec « la bande », pas avec « copains »."
         }
     ],
     "grammar_sujet_verbe_ce1": [
@@ -5304,8 +5436,8 @@
             "question": "Dans « Les pompiers sont arrivés rapidement », le mot « rapidement » est-il attribut du sujet ?",
             "choices": [
                 "Non, c'est un complément circonstanciel de manière",
-                "Oui, car il suit le verbe être",
-                "Oui, car il qualifie les pompiers"
+                "Oui, car il suit le verbe être conjugué au passé composé",
+                "Oui, car il donne une précision sur les pompiers eux-mêmes"
             ],
             "answer": "Non, c'est un complément circonstanciel de manière"
         },
@@ -5331,8 +5463,8 @@
             "question": "Dans « L'eau du lac paraît glacée ce matin », quelle est la fonction de « glacée » ?",
             "choices": [
                 "attribut du sujet",
-                "COD",
-                "COI"
+                "complément d'objet direct",
+                "complément circonstanciel"
             ],
             "answer": "attribut du sujet"
         },
@@ -6268,6 +6400,108 @@
             ],
             "answer": "Cet",
             "explanation": "« Ordinateur » est masculin singulier et commence par une voyelle : « cet ordinateur »."
+        }
+    ],
+    "grammar_cloze_cm2_ecrit": [
+        {
+            "sentence": "Les enfants ___ leur goûter dans la cour.",
+            "choices": [
+                "mangent",
+                "mange",
+                "manger"
+            ],
+            "answer": "mangent",
+            "explanation": "Le sujet « les enfants » est au pluriel : le verbe s'écrit « mangent »."
+        },
+        {
+            "sentence": "Nous ___ une visite au musée demain.",
+            "choices": [
+                "ferons",
+                "fera",
+                "faisons"
+            ],
+            "answer": "ferons",
+            "explanation": "Demain annonce le futur : « nous ferons »."
+        },
+        {
+            "sentence": "Ma sœur ___ très vite en vélo.",
+            "choices": [
+                "roule",
+                "roulent",
+                "rouler"
+            ],
+            "answer": "roule",
+            "explanation": "Le sujet « ma sœur » est au singulier : « roule »."
+        },
+        {
+            "sentence": "Les élèves ont ___ leurs leçons avant le contrôle.",
+            "choices": [
+                "révisé",
+                "révisée",
+                "réviser"
+            ],
+            "answer": "révisé",
+            "explanation": "Avec avoir, le COD « leurs leçons » est placé après : le participe ne s'accorde pas, « révisé »."
+        },
+        {
+            "sentence": "___ chaîne de montagnes sépare les deux pays.",
+            "choices": [
+                "Une",
+                "Un",
+                "Des"
+            ],
+            "answer": "Une",
+            "explanation": "« Chaîne » est féminin singulier : « une chaîne »."
+        },
+        {
+            "sentence": "Mes cousins ___ chez nous pour les vacances.",
+            "choices": [
+                "viennent",
+                "vient",
+                "venir"
+            ],
+            "answer": "viennent",
+            "explanation": "Le sujet « mes cousins » est au pluriel : « viennent »."
+        },
+        {
+            "sentence": "Ils ___ attentivement les explications du maître.",
+            "choices": [
+                "écoutent",
+                "écoute",
+                "écouter"
+            ],
+            "answer": "écoutent",
+            "explanation": "Le sujet « ils » est au pluriel : « écoutent »."
+        },
+        {
+            "sentence": "La lettre que j'ai ___ hier est arrivée.",
+            "choices": [
+                "écrite",
+                "écrit",
+                "écrits"
+            ],
+            "answer": "écrite",
+            "explanation": "Avec avoir, le participe s'accorde avec le COD placé avant : « que » reprend « la lettre » → écrite."
+        },
+        {
+            "sentence": "On ___ beaucoup de monde sur la plage en été.",
+            "choices": [
+                "voit",
+                "voient",
+                "voir"
+            ],
+            "answer": "voit",
+            "explanation": "Le sujet « on » est au singulier : « voit »."
+        },
+        {
+            "sentence": "Les voisins ___ un jardin plein de fleurs.",
+            "choices": [
+                "possèdent",
+                "possède",
+                "posséder"
+            ],
+            "answer": "possèdent",
+            "explanation": "Le sujet « les voisins » est au pluriel : « possèdent »."
         }
     ]
 }

@@ -1,10 +1,10 @@
 {
   "_comment": "Index machine-lisible généré par scripts/build-content-index.js. Ne pas éditer à la main : relancer le script après tout ajout de contenu. Artefact d'outillage, NON embarqué dans le bundle runtime.",
   "totals": {
-    "exercises": 1114,
-    "lessons": 511,
+    "exercises": 1115,
+    "lessons": 519,
     "levels": 5,
-    "banks": 77
+    "banks": 76
   },
   "entries": [
     {
@@ -13802,7 +13802,7 @@
       "contractHash": null
     },
     {
-      "id": "cm2-lesson-calcul-mental-additif",
+      "id": "cm2-lesson-chiffres-romains",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
@@ -13813,6 +13813,28 @@
       "contractHash": null
     },
     {
+      "id": "cm2-romains-100",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-nombres-calcul-mental",
+      "engine": "conversion",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "conversion|{\"max\":100,\"subtype\":\"roman\"}"
+    },
+    {
+      "id": "cm2-romains-500",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-nombres-calcul-mental",
+      "engine": "conversion",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "conversion|{\"max\":500,\"subtype\":\"roman\"}"
+    },
+    {
       "id": "cm2_grands_nombres",
       "kind": "exercise",
       "level": "cm2",
@@ -13821,106 +13843,7 @@
       "engine": "math-input",
       "paramsType": "dictée-nombres",
       "pool": null,
-      "contractHash": "math-input|{\"max\":9999999999,\"min\":1000000,\"type\":\"dictée-nombres\"}"
-    },
-    {
-      "id": "cm2_division_mentale",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "math-input",
-      "paramsType": "calc-mental",
-      "pool": null,
-      "contractHash": "math-input|{\"operands\":[10,100,1000],\"operator\":\"/\",\"type\":\"calc-mental\"}"
-    },
-    {
-      "id": "cm2_tables_x",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "math-input",
-      "paramsType": "calc-mental",
-      "pool": null,
-      "contractHash": "math-input|{\"operator\":\"x\",\"range\":[11,15],\"type\":\"calc-mental\"}"
-    },
-    {
-      "id": "cm2_tables_x_16_20",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "math-input",
-      "paramsType": "calc-mental",
-      "pool": null,
-      "contractHash": "math-input|{\"operator\":\"x\",\"range\":[16,20],\"type\":\"calc-mental\"}"
-    },
-    {
-      "id": "cm2_grands_nombres_2",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "math-input",
-      "paramsType": "dictée-nombres",
-      "pool": null,
-      "contractHash": "math-input|{\"max\":9999999999,\"min\":100000000,\"type\":\"dictée-nombres\"}"
-    },
-    {
-      "id": "cm2-decimaux-compare-2",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "choice-engine",
-      "paramsType": "compare-decimals",
-      "pool": null,
-      "contractHash": "choice-engine|{\"distinctWriting\":true,\"type\":\"compare-decimals\",\"wholeParts\":\"mix\"}"
-    },
-    {
-      "id": "cm2-problemes-decimaux-fractions",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "choice-engine",
-      "paramsType": "factual-qcm",
-      "pool": "data/math_word_problems_cycle3.json::cm2-problemes-decimaux-fractions",
-      "contractHash": "choice-engine|{\"category\":\"cm2-problemes-decimaux-fractions\",\"dataFile\":\"data/math_word_problems_cycle3.json\",\"type\":\"factual-qcm\"}"
-    },
-    {
-      "id": "cm2-problemes-pourcentages",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "choice-engine",
-      "paramsType": "factual-qcm",
-      "pool": "data/math_word_problems_cycle3.json::cm2-problemes-pourcentages",
-      "contractHash": "choice-engine|{\"category\":\"cm2-problemes-pourcentages\",\"dataFile\":\"data/math_word_problems_cycle3.json\",\"type\":\"factual-qcm\"}"
-    },
-    {
-      "id": "cm2-problemes-multi-etapes",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "choice-engine",
-      "paramsType": "factual-qcm",
-      "pool": "data/math_word_problems_cycle3.json::cm2-problemes-multi-etapes",
-      "contractHash": "choice-engine|{\"category\":\"cm2-problemes-multi-etapes\",\"dataFile\":\"data/math_word_problems_cycle3.json\",\"type\":\"factual-qcm\"}"
-    },
-    {
-      "id": "cm2-bonus-tables-x-21-25",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "math-input",
-      "paramsType": "calc-mental",
-      "pool": null,
-      "contractHash": "math-input|{\"operator\":\"x\",\"range\":[21,25],\"type\":\"calc-mental\"}"
+      "contractHash": "math-input|{\"max\":999999999,\"min\":1000000,\"type\":\"dictée-nombres\"}"
     },
     {
       "id": "cm2-m-position-chiffre-milliard",
@@ -13931,7 +13854,7 @@
       "engine": "math-input",
       "paramsType": "place-value",
       "pool": null,
-      "contractHash": "math-input|{\"ask\":\"digit\",\"digitCount\":6,\"min\":500000,\"type\":\"place-value\"}"
+      "contractHash": "math-input|{\"ask\":\"digit\",\"digitCount\":8,\"type\":\"place-value\"}"
     },
     {
       "id": "cm2-m-valeur-chiffre-milliard",
@@ -13942,40 +13865,18 @@
       "engine": "math-input",
       "paramsType": "place-value",
       "pool": null,
-      "contractHash": "math-input|{\"ask\":\"value\",\"digitCount\":6,\"min\":500000,\"type\":\"place-value\"}"
+      "contractHash": "math-input|{\"ask\":\"value\",\"digitCount\":9,\"type\":\"place-value\"}"
     },
     {
-      "id": "cm2-m-addition-posee-experte",
+      "id": "cm2_grands_nombres_2",
       "kind": "exercise",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
       "subthemeId": "cm2-nombres-calcul-mental",
       "engine": "math-input",
-      "paramsType": "operation-posed",
+      "paramsType": "dictée-nombres",
       "pool": null,
-      "contractHash": "math-input|{\"level\":5,\"operator\":\"add\",\"type\":\"operation-posed\"}"
-    },
-    {
-      "id": "cm2-m-soustraction-posee-experte",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "math-input",
-      "paramsType": "operation-posed",
-      "pool": null,
-      "contractHash": "math-input|{\"level\":5,\"operator\":\"sub\",\"type\":\"operation-posed\"}"
-    },
-    {
-      "id": "cm2-m-multiplication-posee-experte",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
-      "engine": "math-input",
-      "paramsType": "operation-posed",
-      "pool": null,
-      "contractHash": "math-input|{\"level\":3,\"operator\":\"mult\",\"type\":\"operation-posed\"}"
+      "contractHash": "math-input|{\"max\":9999999999,\"min\":1000000000,\"type\":\"dictée-nombres\"}"
     },
     {
       "id": "cm2-place-value-milliards",
@@ -13986,14 +13887,36 @@
       "engine": "math-input",
       "paramsType": "place-value",
       "pool": null,
-      "contractHash": "math-input|{\"ask\":\"digit\",\"digitCount\":10,\"type\":\"place-value\"}"
+      "contractHash": "math-input|{\"ask\":\"value\",\"digitCount\":10,\"type\":\"place-value\"}"
+    },
+    {
+      "id": "cm2-bonus-romains-1000",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-nombres-calcul-mental",
+      "engine": "conversion",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "conversion|{\"max\":1000,\"subtype\":\"roman\"}"
+    },
+    {
+      "id": "cm2-lesson-calcul-mental-additif",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
     },
     {
       "id": "cm2-calcul-mental-additif",
       "kind": "exercise",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
+      "subthemeId": "cm2-calcul-subtheme",
       "engine": "math-input",
       "paramsType": "calc-mental",
       "pool": null,
@@ -14004,11 +13927,99 @@
       "kind": "exercise",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-nombres-calcul-mental",
+      "subthemeId": "cm2-calcul-subtheme",
       "engine": "math-input",
       "paramsType": "calc-mental",
       "pool": null,
       "contractHash": "math-input|{\"operator\":\"-\",\"range\":[10,99],\"type\":\"calc-mental\"}"
+    },
+    {
+      "id": "cm2_division_mentale",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"operands\":[10,100,1000],\"operator\":\"/\",\"type\":\"calc-mental\"}"
+    },
+    {
+      "id": "cm2_tables_x",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"operator\":\"x\",\"range\":[11,15],\"type\":\"calc-mental\"}"
+    },
+    {
+      "id": "cm2_tables_x_16_20",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"operator\":\"x\",\"range\":[16,20],\"type\":\"calc-mental\"}"
+    },
+    {
+      "id": "cm2-m-addition-posee-experte",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "math-input",
+      "paramsType": "operation-posed",
+      "pool": null,
+      "contractHash": "math-input|{\"carry\":true,\"level\":5,\"operator\":\"add\",\"type\":\"operation-posed\"}"
+    },
+    {
+      "id": "cm2-m-soustraction-posee-experte",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "math-input",
+      "paramsType": "operation-posed",
+      "pool": null,
+      "contractHash": "math-input|{\"carry\":true,\"level\":5,\"operator\":\"sub\",\"type\":\"operation-posed\"}"
+    },
+    {
+      "id": "cm2-m-multiplication-posee-experte",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "math-input",
+      "paramsType": "operation-posed",
+      "pool": null,
+      "contractHash": "math-input|{\"level\":3,\"operator\":\"mult\",\"type\":\"operation-posed\"}"
+    },
+    {
+      "id": "cm2-problemes-multi-etapes",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_word_problems_cycle3.json::cm2-problemes-multi-etapes",
+      "contractHash": "choice-engine|{\"category\":\"cm2-problemes-multi-etapes\",\"dataFile\":\"data/math_word_problems_cycle3.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-bonus-tables-x-21-25",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"operator\":\"x\",\"range\":[21,25],\"type\":\"calc-mental\"}"
     },
     {
       "id": "cm2-lesson-decimaux-milliemes",
@@ -14066,37 +14077,15 @@
       "contractHash": null
     },
     {
-      "id": "cm2_decimaux_compare",
-      "kind": "exercise",
+      "id": "cm2-lesson-multiplication-decimaux",
+      "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
       "subthemeId": "cm2-fractions-decimaux",
-      "engine": "choice-engine",
-      "paramsType": "compare-decimals",
+      "engine": null,
+      "paramsType": null,
       "pool": null,
-      "contractHash": "choice-engine|{\"distinctWriting\":true,\"type\":\"compare-decimals\"}"
-    },
-    {
-      "id": "cm2_fractions_lecture",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-fractions-decimaux",
-      "engine": "math-input",
-      "paramsType": "fraction-view",
-      "pool": null,
-      "contractHash": "math-input|{\"maxDenom\":16,\"type\":\"fraction-view\"}"
-    },
-    {
-      "id": "cm2-frac-build",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-fractions-decimaux",
-      "engine": "board-interactive",
-      "paramsType": "fraction-build",
-      "pool": null,
-      "contractHash": "board-interactive|{\"maxDenom\":12,\"minDenom\":2,\"type\":\"fraction-build\"}"
+      "contractHash": null
     },
     {
       "id": "cm2_decimaux_positions",
@@ -14121,6 +14110,50 @@
       "contractHash": "math-input|{\"decimals\":3,\"trap\":false,\"type\":\"decimal-place\"}"
     },
     {
+      "id": "cm2_decimaux_compare",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "choice-engine",
+      "paramsType": "compare-decimals",
+      "pool": null,
+      "contractHash": "choice-engine|{\"distinctWriting\":true,\"type\":\"compare-decimals\"}"
+    },
+    {
+      "id": "cm2-decimaux-compare-2",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "choice-engine",
+      "paramsType": "compare-decimals",
+      "pool": null,
+      "contractHash": "choice-engine|{\"distinctWriting\":true,\"type\":\"compare-decimals\",\"wholeParts\":\"mix\"}"
+    },
+    {
+      "id": "cm2_fractions_lecture",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "math-input",
+      "paramsType": "fraction-view",
+      "pool": null,
+      "contractHash": "math-input|{\"maxDenom\":16,\"type\":\"fraction-view\"}"
+    },
+    {
+      "id": "cm2-frac-build",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "board-interactive",
+      "paramsType": "fraction-build",
+      "pool": null,
+      "contractHash": "board-interactive|{\"hideCount\":true,\"maxDenom\":12,\"minDenom\":2,\"type\":\"fraction-build\"}"
+    },
+    {
       "id": "cm2_fractions_lecture_2",
       "kind": "exercise",
       "level": "cm2",
@@ -14130,6 +14163,72 @@
       "paramsType": "fraction-view",
       "pool": null,
       "contractHash": "math-input|{\"maxDenom\":20,\"type\":\"fraction-view\"}"
+    },
+    {
+      "id": "cm2-frac-addition",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "math-input",
+      "paramsType": "fraction-operation",
+      "pool": null,
+      "contractHash": "math-input|{\"level\":2,\"operator\":\"add\",\"type\":\"fraction-operation\"}"
+    },
+    {
+      "id": "cm2-frac-soustraction",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "math-input",
+      "paramsType": "fraction-operation",
+      "pool": null,
+      "contractHash": "math-input|{\"level\":2,\"operator\":\"sub\",\"type\":\"fraction-operation\"}"
+    },
+    {
+      "id": "cm2-addition-posee-decimaux",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "math-input",
+      "paramsType": "operation-posed",
+      "pool": null,
+      "contractHash": "math-input|{\"carry\":true,\"decimals\":2,\"level\":4,\"mixed\":true,\"operator\":\"add\",\"type\":\"operation-posed\"}"
+    },
+    {
+      "id": "cm2-soustraction-posee-decimaux",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "math-input",
+      "paramsType": "operation-posed",
+      "pool": null,
+      "contractHash": "math-input|{\"carry\":true,\"decimals\":2,\"level\":4,\"mixed\":true,\"operator\":\"sub\",\"type\":\"operation-posed\"}"
+    },
+    {
+      "id": "cm2-multiplication-posee-decimaux",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "math-input",
+      "paramsType": "operation-posed",
+      "pool": null,
+      "contractHash": "math-input|{\"decimals\":1,\"level\":1,\"operator\":\"mult\",\"type\":\"operation-posed\"}"
+    },
+    {
+      "id": "cm2-problemes-decimaux-fractions",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-fractions-decimaux",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_word_problems_cycle3.json::cm2-problemes-decimaux-fractions",
+      "contractHash": "choice-engine|{\"category\":\"cm2-problemes-decimaux-fractions\",\"dataFile\":\"data/math_word_problems_cycle3.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm2-maths-fractions-appariement",
@@ -14154,17 +14253,6 @@
       "contractHash": "math-input|{\"maxDenom\":24,\"type\":\"fraction-view\"}"
     },
     {
-      "id": "cm2-frac-addition",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-fractions-decimaux",
-      "engine": "math-input",
-      "paramsType": "fraction-operation",
-      "pool": null,
-      "contractHash": "math-input|{\"level\":2,\"operator\":\"add\",\"type\":\"fraction-operation\"}"
-    },
-    {
       "id": "cm2-frac-addition-avancee",
       "kind": "exercise",
       "level": "cm2",
@@ -14174,39 +14262,6 @@
       "paramsType": "fraction-operation",
       "pool": null,
       "contractHash": "math-input|{\"level\":3,\"operator\":\"add\",\"type\":\"fraction-operation\"}"
-    },
-    {
-      "id": "cm2-addition-posee-decimaux",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-fractions-decimaux",
-      "engine": "math-input",
-      "paramsType": "operation-posed",
-      "pool": null,
-      "contractHash": "math-input|{\"decimals\":1,\"level\":3,\"operator\":\"add\",\"type\":\"operation-posed\"}"
-    },
-    {
-      "id": "cm2-soustraction-posee-decimaux",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-fractions-decimaux",
-      "engine": "math-input",
-      "paramsType": "operation-posed",
-      "pool": null,
-      "contractHash": "math-input|{\"decimals\":2,\"level\":2,\"operator\":\"sub\",\"type\":\"operation-posed\"}"
-    },
-    {
-      "id": "cm2-multiplication-posee-decimaux",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-fractions-decimaux",
-      "engine": "math-input",
-      "paramsType": "operation-posed",
-      "pool": null,
-      "contractHash": "math-input|{\"decimals\":1,\"level\":1,\"operator\":\"mult\",\"type\":\"operation-posed\"}"
     },
     {
       "id": "cm2-lesson-division-comprendre",
@@ -14297,7 +14352,7 @@
       "contractHash": "math-input|{\"level\":3,\"type\":\"division-posed\"}"
     },
     {
-      "id": "cm2-lesson-conversions-temps",
+      "id": "cm2-lesson-mesures-longueurs",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
@@ -14308,7 +14363,7 @@
       "contractHash": null
     },
     {
-      "id": "cm2-lesson-mesures-longueurs",
+      "id": "cm2-lesson-masses-contenances",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
@@ -14330,7 +14385,7 @@
       "contractHash": null
     },
     {
-      "id": "cm2-lesson-proportionnalite-echelle",
+      "id": "cm2-lesson-conversion-aires",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
@@ -14341,7 +14396,18 @@
       "contractHash": null
     },
     {
-      "id": "cm2-lesson-conversion-aires",
+      "id": "cm2-lesson-conversions-temps",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-grandeurs-mesures-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-lire-horloge",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
@@ -14360,7 +14426,51 @@
       "engine": "conversion",
       "paramsType": null,
       "pool": null,
-      "contractHash": "conversion|{\"decimals\":1,\"subtype\":\"metric\"}"
+      "contractHash": "conversion|{\"decimals\":1,\"subtype\":\"metric\",\"units\":[\"km\",\"m\",\"dm\",\"cm\",\"mm\"]}"
+    },
+    {
+      "id": "cm2-conversions-longueurs-2",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-grandeurs-mesures-subtheme",
+      "engine": "conversion",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "conversion|{\"decimals\":2,\"subtype\":\"metric\",\"units\":[\"km\",\"m\",\"cm\",\"mm\"]}"
+    },
+    {
+      "id": "cm2-conversions-masses",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-grandeurs-mesures-subtheme",
+      "engine": "conversion",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "conversion|{\"decimals\":1,\"range\":[0,6],\"subtype\":\"metric\",\"unitType\":\"masse\",\"units\":[\"kg\",\"g\",\"mg\"]}"
+    },
+    {
+      "id": "cm2-conversions-contenances",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-grandeurs-mesures-subtheme",
+      "engine": "conversion",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "conversion|{\"decimals\":1,\"range\":[0,6],\"subtype\":\"metric\",\"unitType\":\"capacite\",\"units\":[\"L\",\"dL\",\"cL\",\"mL\"]}"
+    },
+    {
+      "id": "cm2-conversions-aires",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-grandeurs-mesures-subtheme",
+      "engine": "conversion",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "conversion|{\"range\":[0,2],\"subtype\":\"metric-area\"}"
     },
     {
       "id": "cm2-heures-minutes-aide",
@@ -14396,28 +14506,6 @@
       "contractHash": "conversion|{\"modes\":[\"min_to_sec\",\"minsec_to_sec\"],\"randomMinutes\":true,\"subtype\":\"time\"}"
     },
     {
-      "id": "cm2-lire-horloge",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "clock",
-      "paramsType": null,
-      "pool": null,
-      "contractHash": "clock|{\"level\":4}"
-    },
-    {
-      "id": "cm2-romains-100",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "conversion",
-      "paramsType": null,
-      "pool": null,
-      "contractHash": "conversion|{\"max\":100,\"subtype\":\"roman\"}"
-    },
-    {
       "id": "cm2-heures-secondes",
       "kind": "exercise",
       "level": "cm2",
@@ -14429,125 +14517,15 @@
       "contractHash": "conversion|{\"modes\":[\"minsec_to_sec\"],\"randomMinutes\":true,\"subtype\":\"time\"}"
     },
     {
-      "id": "cm2-conversions-longueurs-2",
+      "id": "cm2-lire-horloge",
       "kind": "exercise",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
       "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "conversion",
+      "engine": "clock",
       "paramsType": null,
       "pool": null,
-      "contractHash": "conversion|{\"decimals\":2,\"subtype\":\"metric\",\"units\":[\"km\",\"m\",\"cm\",\"mm\"]}"
-    },
-    {
-      "id": "cm2-romains-500",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "conversion",
-      "paramsType": null,
-      "pool": null,
-      "contractHash": "conversion|{\"max\":500,\"subtype\":\"roman\"}"
-    },
-    {
-      "id": "cm2-proportionnalite-echelle",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "math-input",
-      "paramsType": "proportionnalite",
-      "pool": null,
-      "contractHash": "math-input|{\"maxBase\":9,\"maxCoef\":8,\"type\":\"proportionnalite\"}"
-    },
-    {
-      "id": "cm2-pourcentages",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "math-input",
-      "paramsType": "pourcentage",
-      "pool": null,
-      "contractHash": "math-input|{\"maxMultiple\":10,\"minMultiple\":2,\"type\":\"pourcentage\",\"values\":[10,20,25,50]}"
-    },
-    {
-      "id": "cm2-echelle-plan",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "math-input",
-      "paramsType": "echelle",
-      "pool": null,
-      "contractHash": "math-input|{\"echelles\":[500,1000,2000,5000,10000],\"type\":\"echelle\"}"
-    },
-    {
-      "id": "cm2-vitesse-1",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "math-input",
-      "paramsType": "vitesse",
-      "pool": null,
-      "contractHash": "math-input|{\"maxHeures\":5,\"type\":\"vitesse\"}"
-    },
-    {
-      "id": "cm2-bonus-proportionnalite-expert",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "math-input",
-      "paramsType": "pourcentage",
-      "pool": null,
-      "contractHash": "math-input|{\"maxMultiple\":12,\"minMultiple\":3,\"type\":\"pourcentage\",\"values\":[5,10,20,25,50]}"
-    },
-    {
-      "id": "cm2-conversions-masses",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "conversion",
-      "paramsType": null,
-      "pool": null,
-      "contractHash": "conversion|{\"decimals\":1,\"range\":[0,6],\"subtype\":\"metric\",\"unitType\":\"masse\"}"
-    },
-    {
-      "id": "cm2-conversions-contenances",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "conversion",
-      "paramsType": null,
-      "pool": null,
-      "contractHash": "conversion|{\"decimals\":1,\"range\":[0,6],\"subtype\":\"metric\",\"unitType\":\"capacite\"}"
-    },
-    {
-      "id": "cm2-bonus-romains-1000",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "conversion",
-      "paramsType": null,
-      "pool": null,
-      "contractHash": "conversion|{\"max\":1000,\"subtype\":\"roman\"}"
-    },
-    {
-      "id": "cm2-conversions-aires",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-maths-subject",
-      "subthemeId": "cm2-grandeurs-mesures-subtheme",
-      "engine": "conversion",
-      "paramsType": null,
-      "pool": null,
-      "contractHash": "conversion|{\"range\":[0,2],\"subtype\":\"metric-area\"}"
+      "contractHash": "clock|{\"level\":4}"
     },
     {
       "id": "cm2-bonus-conversions-aires",
@@ -14559,6 +14537,105 @@
       "paramsType": null,
       "pool": null,
       "contractHash": "conversion|{\"range\":[0,3],\"subtype\":\"metric-area\"}"
+    },
+    {
+      "id": "cm2-lesson-proportionnalite-echelle",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-proportionnalite-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-vitesse",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-proportionnalite-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-pourcentage",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-proportionnalite-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-proportionnalite-echelle",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-proportionnalite-subtheme",
+      "engine": "math-input",
+      "paramsType": "proportionnalite",
+      "pool": null,
+      "contractHash": "math-input|{\"maxBase\":9,\"maxCoef\":8,\"type\":\"proportionnalite\"}"
+    },
+    {
+      "id": "cm2-echelle-plan",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-proportionnalite-subtheme",
+      "engine": "math-input",
+      "paramsType": "echelle",
+      "pool": null,
+      "contractHash": "math-input|{\"echelles\":[500,1000,2000,5000,10000],\"type\":\"echelle\"}"
+    },
+    {
+      "id": "cm2-vitesse-1",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-proportionnalite-subtheme",
+      "engine": "math-input",
+      "paramsType": "vitesse",
+      "pool": null,
+      "contractHash": "math-input|{\"maxHeures\":5,\"type\":\"vitesse\"}"
+    },
+    {
+      "id": "cm2-pourcentages",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-proportionnalite-subtheme",
+      "engine": "math-input",
+      "paramsType": "pourcentage",
+      "pool": null,
+      "contractHash": "math-input|{\"maxMultiple\":10,\"minMultiple\":2,\"type\":\"pourcentage\",\"values\":[10,20,25,50]}"
+    },
+    {
+      "id": "cm2-problemes-pourcentages",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-proportionnalite-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_word_problems_cycle3.json::cm2-problemes-pourcentages",
+      "contractHash": "choice-engine|{\"category\":\"cm2-problemes-pourcentages\",\"dataFile\":\"data/math_word_problems_cycle3.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-bonus-proportionnalite-expert",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-proportionnalite-subtheme",
+      "engine": "math-input",
+      "paramsType": "pourcentage",
+      "pool": null,
+      "contractHash": "math-input|{\"maxMultiple\":12,\"minMultiple\":3,\"type\":\"pourcentage\",\"values\":[5,10,20,25,50]}"
     },
     {
       "id": "cm2-lesson-droites-angles",
@@ -14628,6 +14705,17 @@
     },
     {
       "id": "cm2-lesson-aires-volumes",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-geometrie-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-volume-pave",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
@@ -14848,6 +14936,17 @@
     },
     {
       "id": "cm2-lesson-lire-tableau-diagramme",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-graphiques-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-diagramme-circulaire",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-maths-subject",
@@ -15089,7 +15188,7 @@
       "contractHash": null
     },
     {
-      "id": "cm2_conj_present_3",
+      "id": "cm2-conj-present-2g",
       "kind": "exercise",
       "level": "cm2",
       "subjectId": "cm2-francais-subject",
@@ -15097,7 +15196,7 @@
       "engine": "conjugation",
       "paramsType": null,
       "pool": null,
-      "contractHash": "conjugation|{\"category\":\"present_troisieme_avance\",\"tenses\":\"présent\"}"
+      "contractHash": "conjugation|{\"category\":\"present_deuxieme_avance\",\"tenses\":\"présent\"}"
     },
     {
       "id": "cm2_conj_future",
@@ -15122,6 +15221,17 @@
       "contractHash": "conjugation|{\"category\":\"imparfait_tous_groupes\",\"tenses\":\"imparfait\"}"
     },
     {
+      "id": "cm2-conj-ea-imp",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-conjugaison",
+      "engine": "conjugation",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "conjugation|{\"category\":\"etre_avoir_imp\",\"tenses\":[\"présent\",\"futur\",\"imparfait\"],\"verbs\":[\"être\",\"avoir\"]}"
+    },
+    {
       "id": "cm2_conj_pc",
       "kind": "exercise",
       "level": "cm2",
@@ -15144,7 +15254,7 @@
       "contractHash": "conjugation|{\"category\":\"pc_3_cm2\",\"tenses\":\"passé composé\"}"
     },
     {
-      "id": "cm2-conj-present-2g",
+      "id": "cm2_conj_present_3",
       "kind": "exercise",
       "level": "cm2",
       "subjectId": "cm2-francais-subject",
@@ -15152,29 +15262,7 @@
       "engine": "conjugation",
       "paramsType": null,
       "pool": null,
-      "contractHash": "conjugation|{\"category\":\"present_deuxieme_avance\",\"tenses\":\"présent\"}"
-    },
-    {
-      "id": "cm2-conj-ea-imp",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-francais-subject",
-      "subthemeId": "cm2-francais-conjugaison",
-      "engine": "conjugation",
-      "paramsType": null,
-      "pool": null,
-      "contractHash": "conjugation|{\"category\":\"etre_avoir_imp\",\"tenses\":[\"présent\",\"futur\",\"imparfait\"],\"verbs\":[\"être\",\"avoir\"]}"
-    },
-    {
-      "id": "cm2-bonus-conj-pc-3-expert",
-      "kind": "exercise",
-      "level": "cm2",
-      "subjectId": "cm2-francais-subject",
-      "subthemeId": "cm2-francais-conjugaison",
-      "engine": "conjugation",
-      "paramsType": null,
-      "pool": null,
-      "contractHash": "conjugation|{\"category\":\"pc_3_cm2_defi\",\"tenses\":\"passé composé\"}"
+      "contractHash": "conjugation|{\"category\":\"present_troisieme_avance\",\"tenses\":\"présent\"}"
     },
     {
       "id": "cm2-conj-passe-simple-reco",
@@ -15196,7 +15284,7 @@
       "engine": "conjugation",
       "paramsType": null,
       "pool": null,
-      "contractHash": "conjugation|{\"category\":\"passe_simple_1\",\"tenses\":\"passé simple\"}"
+      "contractHash": "conjugation|{\"category\":\"passe_simple_1\",\"persons\":[\"Il\",\"Elle\",\"Ils\",\"Elles\"],\"tenses\":\"passé simple\"}"
     },
     {
       "id": "cm2-conj-passe-simple-3g",
@@ -15207,7 +15295,18 @@
       "engine": "conjugation",
       "paramsType": null,
       "pool": null,
-      "contractHash": "conjugation|{\"category\":\"passe_simple_3_freq\",\"tenses\":\"passé simple\"}"
+      "contractHash": "conjugation|{\"category\":\"passe_simple_3_freq\",\"persons\":[\"Il\",\"Elle\",\"Ils\",\"Elles\"],\"tenses\":\"passé simple\"}"
+    },
+    {
+      "id": "cm2-bonus-conj-pc-3-expert",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-conjugaison",
+      "engine": "conjugation",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "conjugation|{\"category\":\"pc_3_cm2_defi\",\"tenses\":\"passé composé\"}"
     },
     {
       "id": "cm2-lesson-homophones-strategie",
@@ -15515,7 +15614,7 @@
       "engine": "cloze-fill-in",
       "paramsType": null,
       "pool": null,
-      "contractHash": "cloze-fill-in|{\"category\":\"grammar_cloze_cm2\"}"
+      "contractHash": "cloze-fill-in|{\"category\":\"grammar_cloze_cm2_ecrit\"}"
     },
     {
       "id": "cm2_g_cloze_accord",
@@ -16376,17 +16475,6 @@
       "contractHash": "choice-engine|{\"category\":\"cm2-recits-defi-mix\",\"dataFile\":\"data/history_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
-      "id": "cm2-lesson-habiter-espaces-differents",
-      "kind": "lesson",
-      "level": "cm2",
-      "subjectId": "cm2-geographie-subject",
-      "subthemeId": "cm2-geo-europe-subtheme",
-      "engine": null,
-      "paramsType": null,
-      "pool": null,
-      "contractHash": null
-    },
-    {
       "id": "cm2-lesson-grandes-villes-france",
       "kind": "lesson",
       "level": "cm2",
@@ -16508,7 +16596,7 @@
       "contractHash": "board-interactive|{\"category\":\"cm2_map_continents_europe\",\"dataFile\":\"data/board_map_locate_world.json\",\"mapFile\":\"data/maps/world-continents.svg\",\"mapId\":\"world-continents\",\"type\":\"map-locate\"}"
     },
     {
-      "id": "cm2-lesson-mondialisation-echanges",
+      "id": "cm2-lesson-habiter-espaces-differents",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-geographie-subject",
@@ -16638,6 +16726,17 @@
       "paramsType": "point-on-grid",
       "pool": "data/board_geography_cm2.json::cm2_reperes_france_grille",
       "contractHash": "board-interactive|{\"category\":\"cm2_reperes_france_grille\",\"dataFile\":\"data/board_geography_cm2.json\",\"type\":\"point-on-grid\"}"
+    },
+    {
+      "id": "cm2-lesson-mondialisation-echanges",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-geographie-subject",
+      "subthemeId": "cm2-geo-mondialisation-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
     },
     {
       "id": "cm2-lesson-acteurs-mondialisation",
@@ -17080,17 +17179,6 @@
       "contractHash": null
     },
     {
-      "id": "cm2-lesson-etats-matiere",
-      "kind": "lesson",
-      "level": "cm2",
-      "subjectId": "cm2-sciences-subject",
-      "subthemeId": "cm2-sciences-environnement-subtheme",
-      "engine": null,
-      "paramsType": null,
-      "pool": null,
-      "contractHash": null
-    },
-    {
       "id": "cm2-sciences-environnement",
       "kind": "exercise",
       "level": "cm2",
@@ -17355,6 +17443,17 @@
       "contractHash": "choice-engine|{\"category\":\"cm2-climat-defi\",\"dataFile\":\"data/science_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
+      "id": "cm2-lesson-etats-matiere",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-sciences-subject",
+      "subthemeId": "cm2-sciences-matiere-transformations-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm2-lesson-etats-transformations",
       "kind": "lesson",
       "level": "cm2",
@@ -17367,17 +17466,6 @@
     },
     {
       "id": "cm2-lesson-melanges-separations",
-      "kind": "lesson",
-      "level": "cm2",
-      "subjectId": "cm2-sciences-subject",
-      "subthemeId": "cm2-sciences-matiere-transformations-subtheme",
-      "engine": null,
-      "paramsType": null,
-      "pool": null,
-      "contractHash": null
-    },
-    {
-      "id": "cm2-lesson-lumiere-son",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-sciences-subject",
@@ -17421,11 +17509,22 @@
       "contractHash": "choice-engine|{\"category\":\"cm2-melanges-solutions\",\"dataFile\":\"data/science_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
+      "id": "cm2-lesson-lumiere-son",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-sciences-subject",
+      "subthemeId": "cm2-sciences-lumiere-son-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm2-sciences-lumiere-son",
       "kind": "exercise",
       "level": "cm2",
       "subjectId": "cm2-sciences-subject",
-      "subthemeId": "cm2-sciences-matiere-transformations-subtheme",
+      "subthemeId": "cm2-sciences-lumiere-son-subtheme",
       "engine": "choice-engine",
       "paramsType": "factual-qcm",
       "pool": "data/science_cm2.json::cm2-lumiere-son",
@@ -17436,7 +17535,7 @@
       "kind": "exercise",
       "level": "cm2",
       "subjectId": "cm2-sciences-subject",
-      "subthemeId": "cm2-sciences-matiere-transformations-subtheme",
+      "subthemeId": "cm2-sciences-lumiere-son-subtheme",
       "engine": "choice-engine",
       "paramsType": "factual-qcm",
       "pool": "data/science_cm2.json::cm2-sources-lumiere-ombres",
@@ -17447,7 +17546,7 @@
       "kind": "exercise",
       "level": "cm2",
       "subjectId": "cm2-sciences-subject",
-      "subthemeId": "cm2-sciences-matiere-transformations-subtheme",
+      "subthemeId": "cm2-sciences-lumiere-son-subtheme",
       "engine": "choice-engine",
       "paramsType": "factual-qcm",
       "pool": "data/science_cm2.json::cm2-son-propagation",
@@ -17918,9 +18017,7 @@
     },
     "data/board_geometry_cm2.json": {
       "categories": {
-        "cm2_droites_classer": 1,
         "cm2_point_quadrillage": 8,
-        "cm2_symetrie_complete": 8,
         "cm2_droites_paralleles_tap": 6,
         "cm2_angles_droits_tap": 6,
         "cm2_perpendiculaires_tap": 6
@@ -18206,15 +18303,6 @@
         "ce2_vocabulaire_familles_mots": 104
       }
     },
-    "data/french_cm2_reading.json": {
-      "categories": {
-        "cm2_lecture_inference_personnage": 100,
-        "cm2_lecture_connecteurs_logiques": 105,
-        "cm2_lecture_sequence_evenements": 100,
-        "cm2_lecture_pronoms_reprises": 100,
-        "cm2_vocabulaire_contexte_precis": 100
-      }
-    },
     "data/french_cp_grammar.json": {
       "categories": {
         "cp-phrase-ponctuation": 10,
@@ -18478,13 +18566,13 @@
     },
     "data/math_geometry_cm2.json": {
       "categories": {
-        "cm2-symetrie-figures": 12,
-        "cm2-droites-angles": 12,
+        "cm2-symetrie-figures": 14,
+        "cm2-droites-angles": 14,
         "cm2-vocabulaire-construction": 16,
         "cm2-nature-angles": 16,
         "cm2-symetrie-centrale": 14,
         "cm2-agrandissement-reduction": 14,
-        "cm2-aire-figure-composee": 10
+        "cm2-aire-figure-composee": 14
       }
     },
     "data/math_geometry_cp.json": {
@@ -18513,10 +18601,10 @@
     },
     "data/math_probabilites_algo_cm2.json": {
       "categories": {
-        "cm2_probabilites_vocabulaire": 10,
-        "cm2_probabilites_comparer": 10,
-        "cm2_algorithmique": 10,
-        "cm2_algebre_egalites": 10
+        "cm2_probabilites_vocabulaire": 14,
+        "cm2_probabilites_comparer": 14,
+        "cm2_algorithmique": 14,
+        "cm2_algebre_egalites": 14
       }
     },
     "data/math_word_problems_cycle2.json": {
@@ -18544,9 +18632,9 @@
         "cm1-problemes-multi-division": 10,
         "cm1-problemes-mesures": 10,
         "cm1-problemes-proportionnalite": 10,
-        "cm2-problemes-decimaux-fractions": 10,
-        "cm2-problemes-pourcentages": 10,
-        "cm2-problemes-multi-etapes": 10,
+        "cm2-problemes-decimaux-fractions": 14,
+        "cm2-problemes-pourcentages": 14,
+        "cm2-problemes-multi-etapes": 14,
         "cm1-donnees-tableaux": 10,
         "cm2-donnees-tableaux": 10,
         "cm2-camembert": 12
@@ -18657,7 +18745,7 @@
         "cm2-eco-gestes": 12,
         "cm2-securite-electrique": 12,
         "cm2-consommation-responsable": 11,
-        "cm2-matiere-transformations": 16,
+        "cm2-matiere-transformations": 15,
         "cm2-risques-climatiques": 11,
         "cm2-lumiere-son": 10,
         "cm2-etats-eau": 13,

@@ -4,222 +4,286 @@
     "categories": {
         "cm2-symetrie-figures": [
             {
+                "question": "Combien un rectangle qui n'est pas un carré possède-t-il d'axes de symétrie ?",
                 "choices": [
-                    "deux parties qui se correspondent",
-                    "toujours trois côtés",
-                    "forcément un angle droit"
+                    "deux axes de symétrie",
+                    "quatre axes de symétrie",
+                    "un seul axe de symétrie"
                 ],
-                "question": "Une figure symétrique a...",
-                "answer": "deux parties qui se correspondent"
+                "answer": "deux axes de symétrie",
+                "explanation": "Un rectangle a deux axes de symétrie : ceux qui passent par les milieux des côtés opposés. Ses diagonales n'en sont pas."
             },
             {
+                "question": "Combien d'axes de symétrie un cercle possède-t-il ?",
                 "choices": [
-                    "partager la figure en deux parties correspondantes",
-                    "mesurer le périmètre",
-                    "nommer les couleurs"
+                    "une infinité, car tout diamètre en est un",
+                    "un seul, celui qui passe par le centre",
+                    "aucun, car il n'a pas de côtés"
                 ],
-                "question": "L axe de symétrie sert à...",
-                "answer": "partager la figure en deux parties correspondantes"
+                "answer": "une infinité, car tout diamètre en est un",
+                "explanation": "Tout diamètre d'un cercle est un axe de symétrie : on peut plier le cercle de mille façons, il y en a une infinité."
             },
             {
+                "question": "Un triangle équilatéral possède...",
                 "choices": [
-                    "peut avoir plusieurs axes de symétrie",
-                    "n a jamais de symétrie",
-                    "est un quadrilatère"
+                    "trois axes de symétrie",
+                    "un seul axe de symétrie",
+                    "aucun axe de symétrie"
                 ],
-                "question": "Un cercle...",
-                "answer": "peut avoir plusieurs axes de symétrie"
+                "answer": "trois axes de symétrie",
+                "explanation": "Chaque axe passe par un sommet et le milieu du côté opposé : trois sommets, donc trois axes."
             },
             {
+                "question": "Un parallélogramme qui n'est ni un rectangle ni un losange possède...",
                 "choices": [
-                    "symétrique",
-                    "une figure",
-                    "fermé"
+                    "aucun axe de symétrie",
+                    "deux axes de symétrie",
+                    "quatre axes de symétrie"
                 ],
-                "question": "Un triangle n est pas toujours...",
-                "answer": "symétrique"
+                "answer": "aucun axe de symétrie",
+                "explanation": "Ses côtés opposés se correspondent, mais aucune droite ne superpose ses deux moitiés par pliage : il n'a aucun axe de symétrie."
             },
             {
+                "question": "Deux points symétriques par rapport à un axe sont...",
                 "choices": [
-                    "le cercle",
-                    "le rectangle",
-                    "la droite"
+                    "à la même distance de l'axe, de part et d'autre",
+                    "du même côté de l'axe, à des distances différentes",
+                    "toujours alignés sur une même horizontale"
                 ],
-                "question": "Le centre et le rayon servent surtout à décrire...",
-                "answer": "le cercle"
+                "answer": "à la même distance de l'axe, de part et d'autre",
+                "explanation": "L'axe passe au milieu du segment qui relie les deux points : ils sont de part et d'autre, à égale distance de l'axe."
             },
             {
+                "question": "Un segment [AB] et son symétrique [A'B'] par rapport à un axe ont...",
                 "choices": [
-                    "si les deux côtés se répondent",
-                    "si la figure est rouge",
-                    "si elle a 4 sommets"
+                    "la même longueur",
+                    "des longueurs différentes",
+                    "le même milieu"
                 ],
-                "question": "Pour vérifier une symétrie, on observe...",
-                "answer": "si les deux côtés se répondent"
+                "answer": "la même longueur",
+                "explanation": "La symétrie axiale conserve les longueurs : [A'B'] mesure autant que [AB]."
             },
             {
+                "question": "Le symétrique d'un point situé sur l'axe est...",
                 "choices": [
-                    "du centre au bord",
-                    "d un coin à un autre",
-                    "seulement en diagonale"
+                    "le point lui-même",
+                    "un point de l'autre côté de l'axe",
+                    "le milieu de l'axe"
                 ],
-                "question": "Le rayon d un cercle va...",
-                "answer": "du centre au bord"
+                "answer": "le point lui-même",
+                "explanation": "Un point de l'axe est à une distance nulle de l'axe : il est son propre symétrique."
             },
             {
+                "question": "Pour vérifier qu'une figure est symétrique, on peut...",
                 "choices": [
-                    "une image dans un miroir",
-                    "une addition",
-                    "une date historique"
+                    "la plier le long de l'axe pour voir si les moitiés se superposent",
+                    "mesurer le périmètre de chaque moitié avec une règle graduée",
+                    "compter le nombre de sommets et de côtés de la figure entière"
                 ],
-                "question": "La symétrie ressemble à...",
-                "answer": "une image dans un miroir"
+                "answer": "la plier le long de l'axe pour voir si les moitiés se superposent",
+                "explanation": "Si les deux moitiés se recouvrent exactement après pliage, la droite de pliage est bien un axe de symétrie."
             },
             {
+                "question": "Quelle lettre majuscule a un axe de symétrie vertical ?",
                 "choices": [
-                    "des points à la même distance de l'axe",
-                    "des points placés au hasard",
-                    "des points uniquement en haut de la feuille"
+                    "A",
+                    "F",
+                    "G"
                 ],
-                "question": "Dans une figure symétrique, les points correspondants sont...",
-                "answer": "des points à la même distance de l'axe"
+                "answer": "A",
+                "explanation": "La lettre A se plie en deux moitiés identiques le long d'une verticale. F et G n'ont aucun axe de symétrie."
             },
             {
+                "question": "Un point A est à 4 cm de l'axe de symétrie. À quelle distance de l'axe se trouve son symétrique A' ?",
                 "choices": [
-                    "la même forme et la même taille",
-                    "une taille différente",
-                    "des couleurs obligatoirement identiques"
+                    "4 cm, de l'autre côté de l'axe",
+                    "8 cm, du même côté de l'axe",
+                    "2 cm, de l'autre côté de l'axe"
                 ],
-                "question": "Deux moitiés symétriques conservent...",
-                "answer": "la même forme et la même taille"
+                "answer": "4 cm, de l'autre côté de l'axe",
+                "explanation": "A' est à la même distance de l'axe que A : 4 cm, mais de l'autre côté."
             },
             {
+                "question": "Sur un quadrillage, comment contrôler qu'un point est bien le symétrique d'un autre ?",
                 "choices": [
-                    "à vérifier l'alignement et la symétrie",
-                    "à mesurer la masse",
-                    "à convertir des litres en centilitres"
+                    "en comptant les carreaux qui le séparent de l'axe, de chaque côté",
+                    "en comptant tous les carreaux de la feuille, de haut en bas et de gauche à droite",
+                    "en coloriant le point d'une autre couleur que son voisin"
                 ],
-                "question": "L'axe tracé au milieu sert surtout...",
-                "answer": "à vérifier l'alignement et la symétrie"
+                "answer": "en comptant les carreaux qui le séparent de l'axe, de chaque côté",
+                "explanation": "Un point et son symétrique sont à la même distance de l'axe : on compte les carreaux de part et d'autre."
             },
             {
+                "question": "Un carré possède...",
                 "choices": [
-                    "en comptant les carreaux ou en mesurant les distances",
-                    "en coloriant au hasard",
-                    "en tournant la feuille sans tracer"
+                    "quatre axes de symétrie",
+                    "deux axes de symétrie",
+                    "un seul axe de symétrie"
                 ],
-                "question": "Comment contrôler qu'un point est bien le symétrique d'un autre ?",
-                "answer": "en comptant les carreaux ou en mesurant les distances"
+                "answer": "quatre axes de symétrie",
+                "explanation": "Deux axes passent par les milieux des côtés opposés et deux par les diagonales : quatre en tout."
+            },
+            {
+                "question": "La lettre H possède...",
+                "choices": [
+                    "deux axes de symétrie",
+                    "un seul axe de symétrie",
+                    "quatre axes de symétrie"
+                ],
+                "answer": "deux axes de symétrie",
+                "explanation": "On peut la plier verticalement et horizontalement : elle a deux axes de symétrie."
+            },
+            {
+                "question": "Si on plie une figure symétrique le long de son axe, que se passe-t-il ?",
+                "choices": [
+                    "les deux moitiés se recouvrent exactement",
+                    "les deux moitiés se croisent sans se recouvrir",
+                    "la figure change de forme"
+                ],
+                "answer": "les deux moitiés se recouvrent exactement",
+                "explanation": "C'est la définition de la symétrie axiale : les deux moitiés se superposent point par point."
             }
         ],
         "cm2-droites-angles": [
             {
-                "choices": [
-                    "ne se croisent pas",
-                    "forment toujours un angle droit",
-                    "sont courbes"
-                ],
                 "question": "Des droites parallèles...",
-                "answer": "ne se croisent pas"
+                "choices": [
+                    "gardent partout le même écart et ne se coupent pas",
+                    "se coupent toujours en formant un angle droit",
+                    "sont forcément toutes les deux horizontales"
+                ],
+                "answer": "gardent partout le même écart et ne se coupent pas",
+                "explanation": "Deux droites parallèles ont la même direction : leur écart reste constant, elles ne se coupent jamais."
             },
             {
-                "choices": [
-                    "forment un angle droit",
-                    "sont toujours parallèles",
-                    "ne se touchent jamais"
-                ],
                 "question": "Des droites perpendiculaires...",
-                "answer": "forment un angle droit"
-            },
-            {
                 "choices": [
-                    "un angle droit",
-                    "une fraction",
-                    "une date"
+                    "se coupent en formant un angle droit",
+                    "ne se coupent jamais, même hors de la feuille",
+                    "forment un angle aigu entre elles"
                 ],
-                "question": "L équerre aide à vérifier...",
-                "answer": "un angle droit"
+                "answer": "se coupent en formant un angle droit",
+                "explanation": "Deux droites perpendiculaires se coupent en un point et forment quatre angles droits."
             },
             {
+                "question": "Pour vérifier qu'un angle est droit, on utilise...",
+                "choices": [
+                    "une équerre",
+                    "un compas",
+                    "une règle graduée seule"
+                ],
+                "answer": "une équerre",
+                "explanation": "Le coin de l'équerre est un angle droit : on le pose sur l'angle à contrôler."
+            },
+            {
+                "question": "Les deux bords opposés d'une feuille de cahier sont...",
                 "choices": [
                     "parallèles",
                     "perpendiculaires",
-                    "courbes"
+                    "sécants en un point"
                 ],
-                "question": "Deux bords opposés d un cahier sont souvent...",
-                "answer": "parallèles"
+                "answer": "parallèles",
+                "explanation": "Les bords opposés gardent partout le même écart : ils sont parallèles."
             },
             {
+                "question": "Le bord d'une feuille et le bord voisin forment...",
                 "choices": [
                     "un angle droit",
-                    "un cercle",
-                    "une symétrie"
+                    "un angle plat",
+                    "un angle aigu"
                 ],
-                "question": "Le coin d un mur ou d une feuille montre souvent...",
-                "answer": "un angle droit"
+                "answer": "un angle droit",
+                "explanation": "Les coins d'une feuille rectangulaire sont des angles droits : les bords voisins sont perpendiculaires."
             },
             {
+                "question": "Deux droites sont perpendiculaires à une même troisième droite. Elles sont...",
                 "choices": [
-                    "en formant un angle droit",
-                    "sans angle",
-                    "jamais"
+                    "parallèles entre elles",
+                    "perpendiculaires entre elles",
+                    "confondues"
                 ],
-                "question": "Des droites perpendiculaires peuvent se croiser...",
-                "answer": "en formant un angle droit"
+                "answer": "parallèles entre elles",
+                "explanation": "Chacune forme un angle droit avec la même droite : elles ont la même direction, donc elles sont parallèles."
             },
             {
+                "question": "Si (d1) est parallèle à (d2) et (d2) est parallèle à (d3), alors...",
                 "choices": [
-                    "parallèle et perpendiculaire",
-                    "bruit et odeur",
-                    "passé et futur"
+                    "(d1) est parallèle à (d3)",
+                    "(d1) est perpendiculaire à (d3)",
+                    "(d1) et (d3) se coupent"
                 ],
-                "question": "La géométrie utilise des mots précis comme...",
-                "answer": "parallèle et perpendiculaire"
+                "answer": "(d1) est parallèle à (d3)",
+                "explanation": "Deux droites parallèles à une même troisième sont parallèles entre elles."
             },
             {
+                "question": "Que signifie l'écriture (d1) ⊥ (d2) ?",
                 "choices": [
-                    "garde la même direction",
-                    "la coupe toujours",
-                    "tourne autour"
+                    "les droites (d1) et (d2) sont perpendiculaires",
+                    "les droites (d1) et (d2) sont parallèles",
+                    "les droites (d1) et (d2) sont confondues"
                 ],
-                "question": "Une droite parallèle à une autre...",
-                "answer": "garde la même direction"
+                "answer": "les droites (d1) et (d2) sont perpendiculaires",
+                "explanation": "Le symbole ⊥ se lit « est perpendiculaire à » ; le symbole // se lit « est parallèle à »."
             },
             {
+                "question": "Deux droites perpendiculaires forment un angle de...",
                 "choices": [
-                    "le rapporteur",
-                    "la règle graduée",
-                    "le compas"
+                    "90°",
+                    "180°",
+                    "45°"
                 ],
-                "question": "Pour mesurer l'amplitude d'un angle, on utilise...",
-                "answer": "le rapporteur"
+                "answer": "90°",
+                "explanation": "Deux droites perpendiculaires forment un angle droit, qui mesure 90°."
             },
             {
+                "question": "Deux droites qui ne sont pas parallèles, dans le plan...",
                 "choices": [
-                    "angle aigu",
-                    "angle droit",
-                    "angle plat"
+                    "se coupent toujours en un point",
+                    "ne se coupent jamais",
+                    "se coupent en deux points"
                 ],
-                "question": "Un angle inférieur à 90° est un...",
-                "answer": "angle aigu"
+                "answer": "se coupent toujours en un point",
+                "explanation": "Une droite n'a pas de fin : deux droites de directions différentes finissent par se couper, même hors de la feuille."
             },
             {
+                "question": "Combien d'angles droits forment deux droites perpendiculaires qui se coupent ?",
                 "choices": [
-                    "angle obtus",
-                    "angle aigu",
-                    "angle droit"
+                    "quatre",
+                    "deux",
+                    "un seul"
                 ],
-                "question": "Un angle supérieur à 90° et inférieur à 180° est un...",
-                "answer": "angle obtus"
+                "answer": "quatre",
+                "explanation": "Les deux droites forment quatre angles autour du point d'intersection : tous sont droits."
             },
             {
+                "question": "Un segment [AB] se distingue de la droite (AB) parce que...",
                 "choices": [
-                    "segment [AB]",
-                    "droite (AB)",
-                    "demi-droite [AB)"
+                    "il a deux extrémités alors que la droite n'a pas de fin",
+                    "il est toujours tracé en gras alors que la droite se trace en pointillés",
+                    "il est toujours horizontal alors que la droite peut être oblique"
                 ],
-                "question": "La notation [AB] désigne...",
-                "answer": "segment [AB]"
+                "answer": "il a deux extrémités alors que la droite n'a pas de fin",
+                "explanation": "Le segment [AB] s'arrête en A et en B ; la droite (AB) se prolonge dans les deux sens."
+            },
+            {
+                "question": "La demi-droite [AB) est...",
+                "choices": [
+                    "une droite qui commence en A et passe par B sans s'arrêter",
+                    "un trait qui relie seulement A et B, sans aller plus loin que B",
+                    "la droite entière (AB), qui se prolonge dans les deux sens à la fois"
+                ],
+                "answer": "une droite qui commence en A et passe par B sans s'arrêter",
+                "explanation": "Une demi-droite a une origine, ici A, et se prolonge sans fin dans un seul sens, en passant par B."
+            },
+            {
+                "question": "Dans un rectangle, deux côtés voisins sont...",
+                "choices": [
+                    "perpendiculaires",
+                    "parallèles",
+                    "de même longueur obligatoirement"
+                ],
+                "answer": "perpendiculaires",
+                "explanation": "Un rectangle a quatre angles droits : ses côtés voisins sont perpendiculaires, et ses côtés opposés parallèles."
             }
         ],
         "cm2-vocabulaire-construction": [
@@ -227,73 +291,81 @@
                 "question": "Pour tracer un cercle de rayon 3 cm, on utilise surtout...",
                 "choices": [
                     "un compas",
-                    "une équerre seule",
-                    "un rapporteur uniquement"
+                    "une équerre posée sur la feuille",
+                    "un rapporteur et une règle"
                 ],
-                "answer": "un compas"
+                "answer": "un compas",
+                "explanation": "Le compas s'ouvre de 3 cm, la valeur du rayon : la pointe sèche se pose au centre et la mine trace le cercle."
             },
             {
                 "question": "Le centre d'un cercle est...",
                 "choices": [
-                    "le point équidistant du bord",
-                    "le côté le plus long",
-                    "l'angle droit du cercle"
+                    "le point situé à égale distance de tous les points du cercle",
+                    "un point choisi au hasard sur le cercle, où que l'on soit",
+                    "le milieu de l'arc le plus long que l'on puisse tracer"
                 ],
-                "answer": "le point équidistant du bord"
+                "answer": "le point situé à égale distance de tous les points du cercle",
+                "explanation": "Tous les points du cercle sont à la même distance du centre : cette distance est le rayon."
             },
             {
-                "question": "Le diamètre d'un cercle passe...",
+                "question": "Un segment qui relie deux points du cercle en passant par le centre s'appelle...",
                 "choices": [
-                    "par le centre",
-                    "par un seul bord",
-                    "hors du cercle"
+                    "un diamètre",
+                    "un rayon",
+                    "un arc"
                 ],
-                "answer": "par le centre"
+                "answer": "un diamètre",
+                "explanation": "Le diamètre traverse le cercle de bord à bord par le centre : il mesure deux rayons."
             },
             {
                 "question": "Le rayon est...",
                 "choices": [
-                    "la distance du centre au cercle",
-                    "deux fois le rayon",
-                    "la moitié d'un angle droit"
+                    "un segment qui relie le centre à un point du cercle",
+                    "la longueur du tour du cercle, qu'on appelle son périmètre",
+                    "la distance qui sépare deux cercles de même centre"
                 ],
-                "answer": "la distance du centre au cercle"
+                "answer": "un segment qui relie le centre à un point du cercle",
+                "explanation": "Le rayon va du centre jusqu'au cercle ; il mesure la moitié du diamètre."
             },
             {
                 "question": "Pour tracer une droite perpendiculaire précise, on utilise...",
                 "choices": [
-                    "l'équerre",
-                    "le compas fermé",
-                    "la gomme"
+                    "une équerre et une règle",
+                    "un rapporteur posé de travers",
+                    "une règle seule, à main levée"
                 ],
-                "answer": "l'équerre"
+                "answer": "une équerre et une règle",
+                "explanation": "La règle matérialise la droite et l'équerre donne l'angle droit : on trace le long du côté de l'angle droit."
             },
             {
                 "question": "Deux droites parallèles ont...",
                 "choices": [
                     "la même direction",
                     "toujours un point commun",
-                    "forcément la même longueur"
+                    "toujours un angle droit entre elles"
                 ],
-                "answer": "la même direction"
+                "answer": "la même direction",
+                "explanation": "Deux droites parallèles ont la même direction : elles ne se coupent jamais et gardent le même écart."
             },
             {
                 "question": "Dans la notation [AB], A et B sont...",
                 "choices": [
                     "les extrémités du segment",
-                    "les couleurs du segment",
-                    "les angles d'un triangle"
+                    "deux droites perpendiculaires",
+                    "les centres de deux cercles"
                 ],
-                "answer": "les extrémités du segment"
+                "answer": "les extrémités du segment",
+                "explanation": "Les crochets désignent un segment ; A et B sont ses deux extrémités."
             },
             {
-                "question": "Pour construire une figure propre, il faut surtout...",
+                "question": "Sur une figure codée, deux segments marqués du même petit trait signifient...",
                 "choices": [
-                    "des tracés précis et des mesures exactes",
-                    "aller très vite",
-                    "changer d'unité à chaque étape"
+                    "que ces deux segments ont la même longueur",
+                    "que ces deux segments sont parallèles",
+                    "que ces deux segments sont perpendiculaires"
                 ],
-                "answer": "des tracés précis et des mesures exactes"
+                "answer": "que ces deux segments ont la même longueur",
+                "explanation": "Les codages indiquent des égalités : mêmes petits traits, mêmes longueurs. Un petit carré dans un angle code, lui, l'angle droit."
             },
             {
                 "question": "Le diamètre d'un cercle vaut...",
@@ -339,8 +411,8 @@
                 "question": "Un patron de solide est...",
                 "choices": [
                     "le dessin à plat qui, plié, forme le solide",
-                    "une photo du solide",
-                    "un moule en plastique"
+                    "une photo du solide prise de face, sur fond blanc",
+                    "un moule en plastique pour fabriquer le solide"
                 ],
                 "answer": "le dessin à plat qui, plié, forme le solide",
                 "explanation": "Le patron du cube : 6 carrés attachés, à plier pour fermer la boîte !"
@@ -349,8 +421,8 @@
                 "question": "La notation AB = 5 cm signifie...",
                 "choices": [
                     "la longueur du segment [AB] est 5 cm",
-                    "la droite AB mesure 5 cm",
-                    "A et B sont confondus"
+                    "la droite (AB) mesure 5 cm dans les deux sens",
+                    "les points A et B sont confondus en un seul point"
                 ],
                 "answer": "la longueur du segment [AB] est 5 cm",
                 "explanation": "AB sans crochets ni parenthèses désigne la longueur, un nombre !"
@@ -384,7 +456,8 @@
                     "un angle aigu",
                     "un angle plat"
                 ],
-                "answer": "un angle droit"
+                "answer": "un angle droit",
+                "explanation": "Un angle de 90° est un angle droit : c'est celui du coin d'une feuille ou d'une équerre."
             },
             {
                 "question": "Un angle inférieur à 90° est...",
@@ -393,7 +466,8 @@
                     "un angle obtus",
                     "un angle plat"
                 ],
-                "answer": "un angle aigu"
+                "answer": "un angle aigu",
+                "explanation": "Un angle plus petit qu'un angle droit est aigu : il est plus fermé que le coin d'une équerre."
             },
             {
                 "question": "Un angle entre 90° et 180° est...",
@@ -402,7 +476,8 @@
                     "un angle aigu",
                     "un angle droit"
                 ],
-                "answer": "un angle obtus"
+                "answer": "un angle obtus",
+                "explanation": "Entre 90° et 180°, l'angle est plus ouvert qu'un angle droit sans être plat : il est obtus."
             },
             {
                 "question": "Un angle de 180° est...",
@@ -411,7 +486,8 @@
                     "un angle aigu",
                     "un angle droit"
                 ],
-                "answer": "un angle plat"
+                "answer": "un angle plat",
+                "explanation": "Un angle de 180° est plat : ses deux côtés sont alignés et forment une droite."
             },
             {
                 "question": "Quel outil sert à mesurer un angle ?",
@@ -420,7 +496,8 @@
                     "Le compas",
                     "La calculatrice"
                 ],
-                "answer": "Le rapporteur"
+                "answer": "Le rapporteur",
+                "explanation": "Le rapporteur mesure les angles en degrés ; le compas trace des cercles et la calculatrice ne lit pas un dessin."
             },
             {
                 "question": "Un angle de 45° est...",
@@ -429,7 +506,8 @@
                     "droit",
                     "plat"
                 ],
-                "answer": "aigu"
+                "answer": "aigu",
+                "explanation": "45° est plus petit que 90° : l'angle est aigu, c'est la moitié d'un angle droit."
             },
             {
                 "question": "Un angle de 120° est...",
@@ -438,7 +516,8 @@
                     "aigu",
                     "droit"
                 ],
-                "answer": "obtus"
+                "answer": "obtus",
+                "explanation": "120° dépasse 90° sans atteindre 180° : l'angle est obtus."
             },
             {
                 "question": "Quand deux droites sont perpendiculaires, elles forment...",
@@ -447,7 +526,8 @@
                     "deux angles aigus",
                     "un angle plat"
                 ],
-                "answer": "quatre angles droits"
+                "answer": "quatre angles droits",
+                "explanation": "Deux droites perpendiculaires se coupent en formant quatre angles droits."
             },
             {
                 "question": "Un angle de 91° est...",
@@ -535,8 +615,8 @@
                 "question": "Dans une symétrie centrale, un point et son symétrique sont toujours...",
                 "choices": [
                     "alignés avec le centre, qui est le milieu du segment qui les relie",
-                    "situés du même côté du centre, à des distances différentes",
-                    "reliés par un angle droit passant par le centre"
+                    "situés du même côté du centre, à des distances différentes l'un de l'autre",
+                    "reliés par un angle droit qui passe par le centre de symétrie"
                 ],
                 "answer": "alignés avec le centre, qui est le milieu du segment qui les relie",
                 "explanation": "C'est la définition même de la symétrie centrale : le point, le centre et son symétrique sont sur une même droite, et le centre se trouve exactement à mi-distance des deux, comme un demi-tour autour de ce point."
@@ -565,8 +645,8 @@
                 "question": "Pour construire à la règle le symétrique A' d'un point A par rapport à un centre O, il faut...",
                 "choices": [
                     "tracer la droite (AO) et reporter la longueur AO au-delà de O",
-                    "tracer la perpendiculaire à (AO) passant par O",
-                    "mesurer la distance de A au bord de la feuille"
+                    "tracer la perpendiculaire à (AO) passant par O, puis reporter AO",
+                    "mesurer la distance de A au bord de la feuille et la reporter"
                 ],
                 "answer": "tracer la droite (AO) et reporter la longueur AO au-delà de O",
                 "explanation": "A, O et A' doivent être alignés avec O au milieu : on prolonge donc la droite (AO) de l'autre côté de O, et on reporte la même longueur AO pour placer A'."
@@ -595,8 +675,8 @@
                 "question": "Quelle est la différence principale entre une symétrie axiale et une symétrie centrale ?",
                 "choices": [
                     "L'axiale se fait par rapport à une droite, la centrale par rapport à un point",
-                    "L'axiale change la taille de la figure, la centrale non",
-                    "Elles produisent toujours exactement la même image finale"
+                    "L'axiale change la taille de la figure alors que la centrale la conserve",
+                    "Elles produisent toujours exactement la même image finale pour toute figure"
                 ],
                 "answer": "L'axiale se fait par rapport à une droite, la centrale par rapport à un point",
                 "explanation": "La symétrie axiale utilise un axe (une droite) comme miroir, alors que la symétrie centrale utilise un point comme pivot pour un demi-tour. Aucune des deux ne change la taille de la figure, mais elles donnent des images différentes."
@@ -737,8 +817,8 @@
                 "question": "Sur un plan à l'échelle 1/50, une pièce mesure 8 cm de long. Quelle est sa longueur réelle ?",
                 "choices": [
                     "400 cm, soit 4 m",
-                    "40 cm",
-                    "8 m"
+                    "40 cm, soit 0,4 m",
+                    "8 m, soit 800 cm"
                 ],
                 "answer": "400 cm, soit 4 m",
                 "explanation": "À l'échelle 1/50, 1 cm du plan représente 50 cm dans la réalité : 8 × 50 = 400 cm, soit 4 m."
@@ -820,46 +900,46 @@
                 "choices": [
                     "52 cm²",
                     "40 cm²",
-                    "12 cm²"
+                    "480 cm²"
                 ],
                 "answer": "52 cm²",
-                "explanation": "On calcule l'aire de chaque rectangle puis on additionne : 8 × 5 = 40 cm² et 3 × 4 = 12 cm², donc 40 + 12 = 52 cm². 40 cm² n'est que le premier rectangle, et 12 cm² n'est que le second."
+                "explanation": "8 × 5 = 40 cm² et 3 × 4 = 12 cm² ; on additionne : 52 cm². 40 cm² oublie le second rectangle, et 480 cm² multiplie les deux aires au lieu de les additionner."
             },
             {
-                "question": "Une figure en forme de T est composée d'un rectangle de 10 cm sur 2 cm (la barre du haut) et d'un rectangle de 3 cm sur 6 cm (le pied). Quelle est l'aire totale de la figure ?",
+                "question": "Une figure en forme de T est composée d'un rectangle de 10 cm sur 2 cm et d'un rectangle de 3 cm sur 6 cm. Quelle est son aire totale ?",
                 "choices": [
                     "38 cm²",
                     "20 cm²",
-                    "60 cm²"
+                    "360 cm²"
                 ],
                 "answer": "38 cm²",
-                "explanation": "L'aire de la barre du haut est 10 × 2 = 20 cm² et celle du pied est 3 × 6 = 18 cm² ; l'aire totale est 20 + 18 = 38 cm². 60 cm² correspond à une multiplication des deux aires entre elles, ce qui n'a pas de sens ici."
+                "explanation": "10 × 2 = 20 cm² et 3 × 6 = 18 cm² ; on additionne : 38 cm². 20 cm² oublie le second rectangle, et 360 cm² multiplie les deux aires au lieu de les additionner."
             },
             {
                 "question": "Une pièce en forme de L mesure : un premier rectangle de 6 m sur 4 m, et un second rectangle de 2 m sur 3 m. Quelle est la surface totale de la pièce ?",
                 "choices": [
                     "30 m²",
                     "24 m²",
-                    "6 m²"
+                    "144 m²"
                 ],
                 "answer": "30 m²",
-                "explanation": "On additionne les deux aires : 6 × 4 = 24 m² et 2 × 3 = 6 m², soit 24 + 6 = 30 m². 24 m² oublie le second rectangle, et 6 m² oublie le premier."
+                "explanation": "6 × 4 = 24 m² et 2 × 3 = 6 m² ; on additionne : 30 m². 24 m² oublie le second rectangle, et 144 m² multiplie les deux aires au lieu de les additionner."
             },
             {
                 "question": "Un jardin en forme de L est formé d'un rectangle de 9 m sur 5 m et d'un rectangle de 4 m sur 3 m. Quelle est l'aire totale du jardin ?",
                 "choices": [
                     "57 m²",
                     "45 m²",
-                    "17 m²"
+                    "540 m²"
                 ],
                 "answer": "57 m²",
-                "explanation": "L'aire du premier rectangle est 9 × 5 = 45 m² et celle du second est 4 × 3 = 12 m² ; le total est 45 + 12 = 57 m². 17 m² additionne des longueurs au lieu d'additionner les deux aires calculées séparément."
+                "explanation": "9 × 5 = 45 m² et 4 × 3 = 12 m² ; on additionne : 57 m². 45 m² oublie le second rectangle, et 540 m² multiplie les deux aires au lieu de les additionner."
             },
             {
                 "question": "Pour calculer l'aire d'une figure composée en forme de L, la méthode correcte est...",
                 "choices": [
                     "découper la figure en rectangles simples, calculer chaque aire, puis additionner",
-                    "multiplier la longueur totale par la largeur totale de la figure",
+                    "multiplier la plus grande longueur par la plus grande largeur de la figure",
                     "additionner uniquement les longueurs de tous les côtés"
                 ],
                 "answer": "découper la figure en rectangles simples, calculer chaque aire, puis additionner",
@@ -870,50 +950,90 @@
                 "choices": [
                     "56 m²",
                     "36 m²",
-                    "15 m²"
+                    "720 m²"
                 ],
                 "answer": "56 m²",
-                "explanation": "L'aire du premier rectangle est 12 × 3 = 36 m² et celle du second est 4 × 5 = 20 m² ; on additionne : 36 + 20 = 56 m². 36 m² oublie le second rectangle, et 15 m² n'est le résultat d'aucun des deux calculs corrects."
+                "explanation": "12 × 3 = 36 m² et 4 × 5 = 20 m² ; on additionne : 56 m². 36 m² oublie le second rectangle, et 720 m² multiplie les deux aires au lieu de les additionner."
             },
             {
-                "question": "Une figure en forme de L est faite de deux rectangles : le premier de 7 cm sur 6 cm, le second de 2 cm sur 5 cm. Quelle est l'aire totale de la figure ?",
+                "question": "Une figure en forme de L est faite d'un rectangle de 7 cm sur 6 cm et d'un rectangle de 2 cm sur 5 cm. Quelle est son aire totale ?",
                 "choices": [
                     "52 cm²",
                     "42 cm²",
-                    "10 cm²"
+                    "420 cm²"
                 ],
                 "answer": "52 cm²",
-                "explanation": "7 × 6 = 42 cm² pour le premier rectangle, et 2 × 5 = 10 cm² pour le second : 42 + 10 = 52 cm². 42 cm² ne compte que le grand rectangle et oublie d'ajouter le petit."
+                "explanation": "7 × 6 = 42 cm² et 2 × 5 = 10 cm² ; on additionne : 52 cm². 42 cm² oublie le second rectangle, et 420 cm² multiplie les deux aires au lieu de les additionner."
             },
             {
                 "question": "Un logo en forme de T est composé d'un rectangle de 8 cm sur 2 cm et d'un rectangle de 2 cm sur 6 cm. Quelle est l'aire totale du logo ?",
                 "choices": [
                     "28 cm²",
                     "16 cm²",
-                    "12 cm²"
+                    "192 cm²"
                 ],
                 "answer": "28 cm²",
-                "explanation": "8 × 2 = 16 cm² pour le premier rectangle et 2 × 6 = 12 cm² pour le second ; l'aire totale est 16 + 12 = 28 cm². 16 cm² ne compte que le premier rectangle et oublie le second."
+                "explanation": "8 × 2 = 16 cm² et 2 × 6 = 12 cm² ; on additionne : 28 cm². 16 cm² oublie le second rectangle, et 192 cm² multiplie les deux aires au lieu de les additionner."
             },
             {
                 "question": "Une salle en forme de L est composée d'un rectangle de 5 m sur 4 m et d'un rectangle de 3 m sur 2 m. Quelle est la surface totale de la salle ?",
                 "choices": [
                     "26 m²",
                     "20 m²",
-                    "14 m²"
+                    "120 m²"
                 ],
                 "answer": "26 m²",
-                "explanation": "5 × 4 = 20 m² pour le premier rectangle et 3 × 2 = 6 m² pour le second ; le total est 20 + 6 = 26 m². 14 m² additionne des longueurs isolées au lieu d'additionner les deux aires calculées."
+                "explanation": "5 × 4 = 20 m² et 3 × 2 = 6 m² ; on additionne : 26 m². 20 m² oublie le second rectangle, et 120 m² multiplie les deux aires au lieu de les additionner."
             },
             {
                 "question": "Une figure composée est formée d'un rectangle de 6 cm sur 3 cm et d'un carré de 4 cm de côté accolé à celui-ci. Quelle est l'aire totale de la figure ?",
                 "choices": [
                     "34 cm²",
                     "18 cm²",
-                    "16 cm²"
+                    "288 cm²"
                 ],
                 "answer": "34 cm²",
-                "explanation": "L'aire du rectangle est 6 × 3 = 18 cm² et celle du carré est 4 × 4 = 16 cm² ; on additionne les deux aires : 18 + 16 = 34 cm². 18 cm² et 16 cm² ne correspondent chacun qu'à une seule des deux parties de la figure."
+                "explanation": "L'aire du rectangle est 6 × 3 = 18 cm² et celle du carré est 4 × 4 = 16 cm² ; on additionne : 34 cm². 18 cm² oublie le carré, et 288 cm² multiplie les deux aires."
+            },
+            {
+                "question": "Une cour d'école en forme de L est composée d'un rectangle de 10 m sur 6 m et d'un rectangle de 4 m sur 3 m. Quelle est son aire totale ?",
+                "choices": [
+                    "72 m²",
+                    "60 m²",
+                    "720 m²"
+                ],
+                "answer": "72 m²",
+                "explanation": "10 × 6 = 60 m² et 4 × 3 = 12 m² ; on additionne : 72 m². 60 m² oublie le second rectangle, et 720 m² multiplie les deux aires au lieu de les additionner."
+            },
+            {
+                "question": "Une figure en forme de T est composée d'un rectangle de 9 cm sur 3 cm et d'un rectangle de 3 cm sur 5 cm. Quelle est son aire totale ?",
+                "choices": [
+                    "42 cm²",
+                    "27 cm²",
+                    "405 cm²"
+                ],
+                "answer": "42 cm²",
+                "explanation": "9 × 3 = 27 cm² et 3 × 5 = 15 cm² ; on additionne : 42 cm². 27 cm² oublie le second rectangle, et 405 cm² multiplie les deux aires au lieu de les additionner."
+            },
+            {
+                "question": "Un potager en forme de L est formé d'un rectangle de 7 m sur 5 m et d'un rectangle de 3 m sur 2 m. Quelle est son aire totale ?",
+                "choices": [
+                    "41 m²",
+                    "35 m²",
+                    "210 m²"
+                ],
+                "answer": "41 m²",
+                "explanation": "7 × 5 = 35 m² et 3 × 2 = 6 m² ; on additionne : 41 m². 35 m² oublie le second rectangle, et 210 m² multiplie les deux aires au lieu de les additionner."
+            },
+            {
+                "question": "Dans un rectangle de 10 cm sur 4 cm, on découpe un carré de 3 cm de côté à un coin. Quelle est l'aire de la figure restante ?",
+                "choices": [
+                    "31 cm²",
+                    "49 cm²",
+                    "40 cm²"
+                ],
+                "answer": "31 cm²",
+                "explanation": "Le rectangle a une aire de 10 × 4 = 40 cm² et le carré retiré de 3 × 3 = 9 cm² : 40 − 9 = 31 cm². 49 cm² ajoute le carré au lieu de le retirer, et 40 cm² l'oublie."
             }
         ]
     },

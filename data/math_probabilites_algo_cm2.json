@@ -102,6 +102,46 @@
                 ],
                 "answer": "possible",
                 "explanation": "C'est très vraisemblable, mais pas garanti : on pourrait imaginer que personne ne soit né un lundi."
+            },
+            {
+                "question": "Un sac contient 3 billes rouges et 1 bille bleue. Tirer une bille rouge est un événement…",
+                "choices": [
+                    "possible",
+                    "certain",
+                    "impossible"
+                ],
+                "answer": "possible",
+                "explanation": "Il y a des billes rouges, mais aussi une bleue : tirer une rouge est possible, sans être certain."
+            },
+            {
+                "question": "On tire une carte dans un jeu ordinaire de 32 cartes. Obtenir une carte de l'une des quatre couleurs (cœur, carreau, pique ou trèfle) est un événement…",
+                "choices": [
+                    "certain",
+                    "possible",
+                    "impossible"
+                ],
+                "answer": "certain",
+                "explanation": "Toutes les cartes ont l'une de ces quatre couleurs : l'événement est certain."
+            },
+            {
+                "question": "En lançant un dé ordinaire, obtenir un nombre inférieur à 1 est un événement…",
+                "choices": [
+                    "impossible",
+                    "possible",
+                    "certain"
+                ],
+                "answer": "impossible",
+                "explanation": "Le plus petit nombre du dé est 1 : aucun nombre n'est inférieur à 1. L'événement est impossible."
+            },
+            {
+                "question": "Demain, il fera exactement 20 °C à midi dans ta ville. Cet événement est…",
+                "choices": [
+                    "possible",
+                    "certain",
+                    "impossible"
+                ],
+                "answer": "possible",
+                "explanation": "La température peut valoir 20 °C ou une autre valeur : on ne peut pas dire qu'elle sera ou ne sera pas 20 °C."
             }
         ],
         "cm2_probabilites_comparer": [
@@ -179,21 +219,21 @@
                 "question": "Dans une classe de 15 filles et 15 garçons, on désigne un élève au hasard. Que peut-on dire ?",
                 "choices": [
                     "Fille ou garçon, c'est aussi probable",
-                    "Une fille est plus probable",
-                    "Un garçon est plus probable"
+                    "Une fille est plus probable, car on en cite d'abord",
+                    "Un garçon est plus probable, car on en cite en second"
                 ],
                 "answer": "Fille ou garçon, c'est aussi probable",
                 "explanation": "Les effectifs sont égaux, 15 contre 15 : le tirage ne favorise ni les filles ni les garçons."
             },
             {
-                "question": "Avec un dé ordinaire, qu'est-il le plus probable d'obtenir ?",
+                "question": "Avec un dé ordinaire, que vaut-il mieux obtenir : un nombre plus grand que 2 ou un nombre plus grand que 4 ?",
                 "choices": [
-                    "Un nombre plus grand que 2",
-                    "Un nombre plus grand que 4",
-                    "Les deux sont aussi probables"
+                    "Plus grand que 2 : 4 faces sur 6",
+                    "Plus grand que 4 : 2 faces sur 6",
+                    "Les deux ont autant de chances"
                 ],
-                "answer": "Un nombre plus grand que 2",
-                "explanation": "Quatre faces dépassent 2 (3, 4, 5, 6) contre deux faces seulement qui dépassent 4 (5 et 6)."
+                "answer": "Plus grand que 2 : 4 faces sur 6",
+                "explanation": "Plus grand que 2 : 3, 4, 5 ou 6, soit 4 faces sur 6. Plus grand que 4 : 5 ou 6, soit 2 faces sur 6."
             },
             {
                 "question": "Un sac contient une bille rouge, une bleue et une verte. Que peut-on dire du tirage ?",
@@ -204,6 +244,46 @@
                 ],
                 "answer": "Les trois couleurs ont autant de chances",
                 "explanation": "Chaque couleur est présente une seule fois : il y a 1 cas favorable sur 3 pour chacune, sans avantage."
+            },
+            {
+                "question": "Une urne contient 6 boules numérotées de 1 à 6. Que vaut-il mieux tirer : un nombre impair ou le 5 ?",
+                "choices": [
+                    "Un nombre impair : 3 boules sur 6",
+                    "Le 5 : 1 boule sur 6",
+                    "Les deux ont autant de chances"
+                ],
+                "answer": "Un nombre impair : 3 boules sur 6",
+                "explanation": "Les nombres impairs sont 1, 3 et 5 : 3 boules sur 6. Le 5 est une seule boule sur 6."
+            },
+            {
+                "question": "Une roue est partagée en 8 secteurs égaux dont un seul est vert. Quelle est la chance de s'arrêter sur le vert ?",
+                "choices": [
+                    "1 chance sur 8",
+                    "1 chance sur 4",
+                    "1 chance sur 2"
+                ],
+                "answer": "1 chance sur 8",
+                "explanation": "Un secteur vert sur 8 secteurs égaux : 1 chance sur 8."
+            },
+            {
+                "question": "Un sac contient 2 billes rouges, 3 vertes et 5 bleues. Quelle couleur sort le plus souvent ?",
+                "choices": [
+                    "Le bleu : 5 billes sur 10",
+                    "Le vert : 3 billes sur 10",
+                    "Les trois couleurs autant"
+                ],
+                "answer": "Le bleu : 5 billes sur 10",
+                "explanation": "Le bleu est la couleur la plus nombreuse : 5 billes sur 10, donc la plus probable."
+            },
+            {
+                "question": "On lance trois fois une pièce équilibrée : elle tombe trois fois sur pile. Que peut-on dire du quatrième lancer ?",
+                "choices": [
+                    "Pile et face ont toujours autant de chances",
+                    "Face est plus probable, car elle est « en retard »",
+                    "Pile est plus probable, car elle sort souvent"
+                ],
+                "answer": "Pile et face ont toujours autant de chances",
+                "explanation": "Une pièce équilibrée n'a pas de mémoire : à chaque lancer, pile et face ont chacune 1 chance sur 2."
             }
         ],
         "cm2_algorithmique": [
@@ -258,14 +338,14 @@
                 "explanation": "L'instruction commence par « si » : elle ne s'exécute que dans certains cas, selon une condition à vérifier."
             },
             {
-                "question": "Programme A : « avance de 2, tourne à gauche ». Programme B : « tourne à gauche, avance de 2 ». Donnent-ils le même résultat ?",
+                "question": "Programme : « si le nombre est pair, ajoute 1 ; sinon, ajoute 2 ». On part de 7. Quel nombre obtient-on ?",
                 "choices": [
-                    "Non, l'ordre des instructions change tout",
-                    "Oui, ils ont les mêmes instructions",
-                    "Oui, car tourner ne déplace pas le robot"
+                    "9",
+                    "8",
+                    "10"
                 ],
-                "answer": "Non, l'ordre des instructions change tout",
-                "explanation": "Tourner ne déplace pas le robot mais change sa direction : les 2 cases ne sont donc pas parcourues dans le même sens."
+                "answer": "9",
+                "explanation": "7 est impair : on applique la partie « sinon » et on ajoute 2. 7 + 2 = 9."
             },
             {
                 "question": "Programme : « répète 10 fois : avance de 1 case ». Combien de cases le robot parcourt-il ?",
@@ -306,28 +386,68 @@
                 ],
                 "answer": "3 quarts de tour",
                 "explanation": "Chaque passage dans la boucle contient un seul « tourne à droite », et la boucle tourne 3 fois : 3 quarts de tour."
+            },
+            {
+                "question": "Un robot est sur la case B2. Il exécute : « avance de 2 cases vers la droite, puis de 1 case vers le haut ». Sur quelle case arrive-t-il ?",
+                "choices": [
+                    "D3",
+                    "B5",
+                    "C4"
+                ],
+                "answer": "D3",
+                "explanation": "Deux cases vers la droite font passer de B à D (B, C, D) ; une case vers le haut fait passer de 2 à 3. Le robot arrive en D3."
+            },
+            {
+                "question": "Programme : « répète 3 fois : avance de 2 cases, tourne à gauche ». Que trace le robot ?",
+                "choices": [
+                    "Trois côtés d'un carré",
+                    "Un triangle fermé",
+                    "Une ligne droite de 6 cases"
+                ],
+                "answer": "Trois côtés d'un carré",
+                "explanation": "Chaque tour à gauche est un quart de tour : après trois côtés de 2 cases, le robot n'a pas refermé le carré."
+            },
+            {
+                "question": "Dans « répète jusqu'à ce que la case soit rouge : avance de 1 case », quand le robot s'arrête-t-il ?",
+                "choices": [
+                    "dès qu'il arrive sur une case rouge",
+                    "après exactement 1 case, puis il s'arrête de lui-même",
+                    "jamais : il avance sans fin dans la même direction"
+                ],
+                "answer": "dès qu'il arrive sur une case rouge",
+                "explanation": "La répétition continue tant que la condition n'est pas vérifiée : le robot s'arrête sur la première case rouge."
+            },
+            {
+                "question": "Quel programme fait avancer le robot de 12 cases en tout ?",
+                "choices": [
+                    "répète 4 fois : avance de 3 cases",
+                    "répète 3 fois : avance de 3 cases",
+                    "avance de 3 cases, puis de 4 cases"
+                ],
+                "answer": "répète 4 fois : avance de 3 cases",
+                "explanation": "4 répétitions de 3 cases font 4 × 3 = 12 cases. 3 × 3 = 9 et 3 + 4 = 7."
             }
         ],
         "cm2_algebre_egalites": [
             {
-                "question": "Quel nombre manque dans ? + 17 = 45 ?",
+                "question": "Quel nombre manque dans ? + 36 = 80 ?",
                 "choices": [
-                    "28",
-                    "62",
-                    "38"
+                    "44",
+                    "116",
+                    "54"
                 ],
-                "answer": "28",
-                "explanation": "On défait l'addition par une soustraction : 45 - 17 = 28. On vérifie, 28 + 17 = 45."
+                "answer": "44",
+                "explanation": "On cherche ce qu'il faut ajouter à 36 pour obtenir 80 : 80 − 36 = 44."
             },
             {
-                "question": "Quel nombre manque dans 6 × ? = 54 ?",
+                "question": "Quel nombre manque dans 7 × ? = 63 ?",
                 "choices": [
                     "9",
-                    "48",
-                    "60"
+                    "56",
+                    "70"
                 ],
                 "answer": "9",
-                "explanation": "On défait la multiplication par une division : 54 ÷ 6 = 9. On vérifie, 6 × 9 = 54."
+                "explanation": "On cherche par combien multiplier 7 pour obtenir 63 : 63 ÷ 7 = 9."
             },
             {
                 "question": "Quel nombre manque dans ? - 12 = 30 ?",
@@ -408,6 +528,46 @@
                 ],
                 "answer": "60",
                 "explanation": "Si un nombre divisé par 5 donne 12, ce nombre vaut 12 × 5 = 60. On vérifie, 60 ÷ 5 = 12."
+            },
+            {
+                "question": "Quel nombre manque dans ? × 8 = 72 ?",
+                "choices": [
+                    "9",
+                    "64",
+                    "80"
+                ],
+                "answer": "9",
+                "explanation": "72 ÷ 8 = 9, car 9 × 8 = 72."
+            },
+            {
+                "question": "Quel nombre manque dans 90 − ? = 35 ?",
+                "choices": [
+                    "55",
+                    "125",
+                    "65"
+                ],
+                "answer": "55",
+                "explanation": "On cherche ce qu'on retire à 90 pour obtenir 35 : 90 − 35 = 55."
+            },
+            {
+                "question": "Quelle égalité est vraie ?",
+                "choices": [
+                    "3 × 8 = 12 + 12",
+                    "3 × 8 = 20 + 3",
+                    "3 × 8 = 30 − 8"
+                ],
+                "answer": "3 × 8 = 12 + 12",
+                "explanation": "3 × 8 = 24 et 12 + 12 = 24 : les deux côtés ont la même valeur."
+            },
+            {
+                "question": "Quel nombre manque dans 48 ÷ ? = 6 ?",
+                "choices": [
+                    "8",
+                    "42",
+                    "288"
+                ],
+                "answer": "8",
+                "explanation": "48 ÷ 8 = 6. On vérifie : 6 × 8 = 48."
             }
         ]
     }

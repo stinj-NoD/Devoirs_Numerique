@@ -350,14 +350,14 @@
                 "explanation": "Paul mange 3 parts sur les 8 parts égales du gâteau, soit la fraction 3/8."
             },
             {
-                "question": "Un article coûte 24 €. On applique une réduction de 5 €. Quel nouveau prix ?",
+                "question": "Une ficelle de 2,4 m est coupée en 3 morceaux de même longueur. Quelle est la longueur d'un morceau ?",
                 "choices": [
-                    "19 €",
-                    "29 €",
-                    "18 €"
+                    "0,8 m",
+                    "0,6 m",
+                    "7,2 m"
                 ],
-                "answer": "19 €",
-                "explanation": "On soustrait la réduction du prix initial : 24 - 5 = 19 €."
+                "answer": "0,8 m",
+                "explanation": "On partage 2,4 m en 3 : 2,4 ÷ 3 = 0,8 m. 7,2 m vient de la multiplication 2,4 × 3."
             },
             {
                 "question": "Une voiture parcourt 125,6 km puis 84,4 km. Distance totale ?",
@@ -380,14 +380,14 @@
                 "explanation": "On multiplie la masse d'une boîte par le nombre de boîtes : 2,5 × 6 = 15 kg."
             },
             {
-                "question": "Un rectangle a un périmètre de 30 cm. Deux longueurs mesurent 9 cm chacune. Les deux largeurs mesurent...",
+                "question": "Léa lit les 3/5 d'un livre de 200 pages. Combien de pages a-t-elle lues ?",
                 "choices": [
-                    "6 cm chacune",
-                    "12 cm chacune",
-                    "3 cm chacune"
+                    "120 pages",
+                    "40 pages",
+                    "600 pages"
                 ],
-                "answer": "6 cm chacune",
-                "explanation": "Les deux longueurs totalisent 18 cm, il reste 30 - 18 = 12 cm pour les deux largeurs, soit 6 cm chacune."
+                "answer": "120 pages",
+                "explanation": "1/5 de 200 = 40 pages, donc 3/5 = 3 × 40 = 120 pages. 40 pages ne correspond qu'à 1/5, et 600 multiplie 200 par 3."
             },
             {
                 "question": "Une pizza est coupée en 6 parts. Trois amis mangent chacun 1/6. Quelle fraction reste-t-il ?",
@@ -408,108 +408,188 @@
                 ],
                 "answer": "16,5 L",
                 "explanation": "On additionne les deux volumes décimaux : 12,8 + 3,7 = 16,5 L."
+            },
+            {
+                "question": "Un sac de riz pèse 2,5 kg. On en utilise 0,75 kg. Quelle masse de riz reste-t-il ?",
+                "choices": [
+                    "1,75 kg",
+                    "1,25 kg",
+                    "3,25 kg"
+                ],
+                "answer": "1,75 kg",
+                "explanation": "On soustrait la masse utilisée : 2,5 − 0,75 = 1,75 kg. 3,25 kg additionne au lieu de soustraire."
+            },
+            {
+                "question": "Une tablette de chocolat est partagée en 12 carrés égaux. Tom en mange 5. Quelle fraction de la tablette reste-t-il ?",
+                "choices": [
+                    "7/12",
+                    "5/12",
+                    "12/7"
+                ],
+                "answer": "7/12",
+                "explanation": "Il reste 12 − 5 = 7 carrés sur 12, soit 7/12. 5/12 est la part mangée, et 12/7 n'est pas une part de la tablette."
+            },
+            {
+                "question": "Un cycliste parcourt 12,5 km le matin et 8,75 km l'après-midi. Quelle distance totale a-t-il parcourue ?",
+                "choices": [
+                    "21,25 km",
+                    "20,25 km",
+                    "21,75 km"
+                ],
+                "answer": "21,25 km",
+                "explanation": "On additionne en alignant les virgules : 12,50 + 8,75 = 21,25 km."
+            },
+            {
+                "question": "Dans une classe de 30 élèves, les 2/5 viennent à vélo. Combien d'élèves viennent à vélo ?",
+                "choices": [
+                    "12 élèves",
+                    "15 élèves",
+                    "6 élèves"
+                ],
+                "answer": "12 élèves",
+                "explanation": "1/5 de 30 = 6, donc 2/5 = 2 × 6 = 12 élèves. 6 élèves ne correspond qu'à 1/5."
             }
         ],
         "cm2-problemes-pourcentages": [
             {
-                "question": "Un article à 80 € est réduit de 25%. Quel est le nouveau prix ?",
+                "question": "Un article à 80 € est réduit de 25 %. Quel est le nouveau prix ?",
                 "choices": [
                     "60 €",
                     "55 €",
                     "65 €"
                 ],
                 "answer": "60 €",
-                "explanation": "25% de 80 € = 20 €, donc le nouveau prix est 80 - 20 = 60 €."
+                "explanation": "25 % de 80 € = 20 €, donc le nouveau prix est 80 - 20 = 60 €."
             },
             {
-                "question": "Dans une classe de 20 élèves, 30% sont des filles. Combien de filles ?",
+                "question": "Dans une classe de 20 élèves, 30 % sont des filles. Combien de filles ?",
                 "choices": [
                     "6",
                     "5",
                     "7"
                 ],
                 "answer": "6",
-                "explanation": "30% de 20 se calcule ainsi : 20 × 30 ÷ 100 = 6 filles."
+                "explanation": "30 % de 20 se calcule ainsi : 20 × 30 ÷ 100 = 6 filles."
             },
             {
-                "question": "Un pantalon coûte 50 € avec une remise de 10%. Quel est le prix après remise ?",
+                "question": "Un pantalon coûte 50 € avec une remise de 10 %. Quel est le prix après remise ?",
                 "choices": [
                     "45 €",
                     "40 €",
                     "48 €"
                 ],
                 "answer": "45 €",
-                "explanation": "10% de 50 € = 5 €, donc le prix après remise est 50 - 5 = 45 €."
+                "explanation": "10 % de 50 € = 5 €, donc le prix après remise est 50 - 5 = 45 €."
             },
             {
-                "question": "Sur 200 personnes interrogées, 40% préfèrent le chocolat. Combien de personnes cela représente-t-il ?",
+                "question": "Sur 200 personnes interrogées, 40 % préfèrent le chocolat. Combien de personnes cela représente-t-il ?",
                 "choices": [
                     "80",
                     "60",
                     "100"
                 ],
                 "answer": "80",
-                "explanation": "40% de 200 se calcule ainsi : 200 × 40 ÷ 100 = 80 personnes."
+                "explanation": "40 % de 200 se calcule ainsi : 200 × 40 ÷ 100 = 80 personnes."
             },
             {
-                "question": "Un livre à 15 € bénéficie d'une réduction de 20%. Quel est le prix réduit ?",
+                "question": "Un livre à 15 € bénéficie d'une réduction de 20 %. Quel est le prix réduit ?",
                 "choices": [
                     "12 €",
                     "13 €",
                     "11 €"
                 ],
                 "answer": "12 €",
-                "explanation": "20% de 15 € = 3 €, donc le prix réduit est 15 - 3 = 12 €."
+                "explanation": "20 % de 15 € = 3 €, donc le prix réduit est 15 - 3 = 12 €."
             },
             {
-                "question": "Une équipe de 25 joueurs compte 20% de gardiens. Combien de gardiens ?",
+                "question": "Une équipe de 25 joueurs compte 20 % de gardiens. Combien de gardiens ?",
                 "choices": [
                     "5",
                     "4",
                     "6"
                 ],
                 "answer": "5",
-                "explanation": "20% de 25 se calcule ainsi : 25 × 20 ÷ 100 = 5 gardiens."
+                "explanation": "20 % de 25 se calcule ainsi : 25 × 20 ÷ 100 = 5 gardiens."
             },
             {
-                "question": "Un vélo à 120 € est soldé à -50%. Quel est le prix soldé ?",
+                "question": "Un vélo à 120 € est soldé à -50 %. Quel est le prix soldé ?",
                 "choices": [
                     "60 €",
                     "70 €",
                     "50 €"
                 ],
                 "answer": "60 €",
-                "explanation": "50% de 120 € = 60 €, donc le prix soldé est 120 - 60 = 60 €."
+                "explanation": "50 % de 120 € = 60 €, donc le prix soldé est 120 - 60 = 60 €."
             },
             {
-                "question": "Sur 50 questions d'un contrôle, un élève en réussit 90%. Combien de questions a-t-il réussies ?",
+                "question": "Sur 50 questions d'un contrôle, un élève en réussit 90 %. Combien de questions a-t-il réussies ?",
                 "choices": [
                     "45",
                     "40",
                     "48"
                 ],
                 "answer": "45",
-                "explanation": "90% de 50 se calcule ainsi : 50 × 90 ÷ 100 = 45 questions."
+                "explanation": "90 % de 50 se calcule ainsi : 50 × 90 ÷ 100 = 45 questions."
             },
             {
-                "question": "Un sac à dos à 40 € a une remise de 15%. Quel est le montant de la remise ?",
+                "question": "Un sac à dos à 40 € a une remise de 15 %. Quel est le montant de la remise ?",
                 "choices": [
                     "6 €",
                     "5 €",
                     "8 €"
                 ],
                 "answer": "6 €",
-                "explanation": "15% de 40 € se calcule ainsi : 40 × 15 ÷ 100 = 6 €."
+                "explanation": "15 % de 40 € se calcule ainsi : 40 × 15 ÷ 100 = 6 €."
             },
             {
-                "question": "Une bibliothèque a 300 livres, dont 10% sont des bandes dessinées. Combien de bandes dessinées ?",
+                "question": "Une bibliothèque a 300 livres, dont 10 % sont des bandes dessinées. Combien de bandes dessinées ?",
                 "choices": [
                     "30",
                     "25",
                     "35"
                 ],
                 "answer": "30",
-                "explanation": "10% de 300 se calcule ainsi : 300 × 10 ÷ 100 = 30 bandes dessinées."
+                "explanation": "10 % de 300 se calcule ainsi : 300 × 10 ÷ 100 = 30 bandes dessinées."
+            },
+            {
+                "question": "Un manteau à 90 € est soldé à −20 %. Quel est son prix soldé ?",
+                "choices": [
+                    "72 €",
+                    "18 €",
+                    "70 €"
+                ],
+                "answer": "72 €",
+                "explanation": "20 % de 90 € = 18 €, donc le prix soldé est 90 − 18 = 72 €. 18 € est la réduction, pas le prix."
+            },
+            {
+                "question": "Dans une école de 400 élèves, 25 % mangent à la cantine. Combien d'élèves mangent à la cantine ?",
+                "choices": [
+                    "100 élèves",
+                    "25 élèves",
+                    "300 élèves"
+                ],
+                "answer": "100 élèves",
+                "explanation": "25 %, c'est le quart : 400 ÷ 4 = 100 élèves. 300 élèves ne mangent pas à la cantine."
+            },
+            {
+                "question": "Une piscine compte 150 baigneurs, dont 10 % d'enfants. Combien y a-t-il d'enfants ?",
+                "choices": [
+                    "15 enfants",
+                    "10 enfants",
+                    "135 enfants"
+                ],
+                "answer": "15 enfants",
+                "explanation": "10 %, c'est le dixième : 150 ÷ 10 = 15 enfants. 135 est le nombre d'adultes."
+            },
+            {
+                "question": "Un téléphone à 200 € augmente de 10 %. Quel est son nouveau prix ?",
+                "choices": [
+                    "220 €",
+                    "20 €",
+                    "210 €"
+                ],
+                "answer": "220 €",
+                "explanation": "10 % de 200 € = 20 €, donc le nouveau prix est 200 + 20 = 220 €. 20 € est l'augmentation, pas le prix."
             }
         ],
         "cm2-problemes-multi-etapes": [
@@ -612,6 +692,46 @@
                 ],
                 "answer": "6",
                 "explanation": "Les joueurs de foot sont 60 ÷ 2 = 30, et les gardiens sont 30 ÷ 5 = 6."
+            },
+            {
+                "question": "Un cinéma vend 40 billets adultes à 9 € et 25 billets enfants à 6 €. Quelle est la recette totale ?",
+                "choices": [
+                    "510 €",
+                    "360 €",
+                    "65 €"
+                ],
+                "answer": "510 €",
+                "explanation": "Les adultes rapportent 40 × 9 = 360 € et les enfants 25 × 6 = 150 € : 360 + 150 = 510 €. 360 € oublie les enfants ; 65 additionne les billets."
+            },
+            {
+                "question": "Un randonneur marche 4 h à 5 km/h, puis 2 h à 3 km/h. Quelle distance totale parcourt-il ?",
+                "choices": [
+                    "26 km",
+                    "30 km",
+                    "11 km"
+                ],
+                "answer": "26 km",
+                "explanation": "Première étape : 4 × 5 = 20 km ; seconde étape : 2 × 3 = 6 km ; total 26 km. 30 km applique 5 km/h aux 6 heures."
+            },
+            {
+                "question": "Sarah a 50 €. Elle achète 3 cahiers à 4 € et 2 stylos à 3,50 €. Combien lui reste-t-il ?",
+                "choices": [
+                    "31 €",
+                    "38 €",
+                    "19 €"
+                ],
+                "answer": "31 €",
+                "explanation": "Les cahiers coûtent 3 × 4 = 12 €, les stylos 2 × 3,50 = 7 € : 19 € dépensés, il reste 50 − 19 = 31 €. 38 € oublie les stylos ; 19 € est la dépense."
+            },
+            {
+                "question": "Un jardinier plante 8 rangs de 15 salades, puis en offre le quart. Combien de salades lui reste-t-il ?",
+                "choices": [
+                    "90 salades",
+                    "30 salades",
+                    "105 salades"
+                ],
+                "answer": "90 salades",
+                "explanation": "8 × 15 = 120 salades, dont le quart (30) est offert : 120 − 30 = 90. 30 est la part offerte, et 105 retire 15 au lieu de 30."
             }
         ],
         "cm1-donnees-tableaux": [
@@ -722,8 +842,7 @@
                 "choices": [
                     "Camille",
                     "Alice",
-                    "Baptiste",
-                    "Diego"
+                    "Baptiste"
                 ],
                 "answer": "Camille",
                 "explanation": "Camille a 20, c'est le score le plus élevé."
@@ -733,8 +852,7 @@
                 "choices": [
                     "Jeudi",
                     "Lundi",
-                    "Mercredi",
-                    "Vendredi"
+                    "Mercredi"
                 ],
                 "answer": "Jeudi",
                 "explanation": "Jeudi : 17 degrés, c'est le maximum."
@@ -744,8 +862,7 @@
                 "choices": [
                     "105 kg",
                     "95 kg",
-                    "110 kg",
-                    "100 kg"
+                    "110 kg"
                 ],
                 "answer": "105 kg",
                 "explanation": "45 + 32 + 28 = 105 kg."
@@ -755,8 +872,7 @@
                 "choices": [
                     "6",
                     "8",
-                    "9",
-                    "12"
+                    "9"
                 ],
                 "answer": "6",
                 "explanation": "6 est la plus petite des cinq valeurs."
@@ -786,8 +902,7 @@
                 "choices": [
                     "355",
                     "345",
-                    "360",
-                    "350"
+                    "360"
                 ],
                 "answer": "355",
                 "explanation": "120 + 95 + 140 = 355 visiteurs."
@@ -807,8 +922,7 @@
                 "choices": [
                     "16",
                     "14",
-                    "18",
-                    "12"
+                    "18"
                 ],
                 "answer": "16",
                 "explanation": "3 + 5 + 6 + 2 = 16 élèves."
@@ -818,8 +932,7 @@
                 "choices": [
                     "Avril (50)",
                     "Février (45)",
-                    "Mai (40)",
-                    "Juin (35)"
+                    "Mai (40)"
                 ],
                 "answer": "Avril (50)",
                 "explanation": "La plus grande valeur est 50, en avril : c'est le maximum."

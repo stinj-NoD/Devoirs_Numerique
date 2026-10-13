@@ -4,19 +4,19 @@ Document de référence listant, pour chaque niveau, chaque matière, chaque sou
 
 Objectif : repérer rapidement les manques de contenu (sous-thèmes sans leçon, sans exercice, catégories peu fournies) pour prioriser les ajouts.
 
-> Document généré automatiquement depuis `data/cp.json` à `data/cm2.json` le 2026-10-11 par `scripts/generate-content-architecture.js`. Ne pas éditer à la main : relancer le script après tout ajout de contenu.
+> Document généré automatiquement depuis `data/cp.json` à `data/cm2.json` le 2026-10-13 par `scripts/generate-content-architecture.js`. Ne pas éditer à la main : relancer le script après tout ajout de contenu.
 
 ---
 
 ## Vue d'ensemble
 
-- **1114 exercices** et **511 leçons** répartis sur 5 niveaux (CP à CM2).
+- **1115 exercices** et **519 leçons** répartis sur 5 niveaux (CP à CM2).
 - Moteurs utilisés :
 
 | Moteur | Nombre d'exercices |
 |---|---|
 | `choice-engine` | 582 |
-| `math-input` | 193 |
+| `math-input` | 194 |
 | `reading` | 58 |
 | `board-interactive` | 56 |
 | `matching` | 50 |
@@ -2037,53 +2037,63 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 ### Mathématiques (cm2-maths-subject)
 
-#### Nombres & calcul mental `(cm2-nombres-calcul-mental)`
+#### Grands nombres et numération `(cm2-nombres-calcul-mental)`
 
 - **Leçons** (2) :
   - Lire et écrire les grands nombres `(cm2-lesson-grands-nombres)` — blocs: paragraph, example, example, mini-table, tip, check, check
+  - Les chiffres romains `(cm2-lesson-chiffres-romains)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (8) :
+  - Chiffres Romains `(cm2-romains-100)` — engine: `conversion`, subtype=roman, max=100, questions=6
+  - Chiffres romains (3) `(cm2-romains-500)` — engine: `conversion`, subtype=roman, max=500, questions=6
+  - Les millions `(cm2_grands_nombres)` — engine: `math-input`, type=dictée-nombres, min=1000000, max=999999999, questions=10
+  - Le chiffre à sa place `(cm2-m-position-chiffre-milliard)` — engine: `math-input`, type=place-value, digitCount=8, ask=digit, questions=8
+  - La valeur d'un chiffre `(cm2-m-valeur-chiffre-milliard)` — engine: `math-input`, type=place-value, digitCount=9, ask=value, questions=8
+  - Les milliards `(cm2_grands_nombres_2)` — engine: `math-input`, type=dictée-nombres, min=1000000000, max=9999999999, questions=10
+  - Jusqu'au milliard `(cm2-place-value-milliards)` — engine: `math-input`, type=place-value, digitCount=10, ask=value, questions=8
+  - Défi : chiffres romains jusqu'à M `(cm2-bonus-romains-1000)` — engine: `conversion`, subtype=roman, max=1000, questions=8, bonus (seuil=2)
+
+#### Calcul mental et calcul posé `(cm2-calcul-subtheme)`
+
+- **Leçons** (1) :
   - Calculer de tête en passant par un nombre rond `(cm2-lesson-calcul-mental-additif)` — blocs: paragraph, example, tip, check, check
-- **Exercices** (18) :
-  - Les Milliards `(cm2_grands_nombres)` — engine: `math-input`, type=dictée-nombres, min=1000000, max=9999999999, questions=10
+- **Exercices** (10) :
+  - Additions de tête `(cm2-calcul-mental-additif)` — engine: `math-input`, type=calc-mental, operator=+, questions=10
+  - Soustractions de tête `(cm2-calcul-mental-soustractif)` — engine: `math-input`, type=calc-mental, operator=-, questions=10
   - Division Mentale `(cm2_division_mentale)` — engine: `math-input`, type=calc-mental, operator=/, questions=10
   - Multiplier par 11 à 15 `(cm2_tables_x)` — engine: `math-input`, type=calc-mental, operator=x, questions=10
   - Multiplier par 16 à 20 `(cm2_tables_x_16_20)` — engine: `math-input`, type=calc-mental, operator=x, questions=10
-  - Très grands nombres `(cm2_grands_nombres_2)` — engine: `math-input`, type=dictée-nombres, min=100000000, max=9999999999, questions=10
-  - Décimaux (2) `(cm2-decimaux-compare-2)` — engine: `choice-engine`, type=compare-decimals, questions=12, wholeParts=mix, distinctWriting=true
-  - Problèmes décimaux et fractions `(cm2-problemes-decimaux-fractions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-problemes-decimaux-fractions, questions=8
-  - Problèmes de pourcentages `(cm2-problemes-pourcentages)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-problemes-pourcentages, questions=8
+  - Addition posée niveau expert `(cm2-m-addition-posee-experte)` — engine: `math-input`, type=operation-posed, operator=add, level=5, questions=6, carry=true
+  - Soustraction posée niveau expert `(cm2-m-soustraction-posee-experte)` — engine: `math-input`, type=operation-posed, operator=sub, level=5, questions=6, carry=true
+  - Multiplication posée niveau expert `(cm2-m-multiplication-posee-experte)` — engine: `math-input`, type=operation-posed, operator=mult, level=3, questions=6
   - Problèmes à étapes `(cm2-problemes-multi-etapes)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-problemes-multi-etapes, questions=8
   - Défi : multiplier par 21 à 25 `(cm2-bonus-tables-x-21-25)` — engine: `math-input`, type=calc-mental, operator=x, questions=10, bonus (seuil=2)
-  - Le chiffre à sa place `(cm2-m-position-chiffre-milliard)` — engine: `math-input`, type=place-value, digitCount=6, min=500000, ask=digit, questions=8
-  - La valeur d'un chiffre `(cm2-m-valeur-chiffre-milliard)` — engine: `math-input`, type=place-value, digitCount=6, min=500000, ask=value, questions=8
-  - Addition posée niveau expert `(cm2-m-addition-posee-experte)` — engine: `math-input`, type=operation-posed, operator=add, level=5, questions=6
-  - Soustraction posée niveau expert `(cm2-m-soustraction-posee-experte)` — engine: `math-input`, type=operation-posed, operator=sub, level=5, questions=6
-  - Multiplication posée niveau expert `(cm2-m-multiplication-posee-experte)` — engine: `math-input`, type=operation-posed, operator=mult, level=3, questions=6
-  - Jusqu’au milliard `(cm2-place-value-milliards)` — engine: `math-input`, type=place-value, digitCount=10, ask=digit, questions=8
-  - Additions de tête `(cm2-calcul-mental-additif)` — engine: `math-input`, type=calc-mental, operator=+, questions=10
-  - Soustractions de tête `(cm2-calcul-mental-soustractif)` — engine: `math-input`, type=calc-mental, operator=-, questions=10
 
 #### Fractions & décimaux `(cm2-fractions-decimaux)`
 
-- **Leçons** (5) :
+- **Leçons** (6) :
   - Les millièmes `(cm2-lesson-decimaux-milliemes)` — blocs: paragraph, mini-table, example, tip, check, check
   - Comparer des décimaux `(cm2-lesson-decimaux-comparer)` — blocs: paragraph, example, bullets, tip, check, check
   - Fraction ou décimal ? `(cm2-lesson-fractions-decimaux-lien)` — blocs: paragraph, example, mini-table, tip, check, check
   - Additionner et soustraire des fractions `(cm2-lesson-fractions-addition)` — blocs: paragraph, example, bullets, tip, check, check
   - Poser une opération à virgule `(cm2-lesson-operations-posees-decimaux)` — blocs: paragraph, example, tip, check, check
-- **Exercices** (13) :
-  - Décimaux `(cm2_decimaux_compare)` — engine: `choice-engine`, type=compare-decimals, questions=10, distinctWriting=true
-  - Fractions `(cm2_fractions_lecture)` — engine: `math-input`, type=fraction-view, maxDenom=16, questions=10
-  - Construis la fraction `(cm2-frac-build)` — engine: `board-interactive`, type=fraction-build, minDenom=2, maxDenom=12, questions=8
+  - Multiplier un décimal par un entier `(cm2-lesson-multiplication-decimaux)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (16) :
   - Décimaux : positions `(cm2_decimaux_positions)` — engine: `math-input`, type=decimal-place, trap=true, questions=10, decimals=3
   - Décimaux : positions (2) `(cm2_decimaux_positions_2)` — engine: `math-input`, type=decimal-place, trap=false, questions=10, decimals=3
+  - Décimaux `(cm2_decimaux_compare)` — engine: `choice-engine`, type=compare-decimals, questions=10, distinctWriting=true
+  - Décimaux (2) `(cm2-decimaux-compare-2)` — engine: `choice-engine`, type=compare-decimals, questions=12, wholeParts=mix, distinctWriting=true
+  - Fractions `(cm2_fractions_lecture)` — engine: `math-input`, type=fraction-view, maxDenom=16, questions=10
+  - Construis la fraction `(cm2-frac-build)` — engine: `board-interactive`, type=fraction-build, minDenom=2, maxDenom=12, questions=8, hideCount=true
   - Fractions (2) `(cm2_fractions_lecture_2)` — engine: `math-input`, type=fraction-view, maxDenom=20, questions=10
+  - Additionne des fractions `(cm2-frac-addition)` — engine: `math-input`, type=fraction-operation, operator=add, level=2, questions=8
+  - Soustrais des fractions `(cm2-frac-soustraction)` — engine: `math-input`, type=fraction-operation, operator=sub, level=2, questions=8
+  - Addition posée de décimaux `(cm2-addition-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=add, level=4, decimals=2, questions=6, mixed=true, carry=true
+  - Soustraction posée de décimaux `(cm2-soustraction-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=sub, level=4, decimals=2, questions=6, mixed=true, carry=true
+  - Multiplication d'un décimal `(cm2-multiplication-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=mult, level=1, decimals=1, questions=6
+  - Problèmes décimaux et fractions `(cm2-problemes-decimaux-fractions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-problemes-decimaux-fractions, questions=8
   - Nombres, fractions et décimaux `(cm2-maths-fractions-appariement)` — engine: `matching`, category=matching_math_cm2, dataFile=data/math_matching.json, questions=3
   - Défi : fractions expertes `(cm2-bonus-fractions-expert)` — engine: `math-input`, type=fraction-view, maxDenom=24, questions=12, bonus (seuil=2)
-  - Additionne des fractions `(cm2-frac-addition)` — engine: `math-input`, type=fraction-operation, operator=add, level=2, questions=8
   - Défi : dénominateurs multiples `(cm2-frac-addition-avancee)` — engine: `math-input`, type=fraction-operation, operator=add, level=3, questions=6, bonus (seuil=2)
-  - Addition posée de décimaux `(cm2-addition-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=add, level=3, decimals=1, questions=6
-  - Soustraction posée de décimaux `(cm2-soustraction-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=sub, level=2, decimals=2, questions=6
-  - Multiplication d’un décimal `(cm2-multiplication-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=mult, level=1, decimals=1, questions=6
 
 #### Division posée `(cm2-division-posee-subtheme)`
 
@@ -2100,43 +2110,51 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Grandeurs & mesures `(cm2-grandeurs-mesures-subtheme)`
 
-- **Leçons** (5) :
-  - Convertir des durées `(cm2-lesson-conversions-temps)` — blocs: paragraph, example, mini-table, tip, check, check
-  - Mesurer des longueurs `(cm2-lesson-mesures-longueurs)` — blocs: paragraph, mini-table, example, tip, check, check
+- **Leçons** (6) :
+  - Mesurer des longueurs `(cm2-lesson-mesures-longueurs)` — blocs: paragraph, mini-table, mini-table, example, tip, check, check
+  - Convertir des masses et des contenances `(cm2-lesson-masses-contenances)` — blocs: paragraph, mini-table, example, tip, check, check
   - Convertir avec des nombres décimaux `(cm2-lesson-conversions-decimaux)` — blocs: paragraph, example, bullets, tip, check, check
-  - Proportionnalité, échelle et vitesse `(cm2-lesson-proportionnalite-echelle)` — blocs: paragraph, example, mini-table, example, bullets, example, tip, check, check
   - Convertir les unités d'aire `(cm2-lesson-conversion-aires)` — blocs: paragraph, example, mini-table, tip, check, check
-- **Exercices** (19) :
+  - Convertir des durées `(cm2-lesson-conversions-temps)` — blocs: paragraph, example, mini-table, tip, check, check
+  - Lire l'heure sur 24 heures `(cm2-lesson-lire-horloge)` — blocs: paragraph, bullets, example, tip, check, check
+- **Exercices** (11) :
   - Conversions de longueurs `(cm2-conversions-longueurs)` — engine: `conversion`, subtype=metric, questions=10, decimals=1
+  - Conversions de longueurs (2) `(cm2-conversions-longueurs-2)` — engine: `conversion`, subtype=metric, questions=12, decimals=2
+  - Convertir des masses `(cm2-conversions-masses)` — engine: `conversion`, subtype=metric, unitType=masse, questions=6, decimals=1
+  - Convertir des contenances `(cm2-conversions-contenances)` — engine: `conversion`, subtype=metric, unitType=capacite, questions=6, decimals=1
+  - Convertir des aires `(cm2-conversions-aires)` — engine: `conversion`, subtype=metric-area, questions=8
   - Heures et minutes (aide) `(cm2-heures-minutes-aide)` — engine: `conversion`, questions=10, memo=true, subtype=time, randomMinutes=true
   - Heures et minutes `(cm2-heures-minutes)` — engine: `conversion`, subtype=time, memo=false, randomMinutes=true, questions=10
   - Minutes et secondes `(cm2-minutes-secondes)` — engine: `conversion`, subtype=time, memo=false, questions=10, randomMinutes=true
-  - Lire l'horloge `(cm2-lire-horloge)` — engine: `clock`, questions=8, level=4
-  - Chiffres Romains `(cm2-romains-100)` — engine: `conversion`, subtype=roman, max=100, questions=6
   - Minutes et secondes vers secondes `(cm2-heures-secondes)` — engine: `conversion`, subtype=time, memo=false, questions=10, randomMinutes=true
-  - Conversions de longueurs (2) `(cm2-conversions-longueurs-2)` — engine: `conversion`, subtype=metric, questions=12, decimals=2
-  - Chiffres romains (3) `(cm2-romains-500)` — engine: `conversion`, subtype=roman, max=500, questions=6
-  - Proportionnalité et échelle `(cm2-proportionnalite-echelle)` — engine: `math-input`, type=proportionnalite, maxCoef=8, maxBase=9, questions=4
-  - Calculer un pourcentage `(cm2-pourcentages)` — engine: `math-input`, type=pourcentage, maxMultiple=10, questions=6, minMultiple=2
+  - Lire l'horloge `(cm2-lire-horloge)` — engine: `clock`, questions=8, level=4
+  - Défi : conversions d'aires `(cm2-bonus-conversions-aires)` — engine: `conversion`, subtype=metric-area, questions=8, bonus (seuil=2)
+
+#### Proportionnalité, échelle et vitesse `(cm2-proportionnalite-subtheme)`
+
+- **Leçons** (3) :
+  - Proportionnalité et échelle `(cm2-lesson-proportionnalite-echelle)` — blocs: paragraph, example, example, mini-table, bullets, tip, check, check
+  - La vitesse `(cm2-lesson-vitesse)` — blocs: paragraph, example, bullets, tip, check, check
+  - Calculer un pourcentage `(cm2-lesson-pourcentage)` — blocs: paragraph, mini-table, example, tip, check, check
+- **Exercices** (6) :
+  - Proportionnalité `(cm2-proportionnalite-echelle)` — engine: `math-input`, type=proportionnalite, maxCoef=8, maxBase=9, questions=4
   - Lire une échelle de plan `(cm2-echelle-plan)` — engine: `math-input`, type=echelle, questions=4
   - Vitesse, distance, durée `(cm2-vitesse-1)` — engine: `math-input`, type=vitesse, maxHeures=5, questions=6
+  - Calculer un pourcentage `(cm2-pourcentages)` — engine: `math-input`, type=pourcentage, maxMultiple=10, questions=6, minMultiple=2
+  - Problèmes de pourcentages `(cm2-problemes-pourcentages)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-problemes-pourcentages, questions=8
   - Défi : pourcentages experts `(cm2-bonus-proportionnalite-expert)` — engine: `math-input`, type=pourcentage, maxMultiple=12, questions=8, minMultiple=3, bonus (seuil=2)
-  - Convertir des masses `(cm2-conversions-masses)` — engine: `conversion`, subtype=metric, unitType=masse, questions=6, decimals=1
-  - Convertir des contenances `(cm2-conversions-contenances)` — engine: `conversion`, subtype=metric, unitType=capacite, questions=6, decimals=1
-  - Défi : chiffres romains jusqu'à M `(cm2-bonus-romains-1000)` — engine: `conversion`, subtype=roman, max=1000, questions=8, bonus (seuil=2)
-  - Convertir des aires `(cm2-conversions-aires)` — engine: `conversion`, subtype=metric-area, questions=8
-  - Défi : conversions d'aires `(cm2-bonus-conversions-aires)` — engine: `conversion`, subtype=metric-area, questions=8, bonus (seuil=2)
 
 #### Géométrie `(cm2-geometrie-subtheme)`
 
-- **Leçons** (7) :
+- **Leçons** (8) :
   - Droites et angles `(cm2-lesson-droites-angles)` — blocs: paragraph, example, bullets, tip, check, check
   - Mesurer et classer les angles `(cm2-lesson-angles-rapporteur)` — blocs: paragraph, mini-table, example, tip, check, check
   - Polygones et cercle `(cm2-lesson-figures-cercle)` — blocs: paragraph, example, bullets, tip, check, check
   - La symétrie `(cm2-lesson-symetrie)` — blocs: paragraph, example, bullets, tip, check, check
   - La symétrie centrale `(cm2-lesson-symetrie-centrale)` — blocs: paragraph, example, bullets, tip, check, check
   - Agrandir et réduire une figure `(cm2-lesson-agrandir-reduire)` — blocs: paragraph, example, bullets, tip, check, check
-  - Aires et volumes `(cm2-lesson-aires-volumes)` — blocs: paragraph, example, example, bullets, tip, check, check
+  - Calculer une aire `(cm2-lesson-aires-volumes)` — blocs: paragraph, example, example, bullets, tip, check, check
+  - Le volume du pavé droit `(cm2-lesson-volume-pave)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (18) :
   - Droites et angles `(cm2-geo-droites-angles)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-droites-angles, questions=8
   - Symétrie et figures `(cm2-geo-symetrie-figures)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-symetrie-figures, questions=8
@@ -2159,13 +2177,14 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Lire un graphique `(cm2-graphiques-subtheme)`
 
-- **Leçons** (3) :
+- **Leçons** (4) :
   - Lire un diagramme en barres `(cm2-lesson-lire-graphique)` — blocs: paragraph, example, bullets, tip, check, check
-  - Lire un tableau et un diagramme circulaire `(cm2-lesson-lire-tableau-diagramme)` — blocs: paragraph, example, bullets, tip, check, check
+  - Lire un tableau à double entrée `(cm2-lesson-lire-tableau-diagramme)` — blocs: paragraph, example, bullets, tip, check, check
+  - Lire un diagramme circulaire `(cm2-lesson-diagramme-circulaire)` — blocs: paragraph, bullets, example, tip, check, check
   - La moyenne `(cm2-lesson-moyenne)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (7) :
   - Lire un diagramme en barres `(cm2-graphique-lecture)` — engine: `math-input`, type=bar-chart-read, maxBars=5, maxValue=30, questions=6
-  - Lire un tableau de données `(cm2-donnees-tableaux)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-donnees-tableaux, questions=6
+  - Lire des données `(cm2-donnees-tableaux)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-donnees-tableaux, questions=6
   - Calculer avec un diagramme circulaire `(cm2-graphique-camembert)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-camembert, questions=5
   - Défi : graphiques en rafale `(cm2-bonus-graphique-expert)` — engine: `math-input`, type=bar-chart-read, maxBars=5, maxValue=40, questions=8, bonus (seuil=2)
   - Lire un tableau à double entrée `(cm2-tableau-double-entree)` — engine: `math-input`, type=data-table-read, maxRows=4, maxCols=3, maxValue=20, questions=6
@@ -2196,17 +2215,17 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Reconnaître le passé simple `(cm2-lesson-passe-simple)` — blocs: paragraph, example, bullets, tip, check, check
   - Conjuguer au passé simple `(cm2-lesson-passe-simple-conjuguer)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (11) :
-  - Présent 3e Groupe `(cm2_conj_present_3)` — engine: `conjugation`, category=present_troisieme_avance, tenses=présent, questions=10
+  - Présent du 2e groupe `(cm2-conj-present-2g)` — engine: `conjugation`, category=present_deuxieme_avance, tenses=présent, questions=10
   - Futur Simple `(cm2_conj_future)` — engine: `conjugation`, category=future_tous_groupes, tenses=futur, questions=10
   - L'Imparfait `(cm2_conj_imparfait)` — engine: `conjugation`, category=imparfait_tous_groupes, tenses=imparfait, questions=10
+  - Être et avoir : tous les temps simples `(cm2-conj-ea-imp)` — engine: `conjugation`, category=etre_avoir_imp, questions=8
   - Passé Composé `(cm2_conj_pc)` — engine: `conjugation`, category=pc_tous_groupes, tenses=passé composé, questions=10
   - Passé Composé du 3e groupe `(cm2_conj_pc_3)` — engine: `conjugation`, category=pc_3_cm2, tenses=passé composé, questions=10
-  - Présent du 2e groupe `(cm2-conj-present-2g)` — engine: `conjugation`, category=present_deuxieme_avance, tenses=présent, questions=10
-  - Être et avoir : tous les temps simples `(cm2-conj-ea-imp)` — engine: `conjugation`, category=etre_avoir_imp, questions=8
-  - Défi : passé composé expert `(cm2-bonus-conj-pc-3-expert)` — engine: `conjugation`, category=pc_3_cm2_defi, tenses=passé composé, questions=10, bonus (seuil=2)
+  - Présent 3e Groupe `(cm2_conj_present_3)` — engine: `conjugation`, category=present_troisieme_avance, tenses=présent, questions=10
   - Reconnaître le passé simple `(cm2-conj-passe-simple-reco)` — engine: `choice-engine`, type=word-class-choice, category=passe_simple_recognition_cm2, questions=6
   - Le passé simple des verbes en -er `(cm2-conj-passe-simple-er)` — engine: `conjugation`, category=passe_simple_1, tenses=passé simple, questions=8
   - Le passé simple des verbes fréquents `(cm2-conj-passe-simple-3g)` — engine: `conjugation`, category=passe_simple_3_freq, tenses=passé simple, questions=8
+  - Défi : passé composé expert `(cm2-bonus-conj-pc-3-expert)` — engine: `conjugation`, category=pc_3_cm2_defi, tenses=passé composé, questions=10, bonus (seuil=2)
 
 #### Homophones `(cm2-francais-homophones)`
 
@@ -2232,19 +2251,19 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Trouver le sujet et le verbe `(cm2-lesson-sujet-verbe)` — blocs: paragraph, example, bullets, tip, check, check
   - Comprendre le sens des mots `(cm2-lesson-sens-des-mots)` — blocs: paragraph, example, bullets, tip, check, check
   - Écrire des phrases riches et claires `(cm2-lesson-ecrire-phrases-riches)` — blocs: paragraph, example, bullets, tip, check, check
-  - Nature et fonction d’un mot `(cm2-lesson-nature-fonction)` — blocs: paragraph, example, mini-table, tip, check, check
-  - L’attribut du sujet `(cm2-lesson-attribut-sujet)` — blocs: paragraph, example, bullets, tip, check, check
+  - Nature et fonction d'un mot `(cm2-lesson-nature-fonction)` — blocs: paragraph, example, mini-table, tip, check, check
+  - L'attribut du sujet `(cm2-lesson-attribut-sujet)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (18) :
   - Un ou Une ? `(cm2_g_abstrait)` — engine: `choice-engine`, type=gender-articles, category=gender_cm2_abstrait, questions=8
   - Le, La ou L' ? `(cm2_g_elision)` — engine: `choice-engine`, type=gender-articles, category=gender_cm2_elision, questions=8
   - Le bon article `(cm2_g_article_qcm)` — engine: `choice-engine`, type=article-choice, category=article_choice_cm2, questions=8
   - Singulier ou pluriel ? `(cm2_g_pluriel_qcm)` — engine: `choice-engine`, type=plural-choice, category=plural_choice_cm2, questions=8
-  - Nom, verbe ou adjectif `(cm2_g_nature_qcm)` — engine: `choice-engine`, type=word-class-choice, category=word_class_choice_cm2, questions=8
+  - Nature des mots `(cm2_g_nature_qcm)` — engine: `choice-engine`, type=word-class-choice, category=word_class_choice_cm2, questions=8
   - Sujet, verbe ou complément `(cm2_g_fonction_qcm)` — engine: `choice-engine`, type=word-class-choice, category=sentence_function_choice_cm2, questions=6
   - Nature et fonction des mots `(cm2-g-nature-fonction)` — engine: `choice-engine`, type=word-class-choice, category=nature_fonction_cm2, questions=8
   - L'attribut du sujet `(cm2-g-attribut-sujet)` — engine: `choice-engine`, type=word-class-choice, category=attribut_sujet_cm2, questions=8
-  - Déterminant dans la phrase `(cm2_g_cloze_det)` — engine: `choice-engine`, type=grammar-cloze, category=grammar_cloze_cm2, questions=8
-  - Écris le bon mot `(cm2_g_cloze_ecrit)` — engine: `cloze-fill-in`, category=grammar_cloze_cm2, questions=6
+  - Le bon mot dans la phrase `(cm2_g_cloze_det)` — engine: `choice-engine`, type=grammar-cloze, category=grammar_cloze_cm2, questions=8
+  - Écris le bon mot `(cm2_g_cloze_ecrit)` — engine: `cloze-fill-in`, category=grammar_cloze_cm2_ecrit, questions=6
   - Accorder dans la phrase `(cm2_g_cloze_accord)` — engine: `choice-engine`, type=grammar-cloze, category=grammar_agreement_cm2, questions=8
   - Accorder le verbe avec son sujet `(cm2-g-accord-sujet-verbe)` — engine: `choice-engine`, type=grammar-cloze, category=accord_sujet_verbe_cm2, questions=8
   - Ordre des mots `(cm2-francais-ordre-mots)` — engine: `word-order`, category=word_order_cm2, dataFile=data/french_word_order.json, questions=5
@@ -2286,10 +2305,10 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 - **Leçons** (1) :
   - Une dictée exigeante `(cm2-lesson-dictee-exigeante)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (5) :
-  - Vocabulaire scolaire avancé `(cm2-audio-ecole-avancee)` — engine: `audio-spelling`, category=school_advanced, speechRate=0.9, questions=8
-  - Vocabulaire de la maison `(cm2-audio-maison-avancee)` — engine: `audio-spelling`, category=house_advanced, speechRate=0.9, questions=8
-  - Orthographe avancée `(cm2-audio-orthographe-avancee)` — engine: `audio-spelling`, category=cm2_orthographe_avancee, speechRate=0.9, questions=8
-  - Vocabulaire citoyen `(cm2-audio-citoyennete)` — engine: `audio-spelling`, category=cm2_vocabulaire_citoyennete, speechRate=0.9, questions=8
+  - Vocabulaire scolaire avancé `(cm2-audio-ecole-avancee)` — engine: `audio-spelling`, category=school_advanced, speechRate=0.9, questions=6
+  - Vocabulaire de la maison `(cm2-audio-maison-avancee)` — engine: `audio-spelling`, category=house_advanced, speechRate=0.9, questions=6
+  - Orthographe avancée `(cm2-audio-orthographe-avancee)` — engine: `audio-spelling`, category=cm2_orthographe_avancee, speechRate=0.9, questions=6
+  - Vocabulaire citoyen `(cm2-audio-citoyennete)` — engine: `audio-spelling`, category=cm2_vocabulaire_citoyennete, speechRate=0.9, questions=6
   - Défi : dictée sans ralenti `(cm2-bonus-audio-orthographe-rapide)` — engine: `audio-spelling`, category=cm2_orthographe_avancee_defi, speechRate=1, questions=8, bonus (seuil=2)
 
 ### Histoire (cm2-histoire-subject)
@@ -2313,7 +2332,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Symboles de la République `(cm2-histoire-symboles-republique)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-symboles-republique, questions=6
   - Vie démocratique `(cm2-histoire-vie-democratique)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-vie-democratique, questions=6
   - Dates et symboles `(cm2-histoire-appariement)` — engine: `matching`, category=matching_histoire_cm2, dataFile=data/history_matching.json, questions=2
-  - Guerres mondiales : causes et enjeux `(cm2-histoire-guerres-narratif)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-guerres-narratif, questions=8
+  - Guerres mondiales : mémoire et enjeux `(cm2-histoire-guerres-narratif)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-guerres-narratif, questions=8
   - La décolonisation `(cm2-histoire-decolonisation)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-decolonisation, questions=8
   - La Première Guerre mondiale `(cm2-histoire-premiere-guerre)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-premiere-guerre-mondiale, questions=8
   - La Seconde Guerre mondiale `(cm2-histoire-seconde-guerre)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-seconde-guerre-mondiale, questions=8
@@ -2323,7 +2342,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 #### Frises historiques `(cm2-histoire-frises)`
 
 - **Leçons** (2) :
-  - Quelques repères du XXe siècle `(cm2-lesson-reperes-xxe-siecle-frise)` — blocs: paragraph, bullets, example, tip, check, check
+  - Lire une frise du XXe siècle `(cm2-lesson-reperes-xxe-siecle-frise)` — blocs: paragraph, bullets, example, tip, check, check
   - Les progrès techniques `(cm2-lesson-progres-techniques)` — blocs: paragraph, bullets, example, tip, check, check
 - **Exercices** (11) :
   - Frise historique `(cm2-histoire-frise-ordre)` — engine: `timeline`, mode=order, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-revolution-ordre, questions=5
@@ -2341,9 +2360,9 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 #### Récits historiques `(cm2-histoire-recits-subtheme)`
 
 - **Leçons** (3) :
-  - La Révolution française `(cm2-lesson-revolution-francaise-recit)` — blocs: paragraph, example, bullets, tip, check, check
+  - Les idées de la Révolution `(cm2-lesson-revolution-francaise-recit)` — blocs: paragraph, example, bullets, tip, check, check
   - La République s'installe `(cm2-lesson-republique-progres)` — blocs: paragraph, example, bullets, tip, check, check
-  - Le XXe siècle en France `(cm2-lesson-xxe-siecle-changements)` — blocs: paragraph, example, bullets, tip, check, check
+  - Le XXe siècle : progrès et société `(cm2-lesson-xxe-siecle-changements)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (5) :
   - La République s'installe `(cm2-histoire-recits-revolution-republique)` — engine: `choice-engine`, type=factual-qcm, category=cm2-recits-republique, dataFile=data/history_cm2.json, questions=6
   - Défi : récits historiques `(cm2-bonus-histoire-recits-expert)` — engine: `choice-engine`, type=factual-qcm, category=cm2-recits-defi-rr, dataFile=data/history_cm2.json, questions=6, bonus (seuil=2)
@@ -2355,8 +2374,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### France et Europe `(cm2-geo-europe-subtheme)`
 
-- **Leçons** (4) :
-  - Habiter des espaces différents `(cm2-lesson-habiter-espaces-differents)` — blocs: paragraph, example, bullets, tip, check, check
+- **Leçons** (3) :
   - Les grandes villes de France `(cm2-lesson-grandes-villes-france)` — blocs: paragraph, mini-table, example, tip, check, check
   - La France dans l'Union européenne `(cm2-lesson-france-union-europeenne)` — blocs: paragraph, example, bullets, tip, check, check
   - L'Europe et ses pays `(cm2-lesson-europe-pays)` — blocs: paragraph, mini-table, example, tip, check, check
@@ -2373,7 +2391,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 #### Habiter `(cm2-geo-habiter-subtheme)`
 
 - **Leçons** (4) :
-  - Échanger et circuler dans le monde `(cm2-lesson-mondialisation-echanges)` — blocs: paragraph, example, bullets, tip, check, check
+  - Habiter des espaces différents `(cm2-lesson-habiter-espaces-differents)` — blocs: paragraph, example, bullets, tip, check, check
   - Les grands territoires français `(cm2-lesson-territoires-france)` — blocs: paragraph, example, bullets, tip, check, check
   - Vivre à la campagne `(cm2-lesson-vivre-campagne)` — blocs: paragraph, example, bullets, tip, check, check
   - Vivre sur le littoral ou à la montagne `(cm2-lesson-littoral-montagne)` — blocs: paragraph, example, mini-table, tip, check, check
@@ -2389,7 +2407,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Échanges `(cm2-geo-mondialisation-subtheme)`
 
-- **Leçons** (2) :
+- **Leçons** (3) :
+  - Échanger et circuler dans le monde `(cm2-lesson-mondialisation-echanges)` — blocs: paragraph, example, bullets, tip, check, check
   - Les acteurs de la mondialisation `(cm2-lesson-acteurs-mondialisation)` — blocs: paragraph, example, bullets, tip, check, check
   - Le coût environnemental des échanges `(cm2-lesson-developpement-durable-echanges)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (5) :
@@ -2432,8 +2451,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 #### Corps et santé `(cm2-sciences-corps-subtheme)`
 
 - **Leçons** (2) :
-  - Préserver sa santé `(cm2-lesson-corps-sante)` — blocs: paragraph, bullets, tip, check, check
-  - Les cinq sens `(cm2-lesson-cinq-sens)` — blocs: paragraph, mini-table, example, tip, check, check
+  - Préserver sa santé `(cm2-lesson-corps-sante)` — blocs: paragraph, example, bullets, tip, check, check
+  - Voir, entendre, se protéger `(cm2-lesson-cinq-sens)` — blocs: paragraph, mini-table, bullets, example, tip, check, check
 - **Exercices** (6) :
   - Corps et santé `(cm2-sciences-corps)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-corps-sante, questions=8
   - Préserver sa santé `(cm2-sciences-preserver-sante)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/science_cm2.json, category=cm2-corps-hygiene
@@ -2455,9 +2474,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Environnement `(cm2-sciences-environnement-subtheme)`
 
-- **Leçons** (2) :
-  - Protéger les milieux `(cm2-lesson-proteger-environnement-sciences)` — blocs: paragraph, bullets, tip, check, check
-  - Les états de la matière `(cm2-lesson-etats-matiere)` — blocs: paragraph, mini-table, example, tip, check, check
+- **Leçons** (1) :
+  - Protéger les milieux `(cm2-lesson-proteger-environnement-sciences)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (6) :
   - Environnement `(cm2-sciences-environnement)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-environnement, questions=6
   - Protéger les milieux `(cm2-sciences-proteger-milieux)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/science_cm2.json, category=cm2-milieux-proteger
@@ -2491,7 +2509,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 #### Climat et déchets `(cm2-sciences-climat-subtheme)`
 
 - **Leçons** (2) :
-  - Réduire les déchets `(cm2-lesson-climat-dechets)` — blocs: paragraph, bullets, tip, check, check
+  - Réduire les déchets `(cm2-lesson-climat-dechets)` — blocs: paragraph, example, bullets, tip, check, check
   - Le climat et ses risques `(cm2-lesson-climat-risques)` — blocs: paragraph, bullets, example, tip, check, check
 - **Exercices** (4) :
   - Climat et déchets `(cm2-sciences-climat)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-climat-dechets, questions=6
@@ -2502,13 +2520,19 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 #### Matière et transformations `(cm2-sciences-matiere-transformations-subtheme)`
 
 - **Leçons** (3) :
+  - Les états de la matière `(cm2-lesson-etats-matiere)` — blocs: paragraph, mini-table, example, tip, check, check
   - Les états et les transformations `(cm2-lesson-etats-transformations)` — blocs: paragraph, example, bullets, tip, check, check
   - Mélanges et séparations `(cm2-lesson-melanges-separations)` — blocs: paragraph, example, bullets, tip, check, check
-  - Lumière et son `(cm2-lesson-lumiere-son)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (6) :
+- **Exercices** (3) :
   - Matière et transformations `(cm2-sciences-matiere-transformations)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-matiere-transformations, questions=8
   - Les états de l'eau `(cm2-sciences-etats-eau)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-etats-eau, questions=8
   - Mélanges et solutions `(cm2-sciences-melanges-solutions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-melanges-solutions, questions=8
+
+#### Lumière et son `(cm2-sciences-lumiere-son-subtheme)`
+
+- **Leçons** (1) :
+  - Lumière et son `(cm2-lesson-lumiere-son)` — blocs: paragraph, bullets, example, tip, check, check
+- **Exercices** (3) :
   - Lumière et son `(cm2-sciences-lumiere-son)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-lumiere-son, questions=6
   - Lumière et ombres `(cm2-sciences-lumiere-ombres)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-sources-lumiere-ombres, questions=8
   - Le son `(cm2-sciences-son-volume)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-son-propagation, questions=8
@@ -2518,7 +2542,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 #### Citoyenneté `(cm2-emc-citoyennete-subtheme)`
 
 - **Leçons** (4) :
-  - Droits et devoirs du citoyen `(cm2-lesson-citoyennete-droits-devoirs)` — blocs: paragraph, bullets, tip, check, check
+  - Droits et devoirs du citoyen `(cm2-lesson-citoyennete-droits-devoirs)` — blocs: paragraph, example, bullets, tip, check, check
   - La laïcité à l'école `(cm2-lesson-laicite-ecole)` — blocs: paragraph, example, bullets, tip, check, check
   - Les institutions de la République `(cm2-lesson-institutions-republique)` — blocs: paragraph, bullets, example, tip, check, check
   - Le rôle du citoyen `(cm2-lesson-institutions-republique-citoyens)` — blocs: paragraph, example, bullets, tip, check, check
@@ -2555,8 +2579,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 #### Responsabilités `(cm2-emc-responsabilites-subtheme)`
 
 - **Leçons** (5) :
-  - Assumer ses responsabilités `(cm2-lesson-responsabilites-justice)` — blocs: paragraph, bullets, tip, check, check
-  - La loi et la justice `(cm2-lesson-loi-justice)` — blocs: paragraph, example, bullets, tip, check, check
+  - Assumer ses responsabilités `(cm2-lesson-responsabilites-justice)` — blocs: paragraph, example, bullets, tip, check, check
+  - La loi, une règle pour tous `(cm2-lesson-loi-justice)` — blocs: paragraph, example, bullets, tip, check, check
   - Le droit à l'image `(cm2-lesson-droit-image)` — blocs: paragraph, paragraph, bullets, example, tip, check, check
   - Les traces numériques `(cm2-lesson-trace-numerique)` — blocs: paragraph, paragraph, bullets, example, tip, check, check
   - Relayer engage sa responsabilité `(cm2-lesson-relayer-responsable)` — blocs: paragraph, paragraph, bullets, example, tip, check, check
@@ -2573,7 +2597,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 - **Leçons** (3) :
   - Égalité et dignité `(cm2-lesson-egalite-dignite)` — blocs: paragraph, example, bullets, tip, check, check
   - Le débat démocratique `(cm2-lesson-debat-democratique)` — blocs: paragraph, example, bullets, tip, check, check
-  - La justice protège les droits `(cm2-lesson-justice-proteger)` — blocs: paragraph, example, bullets, tip, check, check
+  - La justice protège les droits `(cm2-lesson-justice-proteger)` — blocs: paragraph, example, bullets, tip, check, check, check
 - **Exercices** (3) :
   - Égalité, débat et justice `(cm2-emc-institutions-debat-egalite-justice)` — engine: `choice-engine`, type=factual-qcm, category=cm2-institutions-debat, dataFile=data/emc_cm2.json, questions=6
   - Les institutions de la République `(cm2-emc-institutions-republique)` — engine: `choice-engine`, type=factual-qcm, category=cm2-institutions-republique, dataFile=data/emc_cm2.json, questions=6

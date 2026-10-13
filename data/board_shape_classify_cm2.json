@@ -33,19 +33,50 @@
                 "answer": { "f1": "quatre-cotes-egaux", "f2": "quatre-cotes-egaux", "f3": "cotes-deux-a-deux" }
             },
             {
-                "prompt": "Classe ces parallélogrammes particuliers.",
-                "board": { "width": 10, "height": 6, "grid": false },
+                "prompt": "Classe ces quadrilatères selon leurs diagonales.",
+                "board": {
+                    "width": 10,
+                    "height": 6,
+                    "grid": false
+                },
                 "figures": [
-                    { "id": "f1", "label": "Carré", "shape": "carre" },
-                    { "id": "f2", "label": "Rectangle", "shape": "rectangle" },
-                    { "id": "f3", "label": "Losange", "shape": "losange" },
-                    { "id": "f4", "label": "Parallélogramme quelconque", "shape": "parallelogramme" }
+                    {
+                        "id": "f1",
+                        "label": "Carré",
+                        "shape": "carre"
+                    },
+                    {
+                        "id": "f2",
+                        "label": "Rectangle",
+                        "shape": "rectangle"
+                    },
+                    {
+                        "id": "f3",
+                        "label": "Losange",
+                        "shape": "losange"
+                    },
+                    {
+                        "id": "f4",
+                        "label": "Parallélogramme quelconque",
+                        "shape": "parallelogramme"
+                    }
                 ],
                 "buckets": [
-                    { "id": "carre", "label": "Carré (cas particulier complet)" },
-                    { "id": "autre-parallelogramme", "label": "Autre parallélogramme" }
+                    {
+                        "id": "diagonales-egales",
+                        "label": "Diagonales de même longueur"
+                    },
+                    {
+                        "id": "diagonales-inegales",
+                        "label": "Diagonales de longueurs différentes"
+                    }
                 ],
-                "answer": { "f1": "carre", "f2": "autre-parallelogramme", "f3": "autre-parallelogramme", "f4": "autre-parallelogramme" }
+                "answer": {
+                    "f1": "diagonales-egales",
+                    "f2": "diagonales-egales",
+                    "f3": "diagonales-inegales",
+                    "f4": "diagonales-inegales"
+                }
             },
             {
                 "prompt": "Range ces triangles selon leurs angles.",
@@ -105,18 +136,48 @@
                 "answer": { "f1": "cinq-cotes", "f2": "six-cotes", "f3": "quatre-cotes" }
             },
             {
-                "prompt": "Range ces figures : polygone régulier ou non ?",
-                "board": { "width": 10, "height": 6, "grid": false },
+                "prompt": "Range ces triangles selon la longueur de leurs côtés.",
+                "board": {
+                    "width": 10,
+                    "height": 6,
+                    "grid": false
+                },
                 "figures": [
-                    { "id": "f1", "label": "Carré", "shape": "carre" },
-                    { "id": "f2", "label": "Rectangle", "shape": "rectangle" },
-                    { "id": "f3", "label": "Triangle équilatéral", "shape": "triangle-equilateral" }
+                    {
+                        "id": "f1",
+                        "label": "Triangle équilatéral",
+                        "shape": "triangle-equilateral"
+                    },
+                    {
+                        "id": "f2",
+                        "label": "Triangle isocèle",
+                        "shape": "triangle-isocele"
+                    },
+                    {
+                        "id": "f3",
+                        "label": "Triangle quelconque",
+                        "shape": "triangle"
+                    }
                 ],
                 "buckets": [
-                    { "id": "regulier", "label": "Polygone régulier" },
-                    { "id": "non-regulier", "label": "Polygone non régulier" }
+                    {
+                        "id": "trois-cotes-egaux",
+                        "label": "3 côtés de même longueur"
+                    },
+                    {
+                        "id": "deux-cotes-egaux",
+                        "label": "2 côtés de même longueur"
+                    },
+                    {
+                        "id": "aucun-cote-egal",
+                        "label": "Aucun côté de même longueur"
+                    }
                 ],
-                "answer": { "f1": "regulier", "f2": "non-regulier", "f3": "regulier" }
+                "answer": {
+                    "f1": "trois-cotes-egaux",
+                    "f2": "deux-cotes-egaux",
+                    "f3": "aucun-cote-egal"
+                }
             },
             {
                 "prompt": "Classe ces figures : ont-elles un centre de symétrie ?",
@@ -134,19 +195,56 @@
                 "answer": { "f1": "avec-centre", "f2": "sans-centre", "f3": "avec-centre", "f4": "sans-centre" }
             },
             {
-                "prompt": "Range ces figures selon qu'elles sont des quadrilatères ou des triangles.",
-                "board": { "width": 10, "height": 6, "grid": false },
+                "prompt": "Range ces figures selon qu'elles ont un angle obtus ou non.",
+                "board": {
+                    "width": 10,
+                    "height": 6,
+                    "grid": false
+                },
                 "figures": [
-                    { "id": "f1", "label": "Losange", "shape": "losange" },
-                    { "id": "f2", "label": "Triangle rectangle", "shape": "triangle-rectangle" },
-                    { "id": "f3", "label": "Parallélogramme", "shape": "parallelogramme" },
-                    { "id": "f4", "label": "Triangle isocèle", "shape": "triangle-isocele" }
+                    {
+                        "id": "f1",
+                        "label": "Losange",
+                        "shape": "losange"
+                    },
+                    {
+                        "id": "f2",
+                        "label": "Rectangle",
+                        "shape": "rectangle"
+                    },
+                    {
+                        "id": "f3",
+                        "label": "Parallélogramme",
+                        "shape": "parallelogramme"
+                    },
+                    {
+                        "id": "f4",
+                        "label": "Triangle obtus",
+                        "shape": "triangle-obtus"
+                    },
+                    {
+                        "id": "f5",
+                        "label": "Triangle équilatéral",
+                        "shape": "triangle-equilateral"
+                    }
                 ],
                 "buckets": [
-                    { "id": "quadrilatere", "label": "Quadrilatères" },
-                    { "id": "triangle", "label": "Triangles" }
+                    {
+                        "id": "avec-angle-obtus",
+                        "label": "A un angle obtus"
+                    },
+                    {
+                        "id": "sans-angle-obtus",
+                        "label": "N'a aucun angle obtus"
+                    }
                 ],
-                "answer": { "f1": "quadrilatere", "f2": "triangle", "f3": "quadrilatere", "f4": "triangle" }
+                "answer": {
+                    "f1": "avec-angle-obtus",
+                    "f2": "sans-angle-obtus",
+                    "f3": "avec-angle-obtus",
+                    "f4": "avec-angle-obtus",
+                    "f5": "sans-angle-obtus"
+                }
             }
         ]
     }
