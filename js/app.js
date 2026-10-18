@@ -719,45 +719,24 @@ const App = {
         }
 
         try {
-            const registration = await navigator.serviceWorker.getRegistration();
-            if (!registration) {
+            // Le gestionnaire de mises à jour vit dans bootstrap.js (window.dnUpdates).
+            // Absent (service worker désactivé en développement local) : simple rechargement.
+            const updates = window.dnUpdates;
+            if (!updates) {
                 window.location.reload();
                 return;
             }
 
-            // Un nouveau worker mis à jour passe d'abord par "installing" puis
-            // "installed" avant d'apparaître dans registration.waiting : on
-            // écoute ce cycle plutôt que de vérifier "waiting" juste après
-            // update(), sinon on arrive trop tôt (le téléchargement du
-            // précache n'est pas encore terminé).
-            let detectedUpdate = false;
-            const onUpdateFound = () => {
-                const worker = registration.installing;
-                if (!worker) return;
-                detectedUpdate = true;
-                worker.addEventListener('statechange', () => {
-                    if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-                        worker.postMessage({ type: 'SKIP_WAITING' });
-                    }
-                });
-            };
-            registration.addEventListener('updatefound', onUpdateFound);
+            UI.showSimpleToast?.('🔄', 'Recherche d\'une mise à jour…');
+            const outcome = await updates.checkNow({
+                onDownloading: () => UI.showSimpleToast?.('⬇️', 'Téléchargement de la mise à jour…')
+            });
 
-            await registration.update();
-
-            // Laisse le temps à "updatefound" de se déclencher si une nouvelle
-            // version existe (l'événement est synchrone dès que update()
-            // détecte une différence, donc un court délai suffit à le capter).
-            await new Promise((resolve) => setTimeout(resolve, 300));
-            registration.removeEventListener('updatefound', onUpdateFound);
-
-            if (registration.waiting) {
-                registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-                return; // Le rechargement est déclenché par "controllerchange" (bootstrap.js).
-            }
-
-            if (!detectedUpdate) {
+            // 'applying' : le rechargement est déclenché par "controllerchange" (bootstrap.js).
+            if (outcome === 'uptodate') {
                 UI.showSimpleToast?.('✅', 'Tu as déjà la dernière version !');
+            } else if (outcome === 'error') {
+                alert("Impossible de vérifier les mises à jour pour le moment. Vérifie ta connexion et réessaie.");
             }
         } catch (error) {
             console.error('forceAppUpdate a échoué', error);

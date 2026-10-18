@@ -41,6 +41,12 @@ const UI = {
         if (typeof window !== 'undefined' && window.App?.getNavUiState) {
             this.syncHeaderNav(window.App.getNavUiState(id));
         }
+
+        // 3. Prévient les modules qui réagissent au changement d'écran
+        // (bandeau de mise à jour de bootstrap.js, caché pendant un exercice).
+        if (typeof window !== 'undefined' && typeof CustomEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('dn:screenchange', { detail: { id } }));
+        }
     },
 
     syncHeaderNav(state = {}) {
