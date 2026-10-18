@@ -2591,6 +2591,24 @@ button,
     align-items: center;
 }
 
+/* Cible : consigne courte au-dessus, dessin le plus grand possible dessous
+   (côte à côte, la cible était réduite à ~100 px et ses chiffres illisibles). */
+.visual-card--target {
+    flex-direction: column;
+    gap: 8px;
+}
+
+.visual-card--target .clock-caption {
+    margin-bottom: 0;
+    font-size: var(--font-size-md, 1.1rem);
+}
+
+.target-svg {
+    width: min(100%, 340px);
+    height: auto;
+    display: block;
+}
+
 /* .visual-card--fraction-op et .visual-card--operation-posed (voir
    ui-visuals.js) n'ont volontairement aucune règle dédiée ici : leur style
    réel est porté par la classe compagne présente sur le même élément
@@ -3916,7 +3934,7 @@ button,
 .division-layout {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0;
     font-family: 'Courier New', monospace;
     font-size: 2.2rem;
@@ -3934,7 +3952,7 @@ button,
 
 .division-row {
     display: grid;
-    grid-template-columns: 16px repeat(var(--division-width, 4), 25px);
+    grid-template-columns: 25px repeat(var(--division-width, 4), 25px);
     position: relative;
     align-items: end;
     min-height: 40px;
@@ -3950,7 +3968,8 @@ button,
 }
 
 .division-sign {
-    justify-content: flex-start;
+    justify-content: center;
+    color: var(--color-text-muted);
 }
 
 .division-cell {
@@ -3967,6 +3986,10 @@ button,
 
 .division-cell-next {
     color: var(--color-danger-strong);
+}
+
+.division-cell-sign {
+    color: var(--color-text-muted);
 }
 
 .division-cell-masked {
@@ -4929,55 +4952,50 @@ button,
         padding: var(--space-3) var(--space-2);
     }
 
+    /* La potence reste celle qu'on écrit au cahier (dividende | diviseur, barre
+       horizontale sous le diviseur) à toutes les largeurs : la faire basculer
+       en colonne sur téléphone plaçait les deux barres n'importe où. On réduit
+       seulement la taille, les colonnes étant calées sur la largeur d'un
+       chiffre (em) pour que tout tienne à côté. */
     .division-layout {
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        font-size: 1.25rem;
+        font-size: clamp(1.4rem, 7vw, 1.9rem);
     }
 
     .division-work {
-        border-right: none;
-        border-bottom: 3px solid var(--color-text);
-        padding-right: 0;
-        padding-bottom: 10px;
-        align-items: center;
+        border-right-width: 3px;
+        padding-right: 8px;
         gap: 1px;
     }
 
     .division-row {
-        grid-template-columns: 10px repeat(var(--division-width, 4), minmax(15px, 1fr));
-        min-height: 24px;
+        grid-template-columns: 0.75em repeat(var(--division-width, 4), 0.75em);
+        min-height: 1.3em;
     }
 
     .division-sign,
     .division-cell,
     .division-divisor {
-        min-height: 24px;
+        min-height: 1.3em;
     }
 
     .division-side {
-        padding-left: 0;
-        flex-direction: row;
-        align-items: center;
-        gap: 12px;
+        padding-left: 8px;
     }
 
     .division-divisor {
-        border-bottom: none;
-        border-left: 4px solid var(--color-text);
-        height: auto;
-        padding: 0 0 0 10px;
+        height: 1.3em;
+        border-bottom-width: 3px;
+        padding-bottom: 2px;
     }
 
     .division-quotient-panel {
-        margin-top: 0;
+        margin-top: 6px;
     }
 
     .division-quotient-value {
-        min-width: 40px;
+        min-width: 2.2em;
         padding: 3px 6px;
-        font-size: var(--font-size-lg);
+        font-size: inherit;
     }
 
     .division-quotient-label {
@@ -7751,31 +7769,30 @@ button.collection-map--fact {
         margin-top: var(--space-4);
     }
     .division-layout {
-        font-size: 1.5rem;
-        align-items: stretch;
+        font-size: clamp(1.4rem, 7vw, 1.9rem);
     }
     .division-work {
         padding-right: 10px;
         border-right-width: 3px;
     }
     .division-row {
-        grid-template-columns: 12px repeat(var(--division-width, 4), minmax(18px, 1fr));
-        min-height: 30px;
+        grid-template-columns: 0.75em repeat(var(--division-width, 4), 0.75em);
+        min-height: 1.3em;
     }
     .division-sign,
     .division-cell,
     .division-divisor {
-        min-height: 30px;
+        min-height: 1.3em;
     }
     .division-side {
         padding-left: 10px;
     }
     .division-divisor {
-        height: 30px;
+        height: 1.3em;
         border-bottom-width: 3px;
     }
     .division-quotient-value {
-        min-width: 48px;
+        min-width: 2.2em;
         padding: 4px 8px;
     }
     .operation-posed-card {

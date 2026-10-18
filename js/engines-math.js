@@ -153,7 +153,7 @@ const EnginesMath = {
                     touches.push({ val, angle: (i * (360 / (p.nbFleches || 3)) + rnd(0, 20)) * (Math.PI / 180) });
                 }
                 const totalScore = touches.reduce((acc, item) => acc + item.val, 0);
-                return { isVisual: true, visualType: p.skin === 'money' ? 'money' : 'target', data: { zonesDefinitions: zones, hits: touches, caption: p.skin === 'money' ? undefined : 'Additionne les points des flèches : chacune vaut le nombre de sa zone.' }, answer: totalScore, explanation: `${touches.map(t => t.val).join(' + ')} = ${totalScore}` };
+                return { isVisual: true, visualType: p.skin === 'money' ? 'money' : 'target', data: { zonesDefinitions: zones, hits: touches, caption: p.skin === 'money' ? undefined : 'Additionne les points des flèches.' }, answer: totalScore, explanation: `${touches.map(t => t.val).join(' + ')} = ${totalScore}` };
             }
             case 'half': {
                 // min/max bornent la MOITIÉ demandée (ex: min 5, max 25 → moitié de 10 à 50)

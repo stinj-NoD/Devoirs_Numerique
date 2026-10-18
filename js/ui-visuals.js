@@ -6,24 +6,76 @@ const UIVisuals = {
         const sortedZones = [...(d.zonesDefinitions || [])].sort((a, b) => b - a);
         const colors = ['#4A90E2', '#FF6B6B', '#FFD700', '#48bb78', '#9F7AEA'];
 
-        let svg = `<svg viewBox="0 0 ${s} ${s}" width="180" height="180">`;
+        // Le dessin s'adapte à la largeur de la carte (voir .target-svg) : une taille
+        // fixe en pixels le réduisait à ~100 px à côté de la consigne sur téléphone.
+        let svg = `<svg class="target-svg" viewBox="0 0 ${s} ${s}" role="img" aria-label="Cible avec ses zones et les flèches plantées">`;
 
         if (sortedZones.length === 0) return svg + `<text x="100" y="100">Erreur Zone</text></svg>`;
 
+        const n = sortedZones.length;
+        const band = 90 / n;
+        const radiusOf = (i) => 90 - (i * band);
+        const halo = 'fill="#1a202c" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke"';
+
         sortedZones.forEach((val, i) => {
-            const r = 90 - (i * (90 / sortedZones.length));
+            const r = radiusOf(i);
             svg += `<circle cx="${c}" cy="${c}" r="${r}" fill="${colors[i % colors.length]}" stroke="white" stroke-width="2"/>`;
-            svg += `<text x="${c}" y="${c - r + 15}" text-anchor="middle" font-size="12" font-weight="bold" fill="white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5)">${val}</text>`;
         });
 
+        // Valeur de chaque zone : gros chiffre sombre à liseré blanc (lisible sur bleu,
+        // rouge et jaune), toujours en haut de sa bande, y compris dans le disque central.
+        sortedZones.forEach((val, i) => {
+            const r = radiusOf(i);
+            const fs = Math.min(24, band * 0.78);
+            const y = c - r + band / 2 + fs * 0.35;
+            svg += `<text x="${c}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="800" ${halo}>${val}</text>`;
+        });
+
+        // Les flèches sont réparties par zone (et non à l'angle tiré par le moteur) pour
+        // ne jamais se chevaucher ni recouvrir un chiffre : anneaux = arc qui évite le haut
+        // (où sont les chiffres), disque central = emplacements fixes sous son chiffre.
+        const coreSlots = {
+            1: [[0, 10]],
+            2: [[-9, 10], [9, 10]],
+            3: [[-12, 7], [12, 7], [0, 20]],
+            4: [[-13, 6], [13, 6], [-7, 19], [7, 19]],
+            5: [[-15, 5], [0, 5], [15, 5], [-8, 19], [8, 19]]
+        };
+        const byZone = new Map();
         (d.hits || []).forEach(h => {
             const zoneIdx = sortedZones.indexOf(h.val);
             if (zoneIdx === -1) return;
-
-            const rHit = 90 - (zoneIdx * (90 / sortedZones.length)) - 10;
-            const tx = c + rHit * Math.cos(h.angle);
-            const ty = c + rHit * Math.sin(h.angle);
-            svg += `<circle cx="${tx}" cy="${ty}" r="6" fill="black" stroke="white" stroke-width="2"/>`;
+            if (!byZone.has(zoneIdx)) byZone.set(zoneIdx, []);
+            byZone.get(zoneIdx).push(h);
+        });
+        byZone.forEach((hits, zoneIdx) => {
+            const k = hits.length;
+            const isCore = zoneIdx === n - 1;
+            const r = radiusOf(zoneIdx);
+            const scale = r / 30;
+            // Même rayon partout, un peu réduit dans le disque central quand il accueille
+            // 4 flèches ou plus (sinon elles se touchent).
+            const dotR = Math.max(5.5, Math.min(8.5, band * 0.3)) * (isCore && k >= 4 ? 0.75 : 1);
+            const slots = isCore ? (coreSlots[Math.min(k, 5)] || coreSlots[5]) : null;
+            hits.forEach((h, j) => {
+                let tx;
+                let ty;
+                if (isCore) {
+                    const slot = slots[j % slots.length];
+                    tx = c + slot[0] * scale;
+                    ty = c + slot[1] * scale;
+                } else {
+                    const deg = ((Number(h.angle) || 0) * 180 / Math.PI) % 360;
+                    const jitter = ((deg % 40) + 40) % 40 - 20;
+                    const arc = 270 / k;
+                    const angle = -45 + arc * (j + 0.5) + Math.max(-arc * 0.3, Math.min(arc * 0.3, jitter));
+                    const rad = angle * Math.PI / 180;
+                    const ringR = r - band / 2;
+                    tx = c + ringR * Math.cos(rad);
+                    ty = c + ringR * Math.sin(rad);
+                }
+                svg += `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${dotR.toFixed(1)}" fill="#1a202c" stroke="white" stroke-width="2.5"/>`;
+            });
         });
 
         const legende = d.caption ? `<div class="clock-caption">${SecurityUtils.escapeHtml(String(d.caption))}</div>` : '';
@@ -396,13 +448,18 @@ const UIVisuals = {
         const divStr = dividend.toString();
         const width = divStr.length;
         const steps = this.getDivisionSteps(dividend, divisor);
-        const buildDigits = (value, startIndex, colorLast = false, maskLast = false) => {
+        const buildDigits = (value, startIndex, colorLast = false, maskLast = false, signChar = '') => {
             const str = value.toString();
             const cells = Array.from({ length: width }, () => '&nbsp;');
             str.split('').forEach((char, offset) => {
                 const targetIndex = startIndex + offset;
                 if (targetIndex >= 0 && targetIndex < width) cells[targetIndex] = char;
             });
+            // Le signe « − » se place juste à gauche du nombre soustrait, dans la
+            // cellule précédente de la grille, et non dans la marge : sinon il
+            // flotte à un endroit différent d'une ligne à l'autre.
+            const signIndex = startIndex - 1;
+            if (signChar && signIndex >= 0 && signIndex < width) cells[signIndex] = signChar;
 
             return cells.map((char, idx) => {
                 const filledChars = str.length;
@@ -411,6 +468,7 @@ const UIVisuals = {
                     const displayValue = (input !== undefined && input !== null && input !== '') ? input : '?';
                     return `<span class="division-cell division-cell-masked">${displayValue}</span>`;
                 }
+                if (signChar && idx === signIndex) return `<span class="division-cell division-cell-sign">${char}</span>`;
                 const cls = (colorLast && isLast) ? 'division-cell division-cell-next' : 'division-cell';
                 return `<span class="${cls}">${char}</span>`;
             }).join('');
@@ -422,10 +480,12 @@ const UIVisuals = {
             const lineHtml = underlineLength > 0
                 ? `<span class="division-row-line" style="grid-column:${lineStart} / ${lineEnd};"></span>`
                 : '';
+            // Colonne de marge utilisée seulement si le nombre commence tout à gauche.
+            const marginSign = startIndex === 0 ? sign : '';
             return `
                 <div class="division-row${rowClass}">
-                    <span class="division-sign">${sign || '&nbsp;'}</span>
-                    ${buildDigits(value, startIndex, colorLast, maskLast)}
+                    <span class="division-sign">${marginSign || '&nbsp;'}</span>
+                    ${buildDigits(value, startIndex, colorLast, maskLast, startIndex > 0 ? sign : '')}
                     ${lineHtml}
                 </div>`;
         };
