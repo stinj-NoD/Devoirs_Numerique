@@ -56,7 +56,10 @@ retraité ni compté dans l'inventaire. Seuls les fichiers directement dans
    - Ajoute la famille dans le bloc `families` (label + icône emoji).
    - PAS d'emojis drapeaux (cassés sous Windows).
 6. **Service worker** : ajoute les nouveaux `.webp` à `CARD_ASSETS` dans
-   `sw.js` (liste triée) et **bump `CACHE_NAME`** (format `dn-vX.Y.Z-desc`).
+   `sw.js` (liste triée) et **incrémente `APP_VERSION`** (`js/version.js`) ;
+   `CACHE_NAME` en dérive, il ne se bumpe plus à la main. Les images de cartes
+   vivent dans le cache persistant `CARDS_CACHE` (`dn-cards-rN`) : les nouvelles
+   y sont téléchargées en arrière-plan, sans alourdir l'installation.
 7. **Bundle** : `powershell -ExecutionPolicy Bypass -File scripts/regenerate-data-bundle.ps1`
    (cards.json est embarqué pour le mode file://).
 8. **Archivage des sources traitées (IMPÉRATIF, à faire à chaque run)** :
@@ -85,7 +88,11 @@ retraité ni compté dans l'inventaire. Seuls les fichiers directement dans
    déjà traitées y sont archivées — voir étape 8 du workflow ci-dessus) via
    le mapping slug → fichier source, ou le nom du slug.
 2. Retraite avec `--loose`, vérifie visuellement l'aperçu (Read).
-3. Bump `CACHE_NAME` dans `sw.js` pour propager aux appareils.
+3. Une image remplacée **en place** (même nom de fichier) est rafraîchie à
+   la prochaine consultation, mais pas retéléchargée d'office : pour la
+   propager à tous les appareils, incrémente `rN` dans `CARDS_CACHE` de `sw.js`
+   (`dn-cards-r1` → `dn-cards-r2`, ce qui retélécharge toutes les cartes) et
+   `APP_VERSION`.
 
 ## Rapport final
 

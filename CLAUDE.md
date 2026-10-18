@@ -32,6 +32,7 @@ node scripts/check-lesson-quiz.js   # à lancer après TOUTE modification d'un b
 ```bash
 export NODE_PATH="C:/Users/fayne/AppData/Local/npm-cache/_npx/48b1ca104c3549f4/node_modules"
 node scripts/smoke-exercises.js     # démarre son propre serveur ; attendu : SMOKE_EXERCISES_OK
+node scripts/smoke-update.js        # service worker et bandeau de mise à jour (serveur en 127.0.0.2) ; attendu : SMOKE_UPDATE_OK
 ```
 Playwright est emprunté au cache npx, **jamais** ajouté en dépendance du projet (même convention que la compétence `verify`).
 
@@ -81,7 +82,7 @@ Niveau → `subjects[]` → `subthemes[]` → `lessons[]` et/ou `exercises[]`. U
 
 `js/data-bundle.js` embarque **tout** `data/**/*.{json,svg}` en base64 (sauf `data/maps/*.json`, jamais lus au runtime, exclus par le script). Il doit être régénéré après **tout** changement dans `data/`, sinon le mode `file://` et le fallback offline servent du contenu périmé.
 
-`sw.js` : le `CACHE_NAME` dérive de `APP_VERSION` (`js/version.js`, source unique, aussi affichée dans l'UI) — `APP_VERSION` doit être incrémentée à **chaque** déploiement modifiant `data/*.json` ou du code JS/CSS, sans ça le navigateur considère `sw.js` inchangé et ne retélécharge jamais rien (particulièrement bloquant sur iOS/Safari). Un bouton « Mettre à jour l'application » (`App.forceAppUpdate()`) force la vérification côté utilisateur.
+`sw.js` : le `CACHE_NAME` dérive de `APP_VERSION` (`js/version.js`, source unique, aussi affichée dans l'UI) — `APP_VERSION` doit être incrémentée à **chaque** déploiement modifiant `data/*.json` ou du code JS/CSS, sans ça le navigateur considère `sw.js` inchangé et ne retélécharge jamais rien (particulièrement bloquant sur iOS/Safari). Mise à jour (v4.72.0) : l'installation d'une version ne précache que le code, les données et le catalogue (≈ 4 Mo) ; les 227 images de cartes (23 Mo) vivent dans un cache **persistant** `dn-cards-rN`, rempli en arrière-plan (`WARM_CARDS`) — remplacer une image en place = incrémenter `rN` dans `sw.js`. Le gestionnaire de `js/bootstrap.js` cherche une nouvelle version tout seul (chargement, retour au premier plan, reconnexion, toutes les 30 min) et affiche un bandeau « Actualiser » (caché pendant un exercice) : le nouveau worker n'est jamais activé sans demande. Le bouton « Mettre à jour l'application » (`App.forceAppUpdate()` → `window.dnUpdates.checkNow()`) force la vérification et applique tout de suite. Tout changement de `sw.js` ou du gestionnaire se vérifie avec `node scripts/smoke-update.js` (attendu : `SMOKE_UPDATE_OK`) en plus de `smoke-exercises.js`.
 
 ### Cartes interactives (`map-locate`)
 

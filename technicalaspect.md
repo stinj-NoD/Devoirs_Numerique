@@ -262,13 +262,22 @@ Il sert :
 - de sécurité locale quand les JSON externes ne sont pas disponibles
 
 Le service worker :
-- versionne les caches via `CACHE_NAME` dans [sw.js](sw.js)
-- purge les anciens caches
-- garantit un minimum de fonctionnement hors ligne
+- versionne le cache de l'application via `CACHE_NAME` dans [sw.js](sw.js) ; l'installation ne précache que le code, les données et le catalogue (≈ 4 Mo), **pas** les 227 images de cartes (23 Mo)
+- conserve les images de cartes dans un cache **persistant** `CARDS_CACHE` (`dn-cards-rN`), rempli en arrière-plan (message `WARM_CARDS`, 3 téléchargements à la fois, une fois par appareil) puis repris d'une version à l'autre : à l'activation, les cartes des anciens caches y sont migrées avant leur suppression. Remplacer une image en place : incrémenter `rN`
+- purge les anciens caches `dn-…` (jamais ceux d'un autre site de la même origine)
+- ne s'active **pas** tout seul : le nouveau worker attend le message `SKIP_WAITING`
+- garantit un minimum de fonctionnement hors ligne (les cartes une fois le réchauffage terminé)
 
 **Important** : la version applicative vit dans `APP_VERSION` ([js/version.js](js/version.js)), source unique consommée à la fois par `sw.js` (`CACHE_NAME = 'dn-v' + APP_VERSION` via `importScripts`) et par l'interface (libellé `vX.Y.Z` dans le pied de page de l'écran d'accueil, et sous-titre de « Mettre à jour l'application »). `APP_VERSION` doit être incrémentée à chaque déploiement qui modifie du contenu (`data/*.json`) ou du code. Sans ce changement, le navigateur considère `sw.js` identique et ne télécharge jamais la nouvelle version, même en rechargeant la page — c'est particulièrement sensible sur iOS/Safari.
 
-Un bouton « Mettre à jour l'application » (menu ☰, `App.forceAppUpdate()` dans [app.js](js/app.js)) permet à l'utilisateur de forcer la vérification immédiate : `registration.update()`, puis activation du nouveau worker (`SKIP_WAITING`) et rechargement automatique dès qu'une nouvelle version est détectée.
+**Détection et application d'une mise à jour** (gestionnaire `Updates` de [bootstrap.js](js/bootstrap.js)) :
+- le worker est enregistré avec `updateViaCache: 'none'` : `sw.js` et `version.js` ne passent jamais par le cache HTTP (GitHub Pages sert `max-age=600`) ;
+- `registration.update()` est appelé au chargement, au retour au premier plan (si ≥ 10 min), à la reconnexion et toutes les 30 min tant que la page est visible ; le précache de l'installation utilise `cache: 'no-cache'` (revalidation ETag) pour ne pas figer une copie HTTP périmée ;
+- une version installée et en attente affiche le bandeau « ✨ Nouvelle version disponible — Actualiser » (jamais pendant `screen-game` / `screen-quiz-play`) ; « Actualiser » envoie `SKIP_WAITING` puis la page se recharge sur `controllerchange`. Le rechargement n'a lieu que si l'utilisateur l'a demandé ;
+- `UI.showScreen()` émet `dn:screenchange`, qui masque ou réaffiche le bandeau ;
+- le bouton « Mettre à jour l'application » (menu ☰, `App.forceAppUpdate()` dans [app.js](js/app.js)) passe par `window.dnUpdates.checkNow()` : vérification immédiate, téléchargement puis activation et rechargement sans attendre le bandeau.
+
+Filet anti-régression : `node scripts/smoke-update.js` (Playwright emprunté au cache npx, serveur local en 127.0.0.2 car `bootstrap.js` désactive le service worker sur localhost) rejoue installation, détection, bandeau, mise à jour et migration des cartes.
 
 ## 8. Dette technique restante
 

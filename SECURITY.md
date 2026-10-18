@@ -75,9 +75,10 @@ Limite importante :
 ### 4. Service worker et offline
 
 [sw.js](sw.js) :
-- pré-cache les assets critiques
-- purge les anciens caches à chaque changement de version
+- pré-cache les assets critiques (code, données, catalogue) ; les images de cartes vont dans un cache persistant séparé, rempli en arrière-plan
+- purge les anciens caches `dn-…` à chaque changement de version, sans toucher aux caches d'un autre site de la même origine
 - sert [offline.html](offline.html) comme fallback de navigation
+- n'accepte que des requêtes de sa propre origine et ne met en cache que des types de réponse listés (`isAllowedRequest`, `isCacheableResponse`)
 
 Le bundle [data-bundle.js](js/data-bundle.js) offre un filet de sécurité local si certains chargements JSON échouent.
 
@@ -91,9 +92,9 @@ Les contenus pédagogiques ne doivent jamais injecter de HTML arbitraire. Les le
 
 Toute insertion `<img src>` dynamique (avatars/cartes du Grimoire, illustrations de mots pour `drawSpelling`) passe par `SecurityUtils.safeImagePath` — une whitelist de chemin (`data/`, `img/`, `images/`, `assets/`) et d'extension (`png`, `jpe?g`, `webp`, `gif`, `svg`), ou un `data:image/...;base64` bien formé — plutôt qu'un simple échappement de caractères, qui n'empêche pas un chemin construit dynamiquement de pointer hors des répertoires attendus. [ui.js](js/ui.js) définit un fallback local (`_escapeText`/`_safeAttr`/`_safeImagePath`) qui retombe sur la même logique quand `security.js` n'est pas chargé, car `ui.js` est aussi utilisé seul par [preview-local.html](preview-local.html).
 
-### 6. Mise à jour forcée du service worker
+### 6. Mise à jour du service worker
 
-Le bouton « Mettre à jour l'application » (`App.forceAppUpdate()` dans [app.js](js/app.js)) appelle `registration.update()` puis active le nouveau worker via `SKIP_WAITING`. Il n'expose aucune nouvelle surface d'entrée : c'est un appel à l'API standard `ServiceWorkerRegistration`, sans paramètre fourni par l'utilisateur.
+Le gestionnaire de mises à jour de [bootstrap.js](js/bootstrap.js) (contrôles automatiques, bandeau « Actualiser », bouton « Mettre à jour l'application » via `App.forceAppUpdate()`) appelle `registration.update()` puis active le nouveau worker via `SKIP_WAITING`. Il n'expose aucune nouvelle surface d'entrée : ce sont des appels à l'API standard `ServiceWorkerRegistration`, sans paramètre fourni par l'utilisateur. Le bandeau est un texte fixe construit une fois (aucune donnée dynamique, donc aucun échappement à prévoir). Les seuls messages acceptés par le worker (`SKIP_WAITING`, `WARM_CARDS`, `CLEAR_CACHE`) viennent des pages de la même origine et ne transportent aucune donnée.
 
 ## Risques connus
 

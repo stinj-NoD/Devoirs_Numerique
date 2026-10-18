@@ -22,7 +22,7 @@ Le projet propose aussi :
 - un système de badges de maîtrise par matière et de séries de jours consécutifs (streak) pour suivre la progression
 - un Mode Champions (épreuve chronométrée) et un Grand Quiz cross-profil
 - PIN parental et export/import complet des données d'un profil
-- une mise à jour forcée de l'application depuis le menu (utile sur iOS, où le service worker peut rester bloqué sur une ancienne version)
+- une recherche automatique de nouvelle version (chargement, retour au premier plan, toutes les 30 min) avec un bandeau « Actualiser », et une mise à jour forcée depuis le menu (utile sur iOS, où le service worker peut rester bloqué sur une ancienne version)
 
 Le projet continue par ailleurs son alignement pédagogique :
 - leçons conformes au programme scolaire français (voir les audits par niveau dans `docs/curriculum-audit-*.md`)
