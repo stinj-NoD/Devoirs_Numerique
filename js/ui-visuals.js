@@ -444,11 +444,15 @@ const UIVisuals = {
         const d = p.data || {};
         const dividend = d.dividend || 0;
         const divisor = d.divisor || 1;
-        const resultLabel = d.askRemainder ? 'Reste' : 'Quotient';
+        // « entier » : 502 : 4 se lit 125,5 ; on attend 125 (le reste n'est pas demandé).
+        const resultLabel = d.askRemainder ? 'Reste' : 'Quotient entier';
         const divStr = dividend.toString();
         const width = divStr.length;
         const steps = this.getDivisionSteps(dividend, divisor);
-        const buildDigits = (value, startIndex, colorLast = false, maskLast = false, signChar = '') => {
+        const typedInput = (input !== undefined && input !== null && input !== '') ? String(input) : '';
+        // maskCount : nombre de cases masquées à partir de startIndex (le reste en entier,
+        // pas son seul dernier chiffre) ; blankCount : cases vides d'une soustraction cachée.
+        const buildDigits = (value, startIndex, colorLast = false, maskCount = 0, signChar = '', blankCount = 0) => {
             const str = value.toString();
             const cells = Array.from({ length: width }, () => '&nbsp;');
             str.split('').forEach((char, offset) => {
@@ -461,19 +465,25 @@ const UIVisuals = {
             const signIndex = startIndex - 1;
             if (signChar && signIndex >= 0 && signIndex < width) cells[signIndex] = signChar;
 
+            // Saisie rangée à droite dans les cases masquées : « 14 » s'écrit 1 4, jamais 1 14.
+            const typed = typedInput.slice(-Math.max(maskCount, 1));
             return cells.map((char, idx) => {
                 const filledChars = str.length;
                 const isLast = idx === (startIndex + filledChars - 1) && char.trim() !== '';
-                if (maskLast && isLast) {
-                    const displayValue = (input !== undefined && input !== null && input !== '') ? input : '?';
-                    return `<span class="division-cell division-cell-masked">${displayValue}</span>`;
+                if (maskCount > 0 && idx >= startIndex && idx < startIndex + maskCount) {
+                    const typedIdx = typed.length - (startIndex + maskCount - idx);
+                    const shown = typedIdx >= 0 ? SecurityUtils.escapeHtml(typed[typedIdx]) : '?';
+                    return `<span class="division-cell division-cell-masked">${shown}</span>`;
+                }
+                if (blankCount > 0 && idx >= startIndex && idx < startIndex + blankCount) {
+                    return `<span class="division-cell division-cell-blank">&nbsp;</span>`;
                 }
                 if (signChar && idx === signIndex) return `<span class="division-cell division-cell-sign">${char}</span>`;
                 const cls = (colorLast && isLast) ? 'division-cell division-cell-next' : 'division-cell';
                 return `<span class="${cls}">${char}</span>`;
             }).join('');
         };
-        const buildRow = (sign, value, startIndex, variant = '', underlineLength = 0, colorLast = false, maskLast = false) => {
+        const buildRow = (sign, value, startIndex, variant = '', underlineLength = 0, colorLast = false, maskCount = 0, blankCount = 0) => {
             const rowClass = variant ? ` division-row--${variant}` : '';
             const lineStart = underlineLength > 0 ? 2 + startIndex : 0;
             const lineEnd = underlineLength > 0 ? lineStart + underlineLength : 0;
@@ -485,13 +495,15 @@ const UIVisuals = {
             return `
                 <div class="division-row${rowClass}">
                     <span class="division-sign">${marginSign || '&nbsp;'}</span>
-                    ${buildDigits(value, startIndex, colorLast, maskLast, startIndex > 0 ? sign : '')}
+                    ${buildDigits(value, startIndex, colorLast, maskCount, startIndex > 0 ? sign : '', blankCount)}
                     ${lineHtml}
                 </div>`;
         };
 
-        // En mode "Reste", le dernier reste ne doit pas apparaître en clair
-        // dans le calcul : c'est justement la valeur demandée.
+        // En mode "Reste", les étapes précédentes servent d'appui, mais la dernière
+        // étape est cachée : sa soustraction est une case vide et le reste est
+        // masqué en entier. Sinon la réponse se réduisait à une seule soustraction
+        // visible (« 126 − 119 = ? ») sans jamais diviser.
         // En mode "Quotient", la grille ne montre que le dividende : chaque produit
         // soustrait (diviseur × chiffre du quotient) laissait lire le quotient en
         // divisant ces produits par le diviseur (« 1 958 : 15 » affichait 15, 45, 0 → 130).
@@ -500,12 +512,19 @@ const UIVisuals = {
         visibleSteps.forEach((step, stepIndex) => {
             const subStr = step.sub.toString();
             const subStart = step.endIndex - subStr.length + 1;
+            if (stepIndex === steps.length - 1) {
+                // Autant de cases masquées que de chiffres du plus grand reste possible
+                // (diviseur − 1) : la longueur du reste ne se lit pas non plus.
+                const maskLen = Math.min(String(Math.max(divisor - 1, 0)).length, step.endIndex + 1);
+                workRows += buildRow('-', '', subStart, 'sub', subStr.length, false, 0, subStr.length);
+                workRows += buildRow('', '', step.endIndex - maskLen + 1, 'result', 0, false, maskLen);
+                return;
+            }
             const fullRemStr = `${step.rem}${step.nextDigit || ''}`;
             const remEnd = step.nextDigit ? step.endIndex + 1 : step.endIndex;
             const remStart = remEnd - fullRemStr.length + 1;
-            const isFinalRemainder = d.askRemainder && stepIndex === steps.length - 1 && !step.nextDigit;
             workRows += buildRow('-', subStr, subStart, 'sub', subStr.length);
-            workRows += buildRow('', fullRemStr, remStart, 'result', 0, !!step.nextDigit, isFinalRemainder);
+            workRows += buildRow('', fullRemStr, remStart, 'result', 0, !!step.nextDigit);
         });
 
         // En mode "Reste", la saisie se fait directement dans le calcul (case

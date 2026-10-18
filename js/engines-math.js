@@ -289,8 +289,13 @@ const EnginesMath = {
                 }
                 const d_q = Math.floor(d_dividend / d_divisor);
                 const d_r = d_dividend % d_divisor;
-                const divExplanation = `${d_dividend} : ${d_divisor} : le quotient est ${d_q} (${d_divisor} × ${d_q} = ${d_divisor * d_q}) et il reste ${d_r}.`;
-                return { question: askRemainder ? "Quel est le reste ?" : "Quel est le quotient ?", answer: askRemainder ? d_r : d_q, isVisual: true, visualType: 'division', inputType: 'numeric', data: { dividend: d_dividend, divisor: d_divisor, askRemainder }, explanation: divExplanation };
+                const divExplanation = d_r === 0
+                    ? `${d_dividend} : ${d_divisor} : le quotient est ${d_q}, car ${d_divisor} × ${d_q} = ${d_dividend}. Il ne reste rien.`
+                    : `${d_dividend} : ${d_divisor} : le quotient entier est ${d_q} (${d_divisor} × ${d_q} = ${d_divisor * d_q}) et il reste ${d_r}. On ne met pas de virgule.`;
+                // « 502 : 4 » n'est pas exact (125,5) : sans le mot « entier », rien n'explique à
+                // l'enfant pourquoi on attend 125. Le rappel dit quoi chercher, sans virgule.
+                const quotientQuestion = `Quel est le quotient entier ?<span class="instruction-hint">Combien de fois ${d_divisor} dans ${d_dividend} ? Sans virgule.</span>`;
+                return { question: askRemainder ? "Quel est le reste ?" : quotientQuestion, answer: askRemainder ? d_r : d_q, isVisual: true, visualType: 'division', inputType: 'numeric', data: { dividend: d_dividend, divisor: d_divisor, askRemainder }, explanation: divExplanation };
             }
             case 'operation-posed': {
                 const level = p.level || 1;

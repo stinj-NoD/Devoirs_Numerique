@@ -2199,6 +2199,15 @@ button,
     text-align: center;
 }
 
+/* Précision sous la consigne (ex. « Sans virgule. » pour un quotient entier), plus discrète que la question. */
+.game-instruction .instruction-hint {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
 /* Thème sombre : l'accent « fort » des matières (vert, brun, violet, bleu foncé) se lit mal sur fond sombre.
    On l'éclaircit en gardant sa teinte ; le gris clair sert de repli aux navigateurs sans color-mix. */
 #app.theme-dark .game-instruction {
@@ -3992,6 +4001,14 @@ button,
     color: var(--color-text-muted);
 }
 
+/* Soustraction cachée du mode « reste » : case vide à trouver, sans révéler le nombre. */
+.division-cell-blank {
+    border-radius: 6px;
+    outline: 2px dashed var(--color-text-muted);
+    outline-offset: -3px;
+    opacity: 0.55;
+}
+
 .division-cell-masked {
     color: var(--subject-accent-strong);
     background: var(--subject-accent-soft);
@@ -4037,7 +4054,10 @@ button,
 .division-quotient-label {
     font-size: 0.8rem;
     color: var(--color-text-muted);
-    margin-top: 5px;
+    margin: 5px auto 0;
+    /* « Quotient entier » passe sur deux lignes plutôt que d'élargir la colonne du diviseur. */
+    max-width: 5.5em;
+    line-height: 1.15;
     text-align: center;
 }
 
