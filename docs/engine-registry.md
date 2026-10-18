@@ -173,6 +173,15 @@ jusqu'à 50 reprises) ; `proportionnalite` écrit « combien d'euros » quand l'
 triangle rectangle, le triangle obtus, le pentagone et l'hexagone ; la frise (`timeline-order`, `timeline-place`) accentue ses consignes ; la carte de QCM
 documentaire (`.factual-card`) prend les fonds du thème sombre.
 
+¹⁸ Correctifs d'affichage signalés sur téléphone (v4.70.0), **sans aucun changement de contrat** (ni paramètre, ni validateur, ni donnée). `division-posed` :
+la potence garde sa forme de cahier (dividende | diviseur, barre horizontale sous le diviseur, barre verticale sur toute la hauteur) à toutes les largeurs —
+sous 520 px elle basculait en colonne, ce qui plaçait les deux barres n'importe où — ; les colonnes sont calées sur la largeur d'un chiffre (`em`) et le signe
+« − » se place juste à gauche du nombre soustrait. `cibles` (fléchettes) : le dessin passe sous une consigne raccourcie (« Additionne les points des
+flèches. », qui ne répète plus la règle) et occupe la largeur de la carte (jusqu'à 340 px au lieu de ~100 px) ; les valeurs de zone sont de gros chiffres
+sombres à liseré blanc, toujours en haut de leur bande (y compris dans le disque central), et les flèches sont réparties par zone — arc qui évite le haut
+dans les anneaux, emplacements fixes sous le chiffre dans le disque central — au lieu de suivre l'angle tiré par le moteur, pour ne plus se chevaucher ni
+masquer un chiffre. L'angle `hits[].angle` fourni par le moteur ne sert plus qu'à varier légèrement la position.
+
 **Alias normalisés en entrée** (`js/engines.js`) : `compare`/`choice` → `choice-engine` ;
 `oiseau` → `math-input` + `type:oiseau-math`.
 
