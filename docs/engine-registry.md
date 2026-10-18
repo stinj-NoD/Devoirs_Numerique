@@ -120,7 +120,7 @@ d'au moins 3 points `[x, y]` en coordonnées de la grille, dessinée derrière l
 `pourcentage` accepte `minMultiple` (le nombre de départ vaut au moins `minMultiple` × le pas, ce qui écarte « 20 % de 10 ») ;
 `operation-posed` accepte `level` 4 et 5 (nombres de 5 et de 6 chiffres) pour l'addition et la soustraction ;
 `compare-decimals` accepte `wholeParts: "mix"` (parties entières différentes) et `distinctWriting: true` (jamais deux écritures identiques).
-`division-posed` n'affiche plus les produits partiels en mode quotient (ils laissaient lire le quotient) ; ils restent visibles en mode `ask: "reste"`.
+`division-posed` n'affiche plus les produits partiels en mode quotient (ils laissaient lire le quotient) ; ils restent visibles en mode `ask: "reste"`, sauf ceux de la dernière étape (voir la note ¹⁹).
 
 ¹¹ `tap-features` : `drawing.markersOnReveal: true` ne dessine les chevrons d'angle droit qu'à la correction ;
 `drawing.texts` (liste `{ x, y, text, anchor }`, `anchor` ∈ {start, middle, end}) pose des étiquettes sur le dessin
@@ -181,6 +181,15 @@ flèches. », qui ne répète plus la règle) et occupe la largeur de la carte (
 sombres à liseré blanc, toujours en haut de leur bande (y compris dans le disque central), et les flèches sont réparties par zone — arc qui évite le haut
 dans les anneaux, emplacements fixes sous le chiffre dans le disque central — au lieu de suivre l'angle tiré par le moteur, pour ne plus se chevaucher ni
 masquer un chiffre. L'angle `hits[].angle` fourni par le moteur ne sert plus qu'à varier légèrement la position.
+
+¹⁹ Retour sur la division posée (v4.71.0), **sans aucun changement de contrat** (ni paramètre, ni validateur, ni donnée). Mode quotient : la consigne devient
+« Quel est le quotient entier ? » avec la précision « Combien de fois 7 dans 169 ? Sans virgule. » (classe `.instruction-hint`), et le panneau s'intitule
+« Quotient entier » — pour 502 : 4 l'enfant ne savait pas pourquoi on attendait 125 et non 125,5. L'explication rappelle aussi qu'on ne met pas de virgule.
+Mode `ask: "reste"` : la dernière étape est cachée — la soustraction finale est une ligne de cases vides (`.division-cell-blank`, barre conservée) et le
+reste est masqué ; il ne restait sinon qu'une soustraction visible à effectuer (« 126 − 119 = ? ») sans jamais diviser. Les étapes précédentes restent
+visibles comme appui. Le reste est désormais masqué **en entier** : autant de cases que de chiffres de `diviseur − 1` (la longueur du reste ne se lit pas non
+plus), saisie rangée à droite. Avant, seul le dernier chiffre l'était : pour un reste à deux chiffres (diviseur ≥ 12), le premier s'affichait en clair et la
+saisie « 14 » s'écrivait « 114 ».
 
 **Alias normalisés en entrée** (`js/engines.js`) : `compare`/`choice` → `choice-engine` ;
 `oiseau` → `math-input` + `type:oiseau-math`.
