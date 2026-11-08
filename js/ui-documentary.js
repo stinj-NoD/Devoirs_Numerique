@@ -199,12 +199,80 @@ const UIDocumentary = {
             </div>`;
     },
 
+    // Schéma d'une figure composée (calcul d'aire) : deux rectangles en L, en T ou accolés, ou un rectangle dont un
+    // coin est retiré. Tout est reconstruit à partir de nombres et d'une forme de la liste blanche (rien de ce qui
+    // vient des données n'est inséré tel quel) ; les cotes sont celles de l'énoncé, le calcul reste à faire.
+    _figureAire(fig) {
+        if (!fig || typeof fig !== 'object') return '';
+        const forme = ['L', 'T', 'accole', 'retrait'].includes(fig.forme) ? fig.forme : null;
+        const unite = fig.unite === 'm' ? 'm' : 'cm';
+        const dim = (v) => (Array.isArray(v) && v.length === 2 && v.every((n) => Number.isFinite(Number(n)) && Number(n) > 0 && Number(n) <= 100))
+            ? v.map(Number) : null;
+        const a = dim(fig.a);
+        const b = dim(fig.b);
+        if (!forme || !a || !b) return '';
+        const [aw, ah] = a;
+        const [bw, bh] = b;
+
+        // Rectangles [x, y, largeur, hauteur] dans l'unité de la figure, et cotes [valeur, x, y, décalage x, décalage y, ancrage]
+        let rects; let polygone = null; let coupe = null; let W; let H; let cotes;
+        if (forme === 'L') {
+            W = Math.max(aw, bw); H = ah + bh;
+            rects = [[0, 0, aw, ah], [0, ah, bw, bh]];
+            cotes = [[aw, aw / 2, 0, 0, -6, 'middle'], [ah, 0, ah / 2, -6, 4, 'end'], [bw, bw / 2, H, 0, 14, 'middle'], [bh, bw, ah + bh / 2, 6, 4, 'start']];
+        } else if (forme === 'T') {
+            W = Math.max(aw, bw); H = ah + bh;
+            rects = [[0, 0, aw, ah], [(W - bw) / 2, ah, bw, bh]];
+            cotes = [[aw, aw / 2, 0, 0, -6, 'middle'], [ah, 0, ah / 2, -6, 4, 'end'], [bw, W / 2, H, 0, 14, 'middle'], [bh, (W + bw) / 2, ah + bh / 2, 6, 4, 'start']];
+        } else if (forme === 'accole') {
+            W = aw + bw; H = Math.max(ah, bh);
+            rects = [[0, H - ah, aw, ah], [aw, H - bh, bw, bh]];
+            cotes = [[aw, aw / 2, H, 0, 14, 'middle'], [ah, 0, H - ah / 2, -6, 4, 'end'], [bw, aw + bw / 2, H, 0, 14, 'middle'], [bh, W, H - bh / 2, 6, 4, 'start']];
+        } else {
+            // retrait : rectangle a, dont un carré ou rectangle b est découpé dans le coin supérieur droit
+            if (bw >= aw || bh >= ah) return '';
+            W = aw; H = ah;
+            rects = [];
+            polygone = [[0, 0], [aw - bw, 0], [aw - bw, bh], [aw, bh], [aw, ah], [0, ah]];
+            coupe = [aw - bw, 0, bw, bh];
+            cotes = [[aw, aw / 2, H, 0, 14, 'middle'], [ah, 0, ah / 2, -6, 4, 'end'], [bw, aw - bw / 2, 0, 0, -6, 'middle'], [bh, aw, bh / 2, 6, 4, 'start']];
+        }
+
+        // Largeur de la boîte constante (les cotes gardent la même taille d'une figure à l'autre), figure centrée.
+        const vw = 280; const padTop = 18; const padBottom = 24;
+        const scale = Math.min(200 / W, 120 / H);
+        const padX = (vw - W * scale) / 2;
+        const vh = Math.round(H * scale + padTop + padBottom);
+        const X = (u) => Math.round((padX + u * scale) * 100) / 100;
+        const Y = (u) => Math.round((padTop + u * scale) * 100) / 100;
+        const S = (u) => Math.round(u * scale * 100) / 100;
+
+        const formes = [];
+        if (polygone) {
+            formes.push(`<polygon class="factual-figure-a" points="${polygone.map(([x, y]) => `${X(x)},${Y(y)}`).join(' ')}" />`);
+            formes.push(`<rect class="factual-figure-coupe" x="${X(coupe[0])}" y="${Y(coupe[1])}" width="${S(coupe[2])}" height="${S(coupe[3])}" />`);
+        } else {
+            rects.forEach(([x, y, w, h], i) => {
+                formes.push(`<rect class="${i === 0 ? 'factual-figure-a' : 'factual-figure-b'}" x="${X(x)}" y="${Y(y)}" width="${S(w)}" height="${S(h)}" />`);
+            });
+        }
+        const textes = cotes.map(([valeur, x, y, dx, dy, ancrage]) =>
+            `<text class="factual-figure-cote" x="${X(x) + dx}" y="${Y(y) + dy}" text-anchor="${ancrage}">${valeur} ${unite}</text>`);
+
+        return `
+            <svg class="factual-figure" viewBox="0 0 ${vw} ${vh}" role="img" aria-label="Schéma de la figure">
+                ${formes.join('')}
+                ${textes.join('')}
+            </svg>`;
+    },
+
     drawFactualCard(p) {
         const d = p.data || {};
         const subjectTitle = this._escape(d.subjectTitle || "Question");
         const prompt = this._escape(d.prompt || p.question || "");
         const context = this._escape((d.context || "").toString().trim());
         const subjectId = (d.subjectId || "general").toString().replace(/[^a-z0-9-]/gi, "").toLowerCase();
+        const figure = this._figureAire(d.figure);
 
         return `
             <div class="factual-card factual-card-${subjectId}">
@@ -217,6 +285,7 @@ const UIDocumentary = {
                 ` : ""}
                 <div class="factual-question-label">Question</div>
                 <div class="factual-question">${prompt}</div>
+                ${figure}
             </div>
         `;
     }

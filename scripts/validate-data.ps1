@@ -1098,7 +1098,20 @@ function Validate-BoardDataset($ref, $dataSet) {
                     $choicesValid = $false
                 }
             }
-            if (-not $answerValid -or -not $choicesValid) {
+            # Champs facultatifs du tracé : orientation du rapporteur (baseAngle, degrés) et graduation de degré en degré (fine).
+            $baseAngleValid = $true
+            $fineValid = $true
+            if ($null -ne $item.drawing) {
+                if ($item.drawing.PSObject.Properties['baseAngle']) {
+                    $baseAngleVal = [double]::NaN
+                    [double]::TryParse([string]$item.drawing.baseAngle, [ref]$baseAngleVal) | Out-Null
+                    $baseAngleValid = -not [double]::IsNaN($baseAngleVal) -and [math]::Abs($baseAngleVal) -le 360
+                }
+                if ($item.drawing.PSObject.Properties['fine']) {
+                    $fineValid = ($item.drawing.fine -is [bool])
+                }
+            }
+            if (-not $answerValid -or -not $choicesValid -or -not $baseAngleValid -or -not $fineValid) {
                 Add-Issue("$($ref.DataFile): angle-measure invalide dans $($ref.Category)")
                 break
             }

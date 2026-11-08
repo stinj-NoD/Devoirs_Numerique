@@ -48,7 +48,7 @@
       "aliases": ["compare", "choice"],
       "commonParams": ["questions"],
       "paramsTypes": {
-        "factual-qcm": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "documentaire : questions tirées d'une banque data/*.json" },
+        "factual-qcm": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "documentaire : questions tirées d'une banque data/*.json ; un item peut porter figure {forme: L|T|accole|retrait, unite: cm|m, a: [largeur, hauteur], b: [largeur, hauteur]} : schéma d'une figure composée (aire), dessiné par ui-documentary.js" },
         "gender-articles": { "sourceKind": "library", "params": [] },
         "article-choice": { "sourceKind": "library", "params": [] },
         "plural-choice": { "sourceKind": "library", "params": [] },
@@ -71,7 +71,7 @@
         "map-locate": { "sourceKind": "pool", "params": ["dataFile", "category", "mapFile", "mapId"], "note": "voir docs/maps-architecture.md ; targetZoneId doit matcher un id du SVG" },
         "memory-match": { "sourceKind": "pool", "params": ["dataFile", "category"] },
         "angle-classify": { "sourceKind": "pool", "params": ["dataFile", "category"] },
-        "angle-measure": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "answerDegrees 0-360, choices contient la réponse" },
+        "angle-measure": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "answerDegrees 0-360, choices contient la réponse ; drawing.baseAngle (facultatif, degrés, 0 = premier côté vers la droite) fait tourner le rapporteur avec le tracé ; drawing.fine (facultatif, booléen) ajoute les graduations de degré en degré" },
         "construction-report": { "sourceKind": "pool", "params": ["dataFile", "category"] },
         "fraction-build": { "sourceKind": "generator", "params": ["minDenom", "maxDenom", "hideCount"], "note": "seul type board sans dataFile ; hideCount:true (booléen) : la consigne ne donne que la fraction à construire, pas le nombre de parts à toucher" },
         "number-line-place": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "graduations discrètes indexées (board.tickCount), pas de placement continu ; task.targetIndex" },

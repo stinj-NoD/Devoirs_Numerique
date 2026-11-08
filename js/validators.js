@@ -895,7 +895,12 @@
                 const choicesValid = choices.length >= 3
                     && choices.every((value) => Number.isFinite(value) && value >= 0 && value <= 360)
                     && choices.includes(answerDegrees);
-                if (!answerValid || !choicesValid) {
+                // Champs facultatifs du tracé : orientation du rapporteur (baseAngle, degrés) et graduation de degré en degré (fine).
+                const drawing = item.drawing && typeof item.drawing === 'object' ? item.drawing : {};
+                const baseAngleValid = drawing.baseAngle === undefined
+                    || (Number.isFinite(Number(drawing.baseAngle)) && Math.abs(Number(drawing.baseAngle)) <= 360);
+                const fineValid = drawing.fine === undefined || typeof drawing.fine === 'boolean';
+                if (!answerValid || !choicesValid || !baseAngleValid || !fineValid) {
                     return { valid: false, reason: `angle-measure invalide dans ${exercise.params.category}.` };
                 }
             }

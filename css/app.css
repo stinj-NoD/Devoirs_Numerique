@@ -3211,6 +3211,16 @@ button,
     stroke-width: 1.5;
 }
 
+/* Chiffres du rapporteur : posés à l'extérieur de l'arc, toujours à l'endroit. */
+.board-protractor-label {
+    fill: var(--color-text-muted, #64748b);
+    font-size: 8.5px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+
 .board-grid-node {
     cursor: pointer;
 }
@@ -4435,6 +4445,55 @@ button,
 
 #app.theme-dark .factual-context {
     color: var(--color-text);
+}
+
+/* Schéma d'une figure composée (aire) : deux teintes pour voir les deux rectangles, cotes lisibles dans les deux thèmes. */
+.factual-figure {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 4px auto 0;
+}
+
+.factual-figure-a,
+.factual-figure-b {
+    stroke: var(--factual-accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.factual-figure-a {
+    fill: var(--factual-soft);
+}
+
+.factual-figure-b {
+    fill: var(--factual-soft);
+    fill: color-mix(in srgb, var(--factual-accent) 22%, #ffffff);
+}
+
+.factual-figure-coupe {
+    fill: none;
+    stroke: var(--factual-accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+}
+
+.factual-figure-cote {
+    fill: var(--color-text, #243447);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#app.theme-dark .factual-figure-a {
+    fill: var(--color-surface-muted);
+    fill: color-mix(in srgb, var(--factual-accent) 28%, var(--color-surface));
+}
+
+#app.theme-dark .factual-figure-b {
+    fill: var(--color-surface-muted);
+    fill: color-mix(in srgb, var(--factual-accent) 48%, var(--color-surface));
 }
 
 .timeline-card {

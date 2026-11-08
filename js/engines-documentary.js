@@ -23,6 +23,8 @@ const EnginesDocumentary = {
                 choices: item.choices,
                 prompt: item.question,
                 context: item.context || item.text || "",
+                // Schéma facultatif (aire d'une figure composée) : décrit par des nombres, dessiné par ui-documentary.js
+                figure: item.figure && typeof item.figure === 'object' ? item.figure : null,
                 subjectTitle: p.dataSet?.title || "Culture générale",
                 subjectId: p.dataSet?.subjectId || "general"
             }

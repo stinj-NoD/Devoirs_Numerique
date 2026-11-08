@@ -238,29 +238,44 @@ const UIBoard = {
             arc = `<path d="${this._escape(path)}" class="board-angle-arc" />`;
         }
 
-        // Rapporteur semi-circulaire décoratif centré sur le sommet de
-        // l'angle : renforce la lecture "mesure au rapporteur" sans prétendre
-        // à un alignement pixel-perfect avec le tracé (l'enfant lit l'arc
-        // gradué comme repère visuel, la réponse se fait via les choix).
+        // Rapporteur semi-circulaire centré sur le sommet de l'angle, posé sur son
+        // premier côté : `drawing.baseAngle` (degrés, 0 = premier côté vers la droite)
+        // le fait tourner avec le tracé, comme on tourne un vrai rapporteur ; `drawing.fine`
+        // ajoute les graduations de degré en degré (de base : tous les 10°). Les repères
+        // sont chiffrés (tous les 30°, ou tous les 10° en mode fin) ; la réponse se fait par choix.
         let protractor = '';
         if (drawing.arc && Array.isArray(drawing.arc.vertex)) {
             const vx = toX(drawing.arc.vertex[0]), vy = toY(drawing.arc.vertex[1]);
             const protractorRadius = Math.min(size, size) * 0.32;
+            const baseAngle = Number.isFinite(Number(drawing.baseAngle)) ? Number(drawing.baseAngle) : 0;
+            const fine = drawing.fine === true;
+            const round2 = (value) => Math.round(value * 100) / 100;
+            const pointAt = (deg, radius) => {
+                const rad = (Math.PI * (baseAngle + deg)) / 180;
+                return [round2(vx + radius * Math.cos(rad)), round2(vy - radius * Math.sin(rad))];
+            };
             const ticks = [];
-            for (let deg = 0; deg <= 180; deg += 10) {
-                const rad = (Math.PI * deg) / 180;
-                const isMajor = deg % 30 === 0;
-                const innerR = isMajor ? protractorRadius - 10 : protractorRadius - 5;
-                const x1 = vx + innerR * Math.cos(rad);
-                const y1 = vy - innerR * Math.sin(rad);
-                const x2 = vx + protractorRadius * Math.cos(rad);
-                const y2 = vy - protractorRadius * Math.sin(rad);
+            for (let deg = 0; deg <= 180; deg += fine ? 1 : 10) {
+                const isMajor = fine ? deg % 10 === 0 : deg % 30 === 0;
+                const isMedium = fine && !isMajor && deg % 5 === 0;
+                const tickLength = isMajor ? 10 : (isMedium ? 7 : (fine ? 4 : 5));
+                const [x1, y1] = pointAt(deg, protractorRadius - tickLength);
+                const [x2, y2] = pointAt(deg, protractorRadius);
                 ticks.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="board-protractor-tick${isMajor ? ' board-protractor-tick--major' : ''}" />`);
             }
+            const labels = [];
+            for (let deg = 0; deg <= 180; deg += fine ? 10 : 30) {
+                const [lx, ly] = pointAt(deg, protractorRadius + 11);
+                labels.push(`<text x="${lx}" y="${ly}" class="board-protractor-label">${deg}</text>`);
+            }
+            const [startX, startY] = pointAt(0, protractorRadius);
+            const [endX, endY] = pointAt(180, protractorRadius);
             protractor = `
                 <g class="board-protractor" aria-hidden="true">
-                    <path d="M ${vx - protractorRadius} ${vy} A ${protractorRadius} ${protractorRadius} 0 0 1 ${vx + protractorRadius} ${vy}" class="board-protractor-arc" />
+                    <path d="M ${startX} ${startY} A ${protractorRadius} ${protractorRadius} 0 0 0 ${endX} ${endY}" class="board-protractor-arc" />
+                    <line x1="${startX}" y1="${startY}" x2="${endX}" y2="${endY}" class="board-protractor-arc" />
                     ${ticks.join('')}
+                    ${labels.join('')}
                 </g>
             `;
         }
