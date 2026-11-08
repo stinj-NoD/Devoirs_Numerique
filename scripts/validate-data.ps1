@@ -1236,7 +1236,8 @@ $parsed = @{}
 foreach ($file in $files) {
     $relativePath = ('data/' + (Get-RelativeDataPath $script:ResolvedDataDir $file.FullName))
     try {
-        $parsed[$file.Name] = Get-Content $file.FullName -Raw | ConvertFrom-Json
+        # -Encoding UTF8 : Windows PowerShell 5.1 lit sinon un fichier sans BOM en ANSI (accents en mojibake).
+        $parsed[$file.Name] = Get-Content $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
         $parsed[$relativePath] = $parsed[$file.Name]
     } catch {
         Add-Issue("JSON invalide: $relativePath - $($_.Exception.Message)")

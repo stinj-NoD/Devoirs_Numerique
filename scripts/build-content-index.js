@@ -20,7 +20,9 @@
  *       - les énumérations imbriquées (types board-interactive, subtypes/modes
  *         de conversion) divergent entre js/validators.js et
  *         scripts/validate-data.ps1 (même famille de risque que les routes
- *         de dataset ci-dessus).
+ *         de dataset ci-dessus) ;
+ *       - un fichier .json ou .svg de data/ commence par un BOM UTF-8
+ *         (correctif : node scripts/strip-data-bom.js).
  *     Rapporte en WARNING (sans échouer) les doublons "mous", légitimes pour
  *     le contenu existant (variantes bonus, banque étalée sur plusieurs
  *     exercices) mais que l'agent auteur doit voir pour ne pas EN AJOUTER :
@@ -34,6 +36,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { filesWithBom } = require('./strip-data-bom.js');
 
 const ROOT = path.join(__dirname, '..');
 const LEVELS = ['cp', 'ce1', 'ce2', 'cm1', 'cm2'];
@@ -349,6 +352,14 @@ function detect(index) {
                 (missPs1.length ? ` — absentes de validate-data.ps1: ${missPs1.join(', ')}` : '') +
                 (extraPs1.length ? ` — en trop dans validate-data.ps1: ${extraPs1.join(', ')}` : ''));
         }
+    }
+
+    // 7. Garde-fou : aucun BOM UTF-8 dans data/ (inoffensif à l'exécution, mais il fait échouer un
+    //    JSON.parse strict ; les outils PowerShell 5.1 le réintroduisent sans prévenir).
+    const withBom = filesWithBom();
+    if (withBom.length) {
+        errors.push(`${withBom.length} fichier(s) de data/ commencent par un BOM UTF-8 (${withBom.slice(0, 3).join(', ')}${withBom.length > 3 ? ', …' : ''})` +
+            ' — lancer `node scripts/strip-data-bom.js`');
     }
 
     return { errors, warnings };
