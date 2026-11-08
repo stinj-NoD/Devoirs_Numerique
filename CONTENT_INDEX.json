@@ -1,8 +1,8 @@
 {
   "_comment": "Index machine-lisible généré par scripts/build-content-index.js. Ne pas éditer à la main : relancer le script après tout ajout de contenu. Artefact d'outillage, NON embarqué dans le bundle runtime.",
   "totals": {
-    "exercises": 1124,
-    "lessons": 519,
+    "exercises": 1130,
+    "lessons": 521,
     "levels": 5,
     "banks": 76
   },
@@ -558,6 +558,17 @@
       "contractHash": null
     },
     {
+      "id": "cp-lesson-solides",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-maths",
+      "subthemeId": "cp-formes-mesures-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cp-lesson-comparer-longueurs",
       "kind": "lesson",
       "level": "cp",
@@ -622,6 +633,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/math_geometry_cp.json::cp-formes-reconnaissance",
       "contractHash": "choice-engine|{\"category\":\"cp-formes-reconnaissance\",\"dataFile\":\"data/math_geometry_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-geo-solides-reconnaitre",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-maths",
+      "subthemeId": "cp-formes-mesures-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_geometry_cp.json::cp-solides-reconnaissance",
+      "contractHash": "choice-engine|{\"category\":\"cp-solides-reconnaissance\",\"dataFile\":\"data/math_geometry_cp.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cp-geo-comparer-longueurs",
@@ -5244,6 +5266,17 @@
       "contractHash": "choice-engine|{\"category\":\"ce1-reperage\",\"dataFile\":\"data/geography_ce1.json\",\"type\":\"factual-qcm\"}"
     },
     {
+      "id": "ce1-geo-lire-plan-ecole",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-geographie-subject",
+      "subthemeId": "ce1-geo-reperage-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/geography_ce1.json::ce1-lire-plan-ecole",
+      "contractHash": "choice-engine|{\"category\":\"ce1-lire-plan-ecole\",\"dataFile\":\"data/geography_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
       "id": "ce1-geo-plan-quartier",
       "kind": "exercise",
       "level": "ce1",
@@ -5253,6 +5286,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/geography_ce1.json::ce1-plan-quartier",
       "contractHash": "choice-engine|{\"category\":\"ce1-plan-quartier\",\"dataFile\":\"data/geography_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce1-geo-lire-plan-quartier",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-geographie-subject",
+      "subthemeId": "ce1-geo-reperage-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/geography_ce1.json::ce1-lire-plan-quartier",
+      "contractHash": "choice-engine|{\"category\":\"ce1-lire-plan-quartier\",\"dataFile\":\"data/geography_ce1.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "ce1-geo-legende",
@@ -8027,6 +8071,17 @@
       "contractHash": null
     },
     {
+      "id": "ce2-lesson-notre-ere",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-histoire-subject",
+      "subthemeId": "ce2-histoire-reperes-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "ce2-histoire-reperes",
       "kind": "exercise",
       "level": "ce2",
@@ -8047,6 +8102,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/history_ce2.json::ce2-situer-temps",
       "contractHash": "choice-engine|{\"category\":\"ce2-situer-temps\",\"dataFile\":\"data/history_ce2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce2-histoire-notre-ere",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-histoire-subject",
+      "subthemeId": "ce2-histoire-reperes-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/history_ce2.json::ce2-notre-ere",
+      "contractHash": "choice-engine|{\"category\":\"ce2-notre-ere\",\"dataFile\":\"data/history_ce2.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "ce2-histoire-frise-chrono",
@@ -15881,6 +15947,28 @@
       "contractHash": "reading|{\"category\":\"cm2_lecture_idee_principale\"}"
     },
     {
+      "id": "cm2-lecture-recit-long",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-lecture-vocabulaire-subtheme",
+      "engine": "reading",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "reading|{\"category\":\"cm2_lecture_recit_long\"}"
+    },
+    {
+      "id": "cm2-lecture-documentaire-long",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-lecture-vocabulaire-subtheme",
+      "engine": "reading",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "reading|{\"category\":\"cm2_lecture_documentaire_long\"}"
+    },
+    {
       "id": "cm2-vocabulaire-sens",
       "kind": "exercise",
       "level": "cm2",
@@ -18280,7 +18368,7 @@
         "ce1_tap_plante": 7,
         "ce2_tap_corps_humain": 8,
         "cm1_tap_etats_matiere": 6,
-        "cm2_tap_circuit_electrique": 6
+        "cm2_tap_circuit_electrique": 8
       }
     },
     "data/cards.json": {
@@ -18455,7 +18543,9 @@
         "ce1-reperage-defi": 12,
         "ce1-paysages-reconnaitre": 10,
         "ce1-paysages-france-defi": 10,
-        "ce1-se-deplacer-france": 10
+        "ce1-se-deplacer-france": 10,
+        "ce1-lire-plan-ecole": 9,
+        "ce1-lire-plan-quartier": 9
       }
     },
     "data/geography_ce2.json": {
@@ -18576,7 +18666,8 @@
         "ce2-situer-temps": 10,
         "ce2-reperes-defi": 12,
         "ce2-comparer-autrefois": 10,
-        "ce2-vie-autrefois-defi": 12
+        "ce2-vie-autrefois-defi": 12,
+        "ce2-notre-ere": 8
       }
     },
     "data/history_chrono.json": {
@@ -18681,12 +18772,13 @@
     },
     "data/math_geometry_cp.json": {
       "categories": {
-        "cp-formes-reconnaissance": 20,
+        "cp-formes-reconnaissance": 18,
         "cp-longueurs-comparaison": 16,
         "cp-moments-journee": 16,
         "cp-masses-contenances": 8,
         "cp-ranger-croissant": 10,
-        "cp-ranger-decroissant": 10
+        "cp-ranger-decroissant": 10,
+        "cp-solides-reconnaissance": 10
       }
     },
     "data/math_matching.json": {

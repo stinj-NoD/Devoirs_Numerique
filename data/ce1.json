@@ -1391,7 +1391,7 @@
                                 },
                                 {
                                     "type": "paragraph",
-                                    "text": "Il existe aussi des solides simples comme le cube, le pavé, le cylindre, le cône, la sphère et la pyramide : contrairement aux formes planes, on peut les tenir dans la main. Un solide a des faces (ses surfaces), des arêtes (ses bords) et des sommets (ses coins pointus)."
+                                    "text": "Il existe aussi des solides simples comme le cube, le pavé, le cylindre, le cône, la sphère (on dit aussi la boule) et la pyramide : contrairement aux formes planes, on peut les tenir dans la main. Un solide a des faces (ses surfaces), des arêtes (ses bords) et des sommets (ses coins pointus)."
                                 },
                                 {
                                     "type": "tip",
@@ -4471,6 +4471,18 @@
                             }
                         },
                         {
+                            "id": "ce1-geo-lire-plan-ecole",
+                            "title": "Lire le plan de l'école",
+                            "subtitle": "À droite, à gauche, entre",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/geography_ce1.json",
+                                "category": "ce1-lire-plan-ecole",
+                                "questions": 6
+                            }
+                        },
+                        {
                             "id": "ce1-geo-plan-quartier",
                             "title": "Plan du quartier",
                             "subtitle": "École, rues et trajets",
@@ -4479,6 +4491,18 @@
                                 "type": "factual-qcm",
                                 "dataFile": "data/geography_ce1.json",
                                 "category": "ce1-plan-quartier",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "ce1-geo-lire-plan-quartier",
+                            "title": "Lire le plan du quartier",
+                            "subtitle": "La légende et les lieux",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/geography_ce1.json",
+                                "category": "ce1-lire-plan-quartier",
                                 "questions": 6
                             }
                         },

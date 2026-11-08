@@ -4438,6 +4438,18 @@
                             "subtitle": "Avant, après, dates et durées"
                         },
                         {
+                            "id": "ce2-histoire-notre-ere",
+                            "title": "Avant ou après notre ère ?",
+                            "subtitle": "Le point de départ de la frise",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/history_ce2.json",
+                                "category": "ce2-notre-ere",
+                                "questions": 6
+                            }
+                        },
+                        {
                             "id": "ce2-histoire-frise-chrono",
                             "title": "La frise chronologique",
                             "subtitle": "Placer les événements dans le temps",
@@ -4572,6 +4584,60 @@
                                 }
                             ],
                             "format": "lesson-card"
+                        },
+                        {
+                            "id": "ce2-lesson-notre-ere",
+                            "title": "Avant et après notre ère",
+                            "subtitle": "Le point de départ de la frise",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Notre calendrier compte les années à partir d'un point de départ, la naissance de Jésus-Christ. Les années qui suivent forment « notre ère » ; celles qui précèdent sont dites « avant Jésus-Christ », écrit « av. J.-C. »."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Jules César est mort en 44 av. J.-C. : il a vécu avant notre ère. Louis XIV est mort en 1715 : il a vécu pendant notre ère."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "Sur une frise, le point de départ sépare l'avant J.-C. (à gauche) et l'après J.-C. (à droite).",
+                                        "Après J.-C., plus le nombre est grand, plus c'est récent.",
+                                        "Avant J.-C., on compte à rebours : plus le nombre est grand, plus c'est ancien.",
+                                        "La Préhistoire est si ancienne qu'on donne des dates approximatives, comme « il y a 30 000 ans »."
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Avant J.-C., les années se comptent à l'envers : 500 av. J.-C. est plus ancien que 50 av. J.-C."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "La bataille d'Alésia a eu lieu en 52 avant J.-C., la mort de Jules César en 44 avant J.-C. Lequel de ces deux événements est le plus ancien ?",
+                                    "choices": [
+                                        "Alésia, en 52 avant J.-C.",
+                                        "La mort de César, en 44 avant J.-C.",
+                                        "Les deux ont lieu au même moment"
+                                    ],
+                                    "answer": "Alésia, en 52 avant J.-C.",
+                                    "explanation": "Avant J.-C., le compte se fait à l'envers : 52 est plus loin du point de départ que 44, donc Alésia est plus ancienne. Les deux années sont différentes, ce n'est pas le même moment."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Sur une frise, un événement est placé juste à droite du point de départ du calendrier. Quand a-t-il eu lieu ?",
+                                    "choices": [
+                                        "Juste après le début de notre ère",
+                                        "Juste avant le début de notre ère",
+                                        "Il y a des millions d'années"
+                                    ],
+                                    "answer": "Juste après le début de notre ère",
+                                    "explanation": "À droite du point de départ, on lit les années après J.-C. À gauche, ce serait avant J.-C. ; et des millions d'années seraient tout au fond à gauche."
+                                }
+                            ]
                         }
                     ]
                 },

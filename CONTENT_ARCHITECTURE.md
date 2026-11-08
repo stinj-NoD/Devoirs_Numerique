@@ -10,15 +10,15 @@ Objectif : repérer rapidement les manques de contenu (sous-thèmes sans leçon,
 
 ## Vue d'ensemble
 
-- **1124 exercices** et **519 leçons** répartis sur 5 niveaux (CP à CM2).
+- **1130 exercices** et **521 leçons** répartis sur 5 niveaux (CP à CM2).
 - Moteurs utilisés :
 
 | Moteur | Nombre d'exercices |
 |---|---|
-| `choice-engine` | 584 |
+| `choice-engine` | 588 |
 | `math-input` | 196 |
+| `reading` | 60 |
 | `board-interactive` | 59 |
-| `reading` | 58 |
 | `matching` | 50 |
 | `audio-spelling` | 47 |
 | `conjugation` | 47 |
@@ -136,15 +136,17 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Formes et mesures `(cp-formes-mesures-subtheme)`
 
-- **Leçons** (6) :
+- **Leçons** (7) :
   - Les formes simples `(cp-lesson-formes-simples)` — blocs: paragraph, example, bullets, tip, check, check
+  - Les solides `(cp-lesson-solides)` — blocs: paragraph, example, bullets, tip, check, check
   - Comparer des longueurs `(cp-lesson-comparer-longueurs)` — blocs: paragraph, example, bullets, tip, check, check
   - Les moments de la journée `(cp-lesson-heures-journee)` — blocs: paragraph, example, bullets, tip, check, check
   - Lire l'heure `(cp-lesson-lire-heure)` — blocs: paragraph, example, bullets, tip, check, check
   - Lourd, léger, plein, vide `(cp-lesson-masses-contenances)` — blocs: paragraph, example, bullets, tip, check, check
   - Se repérer sur un quadrillage `(cp-lesson-quadrillage)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (10) :
+- **Exercices** (11) :
   - Reconnaître les formes `(cp-geo-formes-reconnaitre)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cp.json, category=cp-formes-reconnaissance, questions=8
+  - Reconnaître les solides `(cp-geo-solides-reconnaitre)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cp.json, category=cp-solides-reconnaissance, questions=6
   - Comparer des longueurs `(cp-geo-comparer-longueurs)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cp.json, category=cp-longueurs-comparaison, questions=8
   - Repères de la journée `(cp-geo-moments-journee)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cp.json, category=cp-moments-journee, questions=8
   - Lire l'heure `(cp-clock-heures-pleines)` — engine: `clock`, level=1, questions=6
@@ -830,9 +832,11 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 - **Leçons** (2) :
   - Se repérer à l'école `(ce1-lesson-se-reperer-ecole)` — blocs: paragraph, example, bullets, tip, check, check
   - La commune `(ce1-lesson-commune)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (6) :
+- **Exercices** (8) :
   - Se repérer `(ce1-geo-reperage)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_ce1.json, category=ce1-reperage, questions=6
+  - Lire le plan de l'école `(ce1-geo-lire-plan-ecole)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_ce1.json, category=ce1-lire-plan-ecole, questions=6
   - Plan du quartier `(ce1-geo-plan-quartier)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_ce1.json, category=ce1-plan-quartier, questions=6
+  - Lire le plan du quartier `(ce1-geo-lire-plan-quartier)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_ce1.json, category=ce1-lire-plan-quartier, questions=6
   - Lire la légende `(ce1-geo-legende)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_ce1.json, category=ce1-legende-simple, questions=6
   - Lieux publics `(ce1-geo-lieux-publics)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_ce1.json, category=ce1-lieux-publics, questions=6
   - Services du quartier `(ce1-geo-services-quartier)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_ce1.json, category=ce1-services-quartier, questions=6
@@ -1210,12 +1214,14 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Repères `(ce2-histoire-reperes-subtheme)`
 
-- **Leçons** (2) :
+- **Leçons** (3) :
   - Situer les événements dans le temps `(ce2-lesson-situer-temps)` — blocs: paragraph, example, bullets, tip, check, check
   - Jours, années, siècles `(ce2-lesson-siecle-frise)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (4) :
+  - Avant et après notre ère `(ce2-lesson-notre-ere)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (5) :
   - Repères `(ce2-histoire-reperes)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_ce2.json, category=ce2-reperes, questions=8
   - Situer dans le temps `(ce2-histoire-situer-temps)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/history_ce2.json, category=ce2-situer-temps
+  - Avant ou après notre ère ? `(ce2-histoire-notre-ere)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_ce2.json, category=ce2-notre-ere, questions=6
   - La frise chronologique `(ce2-histoire-frise-chrono)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_ce2.json, category=ce2-frise-vie-famille, questions=6
   - Défi : repères dans le temps `(ce2-bonus-histoire-reperes-defi)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_ce2.json, category=ce2-reperes-defi, questions=10, bonus (seuil=2)
 
@@ -2291,8 +2297,10 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Les reprises dans un texte `(cm2-lesson-reprises-texte)` — blocs: paragraph, example, tip, check, check
   - Ce que le texte ne dit pas `(cm2-lesson-inferer-texte)` — blocs: paragraph, example, bullets, tip, check, check
   - Familier, courant, soutenu `(cm2-lesson-niveaux-langue)` — blocs: paragraph, mini-table, example, tip, check, check
-- **Exercices** (13) :
+- **Exercices** (15) :
   - Trouver l'idée principale `(cm2-lecture-idee-principale)` — engine: `reading`, category=cm2_lecture_idee_principale, questions=5
+  - Lire entre les lignes `(cm2-lecture-recit-long)` — engine: `reading`, category=cm2_lecture_recit_long, questions=4
+  - Comprendre un documentaire `(cm2-lecture-documentaire-long)` — engine: `reading`, category=cm2_lecture_documentaire_long, questions=4
   - Choisir le sens du mot `(cm2-vocabulaire-sens)` — engine: `reading`, category=cm2_vocabulaire_sens, questions=5
   - Sens propre ou sens figuré ? `(cm2-sens-propre-figure)` — engine: `reading`, category=cm2_sens_propre_figure, questions=6
   - Un mot, plusieurs sens `(cm2-vocabulaire-polysemie)` — engine: `reading`, category=cm2_vocabulaire_polysemie, questions=6

@@ -165,26 +165,6 @@
                 "explanation": "La plupart des assiettes sont rondes, comme les verres vus de dessus."
             },
             {
-                "question": "Un dé à jouer ressemble à...",
-                "choices": [
-                    "un cube",
-                    "une boule",
-                    "un rond plat"
-                ],
-                "answer": "un cube",
-                "explanation": "Le dé est un cube : 6 faces carrées, une par nombre de 1 à 6 !"
-            },
-            {
-                "question": "Un ballon a la forme...",
-                "choices": [
-                    "d'une boule",
-                    "d'un cube",
-                    "d'un triangle"
-                ],
-                "answer": "d'une boule",
-                "explanation": "La boule roule dans tous les sens : parfaite pour jouer au ballon !"
-            },
-            {
                 "question": "Un panneau « attention danger » a la forme d'un...",
                 "choices": [
                     "triangle",
@@ -713,6 +693,108 @@
                 "sentence": "66 61 16 6",
                 "instruction": "Range ces nombres du plus grand au plus petit.",
                 "explanation": "66 et 61 ont six dizaines, mais 66 a plus d'unités ; ensuite viennent 16, puis 6."
+            }
+        ],
+        "cp-solides-reconnaissance": [
+            {
+                "question": "Un dé à jouer ressemble à...",
+                "choices": [
+                    "un cube",
+                    "une boule",
+                    "un rond plat"
+                ],
+                "answer": "un cube",
+                "explanation": "Le dé est un cube : 6 faces carrées, une par nombre de 1 à 6 !"
+            },
+            {
+                "question": "Un ballon a la forme...",
+                "choices": [
+                    "d'une boule",
+                    "d'un cube",
+                    "d'un triangle"
+                ],
+                "answer": "d'une boule",
+                "explanation": "La boule roule dans tous les sens : parfaite pour jouer au ballon !"
+            },
+            {
+                "question": "Une boîte de céréales ressemble à...",
+                "choices": [
+                    "un pavé droit",
+                    "un cube",
+                    "une boule"
+                ],
+                "answer": "un pavé droit",
+                "explanation": "Une boîte de céréales a des faces plates en forme de rectangles : c'est un pavé droit."
+            },
+            {
+                "question": "Combien de faces a un cube ?",
+                "choices": [
+                    "6",
+                    "4",
+                    "8"
+                ],
+                "answer": "6",
+                "explanation": "Le cube a 6 faces, toutes carrées : comme un dé."
+            },
+            {
+                "question": "Quel solide roule dans tous les sens ?",
+                "choices": [
+                    "La boule",
+                    "Le cube",
+                    "Le pavé droit"
+                ],
+                "answer": "La boule",
+                "explanation": "La boule est toute ronde, sans face plate : elle roule dans tous les sens."
+            },
+            {
+                "question": "Une orange ressemble à...",
+                "choices": [
+                    "une boule",
+                    "un cube",
+                    "un carré"
+                ],
+                "answer": "une boule",
+                "explanation": "Une orange est ronde de tous les côtés : elle a la forme d'une boule."
+            },
+            {
+                "question": "Une boîte à chaussures ressemble à...",
+                "choices": [
+                    "un pavé droit",
+                    "une boule",
+                    "un cercle"
+                ],
+                "answer": "un pavé droit",
+                "explanation": "La boîte à chaussures a des faces plates en forme de rectangles : c'est un pavé droit."
+            },
+            {
+                "question": "Une brique ressemble à...",
+                "choices": [
+                    "un pavé droit",
+                    "une boule",
+                    "un triangle"
+                ],
+                "answer": "un pavé droit",
+                "explanation": "Une brique est longue, avec des faces plates : c'est un pavé droit."
+            },
+            {
+                "question": "Quel solide a toutes ses faces carrées ?",
+                "choices": [
+                    "Le cube",
+                    "Le pavé droit",
+                    "La boule"
+                ],
+                "answer": "Le cube",
+                "explanation": "Les 6 faces du cube sont des carrés tous pareils. La boule n'a aucune face plate."
+            },
+            {
+                "question": "Les faces d'un pavé droit ressemblent à des...",
+                "choices": [
+                    "rectangles",
+                    "cercles",
+                    "triangles"
+                ],
+                "answer": "rectangles",
+                "explanation": "Un pavé droit a des faces plates en forme de rectangles, comme une boîte à chaussures."
             }
         ]
     }

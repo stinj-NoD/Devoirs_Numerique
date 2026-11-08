@@ -1650,6 +1650,1432 @@
                 "answer": "de marcher",
                 "explanation": "Quand on habite tout près de l'école, on peut y aller à pied."
             }
+        ],
+        "ce1-lire-plan-ecole": [
+            {
+                "question": "Sur ce plan de l'école, quel lieu est juste à droite de la bibliothèque ?",
+                "choices": [
+                    "La cantine",
+                    "La classe",
+                    "Le préau"
+                ],
+                "answer": "La cantine",
+                "explanation": "À droite de la bibliothèque, on trouve la cantine. La classe est à sa gauche, et le préau est en dessous.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 8,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "Classe",
+                            "x": 0,
+                            "y": 0,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Bibliothèque",
+                            "x": 2,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Cantine",
+                            "x": 5,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Préau",
+                            "x": 0,
+                            "y": 2,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Cour",
+                            "x": 2,
+                            "y": 2,
+                            "l": 6,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Portail",
+                            "x": 3,
+                            "y": 4,
+                            "l": 2,
+                            "h": 1,
+                            "couleur": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Où se trouve la classe sur ce plan ?",
+                "choices": [
+                    "En haut à gauche",
+                    "En bas à droite",
+                    "Au milieu"
+                ],
+                "answer": "En haut à gauche",
+                "explanation": "La classe est dessinée dans le coin du haut, à gauche du plan.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 8,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "Classe",
+                            "x": 0,
+                            "y": 0,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Bibliothèque",
+                            "x": 2,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Cantine",
+                            "x": 5,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Préau",
+                            "x": 0,
+                            "y": 2,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Cour",
+                            "x": 2,
+                            "y": 2,
+                            "l": 6,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Portail",
+                            "x": 3,
+                            "y": 4,
+                            "l": 2,
+                            "h": 1,
+                            "couleur": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quel lieu est entre la classe et la cantine ?",
+                "choices": [
+                    "La bibliothèque",
+                    "La cour",
+                    "Le portail"
+                ],
+                "answer": "La bibliothèque",
+                "explanation": "Sur la rangée du haut, on lit de gauche à droite : la classe, la bibliothèque, puis la cantine.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 8,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "Classe",
+                            "x": 0,
+                            "y": 0,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Bibliothèque",
+                            "x": 2,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Cantine",
+                            "x": 5,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Préau",
+                            "x": 0,
+                            "y": 2,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Cour",
+                            "x": 2,
+                            "y": 2,
+                            "l": 6,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Portail",
+                            "x": 3,
+                            "y": 4,
+                            "l": 2,
+                            "h": 1,
+                            "couleur": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quel lieu est tout en bas du plan ?",
+                "choices": [
+                    "Le portail",
+                    "La cantine",
+                    "La bibliothèque"
+                ],
+                "answer": "Le portail",
+                "explanation": "Le portail est dessiné sur la dernière ligne du plan, tout en bas : c'est l'entrée de l'école.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 8,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "Classe",
+                            "x": 0,
+                            "y": 0,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Bibliothèque",
+                            "x": 2,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Cantine",
+                            "x": 5,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Préau",
+                            "x": 0,
+                            "y": 2,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Cour",
+                            "x": 2,
+                            "y": 2,
+                            "l": 6,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Portail",
+                            "x": 3,
+                            "y": 4,
+                            "l": 2,
+                            "h": 1,
+                            "couleur": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quel lieu est à gauche de la cour ?",
+                "choices": [
+                    "Le préau",
+                    "La cantine",
+                    "Le portail"
+                ],
+                "answer": "Le préau",
+                "explanation": "À gauche de la cour, on voit le préau. La cantine est en haut, et le portail est en bas.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 8,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "Classe",
+                            "x": 0,
+                            "y": 0,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Bibliothèque",
+                            "x": 2,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Cantine",
+                            "x": 5,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Préau",
+                            "x": 0,
+                            "y": 2,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Cour",
+                            "x": 2,
+                            "y": 2,
+                            "l": 6,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Portail",
+                            "x": 3,
+                            "y": 4,
+                            "l": 2,
+                            "h": 1,
+                            "couleur": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quel lieu est juste au-dessus du portail ?",
+                "choices": [
+                    "La cour",
+                    "La classe",
+                    "Le préau"
+                ],
+                "answer": "La cour",
+                "explanation": "Au-dessus du portail, on traverse la cour. On y arrive donc en entrant dans l'école.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 8,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "Classe",
+                            "x": 0,
+                            "y": 0,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Bibliothèque",
+                            "x": 2,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Cantine",
+                            "x": 5,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Préau",
+                            "x": 0,
+                            "y": 2,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Cour",
+                            "x": 2,
+                            "y": 2,
+                            "l": 6,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Portail",
+                            "x": 3,
+                            "y": 4,
+                            "l": 2,
+                            "h": 1,
+                            "couleur": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Léa va de la classe à la cantine sans passer par la cour. Quel lieu traverse-t-elle ?",
+                "choices": [
+                    "La bibliothèque",
+                    "Le préau",
+                    "Le portail"
+                ],
+                "answer": "La bibliothèque",
+                "explanation": "La classe, la bibliothèque et la cantine sont côte à côte en haut du plan : la bibliothèque est entre les deux.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 8,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "Classe",
+                            "x": 0,
+                            "y": 0,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Bibliothèque",
+                            "x": 2,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Cantine",
+                            "x": 5,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Préau",
+                            "x": 0,
+                            "y": 2,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Cour",
+                            "x": 2,
+                            "y": 2,
+                            "l": 6,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Portail",
+                            "x": 3,
+                            "y": 4,
+                            "l": 2,
+                            "h": 1,
+                            "couleur": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "La flèche marquée N montre le nord. Où est le nord sur ce plan ?",
+                "choices": [
+                    "En haut du plan",
+                    "En bas du plan",
+                    "À droite du plan"
+                ],
+                "answer": "En haut du plan",
+                "explanation": "Sur un plan, la flèche N montre le nord. Ici, elle pointe vers le haut : le nord est en haut du plan.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 8,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "Classe",
+                            "x": 0,
+                            "y": 0,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Bibliothèque",
+                            "x": 2,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Cantine",
+                            "x": 5,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Préau",
+                            "x": 0,
+                            "y": 2,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Cour",
+                            "x": 2,
+                            "y": 2,
+                            "l": 6,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Portail",
+                            "x": 3,
+                            "y": 4,
+                            "l": 2,
+                            "h": 1,
+                            "couleur": 4
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quel lieu est le plus grand sur ce plan ?",
+                "choices": [
+                    "La cour",
+                    "La classe",
+                    "Le portail"
+                ],
+                "answer": "La cour",
+                "explanation": "La cour occupe le plus de place sur le plan : sur un plan, un grand lieu est dessiné en grand.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 8,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "Classe",
+                            "x": 0,
+                            "y": 0,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Bibliothèque",
+                            "x": 2,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Cantine",
+                            "x": 5,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Préau",
+                            "x": 0,
+                            "y": 2,
+                            "l": 2,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Cour",
+                            "x": 2,
+                            "y": 2,
+                            "l": 6,
+                            "h": 2,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Portail",
+                            "x": 3,
+                            "y": 4,
+                            "l": 2,
+                            "h": 1,
+                            "couleur": 4
+                        }
+                    ]
+                }
+            }
+        ],
+        "ce1-lire-plan-quartier": [
+            {
+                "question": "Que représente la couleur verte sur ce plan ?",
+                "choices": [
+                    "Les espaces verts",
+                    "Les rues",
+                    "Les commerces"
+                ],
+                "answer": "Les espaces verts",
+                "explanation": "On le lit dans la légende, sous le plan : le vert montre les espaces verts, ici le parc et le jardin.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 9,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "École",
+                            "x": 0,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Parc",
+                            "x": 3,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        },
+                        {
+                            "nom": "Mairie",
+                            "x": 6,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Rue",
+                            "x": 0,
+                            "y": 2,
+                            "l": 9,
+                            "h": 1,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Boulangerie",
+                            "x": 0,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 4
+                        },
+                        {
+                            "nom": "Poste",
+                            "x": 3,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Jardin",
+                            "x": 6,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        }
+                    ],
+                    "legende": [
+                        {
+                            "couleur": 1,
+                            "texte": "Bâtiment public"
+                        },
+                        {
+                            "couleur": 2,
+                            "texte": "Espace vert"
+                        },
+                        {
+                            "couleur": 3,
+                            "texte": "Rue ou cour"
+                        },
+                        {
+                            "couleur": 4,
+                            "texte": "Commerce"
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quel lieu est entre l'école et la mairie ?",
+                "choices": [
+                    "Le parc",
+                    "La poste",
+                    "La boulangerie"
+                ],
+                "answer": "Le parc",
+                "explanation": "Sur la rangée du haut, on lit : l'école, le parc, puis la mairie.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 9,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "École",
+                            "x": 0,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Parc",
+                            "x": 3,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        },
+                        {
+                            "nom": "Mairie",
+                            "x": 6,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Rue",
+                            "x": 0,
+                            "y": 2,
+                            "l": 9,
+                            "h": 1,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Boulangerie",
+                            "x": 0,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 4
+                        },
+                        {
+                            "nom": "Poste",
+                            "x": 3,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Jardin",
+                            "x": 6,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        }
+                    ],
+                    "legende": [
+                        {
+                            "couleur": 1,
+                            "texte": "Bâtiment public"
+                        },
+                        {
+                            "couleur": 2,
+                            "texte": "Espace vert"
+                        },
+                        {
+                            "couleur": 3,
+                            "texte": "Rue ou cour"
+                        },
+                        {
+                            "couleur": 4,
+                            "texte": "Commerce"
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quel lieu est juste en dessous de l'école, de l'autre côté de la rue ?",
+                "choices": [
+                    "La boulangerie",
+                    "La mairie",
+                    "Le jardin"
+                ],
+                "answer": "La boulangerie",
+                "explanation": "La rue sépare la rangée du haut de celle du bas. Sous l'école, on trouve la boulangerie.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 9,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "École",
+                            "x": 0,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Parc",
+                            "x": 3,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        },
+                        {
+                            "nom": "Mairie",
+                            "x": 6,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Rue",
+                            "x": 0,
+                            "y": 2,
+                            "l": 9,
+                            "h": 1,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Boulangerie",
+                            "x": 0,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 4
+                        },
+                        {
+                            "nom": "Poste",
+                            "x": 3,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Jardin",
+                            "x": 6,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        }
+                    ],
+                    "legende": [
+                        {
+                            "couleur": 1,
+                            "texte": "Bâtiment public"
+                        },
+                        {
+                            "couleur": 2,
+                            "texte": "Espace vert"
+                        },
+                        {
+                            "couleur": 3,
+                            "texte": "Rue ou cour"
+                        },
+                        {
+                            "couleur": 4,
+                            "texte": "Commerce"
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quels lieux sont des espaces verts ?",
+                "choices": [
+                    "Le parc et le jardin",
+                    "L'école et la mairie",
+                    "La poste et la boulangerie"
+                ],
+                "answer": "Le parc et le jardin",
+                "explanation": "Dans la légende, la couleur des espaces verts est celle du parc et du jardin.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 9,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "École",
+                            "x": 0,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Parc",
+                            "x": 3,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        },
+                        {
+                            "nom": "Mairie",
+                            "x": 6,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Rue",
+                            "x": 0,
+                            "y": 2,
+                            "l": 9,
+                            "h": 1,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Boulangerie",
+                            "x": 0,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 4
+                        },
+                        {
+                            "nom": "Poste",
+                            "x": 3,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Jardin",
+                            "x": 6,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        }
+                    ],
+                    "legende": [
+                        {
+                            "couleur": 1,
+                            "texte": "Bâtiment public"
+                        },
+                        {
+                            "couleur": 2,
+                            "texte": "Espace vert"
+                        },
+                        {
+                            "couleur": 3,
+                            "texte": "Rue ou cour"
+                        },
+                        {
+                            "couleur": 4,
+                            "texte": "Commerce"
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pour aller de l'école à la boulangerie, il faut traverser...",
+                "choices": [
+                    "la rue",
+                    "le parc",
+                    "la mairie"
+                ],
+                "answer": "la rue",
+                "explanation": "L'école est en haut et la boulangerie en bas : la rue est entre les deux, on la traverse.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 9,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "École",
+                            "x": 0,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Parc",
+                            "x": 3,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        },
+                        {
+                            "nom": "Mairie",
+                            "x": 6,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Rue",
+                            "x": 0,
+                            "y": 2,
+                            "l": 9,
+                            "h": 1,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Boulangerie",
+                            "x": 0,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 4
+                        },
+                        {
+                            "nom": "Poste",
+                            "x": 3,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Jardin",
+                            "x": 6,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        }
+                    ],
+                    "legende": [
+                        {
+                            "couleur": 1,
+                            "texte": "Bâtiment public"
+                        },
+                        {
+                            "couleur": 2,
+                            "texte": "Espace vert"
+                        },
+                        {
+                            "couleur": 3,
+                            "texte": "Rue ou cour"
+                        },
+                        {
+                            "couleur": 4,
+                            "texte": "Commerce"
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quel lieu est un commerce ?",
+                "choices": [
+                    "La boulangerie",
+                    "La poste",
+                    "La mairie"
+                ],
+                "answer": "La boulangerie",
+                "explanation": "La légende donne la couleur des commerces : sur ce plan, c'est celle de la boulangerie.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 9,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "École",
+                            "x": 0,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Parc",
+                            "x": 3,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        },
+                        {
+                            "nom": "Mairie",
+                            "x": 6,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Rue",
+                            "x": 0,
+                            "y": 2,
+                            "l": 9,
+                            "h": 1,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Boulangerie",
+                            "x": 0,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 4
+                        },
+                        {
+                            "nom": "Poste",
+                            "x": 3,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Jardin",
+                            "x": 6,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        }
+                    ],
+                    "legende": [
+                        {
+                            "couleur": 1,
+                            "texte": "Bâtiment public"
+                        },
+                        {
+                            "couleur": 2,
+                            "texte": "Espace vert"
+                        },
+                        {
+                            "couleur": 3,
+                            "texte": "Rue ou cour"
+                        },
+                        {
+                            "couleur": 4,
+                            "texte": "Commerce"
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Où se trouve la mairie sur ce plan ?",
+                "choices": [
+                    "En haut à droite",
+                    "En bas à gauche",
+                    "En haut à gauche"
+                ],
+                "answer": "En haut à droite",
+                "explanation": "La mairie est dans le coin du haut, à droite du plan, après le parc.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 9,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "École",
+                            "x": 0,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Parc",
+                            "x": 3,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        },
+                        {
+                            "nom": "Mairie",
+                            "x": 6,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Rue",
+                            "x": 0,
+                            "y": 2,
+                            "l": 9,
+                            "h": 1,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Boulangerie",
+                            "x": 0,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 4
+                        },
+                        {
+                            "nom": "Poste",
+                            "x": 3,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Jardin",
+                            "x": 6,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        }
+                    ],
+                    "legende": [
+                        {
+                            "couleur": 1,
+                            "texte": "Bâtiment public"
+                        },
+                        {
+                            "couleur": 2,
+                            "texte": "Espace vert"
+                        },
+                        {
+                            "couleur": 3,
+                            "texte": "Rue ou cour"
+                        },
+                        {
+                            "couleur": 4,
+                            "texte": "Commerce"
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Quel lieu est juste à droite de la poste ?",
+                "choices": [
+                    "Le jardin",
+                    "La boulangerie",
+                    "Le parc"
+                ],
+                "answer": "Le jardin",
+                "explanation": "À droite de la poste, on voit le jardin. La boulangerie est à sa gauche.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 9,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "École",
+                            "x": 0,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Parc",
+                            "x": 3,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        },
+                        {
+                            "nom": "Mairie",
+                            "x": 6,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Rue",
+                            "x": 0,
+                            "y": 2,
+                            "l": 9,
+                            "h": 1,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Boulangerie",
+                            "x": 0,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 4
+                        },
+                        {
+                            "nom": "Poste",
+                            "x": 3,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Jardin",
+                            "x": 6,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        }
+                    ],
+                    "legende": [
+                        {
+                            "couleur": 1,
+                            "texte": "Bâtiment public"
+                        },
+                        {
+                            "couleur": 2,
+                            "texte": "Espace vert"
+                        },
+                        {
+                            "couleur": 3,
+                            "texte": "Rue ou cour"
+                        },
+                        {
+                            "couleur": 4,
+                            "texte": "Commerce"
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Sur ce plan, la rue passe...",
+                "choices": [
+                    "entre les lieux du haut et ceux du bas",
+                    "au-dessus de tous les lieux du plan",
+                    "à gauche de tous les lieux du plan"
+                ],
+                "answer": "entre les lieux du haut et ceux du bas",
+                "explanation": "La rue est dessinée en travers du plan : elle sépare les lieux du haut (école, parc, mairie) de ceux du bas.",
+                "figure": {
+                    "forme": "plan",
+                    "largeur": 9,
+                    "hauteur": 5,
+                    "nord": true,
+                    "lieux": [
+                        {
+                            "nom": "École",
+                            "x": 0,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Parc",
+                            "x": 3,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        },
+                        {
+                            "nom": "Mairie",
+                            "x": 6,
+                            "y": 0,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Rue",
+                            "x": 0,
+                            "y": 2,
+                            "l": 9,
+                            "h": 1,
+                            "couleur": 3
+                        },
+                        {
+                            "nom": "Boulangerie",
+                            "x": 0,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 4
+                        },
+                        {
+                            "nom": "Poste",
+                            "x": 3,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 1
+                        },
+                        {
+                            "nom": "Jardin",
+                            "x": 6,
+                            "y": 3,
+                            "l": 3,
+                            "h": 2,
+                            "couleur": 2
+                        }
+                    ],
+                    "legende": [
+                        {
+                            "couleur": 1,
+                            "texte": "Bâtiment public"
+                        },
+                        {
+                            "couleur": 2,
+                            "texte": "Espace vert"
+                        },
+                        {
+                            "couleur": 3,
+                            "texte": "Rue ou cour"
+                        },
+                        {
+                            "couleur": 4,
+                            "texte": "Commerce"
+                        }
+                    ]
+                }
+            }
         ]
     }
 }

@@ -1346,6 +1346,58 @@
                             ]
                         },
                         {
+                            "id": "cp-lesson-solides",
+                            "title": "Les solides",
+                            "subtitle": "Cube, pavé droit, boule",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Un solide n'est pas plat : on peut le prendre dans la main et en faire le tour."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Un dé est un cube. Une boîte de céréales est un pavé droit. Un ballon est une boule."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "items": [
+                                        "le cube : 6 faces carrées",
+                                        "le pavé droit : des faces en forme de rectangles",
+                                        "la boule : toute ronde, sans face plate"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Le cube et le pavé droit ont des faces plates et des coins ; la boule n'a ni face plate ni coin, c'est pour cela qu'elle roule."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Sami dit : « Ma boîte de céréales est une boule. » Pourquoi se trompe-t-il ?",
+                                    "choices": [
+                                        "Elle a des faces plates",
+                                        "Elle a six faces carrées",
+                                        "Elle est trop lourde"
+                                    ],
+                                    "answer": "Elle a des faces plates",
+                                    "explanation": "Une boîte de céréales a des faces plates en forme de rectangles, alors que la boule n'en a aucune. Ce n'est pas non plus un cube : ses faces ne sont pas toutes carrées."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tom pousse un solide sur le sol et il roule dans tous les sens. Pourquoi ?",
+                                    "choices": [
+                                        "Il est rond de tous les côtés",
+                                        "Il a six faces carrées",
+                                        "Il a des coins pointus"
+                                    ],
+                                    "answer": "Il est rond de tous les côtés",
+                                    "explanation": "Un solide rond de tous les côtés roule dans tous les sens : c'est une boule. Le cube et le pavé droit ont des faces plates, ils restent posés."
+                                }
+                            ]
+                        },
+                        {
                             "id": "cp-lesson-comparer-longueurs",
                             "title": "Comparer des longueurs",
                             "subtitle": "Plus long, plus court, autant",
@@ -1618,6 +1670,18 @@
                                 "dataFile": "data/math_geometry_cp.json",
                                 "category": "cp-formes-reconnaissance",
                                 "questions": 8
+                            }
+                        },
+                        {
+                            "id": "cp-geo-solides-reconnaitre",
+                            "title": "Reconnaître les solides",
+                            "subtitle": "Cube, pavé droit, boule",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_geometry_cp.json",
+                                "category": "cp-solides-reconnaissance",
+                                "questions": 6
                             }
                         },
                         {
@@ -4834,7 +4898,7 @@
                                 {
                                     "type": "example",
                                     "label": "Exemple",
-                                    "content": "Le matin, le soleil se lève du côté de l'est. Le soir, il se couche du côté de l'ouest."
+                                    "content": "Le matin, le Soleil se lève du côté de l'est. Le soir, il se couche du côté de l'ouest."
                                 },
                                 {
                                     "type": "bullets",
