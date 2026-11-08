@@ -89,6 +89,7 @@ Scripts (`scripts/`, PowerShell ou Node pur, sans dépendance npm) :
 - `validate-subjects.js` : vérifie que chaque sujet des 5 niveaux est reconnu par `Storage.canonicalizeSubjectId`
 - `validate-maps.js` : cohérence croisée des cartes interactives `map-locate` (SVG, banque de questions, collection)
 - `repair-json-encoding.ps1` / `fix-french-lib-visible.ps1` / `repair-french-lib.ps1` : réparation du mojibake UTF-8 récurrent dans les JSON historiques
+- `strip-data-bom.js` : retire le BOM UTF-8 des fichiers de `data/` (`--check` pour seulement vérifier ; contrôlé aussi par `build-content-index.js --check`)
 - `inventory-assets.ps1`, `enrich-documentary-data.ps1`, `refresh-local-data.ps1` : utilitaires de contenu
 - `process-card-images.py` : pipeline images de cartes du Grimoire (PNG → WebP, intégration catalogue)
 

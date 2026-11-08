@@ -43,7 +43,7 @@ Playwright est emprunté au cache npx, **jamais** ajouté en dépendance du proj
 node --check js/app.js
 ```
 
-**Autres scripts utilitaires (`scripts/`)** : `build-content-index.js` (index anti-doublon + garde-fou du registre des moteurs — voir ci-dessus), `repair-json-encoding.ps1` / `fix-french-lib-visible.ps1` (répare le mojibake UTF-8 récurrent dans les JSON historiques), `generate-content-architecture.js` (régénère `CONTENT_ARCHITECTURE.md` depuis les fichiers de niveau — à relancer après toute vague de contenu), `inventory-assets.ps1`, `enrich-documentary-data.ps1`, `refresh-local-data.ps1`, `process-card-images.py` (pipeline images de cartes du Grimoire, voir l'agent `card-image-processor`).
+**Autres scripts utilitaires (`scripts/`)** : `build-content-index.js` (index anti-doublon + garde-fou du registre des moteurs + absence de BOM dans `data/` — voir ci-dessus), `strip-data-bom.js` (retire le BOM UTF-8 des fichiers de `data/` ; à relancer si `--check` le signale, typiquement après un `Out-File` ou un `Set-Content -Encoding UTF8` PowerShell 5.1), `repair-json-encoding.ps1` / `fix-french-lib-visible.ps1` (répare le mojibake UTF-8 récurrent dans les JSON historiques), `generate-content-architecture.js` (régénère `CONTENT_ARCHITECTURE.md` depuis les fichiers de niveau — à relancer après toute vague de contenu), `inventory-assets.ps1`, `enrich-documentary-data.ps1`, `refresh-local-data.ps1`, `process-card-images.py` (pipeline images de cartes du Grimoire, voir l'agent `card-image-processor`).
 
 **Créer des exercices en lot sans doublon** : l'agent `exercise-author` (`.claude/agents/exercise-author.md`) produit des lots d'exercices/leçons sur un niveau + sous-thème donnés, en consultant `CONTENT_INDEX.json` pour ne pas dupliquer un vivier existant, puis déroule tout le workflow de validation ci-dessus. Voir aussi `docs/engine-registry.md`.
 
@@ -100,7 +100,7 @@ Pas de backend, donc la sécurité porte sur la robustesse des données et l'abs
 
 - Ne pas mélanger plusieurs zones critiques (data / UI / moteurs / validateurs) dans un même changement sans raison claire.
 - IDs (`exercise.id`, `lesson.id`, `card.id`, etc.) doivent rester stables une fois publiés — ils sont utilisés comme clés de records/scores sauvegardés côté utilisateur.
-- UTF-8 strict partout, français correct et accentué. Ne jamais introduire de mojibake, `\uXXXX` inutiles ou apostrophes dégradées dans du contenu visible — c'est une dette technique récurrente du projet (voir les scripts `repair-*-encoding*.ps1`).
+- UTF-8 strict partout (sans BOM dans `data/`), français correct et accentué. Ne jamais introduire de mojibake, `\uXXXX` inutiles ou apostrophes dégradées dans du contenu visible — c'est une dette technique récurrente du projet (voir les scripts `repair-*-encoding*.ps1`).
 - `choices` dans un exercice à choix doit toujours contenir la valeur `answer`.
 - Préférer plusieurs petits lots de contenu cohérents à une grosse vague instable ; épaissir une catégorie trop faible avant d'ouvrir une nouvelle surface visible dessus.
 - Toute évolution significative doit être répercutée dans la doc concernée (`README.md`, `technicalaspect.md`, `SECURITY.md`, `docs/curriculum-delta-cp-cm2.md`).

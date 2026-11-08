@@ -14,7 +14,7 @@ Le dépôt est fortement data-driven. Une contribution peut toucher :
 
 - ne pas mélanger plusieurs zones critiques sans raison claire
 - conserver les `id` stables
-- respecter strictement l'UTF-8 et la langue française
+- respecter strictement l'UTF-8 (sans BOM dans `data/` : `node scripts/strip-data-bom.js` corrige, `build-content-index.js --check` le vérifie) et la langue française
 - ne pas introduire de `?` parasites, mojibake, `\uXXXX` inutiles ou apostrophes dégradées dans les contenus visibles
 - ne pas changer un contrat `engine + params` sans mettre à jour les validateurs
 - ne pas modifier la structure `lessons[]` sans mettre à jour :

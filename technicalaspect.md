@@ -282,7 +282,7 @@ Filet anti-régression : `node scripts/smoke-update.js` (Playwright emprunté au
 ## 8. Dette technique restante
 
 Les points encore sensibles sont :
-- reliquats d'encodage UTF-8 dans certains fichiers historiques
+- reliquats de mojibake UTF-8 dans certains fichiers historiques (les BOM de `data/` sont retirés depuis la v4.73.0 et gardés par `build-content-index.js --check`)
 - cohérence pédagogique des leçons
 - hétérogénéité éditoriale entre niveaux
 - besoin d'un suivi plus fin des usages leçon/exercice
