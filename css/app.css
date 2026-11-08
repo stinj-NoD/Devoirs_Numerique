@@ -4518,6 +4518,66 @@ button,
     stroke-width: 1.5;
 }
 
+/* Plan d'un lieu (école, quartier) : quatre teintes de lieux, noms et légende lisibles dans les deux thèmes. */
+.factual-plan-lieu {
+    stroke: var(--factual-accent);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.factual-plan-c1 {
+    fill: var(--factual-soft);
+    fill: color-mix(in srgb, var(--factual-accent) 22%, #ffffff);
+}
+
+.factual-plan-c2 {
+    fill: #d8f0e2;
+}
+
+.factual-plan-c3 {
+    fill: #e3e7ee;
+}
+
+.factual-plan-c4 {
+    fill: #fde9c4;
+}
+
+.factual-plan-nom {
+    fill: var(--color-text, #243447);
+    font-weight: 700;
+}
+
+.factual-plan-legende {
+    fill: var(--color-text, #243447);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.factual-plan-nord {
+    fill: var(--color-text, #243447);
+}
+
+.factual-plan-nord-tige {
+    stroke: var(--color-text, #243447);
+    stroke-width: 2;
+}
+
+#app.theme-dark .factual-plan-c1 {
+    fill: color-mix(in srgb, var(--factual-accent) 28%, var(--color-surface));
+}
+
+#app.theme-dark .factual-plan-c2 {
+    fill: color-mix(in srgb, #3aa66b 40%, var(--color-surface));
+}
+
+#app.theme-dark .factual-plan-c3 {
+    fill: color-mix(in srgb, #8a97a8 35%, var(--color-surface));
+}
+
+#app.theme-dark .factual-plan-c4 {
+    fill: color-mix(in srgb, #f0a53a 38%, var(--color-surface));
+}
+
 #app.theme-dark .factual-figure-a {
     fill: var(--color-surface-muted);
     fill: color-mix(in srgb, var(--factual-accent) 28%, var(--color-surface));

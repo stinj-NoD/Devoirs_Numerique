@@ -48,7 +48,7 @@
       "aliases": ["compare", "choice"],
       "commonParams": ["questions"],
       "paramsTypes": {
-        "factual-qcm": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "documentaire : questions tirées d'une banque data/*.json ; un item peut porter figure {forme: L|T|accole|retrait, unite: cm|m, a: [largeur, hauteur], b: [largeur, hauteur]} : schéma d'une figure composée (aire), dessiné par ui-documentary.js ; ou figure {forme: quadrillage, largeur, hauteur, points: [{nom: A-F, x, y}]} : quadrillage à lire (colonnes et lignes numérotées depuis le coin en haut à gauche)" },
+        "factual-qcm": { "sourceKind": "pool", "params": ["dataFile", "category"], "note": "documentaire : questions tirées d'une banque data/*.json ; un item peut porter figure {forme: L|T|accole|retrait, unite: cm|m, a: [largeur, hauteur], b: [largeur, hauteur]} : schéma d'une figure composée (aire), dessiné par ui-documentary.js ; ou figure {forme: quadrillage, largeur, hauteur, points: [{nom: A-F, x, y}]} : quadrillage à lire (colonnes et lignes numérotées depuis le coin en haut à gauche) ; ou figure {forme: plan, largeur: 4-10, hauteur: 3-7, nord?: true, lieux: [{nom, x, y, l, h, couleur: 1-4}], legende?: [{couleur, texte}]} : plan d'un lieu (école, quartier) vu de dessus, dessiné par ui-documentary.js" },
         "gender-articles": { "sourceKind": "library", "params": [] },
         "article-choice": { "sourceKind": "library", "params": [] },
         "plural-choice": { "sourceKind": "library", "params": [] },

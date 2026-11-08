@@ -305,13 +305,76 @@ const UIDocumentary = {
             </svg>`;
     },
 
+    // Plan d'un lieu vu de dessus (école, quartier) : des rectangles nommés sur une grille, une légende de couleurs facultative
+    // et la flèche du nord facultative. Nombres entiers bornés et noms courts aux caractères autorisés : tout ce qui sort de
+    // ces règles fait renoncer au schéma (le texte de l'énoncé reste lisible) ; les noms sont de toute façon échappés.
+    _figurePlan(fig) {
+        if (!fig || typeof fig !== 'object') return '';
+        const entier = (v, min, max) => (Number.isInteger(Number(v)) && Number(v) >= min && Number(v) <= max ? Number(v) : null);
+        const nomValide = (s, max) => typeof s === 'string' && s.length >= 1 && s.length <= max && /^[\p{L}0-9' -]+$/u.test(s);
+        const largeur = entier(fig.largeur, 4, 10);
+        const hauteur = entier(fig.hauteur, 3, 7);
+        if (largeur === null || hauteur === null || !Array.isArray(fig.lieux) || !fig.lieux.length || fig.lieux.length > 8) return '';
+        const lieux = [];
+        for (const lieu of fig.lieux) {
+            const x = entier(lieu && lieu.x, 0, largeur - 1);
+            const y = entier(lieu && lieu.y, 0, hauteur - 1);
+            const l = entier(lieu && lieu.l, 1, largeur);
+            const h = entier(lieu && lieu.h, 1, hauteur);
+            const couleur = lieu && lieu.couleur !== undefined ? entier(lieu.couleur, 1, 4) : 1;
+            if (x === null || y === null || l === null || h === null || couleur === null || x + l > largeur || y + h > hauteur || !nomValide(lieu.nom, 14)) return '';
+            lieux.push({ x, y, l, h, couleur, nom: lieu.nom });
+        }
+        const legende = [];
+        if (fig.legende !== undefined) {
+            if (!Array.isArray(fig.legende) || fig.legende.length > 4) return '';
+            for (const ligne of fig.legende) {
+                const couleur = entier(ligne && ligne.couleur, 1, 4);
+                if (couleur === null || !nomValide(ligne.texte, 18)) return '';
+                legende.push({ couleur, texte: ligne.texte });
+            }
+        }
+        const nord = fig.nord === true;
+        const vw = 300; const margeG = 8; const margeD = nord ? 34 : 8; const margeH = 8;
+        const pas = Math.min((vw - margeG - margeD) / largeur, 150 / hauteur);
+        const arrondi = (n) => Math.round(n * 100) / 100;
+        const X = (c) => arrondi(margeG + c * pas);
+        const Y = (l) => arrondi(margeH + l * pas);
+        const bas = Y(hauteur);
+        const lignesLegende = Math.ceil(legende.length / 2);
+        const vh = Math.round(bas + 10 + (lignesLegende ? 6 + lignesLegende * 18 : 0));
+        const rects = lieux.map(({ x, y, l, h, couleur, nom }) => {
+            const taille = Math.max(8, Math.min(12, (0.9 * l * pas) / (nom.length * 0.56)));
+            return `<rect class="factual-plan-lieu factual-plan-c${couleur}" x="${X(x)}" y="${Y(y)}" width="${arrondi(l * pas)}" height="${arrondi(h * pas)}" />`
+                + `<text class="factual-plan-nom" x="${arrondi(X(x) + (l * pas) / 2)}" y="${arrondi(Y(y) + (h * pas) / 2 + taille * 0.35)}" text-anchor="middle" font-size="${arrondi(taille)}">${this._escape(nom)}</text>`;
+        });
+        const boussole = nord
+            ? `<polygon class="factual-plan-nord" points="${vw - 20},${margeH + 16} ${vw - 25},${margeH + 28} ${vw - 15},${margeH + 28}" />`
+                + `<line class="factual-plan-nord-tige" x1="${vw - 20}" y1="${margeH + 28}" x2="${vw - 20}" y2="${margeH + 48}" />`
+                + `<text class="factual-figure-cote" x="${vw - 20}" y="${margeH + 12}" text-anchor="middle">N</text>`
+            : '';
+        const cles = legende.map(({ couleur, texte }, i) => {
+            const cx = margeG + (i % 2) * 140;
+            const cy = bas + 16 + Math.floor(i / 2) * 18;
+            return `<rect class="factual-plan-lieu factual-plan-c${couleur}" x="${cx}" y="${cy - 10}" width="14" height="12" />`
+                + `<text class="factual-plan-legende" x="${cx + 20}" y="${cy}" text-anchor="start">${this._escape(texte)}</text>`;
+        });
+        return `
+            <svg class="factual-figure" viewBox="0 0 ${vw} ${vh}" role="img" aria-label="Plan avec des lieux nommés">
+                ${rects.join('')}
+                ${boussole}
+                ${cles.join('')}
+            </svg>`;
+    },
+
     drawFactualCard(p) {
         const d = p.data || {};
         const subjectTitle = this._escape(d.subjectTitle || "Question");
         const prompt = this._escape(d.prompt || p.question || "");
         const context = this._escape((d.context || "").toString().trim());
         const subjectId = (d.subjectId || "general").toString().replace(/[^a-z0-9-]/gi, "").toLowerCase();
-        const figure = d.figure && d.figure.forme === 'quadrillage' ? this._figureQuadrillage(d.figure) : this._figureAire(d.figure);
+        const figure = d.figure && d.figure.forme === 'quadrillage' ? this._figureQuadrillage(d.figure)
+            : (d.figure && d.figure.forme === 'plan' ? this._figurePlan(d.figure) : this._figureAire(d.figure));
 
         return `
             <div class="factual-card factual-card-${subjectId}">

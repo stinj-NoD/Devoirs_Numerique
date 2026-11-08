@@ -890,7 +890,9 @@ const EnginesMath = {
             }
             return false;
         };
-        const poolMax = Math.max(target + 10, size + 5);
+        // Aucun distracteur au-dessus de la cible : avec des termes positifs, un nombre plus grand que la somme à atteindre
+        // est inutilisable d'emblée et n'apprend rien (53 sur 360 nombres tirés pour « 50 » étaient dans ce cas).
+        const poolMax = Math.max(target, size + 5);
         const candidates = shuffle(Array.from({ length: poolMax }, (_, i) => i + 1));
         for (const v of candidates) {
             if (grid.length >= size) break;
