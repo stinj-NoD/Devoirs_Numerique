@@ -191,6 +191,13 @@ visibles comme appui. Le reste est désormais masqué **en entier** : autant de 
 plus), saisie rangée à droite. Avant, seul le dernier chiffre l'était : pour un reste à deux chiffres (diviseur ≥ 12), le premier s'affichait en clair et la
 saisie « 14 » s'écrivait « 114 ».
 
+²⁰ Mesure d'angle et schémas d'aire, passe « Mineurs restants du CM2 » (v4.74.0). **Trois champs facultatifs nouveaux**, sans changement de contrat pour les données existantes (les deux validateurs et `data/engine-registry.json` sont à jour) :
+`angle-measure` accepte `drawing.baseAngle` (degrés, de −360 à 360 ; 0 = premier côté vers la droite) qui fait tourner le rapporteur avec le tracé, comme on tourne un vrai rapporteur,
+et `drawing.fine` (booléen) qui ajoute les graduations de degré en degré ; le rapporteur est désormais chiffré (tous les 30°, ou tous les 10° en mode fin) et ferme son demi-cercle
+par son diamètre. `factual-qcm` accepte un `figure` par item (`forme` : `L`, `T`, `accole` ou `retrait` ; `unite` : `cm` ou `m` ; `a` et `b` : [largeur, hauteur]) : schéma de figure composée
+dessiné par `UIDocumentary._figureAire` (nombres bornés à 100 et formes de liste blanche, rien d'autre n'est inséré dans le SVG). **Sans nouveau paramètre** : la frise `timeline` en mode `order`
+tire déjà quatre repères dans un vivier, `cm2-ordre-revolution-4` en compte maintenant six.
+
 **Alias normalisés en entrée** (`js/engines.js`) : `compare`/`choice` → `choice-engine` ;
 `oiseau` → `math-input` + `type:oiseau-math`.
 
