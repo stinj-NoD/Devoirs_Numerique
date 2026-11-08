@@ -511,6 +511,9 @@
             if (exercise.params.mixed !== undefined && typeof exercise.params.mixed !== 'boolean') {
                 return { valid: false, reason: 'mixed invalide pour operation-posed (booléen attendu).' };
             }
+            if (exercise.params.showCarries !== undefined && typeof exercise.params.showCarries !== 'boolean') {
+                return { valid: false, reason: 'showCarries invalide pour operation-posed (booléen attendu).' };
+            }
         }
         if (exercise.params.type === 'division-posed') {
             // divisors : liste d'entiers 2-99 ; dividend : [min, max] entiers croissants (10 à 99 999).
@@ -598,6 +601,9 @@
                 if (!Array.isArray(ops) || !ops.length || !ops.every((v) => Number.isInteger(v) && v > 0)) {
                     return { valid: false, reason: 'operands invalide pour calc-mental (entiers strictement positifs attendus).' };
                 }
+            }
+            if (exercise.params.decimal !== undefined && (typeof exercise.params.decimal !== 'boolean' || (exercise.params.decimal && exercise.params.operator !== '/'))) {
+                return { valid: false, reason: 'decimal invalide pour calc-mental (booléen, réservé à la division).' };
             }
         }
         if (exercise.params.type === 'place-value') {

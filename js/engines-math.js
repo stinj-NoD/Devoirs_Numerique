@@ -111,6 +111,18 @@ const EnginesMath = {
                     // `range` borne le QUOTIENT, donc indirectement la taille du
                     // dividende : c'est ce qui permet de calibrer un même
                     // exercice de division par niveau. Défaut 5-50 inchangé.
+                    // `decimal: true` : `range` borne alors le DIVIDENDE, qui n'est jamais un multiple du diviseur,
+                    // et le quotient est un décimal exact écrit avec une virgule (45 : 10 = 4,5).
+                    if (p.decimal === true) {
+                        let dividende;
+                        do { dividende = rnd(p.range?.[0] || 11, p.range?.[1] || 999); } while (dividende % diviseur === 0);
+                        const quotient = (dividende / diviseur).toString().replace('.', ',');
+                        return {
+                            question: `${dividende} : ${diviseur} = ?`,
+                            answer: quotient,
+                            explanation: `${dividende} : ${diviseur} = ${quotient} : diviser par ${diviseur}, c'est décaler la virgule de ${String(diviseur).length - 1} rang${diviseur > 10 ? 's' : ''} vers la gauche.`
+                        };
+                    }
                     const ans = rnd(p.range?.[0] || 5, p.range?.[1] || 50);
                     return { question: `${ans * diviseur} : ${diviseur} = ?`, answer: ans, explanation: `${ans * diviseur} : ${diviseur} = ${ans}` };
                 }
@@ -125,7 +137,9 @@ const EnginesMath = {
                 }
                 if (p.operator === "-") {
                     const x = rnd(p.range?.[0] || 2, p.range?.[1] || 10);
-                    const y = rnd(p.range?.[0] || 2, p.range?.[1] || 10);
+                    let y = rnd(p.range?.[0] || 2, p.range?.[1] || 10);
+                    // « 91 − 91 » n'est pas un calcul : on retire tant que les deux nombres sont égaux (si la plage le permet).
+                    for (let essai = 0; essai < 20 && y === x && (p.range?.[1] || 10) > (p.range?.[0] || 2); essai++) y = rnd(p.range?.[0] || 2, p.range?.[1] || 10);
                     // Le plus grand passe devant : jamais de résultat négatif,
                     // hors programme à l'école élémentaire.
                     a = Math.max(x, y);
@@ -400,7 +414,8 @@ const EnginesMath = {
                     isVisual: true,
                     visualType: 'operationPosed',
                     inputType: 'numeric',
-                    data: { a: opA, b: opB, operator, operatorSymbol: opSymbol, decimals, aDecimals },
+                    // `showCarries: false` : la ligne des retenues (ou emprunts) n'est pas dessinée, c'est à l'enfant de les repérer.
+                    data: { a: opA, b: opB, operator, operatorSymbol: opSymbol, decimals, aDecimals, showCarries: p.showCarries !== false },
                     explanation: opExplanation
                 };
             }

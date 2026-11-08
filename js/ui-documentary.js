@@ -266,13 +266,52 @@ const UIDocumentary = {
             </svg>`;
     },
 
+    // Quadrillage à lire (repérage) : colonnes et lignes numérotées à partir du coin en haut à gauche, comme les plateaux de
+    // placement ; les points portent une lettre. Nombres entiers bornés et lettres majuscules seules : rien d'autre n'est inséré.
+    _figureQuadrillage(fig) {
+        if (!fig || typeof fig !== 'object') return '';
+        const entier = (v, min, max) => (Number.isInteger(Number(v)) && Number(v) >= min && Number(v) <= max ? Number(v) : null);
+        const largeur = entier(fig.largeur, 2, 12);
+        const hauteur = entier(fig.hauteur, 2, 12);
+        if (largeur === null || hauteur === null || !Array.isArray(fig.points) || !fig.points.length) return '';
+        const points = [];
+        for (const pt of fig.points.slice(0, 5)) {
+            const x = entier(pt && pt.x, 0, largeur);
+            const y = entier(pt && pt.y, 0, hauteur);
+            const nom = typeof (pt && pt.nom) === 'string' && /^[A-F]$/.test(pt.nom) ? pt.nom : null;
+            if (x === null || y === null || nom === null) return '';
+            points.push({ x, y, nom });
+        }
+        const vw = 280; const margeG = 28; const margeD = 16; const margeH = 24; const margeB = 12;
+        const pas = Math.min((vw - margeG - margeD) / largeur, 170 / hauteur);
+        const gauche = margeG + ((vw - margeG - margeD) - pas * largeur) / 2;
+        const vh = Math.round(margeH + pas * hauteur + margeB);
+        const arrondi = (n) => Math.round(n * 100) / 100;
+        const X = (c) => arrondi(gauche + c * pas);
+        const Y = (l) => arrondi(margeH + l * pas);
+        const traits = [];
+        for (let c = 0; c <= largeur; c++) traits.push(`<line class="factual-figure-grille" x1="${X(c)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(hauteur)}" />`);
+        for (let l = 0; l <= hauteur; l++) traits.push(`<line class="factual-figure-grille" x1="${X(0)}" y1="${Y(l)}" x2="${X(largeur)}" y2="${Y(l)}" />`);
+        const graduations = [];
+        for (let c = 0; c <= largeur; c++) graduations.push(`<text class="factual-figure-graduation" x="${X(c)}" y="${Y(0) - 8}" text-anchor="middle">${c}</text>`);
+        for (let l = 0; l <= hauteur; l++) graduations.push(`<text class="factual-figure-graduation" x="${X(0) - 8}" y="${Y(l) + 4}" text-anchor="end">${l}</text>`);
+        const reperes = points.map(({ x, y, nom }) =>
+            `<circle class="factual-figure-point" cx="${X(x)}" cy="${Y(y)}" r="5" /><text class="factual-figure-cote" x="${X(x) + 8}" y="${Y(y) - 7}" text-anchor="start">${nom}</text>`);
+        return `
+            <svg class="factual-figure" viewBox="0 0 ${vw} ${vh}" role="img" aria-label="Quadrillage avec des points repérés par des lettres">
+                ${traits.join('')}
+                ${graduations.join('')}
+                ${reperes.join('')}
+            </svg>`;
+    },
+
     drawFactualCard(p) {
         const d = p.data || {};
         const subjectTitle = this._escape(d.subjectTitle || "Question");
         const prompt = this._escape(d.prompt || p.question || "");
         const context = this._escape((d.context || "").toString().trim());
         const subjectId = (d.subjectId || "general").toString().replace(/[^a-z0-9-]/gi, "").toLowerCase();
-        const figure = this._figureAire(d.figure);
+        const figure = d.figure && d.figure.forme === 'quadrillage' ? this._figureQuadrillage(d.figure) : this._figureAire(d.figure);
 
         return `
             <div class="factual-card factual-card-${subjectId}">

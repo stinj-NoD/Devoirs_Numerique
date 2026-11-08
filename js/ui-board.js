@@ -847,6 +847,15 @@ const UIBoard = {
             axisLine = `<line x1="${margin + Number(axis.x || 0) * stepX}" y1="${margin}" x2="${margin + Number(axis.x || 0) * stepX}" y2="${size - margin}" class="board-axis-line" />`;
         } else if (axis && axis.type === 'horizontal') {
             axisLine = `<line x1="${margin}" y1="${margin + Number(axis.y || 0) * stepY}" x2="${size - margin}" y2="${margin + Number(axis.y || 0) * stepY}" class="board-axis-line" />`;
+        } else if (axis && axis.type === 'diagonal') {
+            // Axe oblique d'un nœud à un autre de la grille. À réserver aux plateaux carrés (largeur = hauteur) :
+            // sur des cases rectangulaires, l'axe et la figure ne seraient plus perpendiculaires à l'écran.
+            axisLine = `<line x1="${margin + Number(axis.x1 || 0) * stepX}" y1="${margin + Number(axis.y1 || 0) * stepY}" x2="${margin + Number(axis.x2 || 0) * stepX}" y2="${margin + Number(axis.y2 || 0) * stepY}" class="board-axis-line" />`;
+        } else if (axis && axis.type === 'point') {
+            // Centre de symétrie : une croix et la lettre O.
+            const ox = margin + Number(axis.x || 0) * stepX;
+            const oy = margin + Number(axis.y || 0) * stepY;
+            axisLine = `<g class="board-center-mark"><line x1="${ox - 8}" y1="${oy}" x2="${ox + 8}" y2="${oy}" /><line x1="${ox}" y1="${oy - 8}" x2="${ox}" y2="${oy + 8}" /><text x="${ox + 11}" y="${oy - 9}" class="board-center-label">O</text></g>`;
         }
 
         const toKey = (point) => `${Number(point[0])},${Number(point[1])}`;

@@ -644,7 +644,8 @@ const UIVisuals = {
                 borrow = need ? 1 : 0;
             }
         }
-        const hasCarryRow = operator !== 'mult' && carries.some((c) => c);
+        // Les retenues sont une aide : les exercices dont l'objet est de les repérer (`showCarries: false`) ne les dessinent pas.
+        const hasCarryRow = operator !== 'mult' && d.showCarries !== false && carries.some((c) => c);
         const carryRowHtml = hasCarryRow
             ? `<div class="operation-row operation-row--carry">${carries.map((c, i) => i === commaCol
                 ? '<span class="operation-cell">&nbsp;</span>'

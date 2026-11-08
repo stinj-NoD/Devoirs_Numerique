@@ -234,6 +234,9 @@ function Validate-Exercise($path, $themeId, $exercise) {
         if ($null -ne $exercise.params.mixed -and $exercise.params.mixed -isnot [bool]) {
             Add-Issue("${path}: mixed invalide pour $($exercise.id)")
         }
+        if ($null -ne $exercise.params.showCarries -and $exercise.params.showCarries -isnot [bool]) {
+            Add-Issue("${path}: showCarries invalide pour $($exercise.id)")
+        }
     }
     if ($exercise.params.type -eq 'division-posed') {
         # divisors : liste d'entiers 2-99 ; dividend : [min, max] entiers croissants (10 a 99999).
@@ -368,6 +371,12 @@ function Validate-Exercise($path, $themeId, $exercise) {
             }
             if (-not $operandsOk) {
                 Add-Issue("${path}: operands invalide pour $($exercise.id)")
+            }
+        }
+        if ($null -ne $exercise.params.decimal) {
+            # decimal : booleen, reserve a la division (quotient decimal exact)
+            if ($exercise.params.decimal -isnot [bool] -or ($exercise.params.decimal -and $exercise.params.operator -ne '/')) {
+                Add-Issue("${path}: decimal invalide pour $($exercise.id)")
             }
         }
     }

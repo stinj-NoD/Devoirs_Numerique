@@ -3178,6 +3178,20 @@ button,
     stroke-dasharray: 8 6;
 }
 
+/* Centre de symétrie (symétrie centrale) : croix pleine, nommée O. */
+.board-center-mark line {
+    stroke: rgba(59, 130, 246, 0.95);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.board-center-label {
+    fill: rgba(59, 130, 246, 1);
+    font-size: 19px;
+    font-weight: 800;
+    pointer-events: none;
+}
+
 .board-angle-arc {
     fill: rgba(249, 115, 22, 0.18);
     stroke: rgba(249, 115, 22, 0.95);
@@ -4484,6 +4498,24 @@ button,
     fill: var(--color-text, #243447);
     font-size: 13px;
     font-weight: 700;
+}
+
+/* Quadrillage à lire : trait fin, graduations discrètes, points pleins. */
+.factual-figure-grille {
+    stroke: var(--color-border-strong, #b6c4d6);
+    stroke-width: 1;
+}
+
+.factual-figure-graduation {
+    fill: var(--color-text-muted, #5b6b7e);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.factual-figure-point {
+    fill: var(--factual-accent);
+    stroke: var(--color-surface, #ffffff);
+    stroke-width: 1.5;
 }
 
 #app.theme-dark .factual-figure-a {
