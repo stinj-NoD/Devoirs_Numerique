@@ -1,7 +1,7 @@
 {
   "_comment": "Index machine-lisible généré par scripts/build-content-index.js. Ne pas éditer à la main : relancer le script après tout ajout de contenu. Artefact d'outillage, NON embarqué dans le bundle runtime.",
   "totals": {
-    "exercises": 1119,
+    "exercises": 1124,
     "lessons": 519,
     "levels": 5,
     "banks": 76
@@ -9710,6 +9710,17 @@
       "contractHash": "math-input|{\"operands\":[10,100,1000],\"operator\":\"/\",\"range\":[2,20],\"type\":\"calc-mental\"}"
     },
     {
+      "id": "cm1-m-diviser-10-100-1000-decimaux",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-nombres-grands",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"decimal\":true,\"operands\":[10,100],\"operator\":\"/\",\"range\":[11,999],\"type\":\"calc-mental\"}"
+    },
+    {
       "id": "cm1-romains",
       "kind": "exercise",
       "level": "cm1",
@@ -10059,7 +10070,7 @@
       "engine": "math-input",
       "paramsType": "operation-posed",
       "pool": null,
-      "contractHash": "math-input|{\"carry\":true,\"level\":4,\"operator\":\"add\",\"type\":\"operation-posed\"}"
+      "contractHash": "math-input|{\"carry\":true,\"level\":4,\"operator\":\"add\",\"showCarries\":false,\"type\":\"operation-posed\"}"
     },
     {
       "id": "cm1-m-soustraction-posee-emprunt",
@@ -10070,7 +10081,7 @@
       "engine": "math-input",
       "paramsType": "operation-posed",
       "pool": null,
-      "contractHash": "math-input|{\"carry\":true,\"level\":4,\"operator\":\"sub\",\"type\":\"operation-posed\"}"
+      "contractHash": "math-input|{\"carry\":true,\"level\":4,\"operator\":\"sub\",\"showCarries\":false,\"type\":\"operation-posed\"}"
     },
     {
       "id": "cm1-div-posed-1",
@@ -10676,6 +10687,17 @@
       "paramsType": "point-on-grid",
       "pool": "data/board_point_on_grid_cm1.json::cm1_point_on_grid",
       "contractHash": "board-interactive|{\"category\":\"cm1_point_on_grid\",\"dataFile\":\"data/board_point_on_grid_cm1.json\",\"type\":\"point-on-grid\"}"
+    },
+    {
+      "id": "cm1-geo-reperage-lire",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-geometrie-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_geometry_cm1.json::cm1-lire-coordonnees",
+      "contractHash": "choice-engine|{\"category\":\"cm1-lire-coordonnees\",\"dataFile\":\"data/math_geometry_cm1.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm1-geo-symetrie-pratique",
@@ -13945,6 +13967,17 @@
       "contractHash": "math-input|{\"operands\":[10,100,1000],\"operator\":\"/\",\"type\":\"calc-mental\"}"
     },
     {
+      "id": "cm2-division-mentale-decimaux",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"decimal\":true,\"operands\":[10,100,1000],\"operator\":\"/\",\"range\":[11,9999],\"type\":\"calc-mental\"}"
+    },
+    {
       "id": "cm2_tables_x",
       "kind": "exercise",
       "level": "cm2",
@@ -13975,7 +14008,7 @@
       "engine": "math-input",
       "paramsType": "operation-posed",
       "pool": null,
-      "contractHash": "math-input|{\"carry\":true,\"level\":5,\"operator\":\"add\",\"type\":\"operation-posed\"}"
+      "contractHash": "math-input|{\"carry\":true,\"level\":5,\"operator\":\"add\",\"showCarries\":false,\"type\":\"operation-posed\"}"
     },
     {
       "id": "cm2-m-soustraction-posee-experte",
@@ -13986,7 +14019,7 @@
       "engine": "math-input",
       "paramsType": "operation-posed",
       "pool": null,
-      "contractHash": "math-input|{\"carry\":true,\"level\":5,\"operator\":\"sub\",\"type\":\"operation-posed\"}"
+      "contractHash": "math-input|{\"carry\":true,\"level\":5,\"operator\":\"sub\",\"showCarries\":false,\"type\":\"operation-posed\"}"
     },
     {
       "id": "cm2-m-multiplication-posee-experte",
@@ -14195,7 +14228,7 @@
       "engine": "math-input",
       "paramsType": "operation-posed",
       "pool": null,
-      "contractHash": "math-input|{\"carry\":true,\"decimals\":2,\"level\":4,\"mixed\":true,\"operator\":\"add\",\"type\":\"operation-posed\"}"
+      "contractHash": "math-input|{\"carry\":true,\"decimals\":2,\"level\":4,\"mixed\":true,\"operator\":\"add\",\"showCarries\":false,\"type\":\"operation-posed\"}"
     },
     {
       "id": "cm2-soustraction-posee-decimaux",
@@ -14206,7 +14239,7 @@
       "engine": "math-input",
       "paramsType": "operation-posed",
       "pool": null,
-      "contractHash": "math-input|{\"carry\":true,\"decimals\":2,\"level\":4,\"mixed\":true,\"operator\":\"sub\",\"type\":\"operation-posed\"}"
+      "contractHash": "math-input|{\"carry\":true,\"decimals\":2,\"level\":4,\"mixed\":true,\"operator\":\"sub\",\"showCarries\":false,\"type\":\"operation-posed\"}"
     },
     {
       "id": "cm2-multiplication-posee-decimaux",
@@ -14759,6 +14792,17 @@
       "contractHash": "board-interactive|{\"category\":\"cm2_symmetry_complete\",\"dataFile\":\"data/board_symmetry_complete_cm2.json\",\"type\":\"symmetry-complete\"}"
     },
     {
+      "id": "cm2-geo-symetrie-centrale-pratique",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-geometrie-subtheme",
+      "engine": "board-interactive",
+      "paramsType": "symmetry-complete",
+      "pool": "data/board_symmetry_complete_cm2.json::cm2_symmetry_centrale",
+      "contractHash": "board-interactive|{\"category\":\"cm2_symmetry_centrale\",\"dataFile\":\"data/board_symmetry_complete_cm2.json\",\"type\":\"symmetry-complete\"}"
+    },
+    {
       "id": "cm2-geo-vocabulaire-construction",
       "kind": "exercise",
       "level": "cm2",
@@ -14867,6 +14911,17 @@
       "paramsType": "point-on-grid",
       "pool": "data/board_geometry_cm2.json::cm2_point_quadrillage",
       "contractHash": "board-interactive|{\"category\":\"cm2_point_quadrillage\",\"dataFile\":\"data/board_geometry_cm2.json\",\"type\":\"point-on-grid\"}"
+    },
+    {
+      "id": "cm2-geo-reperage-lire",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-geometrie-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_geometry_cm2.json::cm2-lire-coordonnees",
+      "contractHash": "choice-engine|{\"category\":\"cm2-lire-coordonnees\",\"dataFile\":\"data/math_geometry_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm2-geo-droites-paralleles-pratique",
@@ -18200,12 +18255,13 @@
     },
     "data/board_symmetry_complete_cm1.json": {
       "categories": {
-        "cm1_symmetry_complete": 12
+        "cm1_symmetry_complete": 15
       }
     },
     "data/board_symmetry_complete_cm2.json": {
       "categories": {
-        "cm2_symmetry_complete": 13
+        "cm2_symmetry_complete": 17,
+        "cm2_symmetry_centrale": 6
       }
     },
     "data/board_tap_features_ce2.json": {
@@ -18607,7 +18663,8 @@
         "cm1-symetrie-reperage": 16,
         "cm1-vocabulaire-geometrique": 16,
         "cm1-solides-patron": 14,
-        "cm1-aires-formules": 14
+        "cm1-aires-formules": 14,
+        "cm1-lire-coordonnees": 8
       }
     },
     "data/math_geometry_cm2.json": {
@@ -18618,7 +18675,8 @@
         "cm2-nature-angles": 16,
         "cm2-symetrie-centrale": 14,
         "cm2-agrandissement-reduction": 14,
-        "cm2-aire-figure-composee": 14
+        "cm2-aire-figure-composee": 14,
+        "cm2-lire-coordonnees": 8
       }
     },
     "data/math_geometry_cp.json": {

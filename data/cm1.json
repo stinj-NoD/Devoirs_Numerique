@@ -136,6 +136,26 @@
                             }
                         },
                         {
+                            "id": "cm1-m-diviser-10-100-1000-decimaux",
+                            "title": "Diviser par 10 ou 100 : résultat décimal",
+                            "subtitle": "De tête : quand le quotient a une virgule",
+                            "engine": "math-input",
+                            "params": {
+                                "type": "calc-mental",
+                                "operator": "/",
+                                "operands": [
+                                    10,
+                                    100
+                                ],
+                                "decimal": true,
+                                "range": [
+                                    11,
+                                    999
+                                ],
+                                "questions": 8
+                            }
+                        },
+                        {
                             "id": "cm1-romains",
                             "title": "Chiffres romains",
                             "icon": "📘",
@@ -350,7 +370,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Diviser fait exactement l'inverse : les chiffres glissent vers la droite et le nombre devient plus petit. 4 500 : 100 = 45."
+                                    "content": "Diviser fait exactement l'inverse : les chiffres glissent vers la droite et le nombre devient plus petit. 4 500 : 100 = 45. Quand il n'y a plus de zéro à retirer, une virgule apparaît : 45 : 10 = 4,5."
                                 },
                                 {
                                     "type": "check",
@@ -1006,7 +1026,8 @@
                                 "operator": "add",
                                 "level": 4,
                                 "questions": 6,
-                                "carry": true
+                                "carry": true,
+                                "showCarries": false
                             }
                         },
                         {
@@ -1019,7 +1040,8 @@
                                 "operator": "sub",
                                 "level": 4,
                                 "questions": 6,
-                                "carry": true
+                                "carry": true,
+                                "showCarries": false
                             }
                         },
                         {
@@ -2923,6 +2945,18 @@
                             }
                         },
                         {
+                            "id": "cm1-geo-reperage-lire",
+                            "title": "Lis les coordonnées du point",
+                            "subtitle": "Colonne d'abord, ligne ensuite",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_geometry_cm1.json",
+                                "category": "cm1-lire-coordonnees",
+                                "questions": 6
+                            }
+                        },
+                        {
                             "id": "cm1-geo-symetrie-pratique",
                             "title": "Complète la figure symétrique",
                             "subtitle": "Place les points sur le quadrillage",
@@ -3422,7 +3456,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Le sens de la phrase m'aide à choisir entre a et à."
+                                    "content": "Si je peux dire « avait » à la place, j'écris a ; sinon, j'écris à : il a un livre, il va à l'école."
                                 },
                                 {
                                     "type": "check",
@@ -4391,7 +4425,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Le bon article aide à écrire une phrase correcte et naturelle."
+                                    "content": "L'article s'accorde en genre et en nombre avec le nom, et s'élide devant une voyelle ou un h muet : l'école, mais le hibou."
                                 },
                                 {
                                     "type": "check",
@@ -4755,7 +4789,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Chercher une famille de mots aide à mieux comprendre et mieux écrire."
+                                    "content": "Pour trouver la famille d'un mot, je cherche des mots qui gardent sa partie commune et son idée : terre → terrain, terrestre, atterrir."
                                 },
                                 {
                                     "type": "check",
@@ -4925,7 +4959,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Comprendre un paragraphe, c'est retrouver son idée principale et ce qu'il apporte."
+                                    "content": "Pour comprendre un paragraphe, je cherche de quoi il parle, je repère les informations importantes, puis je résume son idée en une phrase."
                                 },
                                 {
                                     "type": "check",
@@ -4978,7 +5012,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Connaître les familles de mots aide à mieux comprendre et orthographier le vocabulaire."
+                                    "content": "Le radical est la partie commune des mots d'une même famille : lait dans lait, laitier, laiterie, allaiter."
                                 },
                                 {
                                     "type": "check",
@@ -5032,7 +5066,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Le contexte permet de choisir le bon sens d'un mot."
+                                    "content": "Un même mot peut avoir plusieurs sens : je lis les mots autour pour trouver le bon (la clé du coffre, la clé du problème)."
                                 },
                                 {
                                     "type": "check",
@@ -5859,7 +5893,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Une période historique aide à situer des événements, des personnages et des modes de vie."
+                                    "content": "Les quatre grandes périodes se suivent dans l'ordre : Préhistoire, Antiquité, Moyen Âge, Temps modernes ; les repères 3300 av. J.-C., 476, 1492 et 1789 marquent leurs frontières."
                                 },
                                 {
                                     "type": "check",
@@ -6717,7 +6751,7 @@
                                 },
                                 {
                                     "type": "tip",
-                                    "content": "Savoir situer ces exemples aide à mieux lire une carte de France.",
+                                    "content": "Pour situer un paysage, je le relie à son type : montagne (Alpes), plaine (Beauce), fleuve (Loire), littoral (Côte d'Azur).",
                                     "label": "À retenir"
                                 },
                                 {
@@ -6896,7 +6930,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Lire une carte, c'est comprendre des repères et un vocabulaire précis."
+                                    "content": "Pour lire une carte, je commence par le titre, puis par la légende : elle dit ce que signifient les couleurs et les symboles."
                                 },
                                 {
                                     "type": "check",
@@ -6952,7 +6986,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Savoir situer sa région aide à comprendre l'organisation du territoire français."
+                                    "content": "La France métropolitaine compte 13 régions, dont l'Île-de-France autour de Paris et la Corse, une île ; une région regroupe plusieurs départements."
                                 },
                                 {
                                     "type": "check",
@@ -8074,7 +8108,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Observer aide à comprendre comment la matière change et comment l'énergie agit."
+                                    "content": "La matière peut être solide, liquide ou gazeuse (l'eau change d'état quand on la chauffe ou la refroidit) ; l'énergie se transforme, elle ne se fabrique pas."
                                 },
                                 {
                                     "type": "check",
@@ -8622,7 +8656,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "De petits gestes simples, répétés chaque jour, aident à protéger la nature."
+                                    "content": "Éteindre la lumière, fermer le robinet et ne rien jeter dans la nature : trois gestes simples qui, répétés chaque jour, économisent des ressources."
                                 },
                                 {
                                     "type": "check",
@@ -9550,7 +9584,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Le respect rend la vie de classe plus simple et protège le bien commun."
+                                    "content": "Pour bien vivre ensemble : j'écoute celui qui parle, je respecte la règle commune et j'aide un camarade qui en a besoin."
                                 },
                                 {
                                     "type": "check",
@@ -9851,7 +9885,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "La laïcité protège la liberté de chacun et la paix dans le groupe."
+                                    "content": "À l'école, la laïcité veut dire : pas de pression religieuse, des enseignants neutres et le respect des croyances de chacun."
                                 },
                                 {
                                     "type": "check",

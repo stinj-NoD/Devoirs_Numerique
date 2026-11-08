@@ -10,14 +10,14 @@ Objectif : repérer rapidement les manques de contenu (sous-thèmes sans leçon,
 
 ## Vue d'ensemble
 
-- **1119 exercices** et **519 leçons** répartis sur 5 niveaux (CP à CM2).
+- **1124 exercices** et **519 leçons** répartis sur 5 niveaux (CP à CM2).
 - Moteurs utilisés :
 
 | Moteur | Nombre d'exercices |
 |---|---|
-| `choice-engine` | 582 |
-| `math-input` | 194 |
-| `board-interactive` | 58 |
+| `choice-engine` | 584 |
+| `math-input` | 196 |
+| `board-interactive` | 59 |
 | `reading` | 58 |
 | `matching` | 50 |
 | `audio-spelling` | 47 |
@@ -38,9 +38,9 @@ Objectif : repérer rapidement les manques de contenu (sous-thèmes sans leçon,
 | `point-on-grid` | 7 |
 | `number-line-place` | 5 |
 | `memory-match` | 4 |
+| `symmetry-complete` | 4 |
 | `angle-measure` | 4 |
 | `number-line-frame` | 3 |
-| `symmetry-complete` | 3 |
 | `fraction-build` | 2 |
 | `shape-classify` | 2 |
 | `angle-classify` | 1 |
@@ -1469,7 +1469,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - La classe des millions `(cm1-lesson-classe-millions)` — blocs: paragraph, example, mini-table, tip, check, check
   - Multiplier et diviser par 10, 100, 1000 `(cm1-lesson-multiplier-diviser-10-100-1000)` — blocs: paragraph, example, tip, check, check
   - Lire les chiffres romains `(cm1-lesson-lire-romains)` — blocs: paragraph, example, mini-table, tip, check, check
-- **Exercices** (13) :
+- **Exercices** (14) :
   - Grands nombres (1) `(cm1-m-big-2)` — engine: `math-input`, type=dictée-nombres, max=100000, questions=5
   - Grands nombres (2) `(cm1-m-big-3)` — engine: `math-input`, type=dictée-nombres, max=999999, questions=5, min=100000
   - Grands nombres (3) `(cm1-m-big)` — engine: `math-input`, type=dictée-nombres, max=1000000, questions=5, min=500000
@@ -1479,6 +1479,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Grands nombres : la valeur d'un chiffre `(cm1-m-valeur-classe-millions)` — engine: `math-input`, type=place-value, digitCount=7, ask=value, questions=6
   - Multiplier par 10, 100, 1000 `(cm1-m-multiplier-10-100-1000)` — engine: `math-input`, type=calc-mental, operator=x, questions=10
   - Diviser par 10, 100, 1000 `(cm1-m-diviser-10-100-1000)` — engine: `math-input`, type=calc-mental, operator=/, questions=10
+  - Diviser par 10 ou 100 : résultat décimal `(cm1-m-diviser-10-100-1000-decimaux)` — engine: `math-input`, type=calc-mental, operator=/, decimal=true, questions=8
   - Chiffres romains `(cm1-romains)` — engine: `conversion`, subtype=roman, max=20, questions=5
   - Chiffres romains (2) `(cm1-romains-50)` — engine: `conversion`, subtype=roman, max=50, questions=5
   - Chiffres romains (3) `(cm1-romains-100)` — engine: `conversion`, questions=5, max=100, subtype=roman, min=51
@@ -1520,8 +1521,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - La Moitié `(cm1-div-1)` — engine: `math-input`, type=half, questions=10, min=100, max=1250
   - Divisions Simples `(cm1-div-2)` — engine: `math-input`, type=division-simple, questions=10
   - Le Juste Nombre `(cm1-div-3)` — engine: `math-input`, type=division-reste, questions=10
-  - Addition posée avec retenue `(cm1-m-addition-posee-retenue)` — engine: `math-input`, type=operation-posed, operator=add, level=4, questions=6, carry=true
-  - Soustraction posée avec emprunt `(cm1-m-soustraction-posee-emprunt)` — engine: `math-input`, type=operation-posed, operator=sub, level=4, questions=6, carry=true
+  - Addition posée avec retenue `(cm1-m-addition-posee-retenue)` — engine: `math-input`, type=operation-posed, operator=add, level=4, questions=6, carry=true, showCarries=false
+  - Soustraction posée avec emprunt `(cm1-m-soustraction-posee-emprunt)` — engine: `math-input`, type=operation-posed, operator=sub, level=4, questions=6, carry=true, showCarries=false
   - Division posée `(cm1-div-posed-1)` — engine: `math-input`, type=division-posed, level=1, questions=5
   - Division posée avec reste `(cm1-div-reste)` — engine: `math-input`, type=division-posed, level=1, ask=reste, questions=5
   - Multiplication posée par un nombre à 2 chiffres `(cm1-m-multiplication-posee-2-chiffres)` — engine: `math-input`, type=operation-posed, operator=mult, level=2, questions=6
@@ -1581,7 +1582,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Décrire un solide `(cm1-lesson-solides-patron)` — blocs: paragraph, example, mini-table, tip, check, check
   - La symétrie axiale `(cm1-lesson-symetrie-axiale)` — blocs: paragraph, example, bullets, tip, check, check
   - Se repérer sur un quadrillage `(cm1-lesson-reperage-quadrillage)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (18) :
+- **Exercices** (19) :
   - Reconnaître les polygones `(cm1-geo-polygones)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm1.json, category=cm1-polygones, questions=8
   - Périmètre et angle droit `(cm1-geo-perimetre-angles)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm1.json, category=cm1-perimetre-angles, questions=8
   - Touche les angles droits `(cm1-geo-angle-droit-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_tap_features_cm1.json, category=cm1_tap_angle_droit, questions=5
@@ -1592,6 +1593,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Droites perpendiculaires `(cm1-geo-perpendiculaires-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_geometry_cm1.json, category=cm1_perpendiculaires_tap, questions=3
   - Symétrie et repérage `(cm1-geo-symetrie-reperage)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm1.json, category=cm1-symetrie-reperage, questions=8
   - Place le point sur le quadrillage `(cm1-geo-reperage-pratique)` — engine: `board-interactive`, type=point-on-grid, dataFile=data/board_point_on_grid_cm1.json, category=cm1_point_on_grid, questions=7
+  - Lis les coordonnées du point `(cm1-geo-reperage-lire)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm1.json, category=cm1-lire-coordonnees, questions=6
   - Complète la figure symétrique `(cm1-geo-symetrie-pratique)` — engine: `board-interactive`, type=symmetry-complete, dataFile=data/board_symmetry_complete_cm1.json, category=cm1_symmetry_complete, questions=5
   - Vocabulaire géométrique `(cm1-geo-vocabulaire)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm1.json, category=cm1-vocabulaire-geometrique, questions=8
   - Calculer une aire `(cm1-geo-aire-rectangle)` — engine: `math-input`, type=aire-rectangle, max=12, questions=6
@@ -2056,14 +2058,15 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 - **Leçons** (1) :
   - Calculer de tête en passant par un nombre rond `(cm2-lesson-calcul-mental-additif)` — blocs: paragraph, example, tip, check, check
-- **Exercices** (10) :
+- **Exercices** (11) :
   - Additions de tête `(cm2-calcul-mental-additif)` — engine: `math-input`, type=calc-mental, operator=+, questions=10
   - Soustractions de tête `(cm2-calcul-mental-soustractif)` — engine: `math-input`, type=calc-mental, operator=-, questions=10
   - Division Mentale `(cm2_division_mentale)` — engine: `math-input`, type=calc-mental, operator=/, questions=10
+  - Diviser par 10, 100, 1000 : résultat décimal `(cm2-division-mentale-decimaux)` — engine: `math-input`, type=calc-mental, operator=/, decimal=true, questions=8
   - Multiplier par 11 à 15 `(cm2_tables_x)` — engine: `math-input`, type=calc-mental, operator=x, questions=10
   - Multiplier par 16 à 20 `(cm2_tables_x_16_20)` — engine: `math-input`, type=calc-mental, operator=x, questions=10
-  - Addition posée niveau expert `(cm2-m-addition-posee-experte)` — engine: `math-input`, type=operation-posed, operator=add, level=5, questions=6, carry=true
-  - Soustraction posée niveau expert `(cm2-m-soustraction-posee-experte)` — engine: `math-input`, type=operation-posed, operator=sub, level=5, questions=6, carry=true
+  - Addition posée niveau expert `(cm2-m-addition-posee-experte)` — engine: `math-input`, type=operation-posed, operator=add, level=5, questions=6, carry=true, showCarries=false
+  - Soustraction posée niveau expert `(cm2-m-soustraction-posee-experte)` — engine: `math-input`, type=operation-posed, operator=sub, level=5, questions=6, carry=true, showCarries=false
   - Multiplication posée niveau expert `(cm2-m-multiplication-posee-experte)` — engine: `math-input`, type=operation-posed, operator=mult, level=3, questions=6
   - Problèmes à étapes `(cm2-problemes-multi-etapes)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-problemes-multi-etapes, questions=8
   - Défi : multiplier par 21 à 25 `(cm2-bonus-tables-x-21-25)` — engine: `math-input`, type=calc-mental, operator=x, questions=10, bonus (seuil=2)
@@ -2087,8 +2090,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Fractions (2) `(cm2_fractions_lecture_2)` — engine: `math-input`, type=fraction-view, maxDenom=20, questions=10
   - Additionne des fractions `(cm2-frac-addition)` — engine: `math-input`, type=fraction-operation, operator=add, level=2, questions=8
   - Soustrais des fractions `(cm2-frac-soustraction)` — engine: `math-input`, type=fraction-operation, operator=sub, level=2, questions=8
-  - Addition posée de décimaux `(cm2-addition-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=add, level=4, decimals=2, questions=6, mixed=true, carry=true
-  - Soustraction posée de décimaux `(cm2-soustraction-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=sub, level=4, decimals=2, questions=6, mixed=true, carry=true
+  - Addition posée de décimaux `(cm2-addition-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=add, level=4, decimals=2, questions=6, mixed=true, carry=true, showCarries=false
+  - Soustraction posée de décimaux `(cm2-soustraction-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=sub, level=4, decimals=2, questions=6, mixed=true, carry=true, showCarries=false
   - Multiplication d'un décimal `(cm2-multiplication-posee-decimaux)` — engine: `math-input`, type=operation-posed, operator=mult, level=1, decimals=1, questions=6
   - Problèmes décimaux et fractions `(cm2-problemes-decimaux-fractions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-problemes-decimaux-fractions, questions=8
   - Nombres, fractions et décimaux `(cm2-maths-fractions-appariement)` — engine: `matching`, category=matching_math_cm2, dataFile=data/math_matching.json, questions=3
@@ -2155,10 +2158,11 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Agrandir et réduire une figure `(cm2-lesson-agrandir-reduire)` — blocs: paragraph, example, bullets, tip, check, check
   - Calculer une aire `(cm2-lesson-aires-volumes)` — blocs: paragraph, example, example, bullets, tip, check, check
   - Le volume du pavé droit `(cm2-lesson-volume-pave)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (19) :
+- **Exercices** (21) :
   - Droites et angles `(cm2-geo-droites-angles)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-droites-angles, questions=8
   - Symétrie et figures `(cm2-geo-symetrie-figures)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-symetrie-figures, questions=8
   - Complète la figure symétrique `(cm2-geo-symetrie-pratique)` — engine: `board-interactive`, type=symmetry-complete, dataFile=data/board_symmetry_complete_cm2.json, category=cm2_symmetry_complete, questions=5
+  - Symétrie centrale `(cm2-geo-symetrie-centrale-pratique)` — engine: `board-interactive`, type=symmetry-complete, dataFile=data/board_symmetry_complete_cm2.json, category=cm2_symmetry_centrale, questions=3
   - Construction géométrique `(cm2-geo-vocabulaire-construction)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-vocabulaire-construction, questions=8
   - Nature des angles `(cm2-geo-nature-angles)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-nature-angles, questions=8
   - La symétrie centrale `(cm2-geo-symetrie-centrale)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-symetrie-centrale, questions=8
@@ -2169,6 +2173,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Figures et propriétés `(cm2-maths-geo-appariement)` — engine: `matching`, category=matching_math_cm2_figures, dataFile=data/math_matching.json, questions=3
   - Classer les formes géométriques `(cm2-geo-classement-formes)` — engine: `board-interactive`, type=shape-classify, dataFile=data/board_shape_classify_cm2.json, category=cm2_shape_classify, questions=6
   - Place le point `(cm2-geo-reperage-pratique)` — engine: `board-interactive`, type=point-on-grid, dataFile=data/board_geometry_cm2.json, category=cm2_point_quadrillage, questions=4
+  - Lis les coordonnées du point `(cm2-geo-reperage-lire)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-lire-coordonnees, questions=6
   - Droites parallèles `(cm2-geo-droites-paralleles-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_geometry_cm2.json, category=cm2_droites_paralleles_tap, questions=3
   - Angles droits `(cm2-geo-angles-droits-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_geometry_cm2.json, category=cm2_angles_droits_tap, questions=3
   - Droites perpendiculaires `(cm2-geo-perpendiculaires-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_geometry_cm2.json, category=cm2_perpendiculaires_tap, questions=3
@@ -2601,7 +2606,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 - **Leçons** (3) :
   - Égalité et dignité `(cm2-lesson-egalite-dignite)` — blocs: paragraph, example, bullets, tip, check, check
   - Le débat démocratique `(cm2-lesson-debat-democratique)` — blocs: paragraph, example, bullets, tip, check, check
-  - La justice protège les droits `(cm2-lesson-justice-proteger)` — blocs: paragraph, example, bullets, tip, check, check, check
+  - La justice protège les droits `(cm2-lesson-justice-proteger)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (3) :
   - Égalité, débat et justice `(cm2-emc-institutions-debat-egalite-justice)` — engine: `choice-engine`, type=factual-qcm, category=cm2-institutions-debat, dataFile=data/emc_cm2.json, questions=6
   - Les institutions de la République `(cm2-emc-institutions-republique)` — engine: `choice-engine`, type=factual-qcm, category=cm2-institutions-republique, dataFile=data/emc_cm2.json, questions=6

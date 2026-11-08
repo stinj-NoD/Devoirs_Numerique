@@ -320,6 +320,27 @@
                             }
                         },
                         {
+                            "id": "cm2-division-mentale-decimaux",
+                            "title": "Diviser par 10, 100, 1000 : résultat décimal",
+                            "subtitle": "De tête : quand le quotient a une virgule",
+                            "engine": "math-input",
+                            "params": {
+                                "type": "calc-mental",
+                                "operator": "/",
+                                "operands": [
+                                    10,
+                                    100,
+                                    1000
+                                ],
+                                "decimal": true,
+                                "range": [
+                                    11,
+                                    9999
+                                ],
+                                "questions": 8
+                            }
+                        },
+                        {
                             "id": "cm2_tables_x",
                             "title": "Multiplier par 11 à 15",
                             "subtitle": "Multiplication à deux chiffres",
@@ -359,7 +380,8 @@
                                 "operator": "add",
                                 "level": 5,
                                 "questions": 6,
-                                "carry": true
+                                "carry": true,
+                                "showCarries": false
                             }
                         },
                         {
@@ -372,7 +394,8 @@
                                 "operator": "sub",
                                 "level": 5,
                                 "questions": 6,
-                                "carry": true
+                                "carry": true,
+                                "showCarries": false
                             }
                         },
                         {
@@ -886,7 +909,8 @@
                                 "decimals": 2,
                                 "questions": 6,
                                 "mixed": true,
-                                "carry": true
+                                "carry": true,
+                                "showCarries": false
                             }
                         },
                         {
@@ -901,7 +925,8 @@
                                 "decimals": 2,
                                 "questions": 6,
                                 "mixed": true,
-                                "carry": true
+                                "carry": true,
+                                "showCarries": false
                             }
                         },
                         {
@@ -2227,7 +2252,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "En géométrie, décrire une figure avec les bons mots aide à la reconnaître et à la construire."
+                                    "content": "Pour décrire une figure, je compte les côtés et les angles et je mesure les longueurs ; pour un cercle, je donne le centre, le rayon et le diamètre (diamètre = 2 × rayon)."
                                 },
                                 {
                                     "type": "check",
@@ -2274,7 +2299,8 @@
                                         "L'axe de symétrie partage la figure en deux moitiés qui se superposent par pliage.",
                                         "Deux points symétriques sont à la même distance de l'axe, de part et d'autre.",
                                         "Une figure peut avoir plusieurs axes : le carré en a quatre, le cercle une infinité.",
-                                        "Certaines figures, comme un parallélogramme quelconque, n'ont aucun axe de symétrie."
+                                        "Certaines figures, comme un parallélogramme quelconque, n'ont aucun axe de symétrie.",
+                                        "Dans une symétrie centrale, deux points symétriques sont de part et d'autre d'un point O, le centre, alignés avec lui et à la même distance de lui."
                                     ],
                                     "label": "Je retiens"
                                 },
@@ -2563,6 +2589,18 @@
                             }
                         },
                         {
+                            "id": "cm2-geo-symetrie-centrale-pratique",
+                            "title": "Symétrie centrale",
+                            "subtitle": "Place les points symétriques par rapport au centre O",
+                            "engine": "board-interactive",
+                            "params": {
+                                "type": "symmetry-complete",
+                                "dataFile": "data/board_symmetry_complete_cm2.json",
+                                "category": "cm2_symmetry_centrale",
+                                "questions": 3
+                            }
+                        },
+                        {
                             "id": "cm2-geo-vocabulaire-construction",
                             "title": "Construction géométrique",
                             "subtitle": "Compas, rayon, diamètre",
@@ -2677,6 +2715,18 @@
                                 "dataFile": "data/board_geometry_cm2.json",
                                 "category": "cm2_point_quadrillage",
                                 "questions": 4
+                            }
+                        },
+                        {
+                            "id": "cm2-geo-reperage-lire",
+                            "title": "Lis les coordonnées du point",
+                            "subtitle": "Colonne d'abord, ligne ensuite",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_geometry_cm2.json",
+                                "category": "cm2-lire-coordonnees",
+                                "questions": 6
                             }
                         },
                         {
@@ -4032,7 +4082,7 @@
                                 },
                                 {
                                     "label": "À retenir",
-                                    "content": "Si le remplacement fonctionne, il t'aide souvent à choisir le bon mot.",
+                                    "content": "Si la phrase garde son sens avec le mot de remplacement, j'écris l'homophone qui lui correspond : il est content → il était content, donc « est ».",
                                     "type": "tip"
                                 },
                                 {
@@ -4372,7 +4422,7 @@
                                 },
                                 {
                                     "type": "tip",
-                                    "content": "Comprendre le sujet et le verbe aide à accorder correctement la phrase.",
+                                    "content": "Pour trouver le sujet, je pose « qui est-ce qui ? » devant le verbe ; le verbe s'accorde avec lui : les enfants lisent.",
                                     "label": "À retenir"
                                 },
                                 {
@@ -4425,7 +4475,7 @@
                                 },
                                 {
                                     "type": "tip",
-                                    "content": "Un mot juste aide à mieux comprendre et à mieux écrire.",
+                                    "content": "Un mot a souvent plusieurs sens : je lis la phrase pour choisir le bon (banc : un siège ou un groupe de poissons) et je vérifie avec un synonyme.",
                                     "label": "À retenir"
                                 },
                                 {
@@ -4661,7 +4711,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Trouver l'idée principale aide à résumer et mieux comprendre un texte."
+                                    "content": "L'idée principale répond à « de quoi parle surtout ce texte ? » ; les autres phrases apportent des détails ou des exemples."
                                 },
                                 {
                                     "type": "check",
@@ -4769,7 +4819,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Le contexte aide à savoir si un mot est employé au sens propre ou au sens figuré."
+                                    "content": "Si je ne peux pas prendre le mot à la lettre, il est au sens figuré : une montagne de devoirs ne se grimpe pas."
                                 },
                                 {
                                     "type": "check",
@@ -5765,7 +5815,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Connaître la République, c'est comprendre des règles de vie commune et des droits partagés."
+                                    "content": "La République, c'est des institutions, des lois et des symboles communs : la devise Liberté, Égalité, Fraternité, le drapeau tricolore, la Marseillaise."
                                 },
                                 {
                                     "type": "check",
@@ -5814,7 +5864,7 @@
                                 },
                                 {
                                     "label": "À retenir",
-                                    "content": "L'Union européenne aide les pays à coopérer tout en gardant leurs spécificités.",
+                                    "content": "Pour éviter une nouvelle guerre, des pays coopèrent : la CECA (1951), puis le traité de Rome (1957), mènent à l'Union européenne en 1993.",
                                     "type": "tip"
                                 },
                                 {
@@ -6384,7 +6434,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "La Révolution française transforme profondément l'organisation politique du pays."
+                                    "content": "En 1789, le pouvoir du roi est limité par la loi : la nuit du 4 août abolit les privilèges et la Déclaration des droits affirme que tous naissent libres et égaux."
                                 },
                                 {
                                     "type": "check",
@@ -6438,7 +6488,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "La République construit peu à peu des règles communes et des symboles partagés."
+                                    "content": "En 1882, sous la IIIe République, l'école devient obligatoire et laïque : tous les enfants apprennent à lire, à écrire et à compter."
                                 },
                                 {
                                     "type": "check",
@@ -6491,7 +6541,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Le XXe siècle transforme profondément la société française et le monde."
+                                    "content": "Au XXe siècle, deux guerres mondiales côtoient de grands progrès : électricité, télévision, vaccins, congés payés."
                                 },
                                 {
                                     "type": "check",
@@ -6822,7 +6872,7 @@
                                 },
                                 {
                                     "type": "tip",
-                                    "content": "Connaître la place de la France en Europe aide à comprendre les échanges et les repères du territoire.",
+                                    "content": "La France est membre de l'Union européenne : elle partage l'euro et la libre circulation, mais garde sa langue et ses institutions.",
                                     "label": "À retenir"
                                 },
                                 {
@@ -7352,7 +7402,7 @@
                                 },
                                 {
                                     "label": "À retenir",
-                                    "content": "Comprendre la mondialisation, c'est voir comment les territoires dépendent les uns des autres.",
+                                    "content": "Un produit peut voyager d'un continent à l'autre par bateau, par avion ou par réseau numérique : les territoires dépendent donc les uns des autres.",
                                     "type": "tip"
                                 },
                                 {
@@ -7631,7 +7681,7 @@
                                 },
                                 {
                                     "type": "tip",
-                                    "content": "Protéger un milieu, c'est préserver ce qui permet aux êtres vivants d'y vivre.",
+                                    "content": "Pour protéger un milieu : ne pas jeter de déchets, rester sur les chemins, économiser l'eau et respecter la faune et la flore.",
                                     "label": "À retenir"
                                 },
                                 {
@@ -8378,7 +8428,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Protéger l'environnement, c'est protéger des ressources utiles à tous."
+                                    "content": "Les déchets, les produits chimiques et le bruit dégradent un milieu ; respecter les espèces et économiser l'eau le préserve."
                                 },
                                 {
                                     "type": "check",
@@ -8504,7 +8554,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Le repos, l'hydratation et l'entraînement aident le corps à mieux supporter l'effort."
+                                    "content": "Pendant l'effort, le cœur bat plus vite et la respiration s'accélère ; après, je me repose et je bois pour récupérer."
                                 },
                                 {
                                     "type": "check",
@@ -8600,7 +8650,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "L'électricité est utile, mais elle demande toujours des règles de sécurité."
+                                    "content": "Pour allumer une lampe, il faut un circuit fermé (pile, fils et lampe bien reliés) ; je ne touche jamais au courant du secteur."
                                 },
                                 {
                                     "type": "check",
@@ -9081,7 +9131,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Observer les matières aide à choisir comment les mélanger ou les séparer."
+                                    "content": "Je choisis la méthode selon le mélange : filtrer des grains dans l'eau, décanter une eau boueuse, évaporer l'eau pour retrouver le sel."
                                 },
                                 {
                                     "type": "check",
@@ -9394,7 +9444,7 @@
                                 },
                                 {
                                     "type": "tip",
-                                    "content": "Les institutions permettent à la République de fonctionner et de protéger les droits des citoyens.",
+                                    "content": "Le Parlement vote les lois, le gouvernement les met en œuvre, le président est le chef de l'État et la mairie gère la commune.",
                                     "label": "À retenir"
                                 },
                                 {
@@ -9905,7 +9955,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Être responsable, c'est comprendre ses actes et agir avec justice."
+                                    "content": "Être responsable, c'est reconnaître ce que j'ai fait, en assumer les conséquences et réparer si j'ai causé un tort."
                                 },
                                 {
                                     "type": "check",
@@ -10268,7 +10318,7 @@
                                 {
                                     "type": "tip",
                                     "label": "À retenir",
-                                    "content": "Respecter la dignité de chacun est une règle essentielle de la vie commune."
+                                    "content": "Tous ont les mêmes droits et méritent le même respect : on ne se moque pas de l'apparence, des origines ou des difficultés d'une personne."
                                 },
                                 {
                                     "type": "check",
@@ -10399,17 +10449,6 @@
                                     ],
                                     "answer": "La colère de la victime déciderait de la peine, sans règle commune",
                                     "explanation": "La justice confie le jugement à un tiers impartial précisément pour que la peine dépende de la loi, et non de l'émotion du moment. La victime connaît bien les faits, mais cela n'en fait pas un juge ; et elle a évidemment le droit de porter plainte."
-                                },
-                                {
-                                    "type": "check",
-                                    "question": "Deux voisins se disputent à propos d'un arbre. Aucun ne cède. À quoi sert la justice dans ce cas ?",
-                                    "choices": [
-                                        "À trancher le désaccord en appliquant la loi",
-                                        "À donner raison au voisin le plus âgé",
-                                        "À punir les deux voisins pour s'être disputés"
-                                    ],
-                                    "answer": "À trancher le désaccord en appliquant la loi",
-                                    "explanation": "Quand un conflit ne trouve pas de solution entre les personnes, la justice décide à partir de la loi, la même pour les deux."
                                 }
                             ]
                         }
