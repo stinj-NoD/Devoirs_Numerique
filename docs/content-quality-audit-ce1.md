@@ -431,6 +431,8 @@ Les 8 leçons sont justes, neutres et bien adaptées à l'âge : règles et rôl
 
 **Laissés (volontairement).** *Les défis tirent dans le vivier de l'exercice standard* (`ce1-bonus-*` d'histoire, de géographie, de sciences et d'EMC) : leur contrat est « plus de questions, sans erreur » et leurs sous-titres le disent ; écrire un vivier distinct à chacun (une vingtaine) est une vague de contenu à part, à relire par un humain. *Consigne unique « Que peut-on deviner ? »* de `ce1_lecture_inference_simple` : c'est la méthode de cet exercice. *BOM* de 10 banques (inoffensif). **Non traités (Suggestions)** : étiquettes de `ce1-encadrement-centaines` serrées à 420 px (à confier à `ui-craftsman`), trames « [Prénom] [verbe] [complément] » des banques de lecture, `check` à réponse-périphrase de `ce1-lesson-quatre-saisons`, dictée isolée de « LE », « LA », « LES ». **BOM, traité le 2026-11-08 (v4.73.0)** : retiré des 47 fichiers de `data/` qui en avaient un (`scripts/strip-data-bom.js`, contenu parsé identique octet pour octet après le BOM) et gardé par `build-content-index.js --check`.
 
+**Suggestions transversales (2026-11-08, v4.75.0).** Neuf blocs « À retenir » qui répétaient le titre donnent une règle ou un fait (compter côtés et sommets, passé et futur d'« hier » et « demain », matériau choisi pour sa propriété…). La longueur des quiz d'EMC (question moyenne de 102 caractères) reste jugée acceptable et à surveiller.
+
 ## Constats de l'audit du 2026-07-29 : résolus / persistants
 
 Chacun des 31 constats a été revérifié dans les données du 2026-09-30.

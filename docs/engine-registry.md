@@ -198,6 +198,13 @@ par son diamètre. `factual-qcm` accepte un `figure` par item (`forme` : `L`, `T
 dessiné par `UIDocumentary._figureAire` (nombres bornés à 100 et formes de liste blanche, rien d'autre n'est inséré dans le SVG). **Sans nouveau paramètre** : la frise `timeline` en mode `order`
 tire déjà quatre repères dans un vivier, `cm2-ordre-revolution-4` en compte maintenant six.
 
+²¹ Suggestions transversales (v4.75.0). **Trois champs facultatifs nouveaux** (les deux validateurs et `data/engine-registry.json` sont à jour) : `operation-posed` accepte `showCarries: false`
+(booléen, défaut `true`) qui supprime la ligne des retenues ou des emprunts, pour les exercices dont l'objet est de les repérer ; `calc-mental` accepte `decimal: true` (division seulement) :
+`range` borne alors le dividende, jamais multiple du diviseur, et le quotient est un décimal exact écrit avec une virgule (45 : 10 = 4,5) ; `symmetry-complete` lit deux nouveaux types d'axe
+dans les données (`board.axis.type` : `diagonal` avec `x1, y1, x2, y2` pour un axe oblique, réservé aux plateaux carrés, et `point` avec `x, y` pour le centre d'une symétrie centrale), sans changement de
+validateur. `factual-qcm` accepte `figure.forme: quadrillage` (largeur, hauteur, points nommés A à F) pour lire des coordonnées. **Sans nouveau paramètre** : `calc-mental` en soustraction ne tire plus
+deux nombres égaux (« 91 − 91 »).
+
 **Alias normalisés en entrée** (`js/engines.js`) : `compare`/`choice` → `choice-engine` ;
 `oiseau` → `math-input` + `type:oiseau-math`.
 
