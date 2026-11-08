@@ -1404,6 +1404,14 @@
                                                   "difficulty":  3
                                               },
                                               {
+                                                  "id": "schengen-1985",
+                                                  "label": "Premiers accords de Schengen sur la libre circulation",
+                                                  "year": 1985,
+                                                  "period": "xx-siecle",
+                                                  "icon": "📘",
+                                                  "difficulty": 3
+                                              },
+                                              {
                                                   "id":  "mur-berlin",
                                                   "label":  "Chute du mur de Berlin",
                                                   "year":  1989,
@@ -1573,15 +1581,17 @@
                                                      "items":  ["bastille","droits-homme","marseillaise","republique-1792","bonaparte-consul","code-civil","napoleon-empereur","austerlitz","waterloo"]
                                                  },
                                                  {
-                                                     "id":  "cm2-ordre-revolution-4",
-                                                     "mode":  "order",
-                                                     "title":  "Bonaparte et Napoléon",
-                                                     "items":  [
-                                                                   "bonaparte-consul",
-                                                                   "napoleon-empereur",
-                                                                   "code-civil",
-                                                                   "austerlitz"
-                                                               ]
+                                                     "id": "cm2-ordre-revolution-4",
+                                                     "mode": "order",
+                                                     "title": "Bonaparte et Napoléon",
+                                                     "items": [
+                                                         "republique-1792",
+                                                         "bonaparte-consul",
+                                                         "code-civil",
+                                                         "napoleon-empereur",
+                                                         "austerlitz",
+                                                         "waterloo"
+                                                     ]
                                                  },
                                                  {
                                                      "id":  "cm2-ordre-revolution-5",
@@ -2034,7 +2044,7 @@
                                                                    2000
                                                                ],
                                                      "step":  10,
-                                                     "items":  ["onu","ceca-1951","traite-rome-1957","mur-berlin-construction","mur-berlin","union-europeenne","euro"]
+                                                     "items":  ["schengen-1985","ceca-1951","traite-rome-1957","mur-berlin-construction","mur-berlin","union-europeenne","euro"]
                                                  },
                                                  {
                                                      "id":  "cm2-place-symboles",

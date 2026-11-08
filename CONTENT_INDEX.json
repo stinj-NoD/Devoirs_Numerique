@@ -1,7 +1,7 @@
 {
   "_comment": "Index machine-lisible généré par scripts/build-content-index.js. Ne pas éditer à la main : relancer le script après tout ajout de contenu. Artefact d'outillage, NON embarqué dans le bundle runtime.",
   "totals": {
-    "exercises": 1115,
+    "exercises": 1119,
     "lessons": 519,
     "levels": 5,
     "banks": 76
@@ -14913,6 +14913,17 @@
       "contractHash": "board-interactive|{\"category\":\"cm2_angle_measure\",\"dataFile\":\"data/board_angle_measure_cm2.json\",\"type\":\"angle-measure\"}"
     },
     {
+      "id": "cm2-bonus-geo-angle-measure-defi",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-geometrie-subtheme",
+      "engine": "board-interactive",
+      "paramsType": "angle-measure",
+      "pool": "data/board_angle_measure_cm2.json::cm2_angle_measure_defi",
+      "contractHash": "board-interactive|{\"category\":\"cm2_angle_measure_defi\",\"dataFile\":\"data/board_angle_measure_cm2.json\",\"type\":\"angle-measure\"}"
+    },
+    {
       "id": "cm2-bonus-volume-pave-expert",
       "kind": "exercise",
       "level": "cm2",
@@ -16002,6 +16013,17 @@
       "contractHash": "audio-spelling|{\"category\":\"cm2_vocabulaire_citoyennete\",\"speechRate\":0.9}"
     },
     {
+      "id": "cm2-audio-phrases",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-dictee-audio-subtheme",
+      "engine": "audio-spelling",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "audio-spelling|{\"category\":\"cm2_phrases_dictee\",\"speechRate\":0.85}"
+    },
+    {
       "id": "cm2-bonus-audio-orthographe-rapide",
       "kind": "exercise",
       "level": "cm2",
@@ -16332,6 +16354,17 @@
       "contractHash": "timeline|{\"dataFile\":\"data/history_chrono.json\",\"grade\":\"cm2\",\"mode\":\"order\",\"timelineId\":\"cm2-ordre-revolution-3\"}"
     },
     {
+      "id": "cm2-histoire-frise-napoleon-ordre",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-histoire-subject",
+      "subthemeId": "cm2-histoire-frises",
+      "engine": "timeline",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "timeline|{\"dataFile\":\"data/history_chrono.json\",\"grade\":\"cm2\",\"mode\":\"order\",\"timelineId\":\"cm2-ordre-revolution-4\"}"
+    },
+    {
       "id": "cm2-histoire-frise-xix-ordre",
       "kind": "exercise",
       "level": "cm2",
@@ -16572,6 +16605,17 @@
       "paramsType": "map-locate",
       "pool": "data/board_map_locate_europe.json::cm2_map_pays_europe",
       "contractHash": "board-interactive|{\"category\":\"cm2_map_pays_europe\",\"dataFile\":\"data/board_map_locate_europe.json\",\"mapFile\":\"data/maps/europe-countries.svg\",\"mapId\":\"europe-countries\",\"type\":\"map-locate\"}"
+    },
+    {
+      "id": "cm2-bonus-geo-carte-europe-est-balkans",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-geographie-subject",
+      "subthemeId": "cm2-geo-europe-subtheme",
+      "engine": "board-interactive",
+      "paramsType": "map-locate",
+      "pool": "data/board_map_locate_europe.json::cm2_map_pays_europe_defi",
+      "contractHash": "board-interactive|{\"category\":\"cm2_map_pays_europe_defi\",\"dataFile\":\"data/board_map_locate_europe.json\",\"mapFile\":\"data/maps/europe-countries.svg\",\"mapId\":\"europe-countries\",\"type\":\"map-locate\"}"
     },
     {
       "id": "cm2-geo-capitales-europe",
@@ -17996,7 +18040,8 @@
     },
     "data/board_angle_measure_cm2.json": {
       "categories": {
-        "cm2_angle_measure": 10
+        "cm2_angle_measure": 10,
+        "cm2_angle_measure_defi": 8
       }
     },
     "data/board_construction_cm1.json": {
@@ -18055,8 +18100,9 @@
     },
     "data/board_map_locate_europe.json": {
       "categories": {
-        "cm2_map_pays_europe": 37,
-        "cm1_map_europe_proche": 12
+        "cm2_map_pays_europe": 29,
+        "cm1_map_europe_proche": 12,
+        "cm2_map_pays_europe_defi": 8
       }
     },
     "data/board_map_locate_north_america.json": {
@@ -18745,7 +18791,7 @@
         "cm2-eco-gestes": 12,
         "cm2-securite-electrique": 12,
         "cm2-consommation-responsable": 11,
-        "cm2-matiere-transformations": 15,
+        "cm2-matiere-transformations": 14,
         "cm2-risques-climatiques": 11,
         "cm2-lumiere-son": 10,
         "cm2-etats-eau": 13,

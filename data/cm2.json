@@ -2718,7 +2718,7 @@
                         {
                             "id": "cm2-geo-angle-measure",
                             "title": "Mesurer un angle",
-                            "subtitle": "Lis la mesure au rapporteur, au degré près",
+                            "subtitle": "Lis la mesure sur le rapporteur, à 5° près",
                             "engine": "board-interactive",
                             "params": {
                                 "type": "angle-measure",
@@ -2726,6 +2726,20 @@
                                 "category": "cm2_angle_measure",
                                 "questions": 5
                             }
+                        },
+                        {
+                            "id": "cm2-bonus-geo-angle-measure-defi",
+                            "title": "Défi : mesurer au degré près",
+                            "subtitle": "Lis le rapporteur gradué de degré en degré",
+                            "engine": "board-interactive",
+                            "params": {
+                                "type": "angle-measure",
+                                "dataFile": "data/board_angle_measure_cm2.json",
+                                "category": "cm2_angle_measure_defi",
+                                "questions": 5
+                            },
+                            "isBonus": true,
+                            "bonusThreshold": 2
                         },
                         {
                             "id": "cm2-bonus-volume-pave-expert",
@@ -5298,6 +5312,17 @@
                             }
                         },
                         {
+                            "id": "cm2-audio-phrases",
+                            "title": "Dictée de phrases",
+                            "subtitle": "Écoute la phrase puis écris-la",
+                            "engine": "audio-spelling",
+                            "params": {
+                                "category": "cm2_phrases_dictee",
+                                "speechRate": 0.85,
+                                "questions": 5
+                            }
+                        },
+                        {
                             "id": "cm2-bonus-audio-orthographe-rapide",
                             "title": "Défi : dictée sans ralenti",
                             "subtitle": "Orthographe avancée, vitesse normale",
@@ -5466,7 +5491,7 @@
                         {
                             "id": "cm2-histoire-decolonisation",
                             "title": "La décolonisation",
-                            "subtitle": "Indépendances et droits humains",
+                            "subtitle": "Pour aller plus loin : indépendances et droits humains",
                             "engine": "choice-engine",
                             "params": {
                                 "type": "factual-qcm",
@@ -5992,7 +6017,7 @@
                         {
                             "id": "cm2-lesson-decolonisation",
                             "title": "La décolonisation",
-                            "subtitle": "Les colonies deviennent des pays indépendants",
+                            "subtitle": "Pour aller plus loin : les colonies deviennent des pays indépendants",
                             "format": "lesson-card",
                             "blocks": [
                                 {
@@ -6241,6 +6266,19 @@
                                 "dataFile": "data/history_chrono.json",
                                 "timelineId": "cm2-ordre-revolution-3",
                                 "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cm2-histoire-frise-napoleon-ordre",
+                            "title": "Frise : Bonaparte et Napoléon",
+                            "subtitle": "Du Consulat à Waterloo, avec deux événements de la même année",
+                            "engine": "timeline",
+                            "params": {
+                                "mode": "order",
+                                "grade": "cm2",
+                                "dataFile": "data/history_chrono.json",
+                                "timelineId": "cm2-ordre-revolution-4",
+                                "questions": 4
                             }
                         },
                         {
@@ -6621,7 +6659,7 @@
                         {
                             "id": "cm2-geo-carte-europe-pays",
                             "title": "Carte de l'Europe",
-                            "subtitle": "Touche le pays demandé, dans toute l'Europe",
+                            "subtitle": "Les pays de l'Union européenne et leurs voisins proches",
                             "engine": "board-interactive",
                             "params": {
                                 "type": "map-locate",
@@ -6630,6 +6668,22 @@
                                 "mapId": "europe-countries",
                                 "category": "cm2_map_pays_europe",
                                 "questions": 8
+                            }
+                        },
+                        {
+                            "id": "cm2-bonus-geo-carte-europe-est-balkans",
+                            "title": "Défi : l'Europe de l'Est et des Balkans",
+                            "subtitle": "Ukraine, Serbie, Albanie… des pays hors de l'Union européenne",
+                            "engine": "board-interactive",
+                            "isBonus": true,
+                            "bonusThreshold": 2,
+                            "params": {
+                                "type": "map-locate",
+                                "dataFile": "data/board_map_locate_europe.json",
+                                "mapFile": "data/maps/europe-countries.svg",
+                                "mapId": "europe-countries",
+                                "category": "cm2_map_pays_europe_defi",
+                                "questions": 6
                             }
                         },
                         {
@@ -9057,8 +9111,8 @@
                     "exercises": [
                         {
                             "id": "cm2-sciences-matiere-transformations",
-                            "title": "Matière et transformations",
-                            "subtitle": "Mélanges, séparations, changements d'état",
+                            "title": "Séparer et transformer",
+                            "subtitle": "Choisir une méthode, reconnaître une transformation irréversible",
                             "engine": "choice-engine",
                             "params": {
                                 "type": "factual-qcm",
@@ -9156,8 +9210,8 @@
                     "exercises": [
                         {
                             "id": "cm2-sciences-lumiere-son",
-                            "title": "Lumière et son",
-                            "subtitle": "Propagation, ombre, vibration",
+                            "title": "Lumière et son : comparer",
+                            "subtitle": "Ce qu'ils ont en commun, ce qui les distingue",
                             "engine": "choice-engine",
                             "params": {
                                 "type": "factual-qcm",

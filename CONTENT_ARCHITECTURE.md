@@ -10,20 +10,20 @@ Objectif : repérer rapidement les manques de contenu (sous-thèmes sans leçon,
 
 ## Vue d'ensemble
 
-- **1115 exercices** et **519 leçons** répartis sur 5 niveaux (CP à CM2).
+- **1119 exercices** et **519 leçons** répartis sur 5 niveaux (CP à CM2).
 - Moteurs utilisés :
 
 | Moteur | Nombre d'exercices |
 |---|---|
 | `choice-engine` | 582 |
 | `math-input` | 194 |
+| `board-interactive` | 58 |
 | `reading` | 58 |
-| `board-interactive` | 56 |
 | `matching` | 50 |
+| `audio-spelling` | 47 |
 | `conjugation` | 47 |
-| `audio-spelling` | 46 |
 | `conversion` | 29 |
-| `timeline` | 22 |
+| `timeline` | 23 |
 | `word-order` | 17 |
 | `clock` | 6 |
 | `cloze-fill-in` | 6 |
@@ -33,14 +33,14 @@ Objectif : repérer rapidement les manques de contenu (sous-thèmes sans leçon,
 
 | Type board-interactive | Nombre d'exercices |
 |---|---|
-| `map-locate` | 13 |
+| `map-locate` | 14 |
 | `tap-features` | 12 |
 | `point-on-grid` | 7 |
 | `number-line-place` | 5 |
 | `memory-match` | 4 |
+| `angle-measure` | 4 |
 | `number-line-frame` | 3 |
 | `symmetry-complete` | 3 |
-| `angle-measure` | 3 |
 | `fraction-build` | 2 |
 | `shape-classify` | 2 |
 | `angle-classify` | 1 |
@@ -2155,7 +2155,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Agrandir et réduire une figure `(cm2-lesson-agrandir-reduire)` — blocs: paragraph, example, bullets, tip, check, check
   - Calculer une aire `(cm2-lesson-aires-volumes)` — blocs: paragraph, example, example, bullets, tip, check, check
   - Le volume du pavé droit `(cm2-lesson-volume-pave)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (18) :
+- **Exercices** (19) :
   - Droites et angles `(cm2-geo-droites-angles)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-droites-angles, questions=8
   - Symétrie et figures `(cm2-geo-symetrie-figures)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-symetrie-figures, questions=8
   - Complète la figure symétrique `(cm2-geo-symetrie-pratique)` — engine: `board-interactive`, type=symmetry-complete, dataFile=data/board_symmetry_complete_cm2.json, category=cm2_symmetry_complete, questions=5
@@ -2173,6 +2173,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Angles droits `(cm2-geo-angles-droits-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_geometry_cm2.json, category=cm2_angles_droits_tap, questions=3
   - Droites perpendiculaires `(cm2-geo-perpendiculaires-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_geometry_cm2.json, category=cm2_perpendiculaires_tap, questions=3
   - Mesurer un angle `(cm2-geo-angle-measure)` — engine: `board-interactive`, type=angle-measure, dataFile=data/board_angle_measure_cm2.json, category=cm2_angle_measure, questions=5
+  - Défi : mesurer au degré près `(cm2-bonus-geo-angle-measure-defi)` — engine: `board-interactive`, type=angle-measure, dataFile=data/board_angle_measure_cm2.json, category=cm2_angle_measure_defi, questions=5, bonus (seuil=2)
   - Défi : volumes experts `(cm2-bonus-volume-pave-expert)` — engine: `math-input`, type=volume-pave, max=15, questions=6, bonus (seuil=2)
 
 #### Lire un graphique `(cm2-graphiques-subtheme)`
@@ -2304,11 +2305,12 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 - **Leçons** (1) :
   - Une dictée exigeante `(cm2-lesson-dictee-exigeante)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (5) :
+- **Exercices** (6) :
   - Vocabulaire scolaire avancé `(cm2-audio-ecole-avancee)` — engine: `audio-spelling`, category=school_advanced, speechRate=0.9, questions=6
   - Vocabulaire de la maison `(cm2-audio-maison-avancee)` — engine: `audio-spelling`, category=house_advanced, speechRate=0.9, questions=6
   - Orthographe avancée `(cm2-audio-orthographe-avancee)` — engine: `audio-spelling`, category=cm2_orthographe_avancee, speechRate=0.9, questions=6
   - Vocabulaire citoyen `(cm2-audio-citoyennete)` — engine: `audio-spelling`, category=cm2_vocabulaire_citoyennete, speechRate=0.9, questions=6
+  - Dictée de phrases `(cm2-audio-phrases)` — engine: `audio-spelling`, category=cm2_phrases_dictee, speechRate=0.85, questions=5
   - Défi : dictée sans ralenti `(cm2-bonus-audio-orthographe-rapide)` — engine: `audio-spelling`, category=cm2_orthographe_avancee_defi, speechRate=1, questions=8, bonus (seuil=2)
 
 ### Histoire (cm2-histoire-subject)
@@ -2344,13 +2346,14 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 - **Leçons** (2) :
   - Lire une frise du XXe siècle `(cm2-lesson-reperes-xxe-siecle-frise)` — blocs: paragraph, bullets, example, tip, check, check
   - Les progrès techniques `(cm2-lesson-progres-techniques)` — blocs: paragraph, bullets, example, tip, check, check
-- **Exercices** (11) :
+- **Exercices** (12) :
   - Frise historique `(cm2-histoire-frise-ordre)` — engine: `timeline`, mode=order, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-revolution-ordre, questions=5
   - Placer sur la frise `(cm2-histoire-frise-place)` — engine: `timeline`, mode=place, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-place-xx, questions=5
   - Placer sur la frise - Niv 1 `(cm2-histoire-frise-place-n1)` — engine: `timeline`, mode=place, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-place-xx, difficulty=1, questions=5
   - Placer sur la frise - Niv 2 `(cm2-histoire-frise-place-n2)` — engine: `timeline`, mode=place, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-place-xx, difficulty=2, questions=5
   - Placer sur la frise - Niv 3 `(cm2-histoire-frise-place-n3)` — engine: `timeline`, mode=place, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-place-xx, difficulty=3, questions=5
   - Frise : Révolution `(cm2-histoire-frise-revolution-ordre)` — engine: `timeline`, mode=order, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-ordre-revolution-3, questions=5
+  - Frise : Bonaparte et Napoléon `(cm2-histoire-frise-napoleon-ordre)` — engine: `timeline`, mode=order, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-ordre-revolution-4, questions=4
   - Frise : XIXe siècle `(cm2-histoire-frise-xix-ordre)` — engine: `timeline`, mode=order, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-xix-siecle-ordre, questions=5
   - Frise : Progrès techniques `(cm2-histoire-frise-progres-ordre)` — engine: `timeline`, mode=order, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-sciences-societe-ordre, questions=5
   - Placer : République `(cm2-histoire-frise-republique-place)` — engine: `timeline`, mode=place, grade=cm2, dataFile=data/history_chrono.json, timelineId=cm2-place-republique, questions=5
@@ -2378,13 +2381,14 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Les grandes villes de France `(cm2-lesson-grandes-villes-france)` — blocs: paragraph, mini-table, example, tip, check, check
   - La France dans l'Union européenne `(cm2-lesson-france-union-europeenne)` — blocs: paragraph, example, bullets, tip, check, check
   - L'Europe et ses pays `(cm2-lesson-europe-pays)` — blocs: paragraph, mini-table, example, tip, check, check
-- **Exercices** (8) :
+- **Exercices** (9) :
   - France et Europe `(cm2-geo-europe)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_cm2.json, category=cm2-france-europe, questions=8
   - Europe proche `(cm2-geo-europe-proche)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_cm2.json, category=cm2-europe-proche, questions=6
   - Union européenne `(cm2-geo-union-europeenne)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_cm2.json, category=cm2-union-europeenne, questions=6
   - Voyager en Europe `(cm2-geo-voyager-europe)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_cm2.json, category=cm2-voyager-europe, questions=6
   - Pays et capitales `(cm2-geo-appariement)` — engine: `matching`, category=matching_geo_cm2_capitales, dataFile=data/geography_matching.json, questions=2
   - Carte de l'Europe `(cm2-geo-carte-europe-pays)` — engine: `board-interactive`, type=map-locate, dataFile=data/board_map_locate_europe.json, mapFile=data/maps/europe-countries.svg, mapId=europe-countries, category=cm2_map_pays_europe, questions=8
+  - Défi : l'Europe de l'Est et des Balkans `(cm2-bonus-geo-carte-europe-est-balkans)` — engine: `board-interactive`, type=map-locate, dataFile=data/board_map_locate_europe.json, mapFile=data/maps/europe-countries.svg, mapId=europe-countries, category=cm2_map_pays_europe_defi, questions=6, bonus (seuil=2)
   - Capitales d'Europe `(cm2-geo-capitales-europe)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/geography_capitals_cm1.json, category=cm2-capitales-europe, questions=8
   - Défi : situer l'Europe dans le monde `(cm2-bonus-geo-carte-monde-continents)` — engine: `board-interactive`, type=map-locate, dataFile=data/board_map_locate_world.json, mapFile=data/maps/world-continents.svg, mapId=world-continents, category=cm2_map_continents_europe, questions=8, bonus (seuil=2)
 
@@ -2524,7 +2528,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Les états et les transformations `(cm2-lesson-etats-transformations)` — blocs: paragraph, example, bullets, tip, check, check
   - Mélanges et séparations `(cm2-lesson-melanges-separations)` — blocs: paragraph, example, bullets, tip, check, check
 - **Exercices** (3) :
-  - Matière et transformations `(cm2-sciences-matiere-transformations)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-matiere-transformations, questions=8
+  - Séparer et transformer `(cm2-sciences-matiere-transformations)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-matiere-transformations, questions=8
   - Les états de l'eau `(cm2-sciences-etats-eau)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-etats-eau, questions=8
   - Mélanges et solutions `(cm2-sciences-melanges-solutions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-melanges-solutions, questions=8
 
@@ -2533,7 +2537,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 - **Leçons** (1) :
   - Lumière et son `(cm2-lesson-lumiere-son)` — blocs: paragraph, bullets, example, tip, check, check
 - **Exercices** (3) :
-  - Lumière et son `(cm2-sciences-lumiere-son)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-lumiere-son, questions=6
+  - Lumière et son : comparer `(cm2-sciences-lumiere-son)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-lumiere-son, questions=6
   - Lumière et ombres `(cm2-sciences-lumiere-ombres)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-sources-lumiere-ombres, questions=8
   - Le son `(cm2-sciences-son-volume)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-son-propagation, questions=8
 

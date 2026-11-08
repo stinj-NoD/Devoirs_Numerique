@@ -1885,16 +1885,6 @@
         ],
         "cm2-matiere-transformations": [
             {
-                "question": "La fusion est le passage de l'état...",
-                "choices": [
-                    "solide vers liquide",
-                    "liquide vers gaz",
-                    "gaz vers solide"
-                ],
-                "answer": "solide vers liquide",
-                "explanation": "La fusion se produit quand on apporte de la chaleur à un solide : il devient liquide, comme un glaçon qui fond."
-            },
-            {
                 "question": "Pour récupérer des clous de fer mélangés à du sable, quelle méthode est la plus simple ?",
                 "choices": [
                     "passer un aimant au-dessus du mélange",
@@ -1925,16 +1915,6 @@
                 "explanation": "Au repos, les grosses particules tombent au fond (décantation) ; le filtre retient ensuite les plus fines."
             },
             {
-                "question": "Le changement d'état de l'eau dépend surtout...",
-                "choices": [
-                    "de la température",
-                    "de la couleur du verre",
-                    "du bruit de la classe"
-                ],
-                "answer": "de la température",
-                "explanation": "La température est le facteur principal qui détermine si l'eau est liquide, solide ou gazeuse."
-            },
-            {
                 "question": "Pourquoi le beurre fond-il dans une poêle chaude ?",
                 "choices": [
                     "la chaleur le fait passer de l'état solide à l'état liquide",
@@ -1953,16 +1933,6 @@
                 ],
                 "answer": "choisir la bonne méthode de séparation",
                 "explanation": "Observer les propriétés des matériaux (taille des grains, solubilité…) permet de choisir filtration ou évaporation."
-            },
-            {
-                "question": "Quand un glaçon fond, la matière...",
-                "choices": [
-                    "change d'état sans devenir une autre substance",
-                    "devient une autre substance, qui n'est plus de l'eau",
-                    "disparaît complètement dans l'air de la pièce"
-                ],
-                "answer": "change d'état sans devenir une autre substance",
-                "explanation": "Fondre est un changement d'état : c'est toujours de l'eau, avec une autre forme. Rien n'est créé et rien ne disparaît."
             },
             {
                 "question": "Une passoire sépare les pâtes de leur eau de cuisson. De quelle séparation s'agit-il ?",
@@ -2033,6 +2003,26 @@
                 ],
                 "answer": "du caramel : on ne retrouve plus le sucre blanc",
                 "explanation": "Couleur, odeur, goût : tout change, et on ne peut plus retrouver le sucre blanc. La matière est devenue une autre matière."
+            },
+            {
+                "question": "Quel outil sépare de gros grains de petits grains de tailles différentes ?",
+                "choices": [
+                    "Un tamis",
+                    "Un aimant",
+                    "Un entonnoir sans filtre"
+                ],
+                "answer": "Un tamis",
+                "explanation": "Un tamis retient les gros grains et laisse passer les petits : c'est le tamisage. Un aimant, lui, n'attire que certains métaux."
+            },
+            {
+                "question": "Un œuf a été cuit dur. Peut-on revenir à l'œuf cru ?",
+                "choices": [
+                    "Non : la cuisson est une transformation qu'on ne peut pas défaire",
+                    "Oui, en le refroidissant longtemps dans de l'eau très froide",
+                    "Oui, en le chauffant encore, ce qui le ramollit de nouveau"
+                ],
+                "answer": "Non : la cuisson est une transformation qu'on ne peut pas défaire",
+                "explanation": "Le blanc et le jaune changent de nature à la cuisson : on ne retrouve pas un œuf cru. C'est le contraire d'un glaçon, qui redevient liquide en fondant."
             }
         ],
         "cm2-risques-climatiques": [
@@ -2149,94 +2139,44 @@
         ],
         "cm2-lumiere-son": [
             {
-                "question": "La lumière se déplace...",
+                "question": "Dans l'espace, on voit les étoiles mais on n'entend aucun bruit. Pourquoi ?",
                 "choices": [
-                    "en ligne droite",
-                    "en courbe",
-                    "en zigzag"
+                    "La lumière traverse le vide, le son a besoin de matière",
+                    "Les étoiles sont trop loin pour que leur bruit nous parvienne",
+                    "Le son voyage plus vite que la lumière et passe sans qu'on l'entende"
                 ],
-                "answer": "en ligne droite",
-                "explanation": "La lumière se propage toujours en ligne droite dans un milieu transparent et homogène."
+                "answer": "La lumière traverse le vide, le son a besoin de matière",
+                "explanation": "Le vide de l'espace ne contient pas d'air : la lumière le traverse, mais le son a besoin d'un milieu matériel (air, eau, solide) pour se propager."
             },
             {
-                "question": "Une ombre se forme quand un objet...",
+                "question": "Qu'ont en commun la lumière et le son ?",
                 "choices": [
-                    "bloque la lumière",
-                    "absorbe le son",
-                    "réfléchit l'eau"
+                    "Ils partent d'une source et s'affaiblissent quand on s'éloigne",
+                    "Ils se propagent tous les deux à la même vitesse dans l'air",
+                    "Ils traversent tous les deux le vide de l'espace sans difficulté"
                 ],
-                "answer": "bloque la lumière",
-                "explanation": "Quand un objet opaque s'interpose entre une source lumineuse et une surface, il crée une zone d'ombre."
+                "answer": "Ils partent d'une source et s'affaiblissent quand on s'éloigne",
+                "explanation": "Lumière et son partent d'une source et semblent plus faibles de loin. Ils diffèrent par la vitesse (la lumière est bien plus rapide) et par le vide, que seule la lumière traverse."
             },
             {
-                "question": "Un objet transparent...",
+                "question": "Un mur de brique arrête la lumière. Que fait-il du son ?",
                 "choices": [
-                    "laisse passer la lumière",
-                    "bloque complètement la lumière",
-                    "absorbe toute la lumière"
+                    "Il en arrête une grande partie, mais on entend encore un peu",
+                    "Il l'arrête complètement, exactement comme il arrête la lumière",
+                    "Il le laisse passer sans aucune perte, comme le ferait l'air"
                 ],
-                "answer": "laisse passer la lumière",
-                "explanation": "Un objet transparent comme le verre laisse passer la lumière, contrairement à un objet opaque."
+                "answer": "Il en arrête une grande partie, mais on entend encore un peu",
+                "explanation": "Un mur épais arrête la lumière mais seulement une partie du son : les vibrations traversent les solides, plus faiblement, et l'on entend encore les voisins."
             },
             {
-                "question": "Le son est produit par...",
+                "question": "Un miroir renvoie la lumière. Quel phénomène du son lui ressemble ?",
                 "choices": [
-                    "la vibration d'un objet",
-                    "le déplacement de la lumière",
-                    "la chaleur de l'air"
+                    "L'écho, où le son rebondit sur un obstacle",
+                    "L'ombre, où le son est arrêté par un objet",
+                    "La vibration, où le son naît d'un objet qui bouge"
                 ],
-                "answer": "la vibration d'un objet",
-                "explanation": "Tout son résulte d'une vibration. Lorsqu'un objet vibre, il fait vibrer l'air autour de lui, ce qui produit un son."
-            },
-            {
-                "question": "Le son se propage...",
-                "choices": [
-                    "dans l'air, l'eau et les solides",
-                    "uniquement dans l'air, jamais dans l'eau",
-                    "uniquement dans le vide de l'espace"
-                ],
-                "answer": "dans l'air, l'eau et les solides",
-                "explanation": "Le son a besoin d'un milieu matériel pour se propager : il voyage dans les gaz (air), les liquides (eau) et les solides."
-            },
-            {
-                "question": "Un son très fort peut...",
-                "choices": [
-                    "abîmer l'ouïe",
-                    "produire de la lumière",
-                    "refroidir l'air"
-                ],
-                "answer": "abîmer l'ouïe",
-                "explanation": "Les sons trop forts (concerts, chantiers) peuvent endommager les cellules de l'oreille interne de façon irréversible."
-            },
-            {
-                "question": "La réflexion de la lumière sur une surface polie, c'est...",
-                "choices": [
-                    "le principe du miroir",
-                    "le principe de l'écho",
-                    "le principe de la chaleur"
-                ],
-                "answer": "le principe du miroir",
-                "explanation": "Un miroir réfléchit la lumière et la renvoie dans une direction précise : c'est le phénomène de réflexion."
-            },
-            {
-                "question": "Un écho est produit quand le son...",
-                "choices": [
-                    "rebondit sur une surface",
-                    "traverse une vitre",
-                    "s'arrête dans le vide"
-                ],
-                "answer": "rebondit sur une surface",
-                "explanation": "L'écho est la réflexion du son sur une surface dure. Il revient à l'oreille avec un léger retard."
-            },
-            {
-                "question": "Pour se protéger des sons trop forts, on peut...",
-                "choices": [
-                    "porter des protections auditives",
-                    "fermer les yeux le plus fort possible",
-                    "respirer plus vite pendant le bruit"
-                ],
-                "answer": "porter des protections auditives",
-                "explanation": "Les protections auditives (bouchons, casques antibruit) réduisent l'intensité sonore perçue par l'oreille."
+                "answer": "L'écho, où le son rebondit sur un obstacle",
+                "explanation": "Comme la lumière sur un miroir, le son rebondit sur un obstacle (une falaise, un mur) : on l'entend revenir, c'est l'écho."
             },
             {
                 "question": "La lumière du Soleil met environ ___ pour atteindre la Terre.",
@@ -2247,6 +2187,56 @@
                 ],
                 "answer": "8 minutes",
                 "explanation": "La vitesse de la lumière est d'environ 300 000 km/s et la distance Terre-Soleil d'environ 150 millions de km, soit environ 8 minutes."
+            },
+            {
+                "question": "À l'angle d'un couloir, on entend quelqu'un arriver avant de le voir. Pourquoi ?",
+                "choices": [
+                    "Le son contourne l'angle, alors que la lumière va en ligne droite",
+                    "Le son va beaucoup plus vite que la lumière dans un couloir",
+                    "La personne qui arrive fait plus de bruit que de lumière"
+                ],
+                "answer": "Le son contourne l'angle, alors que la lumière va en ligne droite",
+                "explanation": "La lumière se déplace en ligne droite : l'angle du mur nous cache la personne. Le son, lui, se répand autour des obstacles et nous parvient avant qu'elle apparaisse."
+            },
+            {
+                "question": "Quelle expérience montre que le son a besoin de matière pour se propager ?",
+                "choices": [
+                    "Une sonnerie sous une cloche dont on retire l'air s'entend de moins en moins",
+                    "Une lampe allumée sous une cloche dont on retire l'air s'éteint tout de suite",
+                    "Une sonnerie sous une cloche dont on retire l'air s'entend de plus en plus fort"
+                ],
+                "answer": "Une sonnerie sous une cloche dont on retire l'air s'entend de moins en moins",
+                "explanation": "Quand on retire l'air de la cloche, la sonnerie s'entend de moins en moins : sans matière autour d'elle, la vibration ne se transmet plus. La lampe, elle, reste allumée."
+            },
+            {
+                "question": "Quelle vitre laisse passer la lumière mais amortit les bruits de la rue ?",
+                "choices": [
+                    "Une vitre épaisse, comme un double vitrage",
+                    "Un rideau de velours épais tiré devant la fenêtre",
+                    "Un mur de béton sans aucune ouverture"
+                ],
+                "answer": "Une vitre épaisse, comme un double vitrage",
+                "explanation": "Le double vitrage reste transparent, donc laisse passer la lumière, et sa lame d'air ou de gaz amortit une partie des vibrations. Un rideau ou un mur arrêtent la lumière."
+            },
+            {
+                "question": "Pour qu'un son soit entendu, que faut-il ?",
+                "choices": [
+                    "Une source qui vibre et un milieu jusqu'à notre oreille",
+                    "Seulement une source qui vibre, même dans le vide",
+                    "De la lumière, pour que l'oreille puisse fonctionner"
+                ],
+                "answer": "Une source qui vibre et un milieu jusqu'à notre oreille",
+                "explanation": "Un son naît d'une vibration et voyage dans un milieu (air, eau, solide) jusqu'à l'oreille. Il n'a pas besoin de lumière, et il ne passe pas dans le vide."
+            },
+            {
+                "question": "On parle à voix basse et on éteint la lumière. Que se passe-t-il pour la personne en face ?",
+                "choices": [
+                    "Elle ne nous voit plus, mais elle nous entend toujours",
+                    "Elle nous voit encore, mais elle ne nous entend plus",
+                    "Elle ne nous voit plus et ne nous entend plus du tout"
+                ],
+                "answer": "Elle ne nous voit plus, mais elle nous entend toujours",
+                "explanation": "Sans lumière, on ne voit plus rien ; le son, lui, n'a pas besoin de lumière pour se propager : on entend toujours la voix."
             }
         ],
         "cm2-etats-eau": [
@@ -2413,16 +2403,6 @@
                 "explanation": "Le sable ne se dissout pas : on le voit dans l'eau, le mélange est hétérogène."
             },
             {
-                "question": "Quelle méthode permet de séparer le sable de l'eau ?",
-                "choices": [
-                    "La filtration",
-                    "La dissolution",
-                    "La congélation"
-                ],
-                "answer": "La filtration",
-                "explanation": "Un filtre retient les grains de sable et laisse passer l'eau : c'est la filtration."
-            },
-            {
                 "question": "Comment récupérer le sel dissous dans l'eau ?",
                 "choices": [
                     "En faisant évaporer l'eau",
@@ -2463,16 +2443,6 @@
                 "explanation": "L'eau ne peut dissoudre qu'une certaine quantité de sucre : au-delà, le sucre ajouté tombe au fond du verre."
             },
             {
-                "question": "Laisser reposer de l'eau boueuse pour que les particules tombent au fond, c'est...",
-                "choices": [
-                    "la décantation",
-                    "la fusion",
-                    "l'ébullition"
-                ],
-                "answer": "la décantation",
-                "explanation": "Pendant la décantation, les particules les plus lourdes se déposent lentement au fond du récipient."
-            },
-            {
                 "question": "L'eau sucrée est un exemple de...",
                 "choices": [
                     "mélange homogène",
@@ -2511,6 +2481,26 @@
                 ],
                 "answer": "mélange hétérogène",
                 "explanation": "On distingue les morceaux de pulpe dans le jus : le mélange n'est pas homogène."
+            },
+            {
+                "question": "Le sable se dissout-il dans l'eau ?",
+                "choices": [
+                    "Non : il est insoluble et ses grains restent visibles",
+                    "Oui : il devient invisible comme le fait le sucre dans l'eau",
+                    "Oui, mais seulement dans de l'eau très froide"
+                ],
+                "answer": "Non : il est insoluble et ses grains restent visibles",
+                "explanation": "Le sable est insoluble : ses grains restent visibles et finissent au fond. Le sucre et le sel, solubles, se dissolvent."
+            },
+            {
+                "question": "Où se trouve le sel après avoir été dissous dans l'eau ?",
+                "choices": [
+                    "Réparti dans toute l'eau, invisible mais bien présent",
+                    "Il a disparu : il n'en reste plus rien dans le verre",
+                    "Il est tombé au fond, sous forme de très petits grains"
+                ],
+                "answer": "Réparti dans toute l'eau, invisible mais bien présent",
+                "explanation": "La dissolution ne fait rien disparaître : le sel est toujours là, en tout petits morceaux répartis dans l'eau. On le retrouve en faisant évaporer l'eau."
             }
         ],
         "cm2-sources-lumiere-ombres": [
@@ -3175,14 +3165,14 @@
                 "explanation": "Le casque absorbe une partie des vibrations sonores : le chantier fait toujours du bruit, mais l'oreille en reçoit moins."
             },
             {
-                "question": "Pourquoi voit-on l'éclair avant d'entendre le tonnerre ?",
+                "question": "Pourquoi ne faut-il jamais regarder dans le faisceau d'un pointeur laser ?",
                 "choices": [
-                    "La lumière va beaucoup plus vite que le son",
-                    "L'oreille est plus lente que l'œil",
-                    "Le son est produit après la lumière à chaque fois"
+                    "Sa lumière très concentrée peut abîmer la rétine",
+                    "Sa lumière colorée fatigue seulement un peu les yeux",
+                    "Sa lumière devient dangereuse seulement si l'on porte des lunettes"
                 ],
-                "answer": "La lumière va beaucoup plus vite que le son",
-                "explanation": "La lumière parcourt environ 300 000 km par seconde, le son environ 340 m par seconde : le tonnerre arrive plus tard."
+                "answer": "Sa lumière très concentrée peut abîmer la rétine",
+                "explanation": "Un faisceau laser concentre beaucoup d'énergie sur un très petit point : dans l'œil, il peut abîmer la rétine en quelques instants. Un pointeur laser n'est pas un jouet."
             },
             {
                 "question": "Comment protéger ses yeux du soleil en été ?",
