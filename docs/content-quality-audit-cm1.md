@@ -532,6 +532,8 @@ Les 12 leçons d'EMC (vivre ensemble, alerter et secourir, droits et devoirs, la
 
 **Suggestions transversales (2026-11-08, v4.75.0).** Quatorze blocs « À retenir » donnent une règle ou un fait ; les retenues ne sont plus dessinées dans « Addition posée avec retenue » et « Soustraction posée avec emprunt » (`showCarries: false`) ; `cm1-m-diviser-10-100-1000-decimaux` tire des quotients décimaux (45 : 10 = 4,5) et la leçon `cm1-lesson-multiplier-diviser-10-100-1000` énonce l'apparition de la virgule ; trois items de symétrie par rapport à un axe oblique (plateau carré, `board.axis.type: diagonal`) ; `cm1-geo-reperage-lire` demande de lire les coordonnées d'un point (schéma `figure.forme: quadrillage`).
 
+**Suggestions propres au niveau (2026-11-08, v4.76.0).** **Traitées** : `cm1-lesson-se-nourrir` et `cm1-lesson-communiquer-internet` passent à deux phrases par bloc ; les quatre énoncés de `cm1_tap_volcan` ne définissent plus la zone à toucher (deux donnent le nom seul, deux la fonction seule). **Laissée sans objet** : un champ `difficulty` pour les défis de `science_cm1.json` — les défis y ont déjà leurs propres catégories `*-defi`, aucune ne partage le vivier d'un exercice de base.
+
 **Vérification.** `validate-data.ps1`, `build-content-index.js --check` (aucun contrat identique entre niveaux, 185 avertissements historiques), `validate-subjects.js`, `validate-maps.js`, `check-lesson-quiz.js` (511 leçons équipées) et `smoke-exercises.js` (**1 114 exercices, 0 en échec**) sont verts ; rendu relevé en navigateur à 390 px, thèmes clair et sombre (pastilles de figures, axe horizontal, décimaux posés, consigne, leçons d'EMC).
 
 ## Constats de l'audit du 2026-07-30 (`content-quality-audit-cm1.md`, remplacé) : résolus / persistants

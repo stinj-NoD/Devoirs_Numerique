@@ -205,6 +205,11 @@ dans les données (`board.axis.type` : `diagonal` avec `x1, y1, x2, y2` pour un 
 validateur. `factual-qcm` accepte `figure.forme: quadrillage` (largeur, hauteur, points nommés A à F) pour lire des coordonnées. **Sans nouveau paramètre** : `calc-mental` en soustraction ne tire plus
 deux nombres égaux (« 91 − 91 »).
 
+²² Suggestions propres au niveau (v4.76.0). **Un schéma neuf, aucun paramètre neuf** : `factual-qcm` accepte `figure.forme: plan` (`largeur` 4 à 10, `hauteur` 3 à 7, `lieux` : 1 à 8 rectangles
+`{ nom, x, y, l, h, couleur }` où `couleur` va de 1 à 4, `nord: true` pour la flèche du nord, `legende` : jusqu'à 4 lignes `{ couleur, texte }`) ; il est dessiné par `UIDocumentary._figurePlan` :
+nombres entiers bornés, noms de 14 caractères au plus (lettres, chiffres, apostrophe, tiret, espace), rien d'autre n'est inséré, et tout écart fait renoncer au schéma (l'énoncé reste lisible).
+`carre-somme` ne place plus dans la grille de distracteur plus grand que la somme à atteindre. `audio-spelling` lit déjà les mots à espaces : les dictées de déterminants du CE1 sont des groupes nominaux.
+
 **Alias normalisés en entrée** (`js/engines.js`) : `compare`/`choice` → `choice-engine` ;
 `oiseau` → `math-input` + `type:oiseau-math`.
 

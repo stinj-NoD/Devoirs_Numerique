@@ -473,6 +473,8 @@ Les 15 leçons d'EMC ont chacune deux `check` jouables et leurs faits sont **exa
 
 **Suggestions transversales (2026-11-08, v4.75.0).** Dix-neuf blocs « À retenir » donnent une règle ou un fait, dont les quatre cités par l'audit (accord du groupe nominal, ponctuation, verbe aller, ranger les mots par thème) ; `ce2-lesson-pluriel-noms` signale ses exceptions (des pneus, des bleus, des landaus, des bals, des festivals, des carnavals). Les trois couples de leçons d'EMC sont différenciés : entraide en classe et solidarité partout et en grand ; responsabilité (conséquences, sécurité) et responsabilité à l'école et à la maison (affaires, actes, confiance) ; règles (couloir, cour, classe) et droits et devoirs. Reste, hors transversal : « avant J.-C. » n'est écrit nulle part dans les leçons d'histoire (renvoi à `curriculum-auditor`).
 
+**Suggestions propres au niveau (2026-11-08, v4.76.0).** **Traitées** : `ce2_lecture_idee_principale` (items 1 à 5) et `ce2_vocabulaire_sens` (items 1 à 4) s'affichent en mots entiers comme le reste de la banque ; « avant J.-C. » et « notre ère » sont posés par la leçon `ce2-lesson-notre-ere`, la catégorie `ce2-notre-ere` (8 items : le sens de « av. J.-C. », le compte à rebours, la frise coupée par le point de départ, les dates approximatives de la Préhistoire) et l'exercice `ce2-histoire-notre-ere`. **Laissées** : les doubles et moitiés (conformes), les tips et exceptions du pluriel (déjà faits).
+
 ## Constats de l'audit du 2026-07-29 : résolus / persistants
 
 Chacun des constats de l'audit du 29 juillet (complété le 30 juillet) a été revérifié dans les données du 3 octobre.
