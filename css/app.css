@@ -8925,3 +8925,101 @@ button.collection-map--fact {
 @media (orientation: landscape) and (max-height: 340px) {
     #screen-game .keyboard-container:has(.key-ok-wide) { width: 44vw; }
 }
+
+/* ==========================================================================
+   Identité des rubriques : une couleur chacune, posée par UI.syncSection sur
+   #app[data-section]. Accueil bleu, Apprendre ocre, S'entraîner vert,
+   Grimoire violet, Moi framboise. Les couleurs de matière restent à part.
+   ========================================================================== */
+#app { --section: #2f6fb8; --section-bar: var(--color-surface); }
+#app[data-section] { --section-bar: var(--color-primary-soft); }
+#app[data-section="home"] { --section: #2f6fb8; --color-primary-soft: #eaf4ff; --color-accent-text: #2a62a3; }
+#app[data-section="learn"] { --section: #b45a06; --color-primary-soft: #fff0d4; --color-accent-text: #8a4600; }
+#app[data-section="train"] { --section: #1a7a58; --color-primary-soft: #dff5ea; --color-accent-text: #14624a; }
+#app[data-section="grimoire"] { --section: #6a48bf; --color-primary-soft: #efe9fd; --color-accent-text: #5638a3; }
+#app[data-section="me"] { --section: #ad386c; --color-primary-soft: #fde8f1; --color-accent-text: #90305a; }
+#app.theme-dark[data-section="home"] { --color-primary-soft: #25344a; --color-accent-text: #93c5fd; }
+#app.theme-dark[data-section="learn"] { --color-primary-soft: #3d2f17; --color-accent-text: #ffd08a; }
+#app.theme-dark[data-section="train"] { --color-primary-soft: #18392d; --color-accent-text: #8fe3bf; }
+#app.theme-dark[data-section="grimoire"] { --color-primary-soft: #30264d; --color-accent-text: #cdbbff; }
+#app.theme-dark[data-section="me"] { --color-primary-soft: #42243a; --color-accent-text: #f9b4d2; }
+
+#app[data-section] > header { background: var(--color-primary-soft); border-bottom-color: transparent; }
+#app[data-section] #btn-back { background: var(--color-surface); color: var(--color-accent-text); }
+#app[data-section] .header-coins { background: var(--color-surface); }
+
+.tab[aria-current] .tab-icon { background: var(--section); color: #fff; }
+@media (min-width: 1000px) {
+    .tab[aria-current] { background: var(--section); color: #fff; }
+    .tab[aria-current] .tab-icon { background: none; }
+}
+
+.section-head {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    padding: var(--space-4);
+    border-radius: var(--radius-xl);
+    background: var(--section);
+    color: #fff;
+    text-align: left;
+}
+.section-head-icon {
+    display: grid;
+    flex: 0 0 52px;
+    place-items: center;
+    height: 52px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.18);
+}
+.section-head-icon svg {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: none;
+    fill: none;
+    stroke: #fff;
+}
+.section-head-text { min-width: 0; }
+.section-head-name { margin: 0 0 2px; font-size: var(--font-size-sm); font-weight: 700; }
+.section-head-name[hidden] { display: none; }
+#app .section-head h2 { margin: 0; color: #fff; font-size: var(--font-size-xl); line-height: 1.2; text-align: left; }
+#app .section-head .screen-lead,
+#app .section-head .screen-intro { max-width: none; margin: 4px 0 0; color: #fff; font-size: var(--font-size-sm); text-align: left; }
+
+/* Apprendre : des fiches à tranche, comme des livres. S'entraîner : des boutons ronds à lancer. */
+#app[data-section="learn"] .menu-card:not(#screen-grades .menu-card) {
+    border-left: 6px solid var(--section);
+    background: var(--color-surface);
+}
+#app[data-section="train"] .menu-card:not(#screen-grades .menu-card) { background: var(--color-surface); }
+#app[data-section="train"] .menu-card:not(#screen-grades .menu-card) .card-icon { border-radius: 50%; }
+#app[data-section="train"] #screen-themes .menu-card::after,
+#app[data-section="train"] #screen-levels .menu-card::after {
+    content: "";
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--section) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M12 9.500v11l9-5.500z' fill='white'/%3E%3C/svg%3E") center / contain;
+}
+
+#app .menu-jump-chip.is-active { border-color: var(--section); background: var(--section); color: #fff; }
+#app[data-section="learn"] .menu-jump-chip:not(.is-active) { color: var(--color-accent-text); }
+
+/* L'accueil annonce déjà la couleur de chaque rubrique. */
+.mode-card--exercises { background: linear-gradient(135deg, #e2f8ec 0%, #9fe0c1 100%); color: #0f4a37; }
+#app.theme-dark .mode-card--exercises { background: linear-gradient(135deg, #18392d 0%, #1f5340 100%); color: #b9f0d8; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .section-head { padding: var(--space-2) var(--space-3); }
+    .section-head-icon { flex-basis: 40px; height: 40px; }
+    #app .section-head .screen-lead,
+    #app .section-head .screen-intro { display: none; }
+}
+
+/* Onglets dans l'en-tête teinté : gris trop pâle, on prend la couleur du texte. */
+@media (min-width: 700px), (orientation: landscape) and (max-height: 500px) {
+    .tab:not([aria-current]) { color: var(--color-text); }
+}

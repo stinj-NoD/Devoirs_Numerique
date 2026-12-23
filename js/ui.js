@@ -44,6 +44,39 @@ const UI = {
         }
     },
 
+    // Identité de la rubrique : #app[data-section] règle les couleurs (css/app.css),
+    // et chaque écran à onglets porte un bandeau avec l'icône et le nom de sa rubrique.
+    syncSection(section) {
+        const app = document.getElementById('app');
+        if (!app) return;
+        if (section) app.dataset.section = section;
+        else delete app.dataset.section;
+
+        const barre = getComputedStyle(app).getPropertyValue('--section-bar').trim();
+        if (barre) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', barre);
+
+        const screen = document.querySelector('.screen.active, .screen.active--back');
+        const tab = this.tabBar?.querySelector(`[data-tab="${section}"]`);
+        const title = screen?.querySelector(':scope > h2, :scope > .section-head h2');
+        if (!tab || !title) return;
+
+        let head = title.closest('.section-head');
+        if (!head) {
+            head = document.createElement('div');
+            head.className = 'section-head';
+            head.innerHTML = '<span class="section-head-icon" aria-hidden="true"></span><div class="section-head-text"><p class="section-head-name"></p></div>';
+            title.before(head);
+            const lead = head.nextElementSibling.nextElementSibling;
+            const text = head.querySelector('.section-head-text');
+            text.append(title);
+            if (lead?.matches('.screen-lead, .screen-intro')) text.append(lead);
+        }
+        const name = tab.querySelector('.tab-label').textContent;
+        head.querySelector('.section-head-icon').replaceChildren(tab.querySelector('svg').cloneNode(true));
+        const label = head.querySelector('.section-head-name');
+        label.textContent = name;
+        label.hidden = title.textContent.includes(name);
+    },
     syncHeaderNav(state = {}) {
         const model = {
             showBack: state.showBack !== false,
@@ -70,6 +103,7 @@ const UI = {
             });
         }
         document.getElementById('app')?.classList.toggle('has-tabs', !!state.tab);
+        this.syncSection(state.section);
         const coins = document.getElementById('btn-coins');
         if (coins) coins.hidden = !state.tab;
         this.updateHeaderCoins();

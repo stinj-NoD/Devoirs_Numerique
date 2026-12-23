@@ -614,7 +614,8 @@ const App = {
         appShell.classList.toggle('quiet-mode', Storage.getPreference('quiet_mode'));
         // Les barres du téléphone (heure, gestes) prennent la couleur de l'application.
         const fond = getComputedStyle(appShell).backgroundColor;
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', fond);
+        const barre = getComputedStyle(appShell).getPropertyValue('--section-bar').trim();
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', barre || fond);
         document.documentElement.style.background = fond;
         document.body.style.background = fond;
     },
@@ -640,6 +641,7 @@ const App = {
 
     goHome() {
         this.stopCurrentExercise();
+        this.state.pendingBrowseMode = null;
         this.state.currentGrade = null;
         this.state.currentBrowseMode = null;
         this.state.currentSubject = null;
@@ -662,15 +664,25 @@ const App = {
             showBack: !isProfileRoot,
             backLabel: '←',
             backTitle: isGame ? 'Quitter cet exercice' : 'Retour',
-            tab: this.getTabForScreen(screenId)
+            tab: this.getTabForScreen(screenId),
+            section: this.getSectionForScreen(screenId)
         };
+    },
+
+    /** Rubrique dont l'écran porte la couleur : son onglet, ou celle d'où vient l'exercice en cours. */
+    getSectionForScreen(screenId) {
+        if (screenId === 'screen-game') return this.state.championMode ? 'home' : 'train';
+        if (screenId === 'screen-quiz-play') return 'home';
+        return this.getTabForScreen(screenId);
     },
 
     /** Onglet allumé pour un écran ; null = écran sans onglets. */
     getTabForScreen(screenId) {
         const browse = this.state.currentBrowseMode === 'lessons' ? 'learn' : 'train';
+        // Classe pas encore choisie : on reste dans la rubrique que l'enfant vient de toucher.
+        const grades = { lessons: 'learn', exercises: 'train' }[this.state.pendingBrowseMode] || 'home';
         const tabs = {
-            'screen-grades': 'home', 'screen-mode': 'home',
+            'screen-grades': grades, 'screen-mode': 'home',
             'screen-champion-setup': 'home', 'screen-champion-results': 'home',
             'screen-quiz-home': 'home', 'screen-quiz-results': 'home',
             'screen-library': 'learn', 'screen-lesson': 'learn',
@@ -1131,6 +1143,11 @@ const App = {
             UI.renderMenu('grades-list', d.grades, (g) => this.loadGrade(g));
             UI.renderStreakBanner(Storage.getStreak(), Storage.getPreference('quiet_mode'));
             this.refreshNewsBadge();
+            const attente = this.state.pendingBrowseMode;
+            document.querySelector('#screen-grades h2').textContent = attente === 'lessons' ? "Apprendre dans quelle classe ?"
+                : attente ? "S'entraîner dans quelle classe ?" : 'Ta classe ?';
+            document.getElementById('grades-lead').textContent = attente === 'lessons' ? 'Choisis ta classe pour voir ses leçons.'
+                : attente ? 'Choisis ta classe pour voir ses exercices.' : 'Choisis ta classe pour retrouver les bonnes activités.';
             UI.showScreen('screen-grades');
         } catch (e) { 
             console.error(e);
@@ -1390,7 +1407,8 @@ const App = {
         { version: 5, icon: '🎓', text: "En CM1 et CM2 : comparer des fractions, le hasard, le conditionnel, la Renaissance, le cycle de l'eau…" },
         { version: 6, icon: '💬', text: "L'anglais arrive, du CP au CM2 : touche un mot, écoute-le et répète !" },
         { version: 7, icon: '🧭', text: "Nouveau menu : tes cinq rubriques sont toujours sous la main, et tes réglages sont dans « Moi »." },
-        { version: 8, icon: '✨', text: "Leçons et exercices plus faciles à trouver, et une écriture plus lisible." }
+        { version: 8, icon: '✨', text: "Leçons et exercices plus faciles à trouver, et une écriture plus lisible." },
+        { version: 9, icon: '🎨', text: "Chaque rubrique a maintenant sa couleur : ocre pour apprendre, vert pour s'entraîner." }
     ],
 
     get latestNewsVersion() {
@@ -1663,7 +1681,7 @@ const App = {
             if (lead) {
                 lead.textContent = Number.isInteger(activeIndex)
                     ? `Leçons de ${groups[activeIndex].title}.`
-                    : "Choisis une leçon à revoir. Elles sont rangées par matière pour retrouver l'essentiel plus vite.";
+                    : "Choisis une leçon à revoir. Elles sont rangées par matière.";
             }
 
             UI.renderJumpBar('library-jumpbar', groups, activeIndex, (index) => {
