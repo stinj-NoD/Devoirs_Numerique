@@ -317,6 +317,28 @@ async function navigation(browser, sombre) {
     await page.waitForFunction(() => document.querySelector('.screen.active')?.id === 'screen-library', null, { timeout: 5000 }).catch(() => {});
     verifier(await actif() === 'screen-library', `menu (${theme}) : la classe choisie ne mène pas aux leçons`);
 
+    // La classe est retenue : on relance l'application, l'enfant reprend dans la sienne, même après une visite
+    const classe = () => page.evaluate(() => `${Storage.getCurrentUser()} ${App.state.currentGrade?.gradeId}`);
+    const relancer = async () => {
+        await page.evaluate(() => Storage.setPreference('onboarding_seen', true));
+        await page.reload();
+        await page.waitForFunction(() => document.querySelector('.screen.active')?.id === 'screen-mode', null, { timeout: 8000 }).catch(() => {});
+        verifier(await actif() === 'screen-mode' && await classe() === 'Maximilien ce1', `menu (${theme}) : relancé, ${await actif()} ${await classe()}`);
+    };
+    await relancer();
+    await page.click('#btn-back');
+    await page.waitForFunction(() => document.querySelector('.screen.active--back, .screen.active')?.id === 'screen-grades' && document.querySelectorAll('#grades-list .menu-card').length === 5);
+    verifier(await page.locator('#grades-list .is-mine').count() === 1, `menu (${theme}) : sa classe n'est pas repérée`);
+    await page.locator('#grades-list .menu-card').nth(4).click();
+    await page.waitForFunction(() => App.state.currentGrade?.gradeId === 'cm2');
+    await page.locator('.visit-bar button').first().waitFor();
+    for (const s of ['.visit-bar button:first-child', '.visit-bar button:last-child']) verifier(await page.evaluate(contraste, s) >= 4.5, `menu (${theme}) : ${s} peu lisible`);
+    await relancer();
+    await page.evaluate(async () => App.loadGrade((await App.fetchJson('data/index.json')).grades[2]));
+    await page.locator('.visit-bar button').last().click();
+    verifier(await page.evaluate(() => Storage.getProfileGrade()) === 'ce2', `menu (${theme}) : « C'est ma classe » sans effet`);
+    await page.evaluate(async () => { Storage.setProfileGrade('ce1'); await App.resumeProfile(); });
+
     // Deux enfants, des exercices réussis et ratés : cartes à étoiles et suivi remplis
     await page.evaluate(() => {
         const exos = App.state.currentGrade.subjects[0].subthemes.find((t) => (t.exercises || []).length > 3).exercises;
