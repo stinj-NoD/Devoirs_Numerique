@@ -8,7 +8,8 @@
  *     sous la barre de gestes du téléphone) ;
  *   - aucun bouton n'en recouvre un autre, aucun n'est trop petit pour un doigt ;
  *   - l'en-tête est centré, rempli, et hors de l'encoche ;
- *   - l'accueil des profils montre sa version sans défiler.
+ *   - l'accueil des profils montre sa version sans défiler ;
+ *   - on arrive dans une rubrique (sauf le Grimoire) sans avoir à défiler.
  *
  * SMOKE_DEVICES_SHOTS=<dossier> enregistre les captures.
  * Même convention que smoke-ui.js (Playwright du cache npx). Attendu : SMOKE_DEVICES_OK.
@@ -60,7 +61,7 @@ const ECRANS = [
     ['bienvenue', 'screen-onboarding', () => { UI.renderHeaderAvatar(null); UI.showScreen('screen-onboarding'); }],
     ['profils', 'screen-profiles', () => App.renderProfilesScreen()],
     ['personnaliser', 'screen-profile-customize', () => App.showProfileCustomize({ name: 'Maximilien' })],
-    ['classes', 'screen-grades', () => { App.applyVisualContext(); return App.loadGradesMenu(); }],
+    ['classes', 'screen-grades', async () => { App.applyVisualContext(); await App.loadGradesMenu(); UI.renderStreakBanner({ current: 5, best: 12, activeToday: true, playedToday: true }, false); }],
     ['accueil', 'screen-mode', () => App.openTab('home')],
     ['lecons', 'screen-library', () => App.openTab('learn')],
     ['matieres', 'screen-themes', () => App.openTab('train')],
@@ -165,6 +166,15 @@ const examiner = async (bords) => {
         if (bout > 1) d.push(`${quoi === clavier ? 'clavier' : 'dessin'} hors de vue de ${Math.round(bout)} px`);
         const enonce = document.getElementById('math-problem');
         if (visible(clavier) && boite(clavier).left < boite(enonce).right && boite(clavier).top - boite(enonce).top < 100) d.push('énoncé presque caché par le clavier');
+    }
+
+    // À l'arrivée dans une rubrique, tout se voit sans défiler (le Grimoire, 266 cartes, est à part)
+    // Exemptés : texte agrandi à 130 %, et la page Moi sur le plus petit écran (320 × 568).
+    const sansDefiler = ['screen-grades', 'screen-mode', 'screen-library', 'screen-themes', 'screen-me'].includes(ecran.id)
+        && !document.documentElement.style.fontSize && !(ecran.id === 'screen-me' && innerWidth < 350 && innerHeight < 600);
+    if (sansDefiler) {
+        const reste = ecran.scrollHeight - ecran.clientHeight;
+        if (reste > 2) d.push(`il faut défiler de ${reste} px à l'arrivée`);
     }
 
     // Le bas de l'écran se voit en entier

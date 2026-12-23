@@ -365,7 +365,7 @@ async function navigation(browser, sombre) {
             }, onglet);
             defauts.forEach((d) => verifier(false, `${nom} / ${onglet} : ${d}`));
             verifier(true, '');
-            for (const s of ['.tab:not([aria-current])', '.tab[aria-current]', '.screen.active .section-head h2', '.screen.active .section-head .screen-lead, .screen.active .section-head .screen-intro, .screen.active .section-head h2', '#btn-coins', '#app-title', ...(onglet === 'me' ? ['.me-row-subtitle', '.me-class', '.me-section-title'] : []), ...(onglet === 'home' ? ['#mode-extras .mode-card-subtitle'] : []), ...(onglet === 'learn' ? ['.menu-section-title', '.menu-section-subtitle', '#library-list .card-subtitle'] : [])]) {
+            for (const s of ['.tab:not([aria-current])', '.tab[aria-current]', '.screen.active .section-head h2', '.screen.active .section-head .screen-lead, .screen.active .section-head .screen-intro, .screen.active .section-head h2', '#btn-coins', '#app-title', ...(onglet === 'me' ? ['.me-row-subtitle', '.me-class', '.me-section-title'] : []), ...(onglet === 'home' ? ['#mode-extras .mode-card-subtitle'] : []), ...(onglet === 'learn' ? ['#library-list .card-subtitle'] : [])]) {
                 const c = await page.evaluate(contraste, s);
                 verifier(c >= 4.5, `${nom} : ${s} contraste ${c.toFixed(1)}`);
             }
