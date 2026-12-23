@@ -19,6 +19,13 @@ const UIKeyboards = {
                     callback(key.getAttribute('data-val'), key);
                 }
             };
+            // La réponse tapée se cale juste au-dessus du clavier, dont la hauteur varie.
+            if (typeof ResizeObserver === 'function' && !this._clavierObserve) {
+                this._clavierObserve = new ResizeObserver(() => {
+                    document.getElementById('screen-game')?.style.setProperty('--clavier-h', `${container.offsetHeight}px`);
+                });
+                this._clavierObserve.observe(container);
+            }
         }
     },
 
@@ -110,9 +117,12 @@ const UIKeyboards = {
 
         // \u00ab \u0153 \u00bb (\u0153) : sans lui, \u0152IL et C\u0152UR \u00e9taient impossibles \u00e0 taper
         // en dict\u00e9e, alors que la r\u00e9ponse attendue les contient.
-        html += `<div class="kb-row accent-row">` + "\u00e9\u00e8\u00ea\u00eb\u00e0\u00e2\u00e7\u00ee\u00ef\u00f4\u0153\u00fb\u00f9-'".split('').map(a =>
-            `<button class="btn key letter-key" data-val="${this._safeAttr(a)}">${this._escape(a)}</button>`
-        ).join('') + `</div>`;
+        // Deux rangées : sur une seule, chaque accent faisait 19 px de large sur téléphone.
+        ['éèêëàâçî', "ïôœûù-'"].forEach((accents) => {
+            html += `<div class="kb-row accent-row">` + accents.split('').map((a) =>
+                `<button class="btn key letter-key" data-val="${this._safeAttr(a)}">${this._escape(a)}</button>`
+            ).join('') + `</div>`;
+        });
 
         rows.forEach(row => {
             html += `<div class="kb-row">`;

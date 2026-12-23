@@ -467,7 +467,7 @@ const EnginesMath = {
                     ? `Dans ${shown}, le chiffre des ${placeName} est ${digit}, ce qui représente ${groupDigits(placeVal)}.`
                     : `Dans ${shown}, le chiffre des ${placeName} est ${digit}.`;
                 return {
-                    question: `<div style="font-size:min(2.6rem, ${Math.round(130 / (shown.length + 2))}vw); font-weight:bold; letter-spacing:2px;">${shown}</div><div class="small-question" style="margin-top:10px;">${askValue ? `Quelle est la valeur du chiffre des ${placeName} ?` : `Quel est le chiffre des ${placeName} ?`}</div>`,
+                    question: `<div style="font-size:min(2.6rem, ${Math.round(130 / (shown.length + 2))}vw); font-size:min(2.6rem, ${Math.round(130 / (shown.length + 2))}cqi); font-weight:bold; letter-spacing:2px;">${shown}</div><div class="small-question" style="margin-top:10px;">${askValue ? `Quelle est la valeur du chiffre des ${placeName} ?` : `Quel est le chiffre des ${placeName} ?`}</div>`,
                     answer: askValue ? placeVal : digit,
                     inputType: 'numeric',
                     explanation: pvExplanation

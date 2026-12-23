@@ -612,6 +612,11 @@ const App = {
         appShell.classList.toggle('theme-dark', Storage.getPreference('dark_mode'));
         appShell.classList.toggle('reduced-motion', Storage.getPreference('reduced_motion'));
         appShell.classList.toggle('quiet-mode', Storage.getPreference('quiet_mode'));
+        // Les barres du téléphone (heure, gestes) prennent la couleur de l'application.
+        const fond = getComputedStyle(appShell).backgroundColor;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', fond);
+        document.documentElement.style.background = fond;
+        document.body.style.background = fond;
     },
 
     toggleDarkMode() {
@@ -1050,10 +1055,6 @@ const App = {
                 (p) => {
                     Storage.setCurrentUser(p.name);
                     this.loadGradesMenu();
-                },
-                (id) => {
-                    Storage.removeProfile(id);
-                    this.renderProfilesScreen();
                 }
             );
         }
@@ -1108,6 +1109,11 @@ const App = {
     showProfileCustomize(profile) {
         this.state.customizingProfile = profile.name;
         this.renderProfileCustomizeScreen(profile);
+        document.getElementById('btn-profile-delete').onclick = () => {
+            if (!confirm(`Veux-tu vraiment supprimer le profil de ${profile.name} ?\n\nSes étoiles, ses badges et ses cartes seront perdus.`)) return;
+            Storage.removeProfile(profile.name);
+            this.renderProfilesScreen();
+        };
         UI.showScreen('screen-profile-customize');
     },
 

@@ -486,12 +486,6 @@ button,
     min-width: 0;
 }
 
-.profile-card .card-content {
-    display: grid;
-    gap: var(--space-1);
-    justify-items: center;
-}
-
 .menu-card .card-content {
     display: grid;
     gap: var(--space-1);
@@ -594,9 +588,6 @@ button,
 .card-subtitle { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.35; }
 .menu-stars { color: #8a5b00; font-size: 1.1rem; letter-spacing: 1px; }
 #app.theme-dark .menu-stars { color: #F6E05E; }
-.profile-card { overflow: visible; }
-.profile-card-wrapper { position: relative; display: flex; }
-.profile-card-wrapper .profile-card { flex: 1; width: 100%; }
 
 /* Une carte de menu est une ligne : icône, texte, état. */
 .menu-card {
@@ -655,33 +646,6 @@ button,
         linear-gradient(180deg, #ffffff 0%, #f3fbff 100%);
 }
 
-.profile-card {
-    justify-content: center;
-    background:
-        radial-gradient(circle at top right, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 32%),
-        linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
-}
-
-.profile-card.has-accent {
-    border-color: var(--profile-card-accent);
-    box-shadow: 0 0 0 3px var(--profile-card-accent), var(--shadow-1);
-}
-
-.profile-card.has-accent .card-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-    background: var(--profile-card-accent);
-    border-radius: 50%;
-    filter: none;
-}
-
-#app.theme-dark .profile-card.has-accent {
-    box-shadow: 0 0 0 3px var(--profile-card-accent), var(--shadow-1);
-}
-
 .profile-card-stats {
     display: inline-flex;
     align-items: center;
@@ -691,37 +655,9 @@ button,
     color: var(--color-text-muted, #6b7280);
 }
 
-.profile-card-helper {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: rgba(47, 111, 184, 0.08);
-    color: var(--color-primary-strong);
-    font-size: var(--font-size-xs);
-    font-weight: 700;
-    letter-spacing: 0.02em;
-}
-
-.profile-card-streak {
-    position: absolute;
-    top: -10px;
-    left: -10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: #fff3e0;
-    color: #c2410c;
-    font-size: var(--font-size-xs);
-    font-weight: 800;
-    box-shadow: 0 2px 6px rgba(194, 65, 12, 0.25);
-}
+.profile-card-streak { color: #b83b0a; font-size: var(--font-size-sm); font-weight: 700; }
 
 #app.theme-dark .profile-card-streak {
-    background: #3a2412;
     color: #fdba74;
 }
 
@@ -874,8 +810,7 @@ button,
     padding-bottom: var(--space-3);
 }
 
-/* Les classes et les profils restent des tuiles : peu nombreux, reconnus d'un coup d'œil. */
-#profiles-list { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+/* Les classes restent des tuiles : peu nombreuses, reconnues d'un coup d'œil. */
 #screen-grades .grid-menu { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 
 #screen-grades .menu-card {
@@ -1079,51 +1014,6 @@ button,
 
 .card--action-primary:active {
     background: linear-gradient(180deg, var(--color-primary-strong) 0%, var(--color-primary-strong) 100%);
-}
-
-.btn-delete-profile {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    width: 40px;
-    height: 40px;
-    border: 2px solid white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    z-index: 10;
-}
-
-.btn-edit-profile {
-    position: absolute;
-    bottom: -10px;
-    right: -10px;
-    width: 40px;
-    height: 40px;
-    border: 2px solid white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--font-size-lg);
-    cursor: pointer;
-    background: var(--color-surface);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    z-index: 10;
-}
-
-/* Zone de tap étendue au-delà du cercle visible (cible tactile ≥ 44px)
-   sans grossir visuellement les boutons. */
-.btn-delete-profile::before,
-.btn-edit-profile::before {
-    content: '';
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
 }
 
 .profile-customize-section {
@@ -1410,23 +1300,6 @@ button,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-}
-
-.profile-card-avatar-img {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    object-fit: contain;
-    padding: 7px;
-    background: var(--color-surface-soft, #f1f5f9);
-    border: 2px solid var(--color-border);
-}
-
-/* Le cercle d'accent (64px pour l'emoji compagnon) doit suivre la taille
-   de l'avatar-carte, sinon l'illustration déborderait du disque coloré. */
-.profile-card.has-accent .card-icon--card-avatar {
-    width: 80px;
-    height: 80px;
 }
 
 .header-avatar-accessory {
@@ -8460,7 +8333,7 @@ button.collection-map--fact {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
     }
-    #app.has-tabs .header-title-group { justify-content: flex-start; }
+    #app.has-tabs .header-title-group { justify-content: flex-start; justify-self: stretch; }
     .header-coins { grid-column: 4; grid-row: 1; justify-self: end; }
     .tab-bar {
         position: static;
@@ -8706,4 +8579,349 @@ button.collection-map--fact {
 
 @media (max-width: 359px) {
     .tab { font-size: 0.66rem; letter-spacing: -0.01em; }
+}
+
+/* En-tête : le titre reste au centre de l'écran, quels que soient ses voisins. */
+#app > header {
+    display: grid;
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, auto) minmax(min-content, 1fr);
+}
+
+#btn-back { justify-self: start; }
+.header-title-group { max-width: 100%; }
+#btn-coins { justify-self: end; }
+.header-avatar.is-logo { width: 44px; height: 44px; background: none; }
+.header-logo { width: 100%; height: 100%; object-fit: contain; }
+
+/* Profils : une ligne par enfant, le crayon à côté et non par-dessus. */
+.profile-card-wrapper {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+}
+
+.profile-card {
+    --panel-border-width: 0;
+    flex: 1;
+    flex-direction: row;
+    gap: var(--space-3);
+    min-width: 0;
+    min-height: 88px;
+    padding: var(--space-3) var(--space-2) var(--space-3) var(--space-3);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-align: left;
+}
+
+.profile-card .card-icon {
+    display: grid;
+    flex: 0 0 60px;
+    place-items: center;
+    height: 60px;
+    border: 3px solid var(--profile-card-accent, var(--color-border));
+    border-radius: 50%;
+    background: var(--color-surface-soft);
+    font-size: 1.9rem;
+    filter: none;
+}
+
+.profile-card-avatar-img { width: 100%; height: 100%; padding: 4px; object-fit: contain; }
+.profile-card-text { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.profile-card-text .card-title { font-size: var(--font-size-lg); overflow-wrap: anywhere; }
+.profile-card-arrow { color: var(--color-text-muted); font-size: 1.6rem; }
+
+.btn-edit-profile {
+    flex: 0 0 56px;
+    padding: 0;
+    border-left: 1px solid var(--color-border);
+    border-radius: 0;
+    background: none;
+    font-size: 1.2rem;
+}
+
+.profile-delete {
+    align-self: center;
+    min-height: var(--touch-target-min);
+    padding: 0 var(--space-4);
+    border: 0;
+    background: none;
+    color: var(--color-danger-strong);
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#app.theme-dark .profile-delete { color: #ffb4b4; }
+
+/* Le bas de l'accueil (parents, mode d'emploi, version) reste au bas de l'écran. */
+#screen-profiles .home-footer-links { margin-top: auto; padding-top: var(--space-3); }
+.parents-link-btn { min-height: var(--touch-target-min); }
+.app-version-label { flex-basis: 100%; padding: 0; text-align: center; opacity: 1; }
+
+/* Un bouton d'action est un bouton, pas une carte. */
+.card--action,
+.new-profile-toggle { flex-shrink: 0; min-height: 56px; padding: var(--space-3) var(--space-4); }
+
+#btn-back { grid-column: 1; }
+#btn-back[hidden] { display: none; }
+.header-title-group { grid-column: 2; min-height: var(--touch-target-min); }
+
+/* Écran d'exercice : un seul cadre autour de l'énoncé, et de quoi répondre toujours visible. */
+#app .game-zone { padding: var(--space-2) 0; border-radius: 0; background: none; box-shadow: none; }
+#app .exercise-surface { box-shadow: none; }
+#screen-game .progress-container { flex-shrink: 0; }
+#screen-game .board-svg:not(.board-svg--numberline, .board-map-svg) { max-width: min(320px, 32dvh); }
+#screen-game .board-panel--map { height: min(43dvh, 560px); }
+
+.keyboard-container {
+    position: sticky;
+    bottom: env(safe-area-inset-bottom, 0px);
+    z-index: 4;
+    margin: 0 calc(-1 * var(--space-2));
+    padding: var(--space-2);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-muted);
+    backdrop-filter: none;
+}
+
+#app.theme-dark .keyboard-container { background: var(--color-surface-muted); }
+#app .accent-row .letter-key { height: 40px; min-height: 40px; }
+
+.audio-spelling-speed-btn,
+.news-pill,
+.menu-jump-chip { min-height: var(--touch-target-min); }
+
+.audio-spelling-replay { background: var(--color-primary-soft); color: var(--color-accent-text); }
+
+.profile-customize-accents { flex-wrap: wrap; }
+.profile-customize-accent { flex: 0 0 auto; }
+
+.collection-badges-list,
+.collection-maps-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.collection-badge,
+.collection-map { min-width: 0; padding: var(--space-3); }
+.collection-badge-label,
+.collection-map-label { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+    .audio-spelling-container { gap: var(--space-3); }
+    .audio-spelling-speed-btn { padding: 6px 10px; }
+    .audio-spelling-slots { min-height: 0; gap: 6px; }
+    /* La consigne au-dessus dit déjà la même chose. */
+    .audio-spelling-hint { display: none; }
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+    .profile-card { min-height: 72px; }
+    .profile-card .card-icon { flex-basis: 48px; height: 48px; font-size: 1.6rem; }
+    #screen-game .answer-display { min-height: 48px; margin: 4px 0; }
+    #screen-game .math-problem { min-height: 0; }
+    #screen-game .key { min-height: 42px; height: 42px; padding: 0; }
+    #screen-game .accent-row .letter-key { height: 34px; min-height: 34px; }
+    #screen-game .btn-true,
+    #screen-game .btn-false,
+    #screen-game .btn-neutral { height: auto; min-height: 52px; padding: 6px 8px; }
+    #screen-game .audio-spelling-slot { height: 42px; min-width: 32px; }
+    #screen-game .audio-spelling-container { gap: var(--space-2); }
+    #screen-game:has(.audio-spelling-container) .game-instruction { display: none !important; }
+}
+
+/* Téléphone couché : l'énoncé à gauche, le clavier à droite. */
+@media (orientation: landscape) and (max-height: 860px) {
+    #app > header { padding-top: max(2px, env(safe-area-inset-top)); padding-bottom: 2px; }
+    #screen-game { --screen-max: 1120px; }
+    #screen-game.active,
+    #screen-game.active--back {
+        display: grid !important; /* UI.showScreen pose display: flex en ligne */
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-content: start;
+        gap: var(--space-2) var(--space-4);
+        padding-top: var(--space-2);
+    }
+    #screen-game .progress-container,
+    #screen-game .champion-hud { grid-column: 1 / -1; margin: 0; }
+    #screen-game .math-problem { min-height: 0; }
+    #screen-game .answer-display { min-height: 48px; margin: 4px 0; }
+    #screen-game .keyboard-container {
+        top: 0;
+        bottom: auto;
+        align-self: start;
+        width: min(400px, max(46vw, 316px));
+        margin: 0;
+        padding: 6px;
+    }
+    #screen-game .keyboard-layout,
+    #screen-game .alpha-keyboard { gap: 4px; }
+    #screen-game .key { min-height: 40px; height: 40px; padding: 0; font-size: 1.1rem; }
+    #screen-game .accent-row .letter-key { height: 34px; min-height: 34px; }
+    #screen-game .btn-true,
+    #screen-game .btn-false,
+    #screen-game .btn-neutral { height: auto; min-height: 44px; padding: 6px 8px; }
+}
+
+/* Couché, le dessin prend la droite ; ses boutons et ses consignes, la gauche. */
+@media (orientation: landscape) and (max-height: 860px) {
+    #screen-game .exercise-surface { max-width: none; padding: var(--space-2) var(--space-3); }
+    #screen-game .game-instruction { min-height: 0; margin: 0; }
+    #screen-game .game-zone { gap: var(--space-2); padding-top: 0; justify-content: flex-start; }
+    #screen-game .board-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); max-width: none; align-items: start; }
+    #screen-game .board-toolbar { flex-direction: column; align-items: flex-start; }
+    #screen-game .board-toolbar + .board-panel { grid-column: 2; grid-row: 1 / span 4; padding: var(--space-2); }
+    #screen-game .board-svg:not(.board-svg--numberline, .board-map-svg) { max-width: min(320px, calc(100dvh - 186px)); }
+    #screen-game .board-panel--map { height: calc(100dvh - 160px); }
+}
+
+/* Tablette : même mise en page, tout un peu plus grand. */
+@media (min-width: 740px) and (min-height: 700px) {
+    html { font-size: 112.5%; }
+}
+
+/* Dictée couchée : la consigne suffit, les cases du mot restent à l'écran. */
+@media (orientation: landscape) and (max-height: 860px) {
+    #screen-game .audio-spelling-hint { display: none; }
+    #screen-game .audio-spelling-container { gap: var(--space-2); }
+    #screen-game .audio-spelling-replay { min-width: 0; max-width: 100%; }
+    #screen-game .audio-spelling-speed-row { gap: 4px; }
+    #screen-game .audio-spelling-speed-btn { padding: 4px 8px; }
+    #screen-game .audio-spelling-slots { min-height: 0; gap: 4px; }
+    #screen-game .audio-spelling-slot { min-width: 30px; height: 40px; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+    #screen-game .key { min-height: 38px; height: 38px; }
+    #screen-game .accent-row .letter-key { height: 32px; min-height: 32px; }
+    #screen-game .keyboard-container { padding: 4px; }
+    #screen-game .keyboard-layout,
+    #screen-game .alpha-keyboard { gap: 2px; }
+    #screen-game .board-svg:not(.board-svg--numberline, .board-map-svg) { max-width: calc(100dvh - 196px); }
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+    #screen-game .board-panel--map { height: 38dvh; }
+    #screen-game .board-svg:not(.board-svg--numberline, .board-map-svg) { max-width: 30dvh; }
+    #screen-game .board-card { gap: var(--space-2); }
+    #screen-game .board-panel { padding: var(--space-2); }
+    #screen-game .game-instruction { min-height: 0; margin: 0; }
+}
+
+@media (max-width: 340px) {
+    #screen-game .kb-row { gap: 2px; }
+}
+
+/* Peu de hauteur : les cases du mot passent avant le choix de la vitesse. */
+@media (max-height: 860px) {
+    #screen-game .audio-spelling-speed-row { order: 1; }
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+    #screen-game:has(.audio-spelling-container) .game-zone { justify-content: flex-start; }
+    #screen-game .exercise-surface { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+}
+
+/* Tablette couchée : la hauteur permet des touches plus confortables. */
+@media (orientation: landscape) and (min-height: 501px) and (max-height: 860px) {
+    /* La progression reste en haut, l'exercice descend un peu vers le milieu. */
+    #screen-game:not(:has(.board-card)) .game-zone,
+    #screen-game .keyboard-container { margin-top: 8dvh; }
+    #screen-game .keyboard-container { width: min(46vw, 460px); }
+    #screen-game .key { min-height: 56px; height: 56px; }
+    #screen-game .btn-neutral,
+    #screen-game .btn-true,
+    #screen-game .btn-false { height: auto; min-height: 64px; }
+    #screen-game .accent-row .letter-key { height: 44px; min-height: 44px; }
+}
+
+#screen-game .board-card .board-svg.board-svg--angle { max-width: 380px; max-height: 38dvh; }
+@media (orientation: landscape) and (max-height: 860px) {
+    #screen-game .board-card .board-svg.board-svg--angle { max-height: calc(100dvh - 186px); }
+}
+
+/* Énoncé plus haut que l'écran : la réponse tapée reste au-dessus du clavier.
+   --clavier-h est tenue à jour par UIKeyboards (hauteur réelle du clavier). */
+#screen-game .answer-display {
+    position: sticky;
+    bottom: calc(var(--clavier-h, 0px) + env(safe-area-inset-bottom, 0px) + 6px);
+    z-index: 3;
+}
+@media (orientation: landscape) and (max-height: 860px) {
+    #screen-game .answer-display { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); }
+}
+
+/* L'énoncé avait un cadre dans le cadre : un seul suffit, et le texte y gagne de la place. */
+#screen-game .exercise-surface > .prompt-card {
+    padding: var(--space-2) 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 640px), (max-height: 500px) {
+    #screen-game .exercise-surface--formula { padding: var(--space-3); }
+}
+
+/* Les grands nombres se règlent sur la largeur de l'énoncé, pas sur celle de l'écran (unité cqi). */
+#screen-game .game-zone { container-type: inline-size; }
+
+@media (orientation: landscape) and (min-height: 501px) and (max-height: 860px) {
+    #screen-game .board-panel--map { height: calc(100dvh - 200px); }
+}
+
+@media (max-height: 700px) {
+    #screen-game .progress-container { margin-bottom: 0; }
+    #screen-game .game-zone { justify-content: flex-start; gap: var(--space-2); }
+    #screen-game .exercise-surface > .prompt-card { padding: 0; line-height: 1.25; }
+    #screen-game .small-question { margin-top: 4px !important; font-size: 1rem; }
+}
+@media (max-height: 340px) {
+    #screen-game .exercise-surface--formula { padding: var(--space-2); }
+    #screen-game .answer-display { min-height: 44px; padding: 2px var(--space-3); font-size: 1.8rem; }
+}
+
+#app.theme-dark #screen-game .game-zone { background: none; }
+#app.theme-dark .profile-customize-accessory { color: var(--color-text); }
+
+/* Tableau à lire : toutes ses colonnes tiennent sur un téléphone (la question peut porter sur la dernière). */
+@media (max-width: 640px), (max-height: 500px) {
+    #screen-game .exercise-surface:has(.data-table-grid) { padding: var(--space-2); }
+    #screen-game .exercise-surface .visual-card:has(.data-table-grid) { padding: var(--space-1) 0; border: 0; background: none; box-shadow: none; }
+    #screen-game .data-table-grid { min-width: 0; }
+    #screen-game .data-table-grid th,
+    #screen-game .data-table-grid td { padding: 6px 3px; }
+}
+@media (orientation: landscape) and (max-height: 340px) {
+    #screen-game .data-table-grid th,
+    #screen-game .data-table-grid td { padding: 3px 2px; font-size: 0.7rem; }
+}
+
+/* Très petit téléphone : pavé numérique sur trois rangées, pour laisser voir l'énoncé. */
+@media (orientation: portrait) and (max-height: 660px) {
+    #keyboard-num:has(.key-ok-wide) { grid-template-columns: repeat(5, 1fr) !important; }
+    #keyboard-num .key-ok-wide { grid-column: span 3; }
+}
+
+/* Peu de hauteur : réponse et tableau plus compacts, pour que l'une ne recouvre pas l'autre. */
+@media (max-height: 700px) {
+    #screen-game .answer-display { min-height: 40px; margin: 0; padding: 0 var(--space-3); font-size: 1.7rem; }
+}
+@media (max-height: 860px) and (max-width: 740px), (max-height: 500px) {
+    #screen-game .exercise-surface:has(.data-table-grid) { padding: 4px var(--space-2); }
+    #screen-game .visual-card:has(.data-table-grid) { gap: 2px; padding: 0; }
+    #screen-game .visual-card:has(.data-table-grid) > :not(.data-table-scroll) { margin: 0; font-size: 0.8rem; line-height: 1.2; }
+    #screen-game .data-table-grid th,
+    #screen-game .data-table-grid td { padding: 2px 3px; line-height: 1.25; }
+}
+@media (max-height: 860px) and (max-width: 740px) and (orientation: portrait) {
+    #screen-game:has(.data-table-grid) .progress-container { margin-bottom: 0; }
+    #screen-game:has(.data-table-grid) .game-zone { justify-content: flex-start; gap: var(--space-2); }
+    #screen-game:has(.data-table-grid) .answer-display { min-height: 44px; margin: 0; padding: 0 var(--space-3); }
+    #screen-game:has(.data-table-grid) .math-problem { min-height: 0; }
+}
+@media (orientation: landscape) and (max-height: 340px) {
+    #screen-game .keyboard-container:has(.key-ok-wide) { width: 44vw; }
 }

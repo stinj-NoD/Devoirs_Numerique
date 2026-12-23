@@ -52,7 +52,7 @@ const UI = {
         };
 
         if (this.btnBack) {
-            this.btnBack.style.visibility = model.showBack ? 'visible' : 'hidden';
+            this.btnBack.hidden = !model.showBack;
             this.btnBack.disabled = !model.showBack;
             this.btnBack.textContent = model.backLabel;
             this.btnBack.setAttribute('aria-label', model.backTitle);
@@ -113,13 +113,13 @@ const UI = {
     renderHeaderAvatar(appearance) {
         const el = document.getElementById('header-avatar');
         if (!el) return;
-        if (!appearance || !appearance.avatar) {
-            el.classList.add('is-hidden');
-            el.classList.remove('has-card-avatar');
-            el.innerHTML = '';
+        // Personne n'est encore choisi : le logo de l'application tient la place.
+        el.classList.toggle('is-logo', !appearance?.avatar);
+        if (!appearance?.avatar) {
+            el.classList.remove('has-card-avatar', 'avatar-prestige-gold', 'avatar-prestige-stars', 'avatar-prestige-crown');
+            el.innerHTML = '<img class="header-logo" src="icon-192.png" alt="">';
             return;
         }
-        el.classList.remove('is-hidden');
         el.classList.toggle('avatar-prestige-gold', appearance.prestigeTier?.id === 'gold');
         el.classList.toggle('avatar-prestige-stars', appearance.prestigeTier?.id === 'stars');
         el.classList.toggle('avatar-prestige-crown', appearance.prestigeTier?.id === 'crown');
@@ -228,7 +228,7 @@ const UI = {
 
     // --- PROFILS & MENUS ---
 
-    renderProfiles(profiles, onSelect, onDelete) {
+    renderProfiles(profiles, onSelect) {
         const container = document.getElementById('profiles-list');
         if (!container) return;
         container.innerHTML = "";
@@ -236,7 +236,7 @@ const UI = {
         (profiles || []).forEach(p => {
             const streak = Storage.getStreak ? Storage.getStreak(p.name) : { current: 0 };
             const streakHtml = streak.current > 0
-                ? `<div class="profile-card-streak" title="${streak.current} jour${streak.current > 1 ? 's' : ''} de suite">🔥 ${streak.current}</div>`
+                ? `<div class="profile-card-streak" >🔥 ${streak.current} jour${streak.current > 1 ? 's' : ''} de suite</div>`
                 : '';
             const profileName = p.name || 'Anonyme';
 
@@ -263,27 +263,17 @@ const UI = {
             }
             card.setAttribute('aria-label', `Jouer avec le profil ${profileName}${streak.current > 0 ? `, ${streak.current} jours de suite` : ''}`);
             card.innerHTML = `
-                ${streakHtml}
                 <span class="card-icon${p.cardImage ? ' card-icon--card-avatar' : ''}" aria-hidden="true">${p.cardImage
                     ? `<img class="profile-card-avatar-img" src="${this._safeImagePath(p.cardImage)}" alt="">`
                     : this.safeIcon(p.avatar, '\u{1F464}')}</span>
-                ${this.buildCardContent(profileName)}
-                ${statsHtml}
-                <span class="profile-card-helper">Entrer</span>
+                <span class="profile-card-text">
+                    <span class="card-title">${this._escapeText(profileName)}</span>
+                    ${statsHtml}
+                    ${streakHtml}
+                </span>
+                <span class="profile-card-arrow" aria-hidden="true">›</span>
             `;
             card.onclick = () => onSelect(p);
-
-            const deleteBtn = document.createElement('button');
-            deleteBtn.type = 'button';
-            deleteBtn.className = 'btn btn--icon btn--danger btn-delete-profile';
-            deleteBtn.setAttribute('aria-label', `Supprimer le profil ${profileName}`);
-            deleteBtn.title = 'Supprimer';
-            deleteBtn.textContent = '🗑️';
-            deleteBtn.onclick = () => {
-                if (confirm(`Veux-tu vraiment supprimer le profil de ${profileName} ?`)) {
-                    onDelete(p.id);
-                }
-            };
 
             const editBtn = document.createElement('button');
             editBtn.type = 'button';
@@ -298,7 +288,6 @@ const UI = {
 
             wrapper.appendChild(card);
             wrapper.appendChild(editBtn);
-            wrapper.appendChild(deleteBtn);
             container.appendChild(wrapper);
         });
     },
@@ -1795,7 +1784,7 @@ const UI = {
 
         return `
             <div class="audio-spelling-container">
-                <button type="button" class="btn audio-spelling-replay${isUnsupported ? ' is-disabled' : ''}" data-action="replay-audio-spelling" ${isUnsupported || isPlaying ? 'disabled' : ''}>${isPlaying ? 'Lecture...' : 'Écouter à nouveau'}</button>
+                <button type="button" class="btn audio-spelling-replay${isUnsupported ? ' is-disabled' : ''}" data-action="replay-audio-spelling" ${isUnsupported || isPlaying ? 'disabled' : ''}>${isUnsupported ? 'Audio indisponible ici' : isPlaying ? 'Lecture...' : '🔊 Écouter à nouveau'}</button>
                 <div class="audio-spelling-speed-row">${speedButtons}</div>
                 <div class="audio-spelling-hint">${helperText}</div>
                 ${d.hint ? `<div class="audio-spelling-meaning">Ça veut dire : ${this._escapeText(d.hint)}</div>` : ''}

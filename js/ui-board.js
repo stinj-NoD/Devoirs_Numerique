@@ -244,6 +244,8 @@ const UIBoard = {
         // ajoute les graduations de degré en degré (de base : tous les 10°). Les repères
         // sont chiffrés (tous les 30°, ou tous les 10° en mode fin) ; la réponse se fait par choix.
         let protractor = '';
+        // Cadrage au plus près du rapporteur : la moitié vide du carré le rendait illisible sur téléphone.
+        let cadre = `0 0 ${size} ${size}`;
         if (drawing.arc && Array.isArray(drawing.arc.vertex)) {
             const vx = toX(drawing.arc.vertex[0]), vy = toY(drawing.arc.vertex[1]);
             const protractorRadius = Math.min(size, size) * 0.32;
@@ -270,6 +272,12 @@ const UIBoard = {
             }
             const [startX, startY] = pointAt(0, protractorRadius);
             const [endX, endY] = pointAt(180, protractorRadius);
+            const bords = [[vx, vy]];
+            for (let deg = 0; deg <= 180; deg += 10) bords.push(pointAt(deg, protractorRadius + 22));
+            (Array.isArray(drawing.lines) ? drawing.lines : []).forEach((l) => bords.push([toX(l.x1), toY(l.y1)], [toX(l.x2), toY(l.y2)]));
+            const xs = bords.map((b) => b[0]), ys = bords.map((b) => b[1]);
+            const x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 6;
+            cadre = [x0, y0, Math.max(...xs) + 6 - x0, Math.max(...ys) + 10 - y0].map(round2).join(' ');
             protractor = `
                 <g class="board-protractor" aria-hidden="true">
                     <path d="M ${startX} ${startY} A ${protractorRadius} ${protractorRadius} 0 0 0 ${endX} ${endY}" class="board-protractor-arc" />
@@ -302,7 +310,7 @@ const UIBoard = {
         return `
             <div class="board-card">
                 <div class="board-panel">
-                    <svg class="board-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Angle à mesurer avec un rapporteur">
+                    <svg class="board-svg board-svg--angle" viewBox="${cadre}" role="img" aria-label="Angle à mesurer avec un rapporteur">
                         ${protractor}
                         ${lines}
                         ${arc}
