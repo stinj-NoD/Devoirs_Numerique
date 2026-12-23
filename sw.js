@@ -17,6 +17,7 @@ const APP_ASSETS = [
   './offline.html',
   './manifest.json',
   './css/app.css',
+  './css/fonts/lexend-latin.woff2',
   './icon-192.png',
   './icon-512.png',
   './js/app.js',
@@ -28,7 +29,6 @@ const APP_ASSETS = [
   './js/storage.js',
   './js/security.js',
   './js/validators.js',
-  './js/data-bundle.js',
   './js/engines-core.js',
   './js/engines-documentary.js',
   './js/engines-math.js',
@@ -71,6 +71,7 @@ const DATA_ASSETS = [
   './data/maps/africa-countries.svg',
   './data/maps/asia-countries.svg',
   './data/maps/europe-countries.svg',
+  './data/maps/france-neighbours.svg',
   './data/maps/france-regions.svg',
   './data/maps/north-america-countries.svg',
   './data/maps/south-america-countries.svg',
@@ -78,6 +79,11 @@ const DATA_ASSETS = [
   './data/board_memory_match_ce1.json',
   './data/board_memory_match_ce2.json',
   './data/board_memory_match_cp.json',
+  './data/board_number_line_ce1.json',
+  './data/board_number_line_ce2.json',
+  './data/board_number_line_cm1.json',
+  './data/board_number_line_cp.json',
+  './data/board_point_on_grid_ce1.json',
   './data/board_point_on_grid_ce2.json',
   './data/board_point_on_grid_cp.json',
   './data/board_point_on_grid_cm1.json',
@@ -101,11 +107,7 @@ const DATA_ASSETS = [
   './data/emc_cm2.json',
   './data/emc_matching.json',
   './data/french_cp_grammar.json',
-  './data/french_ce1_comprehension.json',
-  './data/french_ce1_reading.json',
   './data/french_ce2_reading.json',
-  './data/french_cm1_reading.json',
-  './data/french_cm2_reading.json',
   './data/french_word_order.json',
   './data/geography_cp.json',
   './data/geography_ce1.json',
@@ -127,6 +129,15 @@ const DATA_ASSETS = [
   './data/math_geometry_cm1.json',
   './data/math_geometry_cm2.json',
   './data/math_matching.json',
+  './data/english_cp.json',
+  './data/english_ce1.json',
+  './data/english_ce2.json',
+  './data/english_cm1.json',
+  './data/english_cm2.json',
+  './data/math_nombres_cm1.json',
+  './data/math_nombres_cm2.json',
+  './data/math_nombres_cp.json',
+  './data/math_probabilites_algo_cm2.json',
   './data/math_word_problems_cycle2.json',
   './data/math_word_problems_cycle3.json',
   './data/quiz_culture.json',
@@ -369,7 +380,23 @@ const CARD_ASSETS = [
   './data/cards/zeus.webp'
 ];
 
-const ASSETS_TO_CACHE = [...new Set([...APP_ASSETS, ...DATA_ASSETS, ...CARD_ASSETS])];
+// Les images de cartes (23 Mo, quasi jamais modifiées) vivent dans un cache
+// PERSISTANT, distinct du cache versionné : elles ne sont ni téléchargées à
+// l'installation d'une nouvelle version, ni supprimées avec l'ancienne. Elles
+// sont réchauffées en arrière-plan (message WARM_CARDS) puis servies
+// hors ligne. Remplacer une image en place : incrémenter le « rN » ci-dessous
+// force le re-téléchargement de toutes les cartes.
+const CARDS_CACHE = 'dn-cards-r1';
+
+function isCardImage(url) {
+  return /\/data\/cards\/[^/?#]+\.webp$/.test(new URL(url, self.location.href).pathname);
+}
+
+const CARD_IMAGES = CARD_ASSETS.filter(isCardImage);
+
+// L'installation ne précache que ce qui est nécessaire pour démarrer (≈ 4 Mo) :
+// le catalogue cards.json reste versionné, seules les images en sont sorties.
+const ASSETS_TO_CACHE = [...new Set([...APP_ASSETS, ...DATA_ASSETS, ...CARD_ASSETS.filter((url) => !isCardImage(url))])];
 const ALLOWED_ORIGINS = new Set([self.location.origin]);
 
 function isAllowedRequest(requestUrl) {
@@ -399,21 +426,73 @@ function isCacheableResponse(response) {
 
 async function precacheAssets() {
   const cache = await caches.open(CACHE_NAME);
-  await cache.addAll(ASSETS_TO_CACHE);
+  // cache: 'no-cache' : chaque fichier est revalidé auprès du serveur (ETag, donc
+  // peu coûteux) au lieu de reprendre la copie du cache HTTP de GitHub Pages
+  // (max-age=600), qui peut dater d'avant le déploiement et figer l'ancien code
+  // dans le cache de la nouvelle version.
+  await cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: 'no-cache' })));
+}
+
+// Réchauffe le cache des cartes : télécharge, 3 à la fois, les images absentes.
+// Idempotent et reprenable : si le worker est interrompu, le prochain message
+// repart de ce qui manque encore.
+async function warmCardImages() {
+  const cache = await caches.open(CARDS_CACHE);
+  const missing = [];
+  for (const url of CARD_IMAGES) {
+    if (!(await cache.match(url))) missing.push(url);
+  }
+
+  let next = 0;
+  const worker = async () => {
+    while (next < missing.length) {
+      const url = missing[next++];
+      try {
+        const response = await fetch(url);
+        if (isCacheableResponse(response)) await cache.put(url, response);
+      } catch (error) {
+        // Hors ligne ou image absente : on passera au prochain réchauffage.
+      }
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+}
+
+// Reprend dans CARDS_CACHE les images de cartes déjà téléchargées par les
+// versions précédentes (copie locale, sans réseau) avant de supprimer leur cache.
+async function migrateCardImages(oldKeys) {
+  const cards = await caches.open(CARDS_CACHE);
+  for (const key of oldKeys) {
+    try {
+      const old = await caches.open(key);
+      for (const request of await old.keys()) {
+        if (!isCardImage(request.url) || await cards.match(request)) continue;
+        const response = await old.match(request);
+        if (response) await cards.put(request, response);
+      }
+    } catch (error) {
+      // Un cache illisible ne doit pas bloquer l'activation.
+    }
+  }
 }
 
 self.addEventListener('install', (event) => {
+  // Pas de skipWaiting() ici : le nouveau worker attend que la page lui demande
+  // de s'activer (message SKIP_WAITING, depuis le bandeau « Actualiser »), pour ne
+  // jamais recharger l'app sous les doigts d'un enfant en plein exercice.
   event.waitUntil(precacheAssets());
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.map((key) => {
-      if (key !== CACHE_NAME) return caches.delete(key);
-      return Promise.resolve();
-    }));
+    // Seuls les caches « dn-… » sont à nous : cette origine (github.io) héberge
+    // d'autres sites dont on ne doit pas vider les caches.
+    const stale = keys.filter((key) => key.startsWith('dn-') && key !== CACHE_NAME && key !== CARDS_CACHE);
+    // CACHE_NAME fait partie des sources : si version.js était périmé quand ce worker
+    // a été installé, il peut réutiliser le nom du cache précédent (qui contient les cartes).
+    await migrateCardImages([...stale, CACHE_NAME]);
+    await Promise.all(stale.map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -424,7 +503,7 @@ self.addEventListener('fetch', (event) => {
   if (!isAllowedRequest(event.request.url)) return;
 
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await caches.open(isCardImage(event.request.url) ? CARDS_CACHE : CACHE_NAME);
     const cachedResponse = await cache.match(event.request, { ignoreSearch: true });
 
     const networkPromise = fetch(event.request)
@@ -455,6 +534,11 @@ self.addEventListener('fetch', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') {
     self.skipWaiting();
+    return;
+  }
+
+  if (event.data?.type === 'WARM_CARDS') {
+    event.waitUntil(warmCardImages());
     return;
   }
 

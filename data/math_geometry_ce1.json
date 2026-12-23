@@ -1,4 +1,4 @@
-﻿{
+{
     "title": "Géométrie CE1",
     "gradeId": "ce1",
     "subjectId": "math",
@@ -174,18 +174,54 @@
                     "Le cercle"
                 ],
                 "answer": "Le losange",
-                "explanation": "Le losange a la silhouette d'un diamant : ses côtés sont égaux mais ses angles ne sont pas droits."
+                "explanation": "Le losange a la silhouette d'un diamant : ses 4 côtés sont égaux."
             },
             {
-                "question": "Qu'est-ce qui différencie le losange du carré ?",
+                "question": "Un losange a 4 côtés égaux. Que faut-il en plus pour que ce soit un carré ?",
                 "choices": [
-                    "Le losange n'a pas d'angle droit",
-                    "Le losange a 5 côtés",
-                    "Le losange n'a pas de côtés égaux"
+                    "4 angles droits",
+                    "2 grands côtés et 2 petits côtés",
+                    "3 côtés égaux"
                 ],
-                "answer": "Le losange n'a pas d'angle droit",
-                "explanation": "Le carré et le losange ont tous les deux 4 côtés égaux, mais seul le carré a des angles droits."
-            }
+                "answer": "4 angles droits",
+                "explanation": "Un losange a 4 côtés égaux. S'il a aussi 4 angles droits, c'est un carré."
+            },
+                {
+                    "question": "Combien de sommets a un carré ?",
+                    "choices": [
+                        "4 sommets",
+                        "3 sommets",
+                        "6 sommets"
+                    ],
+                    "answer": "4 sommets"
+                },
+                {
+                    "question": "Un sommet, dans une figure, c'est...",
+                    "choices": [
+                        "l'endroit où deux côtés se rejoignent",
+                        "le côté le plus long de la figure",
+                        "le trait qui fait le tour de la figure"
+                    ],
+                    "answer": "l'endroit où deux côtés se rejoignent"
+                },
+                {
+                    "question": "Combien de sommets a un triangle ?",
+                    "choices": [
+                        "3 sommets",
+                        "4 sommets",
+                        "1 sommet"
+                    ],
+                    "answer": "3 sommets"
+                },
+                {
+                    "question": "Quelle figure n'a aucun sommet ?",
+                    "choices": [
+                        "Le cercle",
+                        "Le carré",
+                        "Le triangle"
+                    ],
+                    "answer": "Le cercle"
+                }
         ],
         "ce1-longueurs-mesures": [
             {
@@ -228,7 +264,7 @@
                 "question": "Si deux segments mesurent 12 cm, ils sont...",
                 "choices": [
                     "de même longueur",
-                    "forcément perpendiculaires",
+                    "forcément côte à côte",
                     "de couleurs différentes"
                 ],
                 "answer": "de même longueur"
@@ -354,11 +390,11 @@
             {
                 "question": "L'après-midi vient...",
                 "choices": [
-                    "après midi",
+                    "après le midi",
                     "avant le matin",
-                    "avant l'aube"
+                    "avant le lever du soleil"
                 ],
-                "answer": "après midi"
+                "answer": "après le midi"
             },
             {
                 "question": "Le dîner se prend souvent...",
@@ -370,7 +406,7 @@
                 "answer": "le soir"
             },
             {
-                "question": "Ordre correct d'une journée:",
+                "question": "Quel est l'ordre correct d'une journée ?",
                 "choices": [
                     "matin, midi, après-midi, soir",
                     "soir, midi, matin, après-midi",
@@ -636,7 +672,7 @@
                     "la température"
                 ],
                 "answer": "la masse du corps",
-                "explanation": "Il affiche ton poids en kilogrammes : la balance des personnes !"
+                "explanation": "Il affiche ta masse en kilogrammes : c'est la balance des personnes !"
             },
             {
                 "question": "500 grammes, c'est ... qu'un kilogramme.",
@@ -647,6 +683,440 @@
                 ],
                 "answer": "moins lourd",
                 "explanation": "500 g, c'est la moitié de 1 000 g : deux paquets de 500 g font 1 kg !"
+            }
+        ],
+        "ce1-ranger-nombres": [
+            {
+                "sentence": "245 254 425 452",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "245 et 254 ont 2 centaines : 4 dizaines avant 5. Même méthode pour 425 et 452."
+            },
+            {
+                "sentence": "98 189 198 891",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "98 n'a pas de centaine : il est le premier. 189 est avant 198, puis vient 891."
+            },
+            {
+                "sentence": "307 370 703 730",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "Avec 3 centaines : 307 puis 370. Avec 7 centaines : 703 puis 730."
+            },
+            {
+                "sentence": "599 600 601 610",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "599 a 5 centaines. Ensuite, 600, 601 et 610 se rangent par dizaines et unités."
+            },
+            {
+                "sentence": "126 162 216 261",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "On compare les centaines, puis les dizaines : 126, 162, 216, 261."
+            },
+            {
+                "sentence": "80 108 180 801",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "80 n'a pas de centaine. 108 est avant 180, et 801 a 8 centaines."
+            },
+            {
+                "sentence": "911 191 119 91",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "On commence par le plus grand : 911, puis 191, puis 119. 91 n'a pas de centaine."
+            },
+            {
+                "sentence": "540 504 450 405",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "Avec 5 centaines : 540 puis 504. Avec 4 centaines : 450 puis 405."
+            },
+            {
+                "sentence": "876 867 786 768",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "Avec 8 centaines : 876 puis 867. Avec 7 centaines : 786 puis 768."
+            },
+            {
+                "sentence": "1000 999 990 909",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "1000 est le plus grand. Puis 999, 990 et 909 : on compare les dizaines."
+            },
+            {
+                "sentence": "333 330 303 300",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "Tous ont 3 centaines. On compare les dizaines, puis les unités."
+            },
+            {
+                "sentence": "614 461 416 146",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "614 a 6 centaines, 461 et 416 en ont 4, 146 en a 1."
+            }
+        ],
+        "ce1-deplacements-quadrillage": [
+            {
+                "question": "Pars du point A. Avance de 3 carreaux vers la droite, puis de 2 carreaux vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point B",
+                "explanation": "Depuis A, je compte 3 carreaux vers la droite, puis 2 carreaux vers le bas : j'arrive au point B. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 1,
+                            "y": 1
+                        },
+                        {
+                            "nom": "B",
+                            "x": 4,
+                            "y": 3
+                        },
+                        {
+                            "nom": "C",
+                            "x": 3,
+                            "y": 4
+                        },
+                        {
+                            "nom": "D",
+                            "x": 4,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 4 carreaux vers la gauche, puis de 2 carreaux vers le haut. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point C",
+                "explanation": "Depuis A, je compte 4 carreaux vers la gauche, puis 2 carreaux vers le haut : j'arrive au point C. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 6,
+                            "y": 4
+                        },
+                        {
+                            "nom": "B",
+                            "x": 2,
+                            "y": 6
+                        },
+                        {
+                            "nom": "C",
+                            "x": 2,
+                            "y": 2
+                        },
+                        {
+                            "nom": "D",
+                            "x": 4,
+                            "y": 0
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 4 carreaux vers la droite, puis de 3 carreaux vers le haut. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point D",
+                "explanation": "Depuis A, je compte 4 carreaux vers la droite, puis 3 carreaux vers le haut : j'arrive au point D. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 2,
+                            "y": 5
+                        },
+                        {
+                            "nom": "B",
+                            "x": 5,
+                            "y": 1
+                        },
+                        {
+                            "nom": "C",
+                            "x": 6,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 6,
+                            "y": 2
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 3 carreaux vers la gauche, puis de 4 carreaux vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point B",
+                "explanation": "Depuis A, je compte 3 carreaux vers la gauche, puis 4 carreaux vers le bas : j'arrive au point B. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 7,
+                            "y": 1
+                        },
+                        {
+                            "nom": "B",
+                            "x": 4,
+                            "y": 5
+                        },
+                        {
+                            "nom": "C",
+                            "x": 3,
+                            "y": 4
+                        },
+                        {
+                            "nom": "D",
+                            "x": 4,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 5 carreaux vers la droite, puis de 2 carreaux vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point C",
+                "explanation": "Depuis A, je compte 5 carreaux vers la droite, puis 2 carreaux vers le bas : j'arrive au point C. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 1,
+                            "y": 3
+                        },
+                        {
+                            "nom": "B",
+                            "x": 6,
+                            "y": 3
+                        },
+                        {
+                            "nom": "C",
+                            "x": 6,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 6,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 2 carreaux vers la gauche, puis de 4 carreaux vers le haut. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point D",
+                "explanation": "Depuis A, je compte 2 carreaux vers la gauche, puis 4 carreaux vers le haut : j'arrive au point D. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 5,
+                            "y": 5
+                        },
+                        {
+                            "nom": "B",
+                            "x": 1,
+                            "y": 3
+                        },
+                        {
+                            "nom": "C",
+                            "x": 7,
+                            "y": 1
+                        },
+                        {
+                            "nom": "D",
+                            "x": 3,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 4 carreaux vers la droite, puis de 3 carreaux vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point B",
+                "explanation": "Depuis A, je compte 4 carreaux vers la droite, puis 3 carreaux vers le bas : j'arrive au point B. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 3,
+                            "y": 2
+                        },
+                        {
+                            "nom": "B",
+                            "x": 7,
+                            "y": 5
+                        },
+                        {
+                            "nom": "C",
+                            "x": 6,
+                            "y": 6
+                        },
+                        {
+                            "nom": "D",
+                            "x": 7,
+                            "y": 2
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 5 carreaux vers la gauche, puis de 2 carreaux vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point C",
+                "explanation": "Depuis A, je compte 5 carreaux vers la gauche, puis 2 carreaux vers le bas : j'arrive au point C. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 6,
+                            "y": 3
+                        },
+                        {
+                            "nom": "B",
+                            "x": 1,
+                            "y": 3
+                        },
+                        {
+                            "nom": "C",
+                            "x": 1,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 1,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 3 carreaux vers la droite, puis de 1 carreau vers le haut. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point D",
+                "explanation": "Depuis A, je compte 3 carreaux vers la droite, puis 1 carreau vers le haut : j'arrive au point D. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 2,
+                            "y": 4
+                        },
+                        {
+                            "nom": "B",
+                            "x": 3,
+                            "y": 1
+                        },
+                        {
+                            "nom": "C",
+                            "x": 5,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 5,
+                            "y": 3
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 4 carreaux vers la gauche, puis de 3 carreaux vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point B",
+                "explanation": "Depuis A, je compte 4 carreaux vers la gauche, puis 3 carreaux vers le bas : j'arrive au point B. Je compte les carreaux franchis, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 5,
+                            "y": 1
+                        },
+                        {
+                            "nom": "B",
+                            "x": 1,
+                            "y": 4
+                        },
+                        {
+                            "nom": "C",
+                            "x": 2,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 1,
+                            "y": 1
+                        }
+                    ]
+                }
             }
         ]
     }

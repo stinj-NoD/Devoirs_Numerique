@@ -1,0 +1,895 @@
+{
+    "title": "Anglais CP",
+    "subjectId": "english",
+    "gradeId": "cp",
+    "lang": "en",
+    "categories": {
+    "cp-anglais-saluer": [
+        {
+            "question": "Écoute. Qu'est-ce que tu entends ?",
+            "audio": "Hello!",
+            "choices": [
+                "👋 Bonjour !",
+                "🌅 Bonjour ! (le matin)",
+                "💝 Merci !"
+            ],
+            "answer": "👋 Bonjour !",
+            "explanation": "« Hello! » veut dire « Bonjour ! »."
+        },
+        {
+            "question": "Écoute. Qu'est-ce que tu entends ?",
+            "audio": "Goodbye!",
+            "choices": [
+                "🌙 Bonne nuit !",
+                "✅ Oui",
+                "🚪 Au revoir !"
+            ],
+            "answer": "🚪 Au revoir !",
+            "explanation": "« Goodbye! » veut dire « Au revoir ! »."
+        },
+        {
+            "question": "Écoute. Qu'est-ce que tu entends ?",
+            "audio": "Good morning!",
+            "choices": [
+                "❌ Non",
+                "🌅 Bonjour ! (le matin)",
+                "🙏 S'il te plaît"
+            ],
+            "answer": "🌅 Bonjour ! (le matin)",
+            "explanation": "« Good morning! » veut dire « Bonjour ! (le matin) »."
+        },
+        {
+            "question": "Écoute. Qu'est-ce que tu entends ?",
+            "audio": "Good night!",
+            "choices": [
+                "🌙 Bonne nuit !",
+                "💝 Merci !",
+                "👋 Bonjour !"
+            ],
+            "answer": "🌙 Bonne nuit !",
+            "explanation": "« Good night! » veut dire « Bonne nuit ! »."
+        },
+        {
+            "question": "Écoute. Qu'est-ce que tu entends ?",
+            "audio": "Please",
+            "choices": [
+                "✅ Oui",
+                "🚪 Au revoir !",
+                "🙏 S'il te plaît"
+            ],
+            "answer": "🙏 S'il te plaît",
+            "explanation": "« Please » veut dire « S'il te plaît »."
+        },
+        {
+            "question": "Écoute. Qu'est-ce que tu entends ?",
+            "audio": "Thank you!",
+            "choices": [
+                "🌅 Bonjour ! (le matin)",
+                "💝 Merci !",
+                "❌ Non"
+            ],
+            "answer": "💝 Merci !",
+            "explanation": "« Thank you! » veut dire « Merci ! »."
+        },
+        {
+            "question": "Écoute. Qu'est-ce que tu entends ?",
+            "audio": "Yes",
+            "choices": [
+                "✅ Oui",
+                "👋 Bonjour !",
+                "🌙 Bonne nuit !"
+            ],
+            "answer": "✅ Oui",
+            "explanation": "« Yes » veut dire « Oui »."
+        },
+        {
+            "question": "Écoute. Qu'est-ce que tu entends ?",
+            "audio": "No",
+            "choices": [
+                "🚪 Au revoir !",
+                "🙏 S'il te plaît",
+                "❌ Non"
+            ],
+            "answer": "❌ Non",
+            "explanation": "« No » veut dire « Non »."
+        }
+    ],
+    "cp-anglais-consignes": [
+        {
+            "question": "Écoute la consigne. Que faut-il faire ?",
+            "audio": "Stand up!",
+            "choices": [
+                "🧍 Lève-toi !",
+                "👂 Écoute !",
+                "🫴 Viens ici !"
+            ],
+            "answer": "🧍 Lève-toi !",
+            "explanation": "« Stand up! » veut dire « Lève-toi ! »."
+        },
+        {
+            "question": "Écoute la consigne. Que faut-il faire ?",
+            "audio": "Sit down!",
+            "choices": [
+                "👀 Regarde !",
+                "👏 Tape dans tes mains !",
+                "🪑 Assieds-toi !"
+            ],
+            "answer": "🪑 Assieds-toi !",
+            "explanation": "« Sit down! » veut dire « Assieds-toi ! »."
+        },
+        {
+            "question": "Écoute la consigne. Que faut-il faire ?",
+            "audio": "Listen!",
+            "choices": [
+                "📖 Ouvre ton livre !",
+                "👂 Écoute !",
+                "🤫 Fais silence !"
+            ],
+            "answer": "👂 Écoute !",
+            "explanation": "« Listen! » veut dire « Écoute ! »."
+        },
+        {
+            "question": "Écoute la consigne. Que faut-il faire ?",
+            "audio": "Look!",
+            "choices": [
+                "👀 Regarde !",
+                "🫴 Viens ici !",
+                "🧍 Lève-toi !"
+            ],
+            "answer": "👀 Regarde !",
+            "explanation": "« Look! » veut dire « Regarde ! »."
+        },
+        {
+            "question": "Écoute la consigne. Que faut-il faire ?",
+            "audio": "Be quiet!",
+            "choices": [
+                "👏 Tape dans tes mains !",
+                "🪑 Assieds-toi !",
+                "🤫 Fais silence !"
+            ],
+            "answer": "🤫 Fais silence !",
+            "explanation": "« Be quiet! » veut dire « Fais silence ! »."
+        },
+        {
+            "question": "Écoute la consigne. Que faut-il faire ?",
+            "audio": "Come here!",
+            "choices": [
+                "👂 Écoute !",
+                "🫴 Viens ici !",
+                "📖 Ouvre ton livre !"
+            ],
+            "answer": "🫴 Viens ici !",
+            "explanation": "« Come here! » veut dire « Viens ici ! »."
+        },
+        {
+            "question": "Écoute la consigne. Que faut-il faire ?",
+            "audio": "Clap your hands!",
+            "choices": [
+                "👏 Tape dans tes mains !",
+                "🧍 Lève-toi !",
+                "👀 Regarde !"
+            ],
+            "answer": "👏 Tape dans tes mains !",
+            "explanation": "« Clap your hands! » veut dire « Tape dans tes mains ! »."
+        },
+        {
+            "question": "Écoute la consigne. Que faut-il faire ?",
+            "audio": "Open your book!",
+            "choices": [
+                "🪑 Assieds-toi !",
+                "🤫 Fais silence !",
+                "📖 Ouvre ton livre !"
+            ],
+            "answer": "📖 Ouvre ton livre !",
+            "explanation": "« Open your book! » veut dire « Ouvre ton livre ! »."
+        }
+    ],
+    "cp-anglais-dialogues": [
+        {
+            "question": "Un ami te parle. Que réponds-tu ?",
+            "choices": [
+                "👋 Hello!",
+                "🌙 Good night!",
+                "❌ No"
+            ],
+            "answer": "👋 Hello!",
+            "explanation": "À « Hello! », on répond « Hello! » : on se dit bonjour.",
+            "audio": "Hello!"
+        },
+        {
+            "question": "Ton ami s'en va. Que réponds-tu ?",
+            "choices": [
+                "🙏 Please",
+                "🌅 Good morning!",
+                "🚪 Goodbye!"
+            ],
+            "answer": "🚪 Goodbye!",
+            "explanation": "« Goodbye! » veut dire « au revoir ». On répond la même chose.",
+            "audio": "Goodbye!"
+        },
+        {
+            "question": "Que te demande-t-on ?",
+            "choices": [
+                "🏠 Où habites-tu ?",
+                "😊 Comment vas-tu ?",
+                "🎂 Quel âge as-tu ?"
+            ],
+            "answer": "😊 Comment vas-tu ?",
+            "explanation": "« How are you? » veut dire « Comment vas-tu ? ». On répond « I'm fine! ».",
+            "audio": "How are you?"
+        },
+        {
+            "question": "Que te demande-t-on ?",
+            "choices": [
+                "🏷️ Comment t'appelles-tu ?",
+                "😊 Comment vas-tu ?",
+                "🎨 Quelle couleur aimes-tu ?"
+            ],
+            "answer": "🏷️ Comment t'appelles-tu ?",
+            "explanation": "« Name » veut dire « nom ». On répond « My name is… ».",
+            "audio": "What is your name?"
+        },
+        {
+            "question": "Que dit la petite fille ?",
+            "choices": [
+                "🎂 Elle dit son âge",
+                "🚪 Elle dit au revoir",
+                "🏷️ Elle dit son nom"
+            ],
+            "answer": "🏷️ Elle dit son nom",
+            "explanation": "« My name is Lily » veut dire « Je m'appelle Lily ».",
+            "audio": "My name is Lily."
+        },
+        {
+            "question": "Comment va cet enfant ?",
+            "choices": [
+                "😢 Il est triste",
+                "😊 Il va bien",
+                "🤒 Il est malade"
+            ],
+            "answer": "😊 Il va bien",
+            "explanation": "« I'm fine » veut dire « Je vais bien ».",
+            "audio": "I'm fine, thank you!"
+        },
+        {
+            "question": "Quand dit-on cela ?",
+            "choices": [
+                "🌙 Avant de dormir",
+                "🌅 En se levant",
+                "🍽️ En mangeant"
+            ],
+            "answer": "🌙 Avant de dormir",
+            "explanation": "« Night », c'est la nuit. « Good night! » veut dire « Bonne nuit ! ».",
+            "audio": "Good night!"
+        },
+        {
+            "question": "Que vient-il de se passer ?",
+            "choices": [
+                "🚪 Il ferme la porte",
+                "😴 Il va dormir",
+                "🎁 On lui a fait un cadeau"
+            ],
+            "answer": "🎁 On lui a fait un cadeau",
+            "explanation": "« Thank you! » veut dire « Merci ! ».",
+            "audio": "Thank you!"
+        }
+    ],
+    "cp-anglais-couleurs": [
+        {
+            "question": "Écoute. Quelle couleur entends-tu ?",
+            "audio": "red",
+            "choices": [
+                "🔴 rouge",
+                "🟡 jaune",
+                "🟣 violet"
+            ],
+            "answer": "🔴 rouge",
+            "explanation": "« red » veut dire « rouge »."
+        },
+        {
+            "question": "Écoute. Quelle couleur entends-tu ?",
+            "audio": "blue",
+            "choices": [
+                "🟢 vert",
+                "🟤 marron",
+                "🔵 bleu"
+            ],
+            "answer": "🔵 bleu",
+            "explanation": "« blue » veut dire « bleu »."
+        },
+        {
+            "question": "Écoute. Quelle couleur entends-tu ?",
+            "audio": "yellow",
+            "choices": [
+                "⚫ noir",
+                "🟡 jaune",
+                "🟠 orange"
+            ],
+            "answer": "🟡 jaune",
+            "explanation": "« yellow » veut dire « jaune »."
+        },
+        {
+            "question": "Écoute. Quelle couleur entends-tu ?",
+            "audio": "green",
+            "choices": [
+                "🟢 vert",
+                "🟣 violet",
+                "⚪ blanc"
+            ],
+            "answer": "🟢 vert",
+            "explanation": "« green » veut dire « vert »."
+        },
+        {
+            "question": "Écoute. Quelle couleur entends-tu ?",
+            "audio": "orange",
+            "choices": [
+                "🟤 marron",
+                "🔴 rouge",
+                "🟠 orange"
+            ],
+            "answer": "🟠 orange",
+            "explanation": "« orange » veut dire « orange »."
+        },
+        {
+            "question": "Écoute. Quelle couleur entends-tu ?",
+            "audio": "purple",
+            "choices": [
+                "🔵 bleu",
+                "🟣 violet",
+                "⚫ noir"
+            ],
+            "answer": "🟣 violet",
+            "explanation": "« purple » veut dire « violet »."
+        },
+        {
+            "question": "Écoute. Quelle couleur entends-tu ?",
+            "audio": "brown",
+            "choices": [
+                "🟤 marron",
+                "⚪ blanc",
+                "🟡 jaune"
+            ],
+            "answer": "🟤 marron",
+            "explanation": "« brown » veut dire « marron »."
+        },
+        {
+            "question": "Écoute. Quelle couleur entends-tu ?",
+            "audio": "black",
+            "choices": [
+                "🔴 rouge",
+                "🟢 vert",
+                "⚫ noir"
+            ],
+            "answer": "⚫ noir",
+            "explanation": "« black » veut dire « noir »."
+        },
+        {
+            "question": "Écoute. Quelle couleur entends-tu ?",
+            "audio": "white",
+            "choices": [
+                "🟠 orange",
+                "⚪ blanc",
+                "🔵 bleu"
+            ],
+            "answer": "⚪ blanc",
+            "explanation": "« white » veut dire « blanc »."
+        }
+    ],
+    "cp-anglais-nombres": [
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "one",
+            "choices": [
+                "1",
+                "2",
+                "5"
+            ],
+            "answer": "1",
+            "explanation": "« one », c'est 1."
+        },
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "two",
+            "choices": [
+                "3",
+                "6",
+                "2"
+            ],
+            "answer": "2",
+            "explanation": "« two », c'est 2."
+        },
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "three",
+            "choices": [
+                "7",
+                "3",
+                "4"
+            ],
+            "answer": "3",
+            "explanation": "« three », c'est 3."
+        },
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "four",
+            "choices": [
+                "4",
+                "5",
+                "8"
+            ],
+            "answer": "4",
+            "explanation": "« four », c'est 4."
+        },
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "five",
+            "choices": [
+                "6",
+                "9",
+                "5"
+            ],
+            "answer": "5",
+            "explanation": "« five », c'est 5."
+        },
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "six",
+            "choices": [
+                "10",
+                "6",
+                "7"
+            ],
+            "answer": "6",
+            "explanation": "« six », c'est 6."
+        },
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "seven",
+            "choices": [
+                "7",
+                "8",
+                "1"
+            ],
+            "answer": "7",
+            "explanation": "« seven », c'est 7."
+        },
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "eight",
+            "choices": [
+                "9",
+                "2",
+                "8"
+            ],
+            "answer": "8",
+            "explanation": "« eight », c'est 8."
+        },
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "nine",
+            "choices": [
+                "3",
+                "9",
+                "10"
+            ],
+            "answer": "9",
+            "explanation": "« nine », c'est 9."
+        },
+        {
+            "question": "Écoute. Quel nombre entends-tu ?",
+            "audio": "ten",
+            "choices": [
+                "10",
+                "1",
+                "4"
+            ],
+            "answer": "10",
+            "explanation": "« ten », c'est 10."
+        }
+    ],
+    "cp-anglais-animaux": [
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "cat",
+            "choices": [
+                "🐱 chat",
+                "🐦 oiseau",
+                "🐴 cheval"
+            ],
+            "answer": "🐱 chat",
+            "explanation": "« cat » veut dire « chat »."
+        },
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "dog",
+            "choices": [
+                "🐟 poisson",
+                "🐮 vache",
+                "🐶 chien"
+            ],
+            "answer": "🐶 chien",
+            "explanation": "« dog » veut dire « chien »."
+        },
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "bird",
+            "choices": [
+                "🦆 canard",
+                "🐦 oiseau",
+                "🐰 lapin"
+            ],
+            "answer": "🐦 oiseau",
+            "explanation": "« bird » veut dire « oiseau »."
+        },
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "fish",
+            "choices": [
+                "🐟 poisson",
+                "🐴 cheval",
+                "🐷 cochon"
+            ],
+            "answer": "🐟 poisson",
+            "explanation": "« fish » veut dire « poisson »."
+        },
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "rabbit",
+            "choices": [
+                "🐮 vache",
+                "🐭 souris",
+                "🐰 lapin"
+            ],
+            "answer": "🐰 lapin",
+            "explanation": "« rabbit » veut dire « lapin »."
+        },
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "horse",
+            "choices": [
+                "🐱 chat",
+                "🐴 cheval",
+                "🦆 canard"
+            ],
+            "answer": "🐴 cheval",
+            "explanation": "« horse » veut dire « cheval »."
+        },
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "cow",
+            "choices": [
+                "🐮 vache",
+                "🐷 cochon",
+                "🐶 chien"
+            ],
+            "answer": "🐮 vache",
+            "explanation": "« cow » veut dire « vache »."
+        },
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "duck",
+            "choices": [
+                "🐭 souris",
+                "🐦 oiseau",
+                "🦆 canard"
+            ],
+            "answer": "🦆 canard",
+            "explanation": "« duck » veut dire « canard »."
+        },
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "pig",
+            "choices": [
+                "🐟 poisson",
+                "🐷 cochon",
+                "🐱 chat"
+            ],
+            "answer": "🐷 cochon",
+            "explanation": "« pig » veut dire « cochon »."
+        },
+        {
+            "question": "Écoute. Quel animal entends-tu ?",
+            "audio": "mouse",
+            "choices": [
+                "🐭 souris",
+                "🐶 chien",
+                "🐰 lapin"
+            ],
+            "answer": "🐭 souris",
+            "explanation": "« mouse » veut dire « souris »."
+        }
+    ],
+    "cp-anglais-aliments": [
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "apple",
+            "choices": [
+                "🍎 pomme",
+                "🍐 poire",
+                "🥕 carotte"
+            ],
+            "answer": "🍎 pomme",
+            "explanation": "« apple » veut dire « pomme »."
+        },
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "banana",
+            "choices": [
+                "🍓 fraise",
+                "🍅 tomate",
+                "🍌 banane"
+            ],
+            "answer": "🍌 banane",
+            "explanation": "« banana » veut dire « banane »."
+        },
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "pear",
+            "choices": [
+                "🥖 pain",
+                "🍐 poire",
+                "🍋 citron"
+            ],
+            "answer": "🍐 poire",
+            "explanation": "« pear » veut dire « poire »."
+        },
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "strawberry",
+            "choices": [
+                "🍓 fraise",
+                "🥕 carotte",
+                "🧀 fromage"
+            ],
+            "answer": "🍓 fraise",
+            "explanation": "« strawberry » veut dire « fraise »."
+        },
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "lemon",
+            "choices": [
+                "🍅 tomate",
+                "🥛 lait",
+                "🍋 citron"
+            ],
+            "answer": "🍋 citron",
+            "explanation": "« lemon » veut dire « citron »."
+        },
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "carrot",
+            "choices": [
+                "🍎 pomme",
+                "🥕 carotte",
+                "🥖 pain"
+            ],
+            "answer": "🥕 carotte",
+            "explanation": "« carrot » veut dire « carotte »."
+        },
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "tomato",
+            "choices": [
+                "🍅 tomate",
+                "🧀 fromage",
+                "🍌 banane"
+            ],
+            "answer": "🍅 tomate",
+            "explanation": "« tomato » veut dire « tomate »."
+        },
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "bread",
+            "choices": [
+                "🥛 lait",
+                "🍐 poire",
+                "🥖 pain"
+            ],
+            "answer": "🥖 pain",
+            "explanation": "« bread » veut dire « pain »."
+        },
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "cheese",
+            "choices": [
+                "🍓 fraise",
+                "🧀 fromage",
+                "🍎 pomme"
+            ],
+            "answer": "🧀 fromage",
+            "explanation": "« cheese » veut dire « fromage »."
+        },
+        {
+            "question": "Écoute. Quel aliment entends-tu ?",
+            "audio": "milk",
+            "choices": [
+                "🥛 lait",
+                "🍌 banane",
+                "🍋 citron"
+            ],
+            "answer": "🥛 lait",
+            "explanation": "« milk » veut dire « lait »."
+        }
+    ],
+    "cp-anglais-gouts": [
+        {
+            "question": "Que dit cet enfant ?",
+            "choices": [
+                "👍 Il aime les pommes",
+                "👎 Il n'aime pas les pommes",
+                "👍 Il aime les poires"
+            ],
+            "answer": "👍 Il aime les pommes",
+            "explanation": "« I like » veut dire « j'aime » et « apples », « les pommes ».",
+            "audio": "I like apples."
+        },
+        {
+            "question": "Que dit cet enfant ?",
+            "choices": [
+                "👍 Il aime le lait",
+                "👎 Il n'aime pas le pain",
+                "👎 Il n'aime pas le lait"
+            ],
+            "answer": "👎 Il n'aime pas le lait",
+            "explanation": "« I don't like » veut dire « je n'aime pas ».",
+            "audio": "I don't like milk."
+        },
+        {
+            "question": "Que dit cet enfant ?",
+            "choices": [
+                "👍 Il aime le vert",
+                "👍 Il aime le bleu",
+                "👎 Il n'aime pas le bleu"
+            ],
+            "answer": "👍 Il aime le bleu",
+            "explanation": "« Blue », c'est le bleu.",
+            "audio": "I like blue."
+        },
+        {
+            "question": "Que dit cet enfant ?",
+            "choices": [
+                "👎 Il n'aime pas les carottes",
+                "👍 Il aime les carottes",
+                "👎 Il n'aime pas les tomates"
+            ],
+            "answer": "👎 Il n'aime pas les carottes",
+            "explanation": "« Don't » veut dire « ne… pas ».",
+            "audio": "I don't like carrots."
+        },
+        {
+            "question": "Que dit cet enfant ?",
+            "choices": [
+                "👍 Il aime les chiens",
+                "👎 Il n'aime pas les chats",
+                "👍 Il aime les chats"
+            ],
+            "answer": "👍 Il aime les chats",
+            "explanation": "« Cats » : le « s » montre qu'il y a plusieurs chats.",
+            "audio": "I like cats."
+        },
+        {
+            "question": "Que veut manger cet enfant ?",
+            "choices": [
+                "🥛🍌 Du lait et une banane",
+                "🥖🧀 Du pain et du fromage",
+                "🍎🍐 Des pommes et des poires"
+            ],
+            "answer": "🥖🧀 Du pain et du fromage",
+            "explanation": "« Bread », c'est le pain ; « cheese », le fromage ; « and » veut dire « et ».",
+            "audio": "I like bread and cheese."
+        },
+        {
+            "question": "Que dit cet enfant ?",
+            "choices": [
+                "👎 Il n'aime pas les citrons",
+                "👍 Il aime les citrons",
+                "👎 Il n'aime pas les fraises"
+            ],
+            "answer": "👎 Il n'aime pas les citrons",
+            "explanation": "« Lemon », c'est le citron.",
+            "audio": "I don't like lemons."
+        },
+        {
+            "question": "Quel fruit lui donnes-tu ?",
+            "choices": [
+                "🍋 Un citron",
+                "🍌 Une banane",
+                "🍓 Une fraise"
+            ],
+            "answer": "🍓 Une fraise",
+            "explanation": "« Strawberry », c'est la fraise.",
+            "audio": "I like strawberries."
+        }
+    ],
+    "cp-anglais-mots-ensemble": [
+        {
+            "question": "Écoute. Qui est-ce ?",
+            "choices": [
+                "Un chat noir",
+                "Un chat blanc",
+                "Un chien noir"
+            ],
+            "answer": "Un chat noir",
+            "explanation": "« Black », c'est noir ; « cat », c'est le chat. En anglais, la couleur se dit avant.",
+            "audio": "a black cat"
+        },
+        {
+            "question": "Écoute. Que vois-tu ?",
+            "choices": [
+                "🐶🐶",
+                "🐱🐱🐱",
+                "🐶🐶🐶"
+            ],
+            "answer": "🐶🐶🐶",
+            "explanation": "« Three », c'est 3 et « dogs », ce sont des chiens.",
+            "audio": "three dogs"
+        },
+        {
+            "question": "Écoute. Qui est-ce ?",
+            "choices": [
+                "Un poisson jaune",
+                "Un oiseau jaune",
+                "Un oiseau vert"
+            ],
+            "answer": "Un oiseau jaune",
+            "explanation": "« Yellow », c'est jaune ; « bird », c'est l'oiseau.",
+            "audio": "a yellow bird"
+        },
+        {
+            "question": "Écoute. Que vois-tu ?",
+            "choices": [
+                "🍎🍎",
+                "🍎🍎🍎",
+                "🍐🍐"
+            ],
+            "answer": "🍎🍎",
+            "explanation": "« Two », c'est 2 et « apples », ce sont des pommes.",
+            "audio": "two apples"
+        },
+        {
+            "question": "Écoute. Qui est-ce ?",
+            "choices": [
+                "Une vache marron",
+                "Un cheval blanc",
+                "Un cheval marron"
+            ],
+            "answer": "Un cheval marron",
+            "explanation": "« Brown », c'est marron ; « horse », c'est le cheval.",
+            "audio": "a brown horse"
+        },
+        {
+            "question": "Écoute. Que vois-tu ?",
+            "choices": [
+                "🐷🐷🐷🐷",
+                "🦆🦆🦆🦆",
+                "🦆🦆🦆"
+            ],
+            "answer": "🦆🦆🦆🦆",
+            "explanation": "« Four », c'est 4 et « ducks », ce sont des canards.",
+            "audio": "four ducks"
+        },
+        {
+            "question": "Écoute. Qui est-ce ?",
+            "choices": [
+                "Un lapin blanc",
+                "Un lapin noir",
+                "Une souris blanche"
+            ],
+            "answer": "Un lapin blanc",
+            "explanation": "« White », c'est blanc ; « rabbit », c'est le lapin.",
+            "audio": "a white rabbit"
+        },
+        {
+            "question": "Écoute. Que vois-tu ?",
+            "choices": [
+                "🐟🐟🐟",
+                "🐦🐦🐦🐦🐦",
+                "🐟🐟🐟🐟🐟"
+            ],
+            "answer": "🐟🐟🐟🐟🐟",
+            "explanation": "« Five », c'est 5. « Fish » ne prend pas de « s », même quand il y en a plusieurs.",
+            "audio": "five fish"
+        }
+    ]
+}
+}

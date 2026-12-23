@@ -8,12 +8,7 @@ const UI = {
     // Getters sécurisés (retournent null si élément absent)
     get screens() { return document.querySelectorAll('.screen'); },
     get btnBack() { return document.getElementById('btn-back'); },
-    get btnHome() { return document.getElementById('btn-home'); },
-    get navSheet() { return document.getElementById('nav-sheet'); },
-    get navSheetActions() { return document.getElementById('nav-sheet-actions'); },
-    lastFocusedElement: null,
-    navSheetHideTimer: null,
-    _navInitialized: false,
+    get tabBar() { return document.getElementById('tab-bar'); },
 
     /**
      * Gestionnaire d'affichage des écrans
@@ -41,33 +36,88 @@ const UI = {
         if (typeof window !== 'undefined' && window.App?.getNavUiState) {
             this.syncHeaderNav(window.App.getNavUiState(id));
         }
+
+        // 3. Prévient les modules qui réagissent au changement d'écran
+        // (bandeau de mise à jour de bootstrap.js, caché pendant un exercice).
+        if (typeof window !== 'undefined' && typeof CustomEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('dn:screenchange', { detail: { id } }));
+        }
     },
 
+    // Identité de la rubrique : #app[data-section] règle les couleurs (css/app.css),
+    // et chaque écran à onglets porte un bandeau avec l'icône et le nom de sa rubrique.
+    syncSection(section) {
+        const app = document.getElementById('app');
+        if (!app) return;
+        if (section) app.dataset.section = section;
+        else delete app.dataset.section;
+
+        const barre = getComputedStyle(app).getPropertyValue('--section-bar').trim();
+        if (barre) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', barre);
+
+        const screen = document.querySelector('.screen.active, .screen.active--back');
+        const tab = this.tabBar?.querySelector(`[data-tab="${section}"]`);
+        const title = screen?.querySelector(':scope > h2, :scope > .section-head h2');
+        if (!tab || !title) return;
+
+        let head = title.closest('.section-head');
+        if (!head) {
+            head = document.createElement('div');
+            head.className = 'section-head';
+            head.innerHTML = '<span class="section-head-icon" aria-hidden="true"></span><div class="section-head-text"><p class="section-head-name"></p></div>';
+            title.before(head);
+            const lead = head.nextElementSibling.nextElementSibling;
+            const text = head.querySelector('.section-head-text');
+            text.append(title);
+            if (lead?.matches('.screen-lead, .screen-intro')) text.append(lead);
+            // Ce qui concerne toute la page loge dans le bandeau plutôt que de repousser le contenu.
+            const recap = screen.querySelector(':scope > #today-recap');
+            if (recap) text.append(recap);
+            head.append(...screen.querySelectorAll(':scope > .head-action'));
+        }
+        const name = tab.querySelector('.tab-label').textContent;
+        head.querySelector('.section-head-icon').replaceChildren(tab.querySelector('svg').cloneNode(true));
+        const label = head.querySelector('.section-head-name');
+        label.textContent = name;
+        label.hidden = title.textContent.includes(name);
+    },
     syncHeaderNav(state = {}) {
         const model = {
             showBack: state.showBack !== false,
             backLabel: state.backLabel || '←',
-            backTitle: state.backTitle || 'Retour',
-            showMenu: state.showMenu !== false,
-            menuLabel: state.menuLabel || '☰',
-            menuTitle: state.menuTitle || 'Menu'
+            backTitle: state.backTitle || 'Retour'
         };
 
         if (this.btnBack) {
-            this.btnBack.style.visibility = model.showBack ? 'visible' : 'hidden';
+            this.btnBack.hidden = !model.showBack;
             this.btnBack.disabled = !model.showBack;
             this.btnBack.textContent = model.backLabel;
             this.btnBack.setAttribute('aria-label', model.backTitle);
             this.btnBack.setAttribute('title', model.backTitle);
         }
 
-        if (this.btnHome) {
-            this.btnHome.style.visibility = model.showMenu ? 'visible' : 'hidden';
-            this.btnHome.disabled = !model.showMenu;
-            this.btnHome.textContent = model.menuLabel;
-            this.btnHome.setAttribute('aria-label', model.menuTitle);
-            this.btnHome.setAttribute('title', model.menuTitle);
+        // Barre d'onglets : `tab` vaut null là où elle gênerait (profils,
+        // exercice en cours, espace parents).
+        const tabBar = this.tabBar;
+        if (tabBar) {
+            tabBar.hidden = !state.tab;
+            tabBar.querySelectorAll('[data-tab]').forEach((button) => {
+                if (button.dataset.tab === state.tab) button.setAttribute('aria-current', 'page');
+                else button.removeAttribute('aria-current');
+            });
         }
+        document.getElementById('app')?.classList.toggle('has-tabs', !!state.tab);
+        this.syncSection(state.section);
+        const coins = document.getElementById('btn-coins');
+        if (coins) coins.hidden = !state.tab;
+        this.updateHeaderCoins();
+    },
+
+    updateHeaderCoins(count = Storage.getCoins()) {
+        const button = document.getElementById('btn-coins');
+        if (!button) return;
+        button.textContent = `🪙 ${count}`;
+        button.setAttribute('aria-label', `${count} pièce${count > 1 ? 's' : ''}, ouvrir le Grimoire`);
     },
 
     /**
@@ -93,86 +143,6 @@ const UI = {
         };
     },
 
-    openNavSheet(actions = []) {
-        if (!this.navSheet || !this.navSheetActions) return;
-        if (this.navSheetHideTimer) {
-            clearTimeout(this.navSheetHideTimer);
-            this.navSheetHideTimer = null;
-        }
-        this.navSheetActions.innerHTML = '';
-        this.lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-        const normalizedActions = Array.isArray(actions) ? actions : [];
-        normalizedActions.forEach((action) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'btn btn--soft nav-sheet-action';
-            if (action?.variant) button.classList.add(`nav-sheet-action--${action.variant}`);
-            const title = document.createElement('span');
-            title.className = 'nav-sheet-action-title';
-            title.textContent = action?.title || 'Action';
-            button.appendChild(title);
-            if (action?.subtitle) {
-                const subtitle = document.createElement('span');
-                subtitle.className = 'nav-sheet-action-subtitle';
-                subtitle.textContent = action.subtitle;
-                button.appendChild(subtitle);
-            }
-            button.onclick = () => {
-                this.closeNavSheet();
-                if (typeof action?.onSelect === 'function') action.onSelect();
-            };
-            this.navSheetActions.appendChild(button);
-        });
-
-        if (!normalizedActions.length) {
-            const empty = document.createElement('p');
-            empty.className = 'nav-sheet-empty';
-            empty.textContent = 'Aucune action disponible ici.';
-            this.navSheetActions.appendChild(empty);
-        }
-
-        this.navSheet.hidden = false;
-        this.navSheet.setAttribute('aria-hidden', 'false');
-        this.navSheet.classList.add('is-open');
-        const firstButton = this.navSheetActions.querySelector('button');
-        if (firstButton instanceof HTMLButtonElement) firstButton.focus();
-    },
-
-    closeNavSheet(refocus = true) {
-        if (!this.navSheet) return;
-        this.navSheet.classList.remove('is-open');
-        this.navSheet.setAttribute('aria-hidden', 'true');
-        this.navSheetHideTimer = setTimeout(() => {
-            if (this.navSheet && !this.navSheet.classList.contains('is-open')) {
-                this.navSheet.hidden = true;
-            }
-            this.navSheetHideTimer = null;
-        }, 190);
-        // refocus=false quand un changement d'écran suit immédiatement (goHome/goBack) :
-        // refocaliser un <button> d'un écran qui va disparaître casse la chaîne
-        // d'activation utilisateur attendue par iOS Safari pour le clavier virtuel
-        // du prochain input tapé (aucun souci sur Android).
-        if (refocus && this.lastFocusedElement && typeof this.lastFocusedElement.focus === 'function') {
-            this.lastFocusedElement.focus();
-        }
-        this.lastFocusedElement = null;
-    },
-
-    initNavSheet() {
-        if (this._navInitialized) return;
-        this._navInitialized = true;
-        const backdrop = document.getElementById('nav-sheet-backdrop');
-        const closeBtn = document.getElementById('nav-sheet-close');
-        if (backdrop) backdrop.onclick = () => this.closeNavSheet();
-        if (closeBtn) closeBtn.onclick = () => this.closeNavSheet();
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && this.navSheet && !this.navSheet.hidden) {
-                this.closeNavSheet();
-            }
-        });
-    },
-
     updateHeader(text) {
         const title = document.getElementById('app-title');
         if (title) title.innerText = text || "Devoir Numérique";
@@ -181,13 +151,13 @@ const UI = {
     renderHeaderAvatar(appearance) {
         const el = document.getElementById('header-avatar');
         if (!el) return;
-        if (!appearance || !appearance.avatar) {
-            el.classList.add('is-hidden');
-            el.classList.remove('has-card-avatar');
-            el.innerHTML = '';
+        // Personne n'est encore choisi : le logo de l'application tient la place.
+        el.classList.toggle('is-logo', !appearance?.avatar);
+        if (!appearance?.avatar) {
+            el.classList.remove('has-card-avatar', 'avatar-prestige-gold', 'avatar-prestige-stars', 'avatar-prestige-crown');
+            el.innerHTML = '<img class="header-logo" src="icon-192.png" alt="">';
             return;
         }
-        el.classList.remove('is-hidden');
         el.classList.toggle('avatar-prestige-gold', appearance.prestigeTier?.id === 'gold');
         el.classList.toggle('avatar-prestige-stars', appearance.prestigeTier?.id === 'stars');
         el.classList.toggle('avatar-prestige-crown', appearance.prestigeTier?.id === 'crown');
@@ -276,6 +246,7 @@ const UI = {
         if (/histoire|antiquite|moyen age|revolution|musee|passe/.test(text)) return '🏺';
         if (/geographie|geo|paysage|carte|continent|ville|espace|voyageur|transport/.test(text)) return '🗺️';
         if (/science|vivant|corps|matiere|energie|technologie|nature|animaux/.test(text)) return '🔬';
+        if (/anglais/.test(text)) return '💬';
         if (/emc|citoyen|regle|respect|valeur|republique/.test(text)) return '🤝';
         if (item?.kind === 'lesson' || menuVariant === 'library') return '📘';
         if (menuVariant === 'exercises') return '✏️';
@@ -295,7 +266,7 @@ const UI = {
 
     // --- PROFILS & MENUS ---
 
-    renderProfiles(profiles, onSelect, onDelete) {
+    renderProfiles(profiles, onSelect) {
         const container = document.getElementById('profiles-list');
         if (!container) return;
         container.innerHTML = "";
@@ -303,7 +274,7 @@ const UI = {
         (profiles || []).forEach(p => {
             const streak = Storage.getStreak ? Storage.getStreak(p.name) : { current: 0 };
             const streakHtml = streak.current > 0
-                ? `<div class="profile-card-streak" title="${streak.current} jour${streak.current > 1 ? 's' : ''} de suite">🔥 ${streak.current}</div>`
+                ? `<div class="profile-card-streak" >🔥 ${streak.current} jour${streak.current > 1 ? 's' : ''} de suite</div>`
                 : '';
             const profileName = p.name || 'Anonyme';
 
@@ -330,27 +301,17 @@ const UI = {
             }
             card.setAttribute('aria-label', `Jouer avec le profil ${profileName}${streak.current > 0 ? `, ${streak.current} jours de suite` : ''}`);
             card.innerHTML = `
-                ${streakHtml}
                 <span class="card-icon${p.cardImage ? ' card-icon--card-avatar' : ''}" aria-hidden="true">${p.cardImage
                     ? `<img class="profile-card-avatar-img" src="${this._safeImagePath(p.cardImage)}" alt="">`
                     : this.safeIcon(p.avatar, '\u{1F464}')}</span>
-                ${this.buildCardContent(profileName)}
-                ${statsHtml}
-                <span class="profile-card-helper">Entrer</span>
+                <span class="profile-card-text">
+                    <span class="card-title">${this._escapeText(profileName)}</span>
+                    ${statsHtml}
+                    ${streakHtml}
+                </span>
+                <span class="profile-card-arrow" aria-hidden="true">›</span>
             `;
             card.onclick = () => onSelect(p);
-
-            const deleteBtn = document.createElement('button');
-            deleteBtn.type = 'button';
-            deleteBtn.className = 'btn btn--icon btn--danger btn-delete-profile';
-            deleteBtn.setAttribute('aria-label', `Supprimer le profil ${profileName}`);
-            deleteBtn.title = 'Supprimer';
-            deleteBtn.textContent = '🗑️';
-            deleteBtn.onclick = () => {
-                if (confirm(`Veux-tu vraiment supprimer le profil de ${profileName} ?`)) {
-                    onDelete(p.id);
-                }
-            };
 
             const editBtn = document.createElement('button');
             editBtn.type = 'button';
@@ -365,7 +326,6 @@ const UI = {
 
             wrapper.appendChild(card);
             wrapper.appendChild(editBtn);
-            wrapper.appendChild(deleteBtn);
             container.appendChild(wrapper);
         });
     },
@@ -570,17 +530,8 @@ const UI = {
         if (!container) return;
         container.innerHTML = "";
         const menuVariant = (id || '').replace('-list', '');
-        const menuKicker = menuVariant === 'grades'
-            ? 'Classe'
-            : menuVariant === 'themes'
-                ? 'Matière'
-                : menuVariant === 'library'
-                    ? 'Leçon'
-                : menuVariant === 'levels'
-                    ? 'Sous-thème'
-                    : menuVariant === 'exercises'
-                        ? 'À faire'
-                        : '';
+        // Seuls les exercices ont un état : étoiles (creuses si peu réussies) une fois faits.
+        const showStatus = menuVariant === 'exercises';
 
         let sectionIndex = -1;
         (data || []).forEach(item => {
@@ -606,36 +557,38 @@ const UI = {
             // Accès sécurisé au Storage
             let stars = 0;
             let needsReview = false;
+            let isDone = false;
             try {
                 if (Storage.getRecord) {
                     const gradeId = window.App?.state?.currentGrade?.gradeId || null;
                     const record = Storage.getRecord(item.id, gradeId);
                     if (record) {
                         stars = record.stars || 0;
+                        isDone = true;
                         needsReview = typeof record.lastPercent === 'number' && record.lastPercent < 50;
                     }
                 }
         } catch (e) { console.warn("UI: Erreur de lecture des étoiles", e); }
 
             const isLockedBonus = item.isBonus && !item.bonusUnlocked;
-            const starsHtml = (stars > 0 && !isLockedBonus) ? `<div class="menu-stars">${'★'.repeat(stars)}</div>` : "";
+            const starsHtml = (showStatus && isDone && !isLockedBonus) ? `<div class="menu-stars">${'★'.repeat(stars)}${'☆'.repeat(Math.max(0, 3 - stars))}</div>` : "";
             const reviewBadgeHtml = (menuVariant === 'exercises' && needsReview && !isLockedBonus)
                 ? `<div class="menu-badge menu-badge--review">À revoir</div>`
                 : "";
-            const bonusBadgeHtml = item.isBonus
-                ? `<div class="menu-badge ${isLockedBonus ? 'menu-badge--bonus-locked' : 'menu-badge--bonus'}">${isLockedBonus ? '🔒 Bonus' : '✨ Bonus'}</div>`
+            const bonusBadgeHtml = item.isBonus && !isLockedBonus
+                ? '<div class="menu-badge menu-badge--bonus">✨ Bonus</div>'
                 : "";
-            const badgeHtml = bonusBadgeHtml || (item.kind === 'lesson'
+            const badgeHtml = bonusBadgeHtml || (item.kind === 'lesson' && menuVariant !== 'library'
                 ? `<div class="menu-badge menu-badge--lesson">Leçon</div>`
-                : menuVariant === 'exercises'
-                    ? `<div class="menu-badge menu-badge--exercise">Exercice</div>`
-                    : "");
+                : "");
+            const footerHtml = `${reviewBadgeHtml}${badgeHtml}${starsHtml}`;
 
             const itemTitle = isLockedBonus ? 'Exercice bonus' : (item.title || item.nom || 'Exercice');
             const itemSubtitle = isLockedBonus ? 'Termine les autres exercices pour le débloquer' : item.subtitle;
             const ariaParts = [itemTitle];
             if (itemSubtitle) ariaParts.push(itemSubtitle);
             if (stars > 0 && !isLockedBonus) ariaParts.push(`${stars} étoile${stars > 1 ? 's' : ''} sur 3`);
+            if (showStatus && !isLockedBonus) ariaParts.push(isDone ? 'déjà fait' : 'à faire');
             if (needsReview && !isLockedBonus) ariaParts.push('à revoir');
             if (isLockedBonus) ariaParts.push('verrouillé');
 
@@ -646,13 +599,8 @@ const UI = {
             if (isLockedBonus) card.setAttribute('aria-disabled', 'true');
             card.innerHTML = `
                 <span class="card-icon" aria-hidden="true">${isLockedBonus ? '🔒' : this.safeIcon(this.resolveMenuIcon(item, menuVariant), '\u{1F4DD}')}</span>
-                ${menuKicker && !isLockedBonus ? `<span class="menu-card-kicker">${menuKicker}</span>` : ''}
                 ${this.buildCardContent(itemTitle, itemSubtitle)}
-                <div class="menu-card-footer">
-                    ${reviewBadgeHtml}
-                    ${badgeHtml}
-                    ${starsHtml}
-                </div>`;
+                ${footerHtml ? `<div class="menu-card-footer">${footerHtml}</div>` : ''}`;
             card.onclick = () => { if (!isLockedBonus) callback(item); };
             container.appendChild(card);
         });
@@ -661,9 +609,9 @@ const UI = {
     /**
      * Barre de pastilles au-dessus d'une liste à sections (ex: bibliothèque
      * de leçons) : une pastille par matière qui bascule l'affichage sur
-     * cette seule matière (plus une pastille "Toutes"), pour éviter de
+     * cette seule matière (plus un retour aux matières), pour éviter de
      * devoir tout parcourir pour changer de matière. `onSelect(sectionIndex|null)`
-     * est appelé avec `null` pour "Toutes".
+     * est appelé avec `null` pour revenir aux matières.
      */
     renderJumpBar(barId, groups, activeIndex, onSelect) {
         const bar = document.getElementById(barId);
@@ -687,7 +635,7 @@ const UI = {
             return chip;
         };
 
-        bar.appendChild(makeChip('Toutes', null));
+        bar.appendChild(makeChip('← Matières', null));
         safeGroups.forEach((group, index) => {
             const label = group.icon ? `${group.icon} ${group.title}` : (group.title || 'Matière');
             bar.appendChild(makeChip(label, index));
@@ -883,6 +831,62 @@ const UI = {
         });
     },
 
+    /**
+     * Page « Moi ». `sections` : [{ title, rows: [{ icon, title, subtitle, onSelect, checked? }] }].
+     * Une ligne qui porte `checked` est un interrupteur ; les autres mènent ailleurs.
+     */
+    renderMe({ name, className, stats = [], sections = [] }) {
+        const container = document.getElementById('me-view');
+        if (!container) return;
+        const esc = (v) => this._escapeText(v);
+        container.innerHTML = `
+            <div class="me-card">
+                <div class="me-id">
+                    <strong class="me-name">${esc(name)}</strong>
+                    <span class="me-class">${esc(className)}</span>
+                </div>
+                <div class="me-stats">${stats.map((s) => `<span class="me-stat"><b>${esc(s.value)}</b>${esc(s.label)}</span>`).join('')}</div>
+            </div>
+            ${sections.map((section, i) => `
+                <section class="me-section" aria-labelledby="me-title-${i}">
+                    <h3 id="me-title-${i}" class="me-section-title">${esc(section.title)}</h3>
+                    <div class="me-rows"></div>
+                </section>`).join('')}`;
+
+        // L'avatar de l'en-tête porte déjà carte, accessoire et prestige : on le reprend tel quel.
+        const avatar = document.getElementById('header-avatar')?.cloneNode(true);
+        if (avatar) {
+            avatar.removeAttribute('id');
+            avatar.classList.add('me-avatar');
+            container.querySelector('.me-card').prepend(avatar);
+        }
+
+        container.querySelectorAll('.me-rows').forEach((list, i) => {
+            sections[i].rows.forEach((row) => {
+                const isSwitch = typeof row.checked === 'boolean';
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'me-row';
+                button.innerHTML = `
+                    <span class="me-row-icon" aria-hidden="true">${this.safeIcon(row.icon, '•')}</span>
+                    <span class="me-row-text">
+                        <span class="me-row-title">${esc(row.title)}</span>
+                        <span class="me-row-subtitle">${esc(row.subtitle || '')}</span>
+                    </span>
+                    <span class="${isSwitch ? 'me-switch' : 'me-row-arrow'}" aria-hidden="true">${isSwitch ? '' : '›'}</span>`;
+                if (isSwitch) {
+                    button.setAttribute('role', 'switch');
+                    button.setAttribute('aria-checked', String(row.checked));
+                }
+                button.onclick = () => {
+                    row.onSelect();
+                    if (isSwitch) button.setAttribute('aria-checked', String(button.getAttribute('aria-checked') !== 'true'));
+                };
+                list.appendChild(button);
+            });
+        });
+    },
+
     renderLesson(lesson, onContinue, context = {}) {
         const container = document.getElementById('lesson-view');
         const btn = document.getElementById('btn-lesson-exercises');
@@ -936,22 +940,23 @@ const UI = {
 
         container.innerHTML = `
             <article class="lesson-card">
-                <header class="lesson-card-header">
+                <div class="lesson-card-header">
                     <div class="lesson-eyebrow">Leçon</div>
                     <h3 class="lesson-card-title">${this._escapeText(lesson?.title || 'Leçon')}</h3>
                     ${lesson?.subtitle ? `<p class="lesson-card-subtitle">${this._escapeText(lesson.subtitle)}</p>` : ''}
                     ${chips ? `<div class="lesson-chips">${chips}</div>` : ''}
-                </header>
-                ${outlineHtml}
+                </div>
                 <section class="lesson-summary">
                     <div class="lesson-summary-icon">🧭</div>
                     <p class="lesson-summary-text">${summaryText}</p>
                 </section>
                 <div class="lesson-card-body">${blocksHtml}</div>
                 ${this.renderLessonCheck(checkBlocks, alreadyCompleted)}
+                ${outlineHtml}
             </article>
         `;
 
+        this.bindSpeechButtons(container);
         this._bindLessonCheck(container, checkBlocks, {
             alreadyCompleted,
             onCompleted: context?.onLessonCompleted,
@@ -1124,6 +1129,16 @@ const UI = {
         });
     },
 
+    /** Boutons « écouter » : le texte à dire et sa langue sont portés par le bouton. */
+    bindSpeechButtons(container) {
+        container?.querySelectorAll('[data-say]').forEach((button) => {
+            button.onclick = () => window.App?.speak?.(button.dataset.say, {
+                lang: button.dataset.sayLang || 'fr',
+                rate: button.dataset.saySlow ? 0.55 : 0.85
+            });
+        });
+    },
+
     renderLessonBlock(block) {
         if (!block || typeof block !== 'object') return '';
         const esc = (v) => this._escapeText(v);
@@ -1180,21 +1195,36 @@ const UI = {
             `;
         }
 
+        // Mots à écouter : un toucher, et l'enfant entend le mot.
+        if (block.type === 'listen') {
+            const lang = block.lang === 'fr' ? 'fr' : 'en';
+            const audible = window.App?.canSpeak?.(lang) !== false;
+            return `
+                <section class="lesson-block lesson-block--listen">
+                    <div class="lesson-block-label">${esc(block.label || 'Touche pour écouter')}</div>
+                    ${audible ? '' : `<p class="lesson-listen-note">Cet appareil n'a pas de voix anglaise : demande à un adulte de lire les mots avec toi.</p>`}
+                    <div class="lesson-listen-list">${(block.items || []).map((item) => `
+                        <button type="button" class="lesson-listen-item" data-say="${esc(item.text)}" data-say-lang="${lang}" ${audible ? '' : 'disabled'}>
+                            <span class="lesson-listen-icon" aria-hidden="true">${esc(item.icon || '🔊')}</span>
+                            <span class="lesson-listen-words"><strong lang="${lang}">${esc(item.text)}</strong><span>${esc(item.meaning)}</span></span>
+                        </button>`).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
         return '';
     },
 
     // --- NAVIGATION & CLAVIERS ---
 
     initNavigation() {
-        this.initNavSheet();
-        if (this.btnHome) {
-            this.btnHome.onclick = () => {
-                if (window.App?.openNavMenu) window.App.openNavMenu();
-                else if (window.App?.goHome) window.App.goHome();
-                else this.showScreen('screen-profiles');
-            };
-        }
-        
+        this.tabBar?.querySelectorAll('[data-tab]').forEach((button) => {
+            button.onclick = () => window.App?.openTab?.(button.dataset.tab);
+        });
+        const coins = document.getElementById('btn-coins');
+        if (coins) coins.onclick = () => window.App?.openTab?.('grimoire');
+
         if (this.btnBack) {
             this.btnBack.onclick = () => {
                 if (window.App?.goBack) window.App.goBack();
@@ -1380,6 +1410,8 @@ const UI = {
         );
     }
 
+        this.bindSpeechButtons(problemZone);
+
 	    // 3. ZONE DE RÉPONSE (Barre du bas)
 	    // On masque la barre si c'est visuel ET textuel (Spelling/Conjugaison) OU si c'est un QCM
 	    const hideBottomBar = (['spelling', 'audioSpelling', 'conjugation', 'matching', 'wordOrder', 'geometry-board', 'division'].includes(p.visualType)) || isQCM;
@@ -1452,6 +1484,11 @@ const UI = {
 
         const baseBox = (svg.dataset.baseViewbox || '').split(/\s+/).map(Number);
         if (baseBox.length !== 4 || !baseBox.every(Number.isFinite)) return;
+
+        const placeMarks = () => this.placeMapMarks(panel.parentElement, svg);
+        new MutationObserver(placeMarks).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+        if (window.ResizeObserver) new ResizeObserver(placeMarks).observe(svg);
+        placeMarks();
 
         const getCurrentBox = () => (svg.getAttribute('viewBox') || '').split(/\s+/).map(Number);
         const getScale = (box, rect) => Math.min(rect.width / box[2], rect.height / box[3]);
@@ -1572,10 +1609,18 @@ const UI = {
         // erreur. On avale ce click une seule fois juste après.
         let suppressNextClick = false;
         const onClickCapture = (event) => {
-            if (!suppressNextClick) return;
-            suppressNextClick = false;
+            if (suppressNextClick) {
+                suppressNextClick = false;
+                event.stopPropagation();
+                event.preventDefault();
+                return;
+            }
+            // Au doigt, le navigateur recale le clic sur l'élément cliquable le plus proche : on
+            // repart donc du point réellement touché pour savoir si c'était la mer.
+            if (!event.isTrusted || !startPoint || p.data.revealed) return;
+            if (document.elementFromPoint(startPoint.x, startPoint.y) !== svg) return;
             event.stopPropagation();
-            event.preventDefault();
+            touchSea(startPoint.x, startPoint.y);
         };
 
         const onPointerUp = (event) => {
@@ -1614,6 +1659,29 @@ const UI = {
         panel.onpointercancel = onPointerUp;
         panel.addEventListener('click', onClickCapture, true);
 
+        // Toucher la mer juste à côté d'une île ou d'une côte compte pour elle : un doigt d'enfant
+        // couvre bien plus que la Jamaïque. S'il y a plusieurs pays autour, on ne devine pas : la
+        // carte s'agrandit à cet endroit, et la mer n'est jamais comptée comme une erreur.
+        const touchSea = (x, y) => {
+            const near = new Map();
+            for (let reach = 3; reach <= 24; reach += 3) {
+                for (let a = 0; a < 16; a++) {
+                    const zone = document.elementFromPoint(x + reach * Math.cos(a * Math.PI / 8), y + reach * Math.sin(a * Math.PI / 8));
+                    const pick = zone && svg.contains(zone) ? zone.dataset.val : null;
+                    if (pick && !near.has(pick)) near.set(pick, zone);
+                }
+            }
+            if (near.size === 1) {
+                [...near.values()][0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+            } else if (near.size > 1) {
+                const box = getCurrentBox();
+                const matrix = svg.getScreenCTM();
+                const next = UIBoard.zoomViewBox(box, baseBox, 2, (x - matrix.e) / matrix.a, (y - matrix.f) / matrix.d);
+                svg.setAttribute('viewBox', next.join(' '));
+                p.data.computedViewBox = next.join(' ');
+            }
+        };
+
         // Molette souris : zoom centré sur la position du curseur, comme un
         // clic sur les boutons +/- mais localisé au point survolé.
         panel.onwheel = (event) => {
@@ -1638,6 +1706,28 @@ const UI = {
     },
 
     /** Appelé par App.handleInput sur clic des boutons +/- de la carte. */
+    /** Pastilles des petits pays et étiquettes : une taille fixe à l'écran, quel que soit le zoom. */
+    placeMapMarks(stage, svg) {
+        const matrix = svg.getScreenCTM();
+        if (!stage || !matrix?.a) return;
+        svg.querySelectorAll('.board-map-ring').forEach((ring) => ring.setAttribute('r', 9 / matrix.a));
+        svg.style.setProperty('--px', 1 / matrix.a);
+        const box = stage.getBoundingClientRect();
+        // Deux noms (le bon et l'erreur) : celui du sud passe sous son pays, pour ne pas se chevaucher.
+        const tags = [...stage.querySelectorAll('[data-map-tag]')];
+        const south = tags.length > 1 ? tags.reduce((a, b) => (Number(a.dataset.mapTag.split(' ')[1]) > Number(b.dataset.mapTag.split(' ')[1]) ? a : b)) : null;
+        tags.forEach((tag) => {
+            tag.classList.toggle('is-below', tag === south);
+            const [x, y] = tag.dataset.mapTag.split(' ').map(Number);
+            const left = matrix.a * x + matrix.e - box.left;
+            const top = matrix.d * y + matrix.f - box.top;
+            const half = tag.offsetWidth / 2 + 6;
+            tag.style.left = `${Math.min(Math.max(left, half), box.width - half)}px`;
+            tag.style.top = `${tag === south ? Math.min(top, box.height - tag.offsetHeight - 14) : Math.max(top, tag.offsetHeight + 14)}px`;
+            tag.hidden = left < 0 || top < 0 || left > box.width || top > box.height;
+        });
+    },
+
     zoomMap(problemZone, p, factor) {
         const svg = problemZone?.querySelector('[data-board-map-svg]');
         if (!svg) return;
@@ -1724,11 +1814,14 @@ const UI = {
     drawReading(p) {
         const d = p.data || {};
         let h = `<div class="reading-container">`, charIdx = 0;
-        (d.syllables || []).forEach((syll, sIdx) => {
+        // `plain` : le mot s'affiche d'un bloc. Les syllabes colorées en alternance donnaient la
+        // réponse à « combien de syllabes lis-tu ? » (il suffisait de compter les couleurs).
+        const morceaux = d.plain && d.text ? [d.text] : (d.syllables || []);
+        morceaux.forEach((syll, sIdx) => {
             if(d.text) {
                 while (d.text[charIdx] === " ") { h += `<span class="reading-space"></span>`; charIdx++; }
             }
-            h += `<span class="syll-${sIdx%2}">`;
+            h += `<span class="${d.plain ? 'reading-plain' : 'syll-' + (sIdx % 2)}">`;
             for (let char of syll) {
                 const isSilent = d.silent && d.silent.includes(charIdx);
                 h += `<span class="${isSilent ? 'char-silent' : ''}">${this._escapeText(char)}</span>`;
@@ -1754,11 +1847,19 @@ const UI = {
         const status = (d.audioStatus || 'ready').toString();
         const isUnsupported = status === 'unsupported';
         const isPlaying = status === 'playing';
+        // La consigne suit ce qui est dicté : un mot, une syllabe ou une phrase.
+        const unit = (d.unit || 'mot').toString();
+        const parUnite = {
+            mot: { nom: 'le mot', lu: "Le mot est en train d'être lu.", pron: 'le' },
+            syllabe: { nom: 'la syllabe', lu: "La syllabe est en train d'être lue.", pron: 'la' },
+            phrase: { nom: 'la phrase', lu: "La phrase est en train d'être lue.", pron: 'la' }
+        };
+        const libelle = parUnite[unit] || parUnite.mot;
         const helperText = isUnsupported
             ? "L'audio n'est pas disponible sur cet appareil."
             : isPlaying
-                ? "Le mot est en train d'être lu."
-                : "Écoute bien le mot, puis écris-le. Tu peux le réécouter.";
+                ? libelle.lu
+                : `Écoute bien ${libelle.nom}, puis écris-${libelle.pron}. Tu peux ${libelle.pron === 'le' ? 'le' : 'la'} réécouter.`;
         const slots = target.map((char) => {
             if (char === ' ') return `<span class="audio-spelling-separator">&nbsp;</span>`;
             if (char === '-' || char === "'") return `<span class="audio-spelling-separator">${char}</span>`;
@@ -1779,9 +1880,10 @@ const UI = {
 
         return `
             <div class="audio-spelling-container">
-                <button type="button" class="btn audio-spelling-replay${isUnsupported ? ' is-disabled' : ''}" data-action="replay-audio-spelling" ${isUnsupported || isPlaying ? 'disabled' : ''}>${isPlaying ? 'Lecture...' : 'Écouter à nouveau'}</button>
+                <button type="button" class="btn audio-spelling-replay${isUnsupported ? ' is-disabled' : ''}" data-action="replay-audio-spelling" ${isUnsupported || isPlaying ? 'disabled' : ''}>${isUnsupported ? 'Audio indisponible ici' : isPlaying ? 'Lecture...' : '🔊 Écouter à nouveau'}</button>
                 <div class="audio-spelling-speed-row">${speedButtons}</div>
                 <div class="audio-spelling-hint">${helperText}</div>
+                ${d.hint ? `<div class="audio-spelling-meaning">Ça veut dire : ${this._escapeText(d.hint)}</div>` : ''}
                 <div class="audio-spelling-slots">${slots}</div>
             </div>
         `;
@@ -1807,14 +1909,16 @@ const UI = {
         }
 
         const safeId = word.replace(/[^a-zA-Z0-9]/g, '');
-        const fallbackText = hasImage ? "Illustration indisponible" : "Icône utilisée";
+        // Sans image déclarée, le pictogramme EST l'illustration : aucune légende. Le texte de repli
+        // n'apparaît que si une image déclarée ne se charge pas.
+        const fallbackText = hasImage ? "Illustration indisponible" : "";
 
         return `
             <div class="spelling-container">
                 <div class="spelling-visual">
                     <div class="spelling-fallback" id="fallback-${safeId}">
                         <div class="fallback-icon fallback-icon-large">${icon}</div>
-                        <div class="spelling-fallback-text">${fallbackText}</div>
+                        ${fallbackText ? `<div class="spelling-fallback-text">${fallbackText}</div>` : ''}
                     </div>
                     ${imgPath ? `
                     <img src="${imgPath}" 
@@ -1841,7 +1945,7 @@ const UI = {
                 <div class="verb-machine">
                     <div class="verb-infinitive">${this._escapeText(infinitif)}</div>
                     <div class="verb-body">
-                        <span class="pronoun-tag">${pronom}</span>
+                        <span class="pronoun-tag">${this._escapeText(pronom)}</span>
                         <span class="verb-input-zone">${saisie}</span>
                     </div>
 	                    </div>
@@ -1972,10 +2076,14 @@ const UI = {
         histoire: { colors: ['#ff9800', '#ffb300', '#8d6e63', '#ffca28', '#d4a373'], emojis: ['🏛️', '⏳', '👑'] },
         geo: { colors: ['#4caf50', '#2196f3', '#00bcd4', '#8bc34a', '#26a69a'], emojis: ['🌍', '🗺️', '🧭'] },
         sciences: { colors: ['#4caf50', '#8bc34a', '#cddc39', '#00e676', '#26c6da'], emojis: ['🔬', '🌱', '⚗️'] },
-        emc: { colors: ['#e91e63', '#ff7043', '#ffca28', '#f06292', '#ff8a65'], emojis: ['🤝', '❤️', '🕊️'] }
+        emc: { colors: ['#e91e63', '#ff7043', '#ffca28', '#f06292', '#ff8a65'], emojis: ['🤝', '❤️', '🕊️'] },
+        anglais: { colors: ['#b4540a', '#e07b39', '#ffb74d', '#d84315', '#4a90e2'], emojis: ['💬', '⭐', '🎈'] }
     },
 
     launchCelebration(subject = null) {
+        // Les confettis sont posés sur <body>, hors de #app : la règle CSS du mode
+        // sans distraction ne les atteint pas.
+        if (Storage.getPreference('quiet_mode')) return;
         const theme = this._celebrationThemes[subject] || null;
         const colors = theme?.colors
             || ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
@@ -2279,19 +2387,24 @@ const UI = {
 
     // Petit bandeau "ton aventure du jour" : valorise ce qui est déjà fait
     // aujourd'hui (on peut s'arrêter fier), sans pousser à continuer.
-    renderTodayRecap(activity, companionEmoji) {
+    renderTodayRecap(activity, companionEmoji, streakDays = 0) {
         const banner = document.getElementById('today-recap');
         if (!banner) return;
+        if (!activity?.attempts && streakDays > 1) {
+            banner.innerHTML = `<span class="today-recap-text">🔥 ${Number(streakDays)} jours de suite, continue !</span>`;
+            banner.classList.remove('is-hidden');
+            return;
+        }
         if (!activity || activity.attempts === 0) {
             banner.classList.add('is-hidden');
             banner.innerHTML = '';
             return;
         }
         const ex = `${activity.attempts} exercice${activity.attempts > 1 ? 's' : ''}`;
-        const stars = activity.stars > 0 ? ` et gagné ${activity.stars} ⭐` : '';
+        const stars = activity.stars > 0 ? `, ${activity.stars} ⭐` : '';
         banner.innerHTML = `
             <span class="today-recap-icon" aria-hidden="true">${this.safeIcon(companionEmoji, '🦉')}</span>
-            <span class="today-recap-text">Aujourd'hui, tu as déjà fait ${this._escapeText(ex)}${this._escapeText(stars)}. Bravo !</span>
+            <span class="today-recap-text">Aujourd'hui : ${this._escapeText(ex)}${this._escapeText(stars)}</span>
         `;
         banner.classList.remove('is-hidden');
     },
@@ -2885,64 +2998,70 @@ const UI = {
         });
     },
 
-    renderParentsDashboard(profiles) {
+    renderParentsDashboard(profiles, selectedName, onSelect) {
         const container = document.getElementById('parents-dashboard-list');
-        if (!container) return;
+        const children = document.getElementById('parents-children');
+        if (!container || !children) return;
+        children.innerHTML = '';
 
         if (!profiles || profiles.length === 0) {
             container.innerHTML = `<p class="screen-lead">Aucun profil enfant pour le moment.</p>`;
             return;
         }
 
-        container.innerHTML = profiles.map((profile) => {
-            const percent = profile.maxStars > 0 ? Math.round((profile.totalStars / profile.maxStars) * 100) : 0;
-            const unlockedBadges = (profile.badges || []).filter((b) => b.unlocked).length;
-            const lastActivityText = profile.lastTimestamp
-                ? new Date(profile.lastTimestamp).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
-                : 'Jamais';
-            const streakText = profile.streak?.current > 0
-                ? `🔥 ${profile.streak.current} jour${profile.streak.current > 1 ? 's' : ''}`
-                : 'Pas de série en cours';
+        const profile = profiles.find((p) => p.name === selectedName) || profiles[0];
+        if (profiles.length > 1) {
+            profiles.forEach((p) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'parents-child';
+                button.setAttribute('aria-pressed', String(p === profile));
+                button.innerHTML = `<span aria-hidden="true">${this._escapeText(p.appearance?.avatar || '🐣')}</span>${this._escapeText(p.name)}`;
+                button.onclick = () => onSelect(p.name);
+                children.appendChild(button);
+            });
+        }
 
-            const weekly = profile.weekly || { attempts: 0, stars: 0, activeDays: 0 };
-            const weeklyText = weekly.attempts > 0
-                ? `Cette semaine : ${weekly.attempts} exercice${weekly.attempts > 1 ? 's' : ''} fait${weekly.attempts > 1 ? 's' : ''} sur ${weekly.activeDays} jour${weekly.activeDays > 1 ? 's' : ''}, ${weekly.stars} ★ gagnées.`
-                : "Cette semaine : pas encore d'activité.";
+        const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+        const { weekly, days, toReview, subjects } = profile;
+        const busiest = Math.max(1, ...days.map((d) => d.attempts));
+        const badges = (profile.badges || []).filter((b) => b.unlocked).length;
+        const lastActivity = profile.lastTimestamp
+            ? new Date(profile.lastTimestamp).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+            : 'jamais';
+        const daysLabel = days.map((d) => `${d.name} : ${d.attempts}`).join(', ');
 
-            const toReview = Array.isArray(profile.toReview) ? profile.toReview : [];
-            const toReviewHtml = toReview.length > 0 ? `
-                <div class="parents-profile-review">
-                    <div class="parents-profile-review-title">À réviser en priorité</div>
-                    ${toReview.map((entry) => `
-                        <div class="parents-profile-review-item">
-                            <span>${this._escapeText(entry.title)}</span>
-                            <span class="parents-profile-review-meta">${this._escapeText(entry.subjectTitle)} · ${this._escapeText(entry.gradeTitle)} · ${entry.percent}%</span>
-                        </div>
-                    `).join('')}
-                </div>` : '';
-
-            return `
-                <div class="parents-profile-card">
-                    <div class="parents-profile-head">
-                        <span class="parents-profile-avatar" aria-hidden="true">${this._escapeText(profile.appearance?.avatar || '🐣')}</span>
-                        <span class="parents-profile-name">${this._escapeText(profile.name)}</span>
+        container.innerHTML = `
+            <section class="parents-panel">
+                <div class="parents-head">
+                    <div>
+                        <strong class="parents-name">${this._escapeText(profile.name)}</strong>
+                        <span class="parents-note">${profile.gradeTitle ? `${this._escapeText(profile.gradeTitle)} · ` : ''}${pluriel(weekly.activeDays, 'jour')} sur 7</span>
                     </div>
-                    <div class="progress-bar-track">
-                        <div class="progress-bar-fill" style="width: ${percent}%"></div>
-                    </div>
-                    <div class="parents-profile-stats">
-                        <span>${profile.totalDone}/${profile.totalExercises} exercices</span>
-                        <span>${profile.totalStars}/${profile.maxStars} ★</span>
-                        <span>${unlockedBadges} badge${unlockedBadges > 1 ? 's' : ''}</span>
-                    </div>
-                    <div class="parents-profile-footer">
-                        <span>${streakText}</span>
-                        <span>Dernière activité : ${lastActivityText}</span>
-                    </div>
-                    <div class="parents-profile-weekly">${this._escapeText(weeklyText)}</div>
-                    ${toReviewHtml}
-                </div>`;
-        }).join('');
+                    <div class="parents-week"><b>${weekly.attempts}</b><span class="parents-note">exercice${weekly.attempts > 1 ? 's' : ''} en 7 jours</span></div>
+                </div>
+                <div class="parents-days" role="img" aria-label="Exercices par jour. ${this._escapeText(daysLabel)}">
+                    ${days.map((d, i) => `<span class="parents-day${d.attempts ? ' is-active' : ''}${i === days.length - 1 ? ' is-today' : ''}">${d.attempts || ''}<i style="height:${Math.round(d.attempts / busiest * 56)}px"></i>${this._escapeText(d.name.charAt(0).toUpperCase())}</span>`).join('')}
+                </div>
+                <p class="parents-note">Depuis le début : ${pluriel(profile.totalDone, 'exercice')}, ${pluriel(profile.totalStars, 'étoile')}, ${pluriel(badges, 'badge')}.<br>${profile.streak?.current > 0 ? `Série en cours : ${pluriel(profile.streak.current, 'jour')}. ` : ''}Dernière activité : ${this._escapeText(lastActivity)}.</p>
+            </section>
+            <section class="parents-panel">
+                <h3>À revoir ensemble</h3>
+                ${toReview.length ? toReview.map((entry) => `
+                    <p class="parents-review">
+                        <strong>${this._escapeText(entry.title)}</strong>
+                        <span class="parents-note">${this._escapeText(entry.subjectTitle)} · ${this._escapeText(entry.gradeTitle)} · ${entry.percent} % au dernier essai</span>
+                    </p>`).join('') : '<p class="parents-note">Rien à revoir pour le moment.</p>'}
+            </section>
+            ${subjects.length ? `
+            <section class="parents-panel">
+                <h3>Exercices faits en ${this._escapeText(profile.gradeTitle)}</h3>
+                ${subjects.map((s) => `
+                    <div class="parents-subject">
+                        <span>${this._escapeText(s.title)}</span><span>${s.done} sur ${s.total}</span>
+                        <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${s.total ? Math.round(s.done / s.total * 100) : 0}%"></div></div>
+                    </div>`).join('')}
+            </section>` : ''}`;
     },
 
     renderProgramOverview(grades, gradeDataById) {
@@ -2955,7 +3074,7 @@ const UI = {
         }
 
         // Canonical subject order for display
-        const SUBJECT_ORDER = ['maths', 'francais', 'histoire', 'geo', 'sciences', 'emc'];
+        const SUBJECT_ORDER = ['maths', 'francais', 'anglais', 'histoire', 'geo', 'sciences', 'emc'];
         const subjectSortKey = (subjectId) => {
             const idx = SUBJECT_ORDER.findIndex((key) => subjectId.includes(key));
             return idx === -1 ? 99 : idx;

@@ -6,7 +6,7 @@ description: Lancer et piloter Devoir Numérique dans un navigateur pour vérifi
 # Vérifier Devoir Numérique en conditions réelles
 
 SPA JS vanilla, **sans build step, sans npm** : rien à compiler, on sert et on pilote.
-Il n'y a **aucun test automatisé** — la vérification passe par le navigateur.
+Commencer par `node scripts/check-all.js` (tous les contrôles, ≈ 25 s) ; ce qui suit sert à regarder un changement précis.
 
 ## 1. Servir l'app
 

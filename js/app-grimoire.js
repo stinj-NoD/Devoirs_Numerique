@@ -61,7 +61,8 @@ Object.assign(App, {
         { keywords: ['sciences', 'science'], icon: '🔬', label: 'Champion de sciences' },
         { keywords: ['histoire'], icon: '🏛️', label: "Champion d'histoire" },
         { keywords: ['géographie', 'geographie'], icon: '🗺️', label: 'Champion de géographie' },
-        { keywords: ['emc', 'morale', 'civique'], icon: '🤝', label: 'Champion EMC' }
+        { keywords: ['emc', 'morale', 'civique'], icon: '🤝', label: 'Champion EMC' },
+        { keywords: ['anglais'], icon: '💬', label: "Champion d'anglais" }
     ],
 
     /**
@@ -187,8 +188,7 @@ Object.assign(App, {
     // ou dépense de pièces.
     refreshCoinsDisplays() {
         const coins = Storage.getCoins();
-        const entry = document.getElementById('grimoire-entry-coins');
-        if (entry) entry.textContent = `🪙 ${coins}`;
+        UI.updateHeaderCoins(coins);
         UI.updateGrimoireCoins(coins);
     },
 

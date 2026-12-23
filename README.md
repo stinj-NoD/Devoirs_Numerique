@@ -11,18 +11,19 @@ Une couche de gamification annexe (le **Grimoire**) vient soutenir l'engagement 
 ## État actuel
 
 Le socle est aujourd'hui stable sur quatre axes :
+- cinq onglets toujours visibles (Accueil, Apprendre, S'entraîner, Grimoire, Moi), en bas sur téléphone, en haut sur grand écran
 - navigation locale profils -> classe -> parcours -> matière -> sous-thème
 - bibliothèque globale de leçons par niveau
-- corpus de **1013 exercices et 367 leçons** CP à CM2 sur maths, français, histoire, géographie, sciences et EMC (chiffres de [CONTENT_ARCHITECTURE.md](CONTENT_ARCHITECTURE.md), généré depuis `data/`)
+- corpus de **1112 exercices et 457 leçons** CP à CM2 sur maths, français, histoire, géographie, sciences et EMC (chiffres de [CONTENT_ARCHITECTURE.md](CONTENT_ARCHITECTURE.md), généré depuis `data/`)
 - validation forte des données avant runtime et bundle offline régénéré
 
 Le projet propose aussi :
-- des activités interactives non-QCM (`board-interactive` : cartes à toucher, classement de figures, mémoire, fractions à construire, symétrie, cartes interactives `map-locate`, lecture de graphiques...)
+- des activités interactives non-QCM (`board-interactive` : cartes à toucher, classement de figures, mémoire, fractions à construire, symétrie, cartes interactives `map-locate`, ligne numérique graduée `number-line`, lecture de graphiques...)
 - un système Grimoire complet : économie de pièces, boosters, collection de cartes, arbre d'évolution d'avatar (voir [grimoire-economy.md](docs/grimoire-economy.md))
 - un système de badges de maîtrise par matière et de séries de jours consécutifs (streak) pour suivre la progression
 - un Mode Champions (épreuve chronométrée) et un Grand Quiz cross-profil
 - PIN parental et export/import complet des données d'un profil
-- une mise à jour forcée de l'application depuis le menu (utile sur iOS, où le service worker peut rester bloqué sur une ancienne version)
+- une recherche automatique de nouvelle version (chargement, retour au premier plan, toutes les 30 min) avec un bandeau « Actualiser », et une mise à jour forcée depuis le menu (utile sur iOS, où le service worker peut rester bloqué sur une ancienne version)
 
 Le projet continue par ailleurs son alignement pédagogique :
 - leçons conformes au programme scolaire français (voir les audits par niveau dans `docs/curriculum-audit-*.md`)
@@ -79,7 +80,7 @@ Fichiers principaux :
 - [engines-board.js](js/engines-board.js) : activités interactives (cartes, classement, mémoire, fractions, cartes `map-locate`...)
 - [storage.js](js/storage.js) : profils, records, badges, économie Grimoire, streak, PIN parental, export/import
 - [validators.js](js/validators.js) : validation runtime
-- [data-bundle.js](js/data-bundle.js) : bundle `data/**/*.{json,svg}` encodé en base64 pour `file://` et le fallback offline
+- [data-bundle.js](js/data-bundle.js) : bundle `data/**/*.{json,svg}` encodé en base64, chargé à la demande pour `file://` et en secours
 - [sw.js](sw.js) : cache offline/PWA
 - [preview-local.html](preview-local.html) : aperçu autonome des leçons hors flux SPA complet, utile pour itérer vite sur le contenu
 
@@ -89,6 +90,7 @@ Scripts (`scripts/`, PowerShell ou Node pur, sans dépendance npm) :
 - `validate-subjects.js` : vérifie que chaque sujet des 5 niveaux est reconnu par `Storage.canonicalizeSubjectId`
 - `validate-maps.js` : cohérence croisée des cartes interactives `map-locate` (SVG, banque de questions, collection)
 - `repair-json-encoding.ps1` / `fix-french-lib-visible.ps1` / `repair-french-lib.ps1` : réparation du mojibake UTF-8 récurrent dans les JSON historiques
+- `strip-data-bom.js` : retire le BOM UTF-8 des fichiers de `data/` (`--check` pour seulement vérifier ; contrôlé aussi par `build-content-index.js --check`)
 - `inventory-assets.ps1`, `enrich-documentary-data.ps1`, `refresh-local-data.ps1` : utilitaires de contenu
 - `process-card-images.py` : pipeline images de cartes du Grimoire (PNG → WebP, intégration catalogue)
 
@@ -123,6 +125,8 @@ Blocs supportés :
 - `tip`
 - `bullets`
 - `mini-table`
+- `listen` (mots à écouter, en français ou en anglais)
+- `check` (quiz de fin de leçon)
 
 ## Parcours utilisateur
 

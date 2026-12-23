@@ -109,6 +109,10 @@ const UIBoard = {
                 return this.renderAngleMeasure(problem);
             case 'construction-report':
                 return this.renderConstructionReport(problem);
+            case 'number-line-place':
+                return this.renderNumberLinePlace(problem);
+            case 'number-line-frame':
+                return this.renderNumberLineFrame(problem);
             default:
                 return `<div class="board-card"><p>Moteur interactif prêt, activité non reconnue.</p></div>`;
         }
@@ -234,29 +238,52 @@ const UIBoard = {
             arc = `<path d="${this._escape(path)}" class="board-angle-arc" />`;
         }
 
-        // Rapporteur semi-circulaire décoratif centré sur le sommet de
-        // l'angle : renforce la lecture "mesure au rapporteur" sans prétendre
-        // à un alignement pixel-perfect avec le tracé (l'enfant lit l'arc
-        // gradué comme repère visuel, la réponse se fait via les choix).
+        // Rapporteur semi-circulaire centré sur le sommet de l'angle, posé sur son
+        // premier côté : `drawing.baseAngle` (degrés, 0 = premier côté vers la droite)
+        // le fait tourner avec le tracé, comme on tourne un vrai rapporteur ; `drawing.fine`
+        // ajoute les graduations de degré en degré (de base : tous les 10°). Les repères
+        // sont chiffrés (tous les 30°, ou tous les 10° en mode fin) ; la réponse se fait par choix.
         let protractor = '';
+        // Cadrage au plus près du rapporteur : la moitié vide du carré le rendait illisible sur téléphone.
+        let cadre = `0 0 ${size} ${size}`;
         if (drawing.arc && Array.isArray(drawing.arc.vertex)) {
             const vx = toX(drawing.arc.vertex[0]), vy = toY(drawing.arc.vertex[1]);
             const protractorRadius = Math.min(size, size) * 0.32;
+            const baseAngle = Number.isFinite(Number(drawing.baseAngle)) ? Number(drawing.baseAngle) : 0;
+            const fine = drawing.fine === true;
+            const round2 = (value) => Math.round(value * 100) / 100;
+            const pointAt = (deg, radius) => {
+                const rad = (Math.PI * (baseAngle + deg)) / 180;
+                return [round2(vx + radius * Math.cos(rad)), round2(vy - radius * Math.sin(rad))];
+            };
             const ticks = [];
-            for (let deg = 0; deg <= 180; deg += 10) {
-                const rad = (Math.PI * deg) / 180;
-                const isMajor = deg % 30 === 0;
-                const innerR = isMajor ? protractorRadius - 10 : protractorRadius - 5;
-                const x1 = vx + innerR * Math.cos(rad);
-                const y1 = vy - innerR * Math.sin(rad);
-                const x2 = vx + protractorRadius * Math.cos(rad);
-                const y2 = vy - protractorRadius * Math.sin(rad);
+            for (let deg = 0; deg <= 180; deg += fine ? 1 : 10) {
+                const isMajor = fine ? deg % 10 === 0 : deg % 30 === 0;
+                const isMedium = fine && !isMajor && deg % 5 === 0;
+                const tickLength = isMajor ? 10 : (isMedium ? 7 : (fine ? 4 : 5));
+                const [x1, y1] = pointAt(deg, protractorRadius - tickLength);
+                const [x2, y2] = pointAt(deg, protractorRadius);
                 ticks.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="board-protractor-tick${isMajor ? ' board-protractor-tick--major' : ''}" />`);
             }
+            const labels = [];
+            for (let deg = 0; deg <= 180; deg += fine ? 10 : 30) {
+                const [lx, ly] = pointAt(deg, protractorRadius + 11);
+                labels.push(`<text x="${lx}" y="${ly}" class="board-protractor-label">${deg}</text>`);
+            }
+            const [startX, startY] = pointAt(0, protractorRadius);
+            const [endX, endY] = pointAt(180, protractorRadius);
+            const bords = [[vx, vy]];
+            for (let deg = 0; deg <= 180; deg += 10) bords.push(pointAt(deg, protractorRadius + 22));
+            (Array.isArray(drawing.lines) ? drawing.lines : []).forEach((l) => bords.push([toX(l.x1), toY(l.y1)], [toX(l.x2), toY(l.y2)]));
+            const xs = bords.map((b) => b[0]), ys = bords.map((b) => b[1]);
+            const x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 6;
+            cadre = [x0, y0, Math.max(...xs) + 6 - x0, Math.max(...ys) + 10 - y0].map(round2).join(' ');
             protractor = `
                 <g class="board-protractor" aria-hidden="true">
-                    <path d="M ${vx - protractorRadius} ${vy} A ${protractorRadius} ${protractorRadius} 0 0 1 ${vx + protractorRadius} ${vy}" class="board-protractor-arc" />
+                    <path d="M ${startX} ${startY} A ${protractorRadius} ${protractorRadius} 0 0 0 ${endX} ${endY}" class="board-protractor-arc" />
+                    <line x1="${startX}" y1="${startY}" x2="${endX}" y2="${endY}" class="board-protractor-arc" />
                     ${ticks.join('')}
+                    ${labels.join('')}
                 </g>
             `;
         }
@@ -283,7 +310,7 @@ const UIBoard = {
         return `
             <div class="board-card">
                 <div class="board-panel">
-                    <svg class="board-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Angle à mesurer avec un rapporteur">
+                    <svg class="board-svg board-svg--angle" viewBox="${cadre}" role="img" aria-label="Angle à mesurer avec un rapporteur">
                         ${protractor}
                         ${lines}
                         ${arc}
@@ -337,7 +364,15 @@ const UIBoard = {
             />
         `).join('');
 
-        const markers = (Array.isArray(drawing.markers) ? drawing.markers : []).map((marker) => {
+        // drawing.texts : étiquettes posées sur le dessin (nom d'une ville, d'un composant).
+        const texts = (Array.isArray(drawing.texts) ? drawing.texts : []).map((item) => `
+            <text x="${toX(item.x)}" y="${toY(item.y)}" class="board-map-label" text-anchor="${item.anchor === 'end' ? 'end' : (item.anchor === 'middle' ? 'middle' : 'start')}">${this._escape(item.text)}</text>
+        `).join('');
+
+        // drawing.markersOnReveal : le codage d'angle droit marque justement les sommets à toucher ;
+        // affiché d'emblée il dessine la réponse. Il n'apparaît alors qu'à la correction.
+        const showMarkers = !drawing.markersOnReveal || !!data.revealed;
+        const markers = (showMarkers ? (Array.isArray(drawing.markers) ? drawing.markers : []) : []).map((marker) => {
             if (marker.type !== 'right-angle') return '';
             const x = toX(marker.x);
             const y = toY(marker.y);
@@ -375,11 +410,33 @@ const UIBoard = {
                         ${lines}
                         ${circles}
                         ${markers}
+                        ${texts}
                         ${hotspots}
                     </svg>
                 </div>
             </div>
         `;
+    },
+
+    /** Petit dessin d'une figure du classement (contour en currentColor : lisible en thèmes clair et sombre). */
+    _shapeIcon(shape) {
+        const formes = {
+            carre: '<rect x="11" y="6" width="26" height="26" />',
+            rectangle: '<rect x="5" y="9" width="38" height="20" />',
+            losange: '<polygon points="24,3 44,19 24,35 4,19" />',
+            cercle: '<circle cx="24" cy="19" r="15" />',
+            triangle: '<polygon points="6,33 41,29 16,5" />',
+            'triangle-equilateral': '<polygon points="24,5 42,34 6,34" />',
+            'triangle-isocele': '<polygon points="24,3 36,35 12,35" />',
+            parallelogramme: '<polygon points="9,32 35,32 43,8 17,8" />',
+            'triangle-rectangle': '<polygon points="9,5 9,33 40,33" />',
+            'triangle-obtus': '<polygon points="4,31 30,31 43,9" />',
+            pentagone: '<polygon points="24,3 40,15 34,34 14,34 8,15" />',
+            hexagone: '<polygon points="7,19 16,4 32,4 41,19 32,34 16,34" />'
+        };
+        const dessin = formes[String(shape || '')];
+        if (!dessin) return '';
+        return `<svg class="board-shape-icon" viewBox="0 0 48 38" aria-hidden="true" focusable="false">${dessin}</svg>`;
     },
 
     renderShapeClassify(problem) {
@@ -400,6 +457,7 @@ const UIBoard = {
                 data-val="board-select-figure:${SecurityUtils.sanitizeId(figure.id)}"
                 ${revealed ? 'disabled' : ''}
             >
+                ${this._shapeIcon(figure.shape)}
                 <span class="board-chip-label">${this._escape(figure.label || figure.shape || figure.id)}</span>
             </button>
         `).join('');
@@ -460,6 +518,12 @@ const UIBoard = {
         const stepX = (size - margin * 2) / Math.max(cols - 1, 1);
         const stepY = (size - margin * 2) / Math.max(rows - 1, 1);
 
+        // board.outline : contour (ex. la France) dessiné derrière la grille, en coordonnées de la grille.
+        const contour = Array.isArray(board.outline) ? board.outline : [];
+        const outline = contour.length >= 3
+            ? `<polygon class="board-outline" points="${contour.map((p) => `${margin + Number(p[0]) * stepX},${margin + Number(p[1]) * stepY}`).join(' ')}" />`
+            : '';
+
         const verticals = Array.from({ length: cols }, (_, index) => {
             const x = margin + index * stepX;
             return `<line x1="${x}" y1="${margin}" x2="${x}" y2="${size - margin}" class="board-grid-line" />`;
@@ -469,6 +533,15 @@ const UIBoard = {
             const y = margin + index * stepY;
             return `<line x1="${margin}" y1="${y}" x2="${size - margin}" y2="${y}" class="board-grid-line" />`;
         }).join('');
+
+        // Numéros des axes, à partir de 0 comme les cibles des banques : le coin
+        // en haut à gauche est (0 ; 0). `board.axisLabels: false` les masque.
+        const axisLabels = board.axisLabels === false ? '' : [
+            ...Array.from({ length: cols }, (_, index) =>
+                `<text x="${margin + index * stepX}" y="${margin - 10}" class="board-axis-label" text-anchor="middle">${index}</text>`),
+            ...Array.from({ length: rows }, (_, index) =>
+                `<text x="${margin - 11}" y="${margin + index * stepY + 4}" class="board-axis-label" text-anchor="end">${index}</text>`)
+        ].join('');
 
         const points = [];
         for (let y = 0; y < rows; y++) {
@@ -499,8 +572,10 @@ const UIBoard = {
                 </div>
                 <div class="board-panel">
                     <svg class="board-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Quadrillage interactif">
+                        ${outline}
                         ${verticals}
                         ${horizontals}
+                        ${axisLabels}
                         ${points.join('')}
                     </svg>
                 </div>
@@ -612,6 +687,146 @@ const UIBoard = {
         `;
     },
 
+    /**
+     * Rendu commun aux 2 sous-types number-line : une ligne horizontale avec
+     * tickCount graduations régulières, seules celles listées dans
+     * board.labels affichent leur valeur (évite de surcharger visuellement
+     * une ligne à beaucoup de graduations). Les positions cliquables sont
+     * les graduations elles-mêmes (nœuds discrets), jamais un point libre le
+     * long de la ligne — même principe que renderPointOnGrid.
+     *
+     * Deux modes pour board.labels selon sa longueur :
+     * - longueur === tickCount : labels positionnels, affichés tels quels à
+     *   chaque graduation (texte libre, ex. fractions "1/8", "2/8"...) — le
+     *   seul mode qui permette d'afficher un texte non numérique, car aucune
+     *   comparaison de valeur n'est possible sur une fraction.
+     * - longueur différente : ancien mode « sous-ensemble de valeurs » —
+     *   labels est une liste de valeurs numériques à faire correspondre à la
+     *   valeur réelle (min + pas régulier) de chaque graduation ; seules les
+     *   graduations correspondantes affichent leur valeur calculée.
+     */
+    _renderNumberLineTicks(board, width, margin, y) {
+        const tickCount = Math.max(2, Number(board.tickCount) || 2);
+        const min = Number(board.min) || 0;
+        const max = Number.isFinite(Number(board.max)) ? Number(board.max) : min + tickCount - 1;
+        const rawLabels = Array.isArray(board.labels) ? board.labels : [];
+        const positional = rawLabels.length === tickCount;
+        const numericLabels = positional ? [] : rawLabels.map((value) => Number(value));
+        const step = (width - margin * 2) / (tickCount - 1);
+        const ticks = [];
+        for (let index = 0; index < tickCount; index++) {
+            const x = margin + index * step;
+            const realValue = min + (index * (max - min)) / (tickCount - 1);
+            const showLabel = positional || numericLabels.some((value) => Math.abs(value - realValue) < 1e-6);
+            // Entiers à partir de 1 000 : « 10000 » s'écrit « 10 000 » (espace insécable)
+            const brut = positional ? rawLabels[index] : realValue;
+            const displayLabel = (typeof brut === 'number' && Number.isInteger(brut) && Math.abs(brut) >= 1000)
+                ? String(brut).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+                : String(brut);
+            ticks.push({ index, x, y, realValue, showLabel, displayLabel });
+        }
+        // Étiquettes qui se chevauchent : à 320 unités de large, 11 graduations laissent ~27 unités
+        // à chacune, un « 10 000 » en gras en demande ~47 (les étiquettes se touchaient et se lisaient
+        // « 10002000300040005000 »). On n'écrit alors qu'une étiquette sur deux, ou sur trois...
+        const labelled = ticks.filter((t) => t.showLabel);
+        if (labelled.length > 1) {
+            const widest = Math.max(...labelled.map((t) => Array.from(t.displayLabel).length * 7.8));
+            const gap = Math.min(...labelled.slice(1).map((t, k) => t.x - labelled[k].x));
+            const skip = Math.max(1, Math.ceil(widest / (gap * 0.95)));
+            if (skip > 1) labelled.forEach((t, k) => { if (k % skip !== 0) t.showLabel = false; });
+        }
+        return { ticks, y, step };
+    },
+
+    renderNumberLinePlace(problem) {
+        const data = problem.data || {};
+        const board = data.board || { min: 0, max: 10, tickCount: 11 };
+        const task = data.task || {};
+        const tickIndex = Number.isInteger(data.userState?.tickIndex) ? data.userState.tickIndex : null;
+        const revealed = !!data.revealed;
+        const width = 320;
+        const height = 70;
+        const margin = 24;
+        const { ticks, y } = this._renderNumberLineTicks(board, width, margin, height / 2);
+
+        const line = `<line x1="${margin}" y1="${y}" x2="${width - margin}" y2="${y}" class="board-numberline-line" />`;
+        const nodes = ticks.map(({ index, x, showLabel, displayLabel }) => {
+            const isActive = tickIndex === index;
+            const interactiveAttrs = revealed ? '' : `data-val="board-place-tick:${index}" role="button" tabindex="0" aria-label="Graduation ${this._escape(displayLabel)}" aria-pressed="${isActive}"`;
+            return `
+                <g class="board-grid-node ${isActive ? 'is-active' : ''}" ${interactiveAttrs}>
+                    <circle cx="${x}" cy="${y}" r="${isActive ? 12 : 10}" class="board-grid-hit"></circle>
+                    <circle cx="${x}" cy="${y}" r="${isActive ? 6 : 3.5}" class="board-grid-dot"></circle>
+                    ${showLabel ? `<text x="${x}" y="${y + 26}" class="board-numberline-label" text-anchor="middle">${this._escape(displayLabel)}</text>` : ''}
+                </g>
+            `;
+        }).join('');
+
+        return `
+            <div class="board-card">
+                <div class="board-toolbar">
+                    <div class="board-status">${revealed
+                        ? `${this._escape(task.label || 'Nombre')} : ${tickIndex !== null ? this._escape(ticks[tickIndex]?.displayLabel ?? '') : 'non placé'}`
+                        : (tickIndex !== null ? 'Point placé — vérifie bien avant de valider !' : 'Touche une graduation de la ligne.')}</div>
+                    <div class="board-toolbar-actions">
+                        <button type="button" class="btn board-action" data-val="board-reset" ${revealed ? 'disabled' : ''}>Réinitialiser</button>
+                        <button type="button" class="btn btn--success board-action" data-val="board-submit" ${revealed ? 'disabled' : ''}>Valider</button>
+                    </div>
+                </div>
+                <div class="board-panel">
+                    <svg class="board-svg board-svg--numberline" viewBox="0 0 ${width} ${height}" role="img" aria-label="Ligne numérique graduée">
+                        ${line}
+                        ${nodes}
+                    </svg>
+                </div>
+            </div>
+        `;
+    },
+
+    renderNumberLineFrame(problem) {
+        const data = problem.data || {};
+        const board = data.board || { min: 0, max: 100, tickCount: 11 };
+        const tickIndices = Array.isArray(data.userState?.tickIndices) ? data.userState.tickIndices : [];
+        const revealed = !!data.revealed;
+        const width = 320;
+        const height = 70;
+        const margin = 24;
+        const { ticks, y } = this._renderNumberLineTicks(board, width, margin, height / 2);
+
+        const line = `<line x1="${margin}" y1="${y}" x2="${width - margin}" y2="${y}" class="board-numberline-line" />`;
+        const nodes = ticks.map(({ index, x, showLabel, displayLabel }) => {
+            const isActive = tickIndices.includes(index);
+            const interactiveAttrs = revealed ? '' : `data-val="board-toggle-tick:${index}" role="button" tabindex="0" aria-label="Graduation ${this._escape(displayLabel)}" aria-pressed="${isActive}"`;
+            return `
+                <g class="board-grid-node ${isActive ? 'is-active' : ''}" ${interactiveAttrs}>
+                    <circle cx="${x}" cy="${y}" r="${isActive ? 12 : 10}" class="board-grid-hit"></circle>
+                    <circle cx="${x}" cy="${y}" r="${isActive ? 6 : 3.5}" class="board-grid-dot"></circle>
+                    ${showLabel ? `<text x="${x}" y="${y + 26}" class="board-numberline-label" text-anchor="middle">${this._escape(displayLabel)}</text>` : ''}
+                </g>
+            `;
+        }).join('');
+
+        return `
+            <div class="board-card">
+                <div class="board-toolbar">
+                    <div class="board-status">${revealed
+                        ? `Bornes choisies : ${tickIndices.length ? tickIndices.map((i) => this._escape(ticks[i]?.displayLabel ?? '')).join(' et ') : 'aucune'}`
+                        : `Touche les 2 graduations qui encadrent le nombre (${tickIndices.length}/2 choisies).`}</div>
+                    <div class="board-toolbar-actions">
+                        <button type="button" class="btn board-action" data-val="board-reset" ${revealed ? 'disabled' : ''}>Réinitialiser</button>
+                        <button type="button" class="btn btn--success board-action" data-val="board-submit" ${revealed || tickIndices.length !== 2 ? 'disabled' : ''}>Valider</button>
+                    </div>
+                </div>
+                <div class="board-panel">
+                    <svg class="board-svg board-svg--numberline" viewBox="0 0 ${width} ${height}" role="img" aria-label="Ligne numérique graduée">
+                        ${line}
+                        ${nodes}
+                    </svg>
+                </div>
+            </div>
+        `;
+    },
+
     renderSymmetryComplete(problem) {
         const data = problem.data || {};
         const board = data.board || { width: 10, height: 8 };
@@ -635,9 +850,21 @@ const UIBoard = {
             return `<line x1="${margin}" y1="${y}" x2="${size - margin}" y2="${y}" class="board-grid-line" />`;
         }).join('');
 
-        const axisLine = axis && axis.type === 'vertical'
-            ? `<line x1="${margin + Number(axis.x || 0) * stepX}" y1="${margin}" x2="${margin + Number(axis.x || 0) * stepX}" y2="${size - margin}" class="board-axis-line" />`
-            : '';
+        let axisLine = '';
+        if (axis && axis.type === 'vertical') {
+            axisLine = `<line x1="${margin + Number(axis.x || 0) * stepX}" y1="${margin}" x2="${margin + Number(axis.x || 0) * stepX}" y2="${size - margin}" class="board-axis-line" />`;
+        } else if (axis && axis.type === 'horizontal') {
+            axisLine = `<line x1="${margin}" y1="${margin + Number(axis.y || 0) * stepY}" x2="${size - margin}" y2="${margin + Number(axis.y || 0) * stepY}" class="board-axis-line" />`;
+        } else if (axis && axis.type === 'diagonal') {
+            // Axe oblique d'un nœud à un autre de la grille. À réserver aux plateaux carrés (largeur = hauteur) :
+            // sur des cases rectangulaires, l'axe et la figure ne seraient plus perpendiculaires à l'écran.
+            axisLine = `<line x1="${margin + Number(axis.x1 || 0) * stepX}" y1="${margin + Number(axis.y1 || 0) * stepY}" x2="${margin + Number(axis.x2 || 0) * stepX}" y2="${margin + Number(axis.y2 || 0) * stepY}" class="board-axis-line" />`;
+        } else if (axis && axis.type === 'point') {
+            // Centre de symétrie : une croix et la lettre O.
+            const ox = margin + Number(axis.x || 0) * stepX;
+            const oy = margin + Number(axis.y || 0) * stepY;
+            axisLine = `<g class="board-center-mark"><line x1="${ox - 8}" y1="${oy}" x2="${ox + 8}" y2="${oy}" /><line x1="${ox}" y1="${oy - 8}" x2="${ox}" y2="${oy + 8}" /><text x="${ox + 11}" y="${oy - 9}" class="board-center-label">O</text></g>`;
+        }
 
         const toKey = (point) => `${Number(point[0])},${Number(point[1])}`;
         const placedSet = new Set(placedPoints.map(toKey));
@@ -686,6 +913,15 @@ const UIBoard = {
         `;
     },
 
+    // Le tracé est une suite de nombres, jamais du texte : escapeHtml() le couperait à
+    // 5 000 caractères. On contrôle donc ses caractères.
+    _mapPath(node, onlyData = false) {
+        const d = node.getAttribute('d') || '';
+        if (!/^[MmLlHhVvCcSsQqTtAaZz0-9.,\-\s]+$/.test(d)) return '';
+        if (onlyData) return d;
+        return `<path d="${d}"${node.hasAttribute('data-join') ? ' class="board-map-join"' : ''} />`;
+    },
+
     renderMapLocate(problem) {
         const data = problem.data || {};
         const mapSvgRaw = (data.mapSvg || '').toString();
@@ -697,6 +933,10 @@ const UIBoard = {
         let viewBox = '0 0 800 800';
         let svgFullViewBox = viewBox;
         let pathsHtml = '<text x="400" y="400" text-anchor="middle" class="board-map-error">Carte indisponible</text>';
+        let landHtml = '';
+        let contextHtml = '';
+        let ringsHtml = '';
+        let tagsHtml = '';
 
         try {
             const parser = new DOMParser();
@@ -705,6 +945,10 @@ const UIBoard = {
             const parserError = doc.querySelector('parsererror');
             if (svgEl && !parserError) {
                 viewBox = svgEl.getAttribute('viewBox') || viewBox;
+                // Un peu de mer autour : aucune côte ne touche le bord de l'écran.
+                const [vx, vy, vw, vh] = viewBox.split(/\s+/).map(Number);
+                const pad = Math.max(vw, vh) * 0.03;
+                if (pad > 0) viewBox = [vx - pad, vy - pad, vw + 2 * pad, vh + 2 * pad].map((n) => +n.toFixed(2)).join(' ');
                 svgFullViewBox = viewBox;
 
                 if (data.computedViewBox) {
@@ -728,27 +972,38 @@ const UIBoard = {
                 }
 
                 const paths = Array.from(doc.querySelectorAll('path[id]'));
+                const zoneName = (node) => node.getAttribute('data-name') || node.id;
+                // Pastille cliquable autour des tout petits pays : leur rayon est tenu à jour par UI.bindMapPan.
+                const anchor = (node) => (node.getAttribute('data-c') || '').split(' ').map(Number);
+                // Continents et régions sont des assemblages : un second aplat bouche les fentes entre leurs morceaux.
+                const composite = !/-countries$/.test(data.mapId || '');
+                landHtml = paths.map((node) => this._mapPath(node)).join('');
                 pathsHtml = paths.map((node) => {
-                    const zoneId = node.getAttribute('id') || '';
-                    const d = node.getAttribute('d') || '';
-                    // The path geometry is numeric drawing data, never user-facing
-                    // text: HTML-escaping it would be meaningless and the shared
-                    // escapeHtml() truncates at 5000 chars, which silently cuts
-                    // long country/region outlines mid-command and renders as a
-                    // stray line. Validate the character set instead.
-                    if (!/^[MmLlHhVvCcSsQqTtAaZz0-9.,\-\s]*$/.test(d)) return '';
-                    const zoneName = node.getAttribute('data-name') || zoneId;
-                    let stateCls = '';
-                    if (revealed) {
-                        if (zoneId === targetZoneId) stateCls = 'is-correct';
-                        else if (zoneId === selectedZoneId) stateCls = 'is-incorrect';
-                    } else if (zoneId === selectedZoneId) {
-                        stateCls = 'is-selected';
-                    }
+                    const zoneId = node.id;
+                    const zone = this._mapPath(node, true);
+                    if (!zone) return '';
+                    let stateCls = `tone-${Number(node.getAttribute('data-tone')) % 5 || 0}`;
+                    if (revealed && zoneId === targetZoneId) stateCls += ' is-correct';
+                    else if (revealed && zoneId === selectedZoneId) stateCls += ' is-incorrect';
                     const safeZoneId = SecurityUtils.sanitizeId ? SecurityUtils.sanitizeId(zoneId) : zoneId.replace(/[^a-zA-Z0-9-]/g, '');
-                    const interactiveAttrs = revealed ? '' : `data-val="board-select-zone:${safeZoneId}" role="button" tabindex="0" aria-label="${this._escape(zoneName)}"`;
-                    return `<path class="board-map-zone ${stateCls}" d="${d}" data-zone-name="${this._escape(zoneName)}" ${interactiveAttrs} />`;
+                    const pick = revealed ? '' : `data-val="board-select-zone:${safeZoneId}"`;
+                    const interactiveAttrs = revealed ? '' : `${pick} role="button" tabindex="0" aria-label="${this._escape(zoneName(node))}"`;
+                    const [cx, cy] = anchor(node);
+                    const placed = Number.isFinite(cx) && Number.isFinite(cy);
+                    if (placed && node.hasAttribute('data-small')) {
+                        ringsHtml += `<circle class="board-map-ring ${stateCls}" cx="${cx}" cy="${cy}" r="0" aria-hidden="true" ${pick} />`;
+                    }
+                    if (placed && /is-(in)?correct/.test(stateCls)) {
+                        tagsHtml += `<span class="map-tag ${stateCls}" data-map-tag="${cx} ${cy}">${zoneId === targetZoneId ? '✓' : '✗'} ${this._escape(zoneName(node))}</span>`;
+                    }
+                    return `<path class="board-map-zone ${stateCls}" d="${zone}" data-zone-name="${this._escape(zoneName(node))}" ${placed ? `data-anchor="${cx} ${cy}"` : ''} ${interactiveAttrs} />`
+                        + (composite ? `<path class="board-map-fill ${stateCls}" d="${zone}" />` : '');
                 }).join('');
+
+                const context = data.mapContextSvg ? parser.parseFromString(data.mapContextSvg, 'image/svg+xml') : null;
+                if (context && !context.querySelector('parsererror')) {
+                    contextHtml = Array.from(context.querySelectorAll('path')).map((node) => this._mapPath(node)).join('');
+                }
             }
         } catch (err) {
             pathsHtml = '<text x="400" y="400" text-anchor="middle" class="board-map-error">Carte indisponible</text>';
@@ -764,19 +1019,29 @@ const UIBoard = {
         // cadrage initial actuellement affiché.
         const baseViewBox = svgFullViewBox || viewBox;
 
+        const [, , baseW, baseH] = baseViewBox.split(/\s+/).map(Number);
+        const ratio = baseW > 0 && baseH > 0 ? (baseW / baseH).toFixed(3) : 1;
+
+        // De bas en haut : hauts-fonds autour des côtes, tranche du relief, voisins, zones à toucher.
         return `
-            <div class="board-card">
-                <div class="board-toolbar">
-                    <div class="board-status">${statusText}</div>
-                    <div class="board-zoom-controls">
-                        <button type="button" class="btn board-zoom-btn" data-val="board-zoom-out" aria-label="Dézoomer">−</button>
-                        <button type="button" class="btn board-zoom-btn" data-val="board-zoom-in" aria-label="Zoomer">+</button>
+            <div class="board-card board-card--map">
+                <p class="map-status" aria-live="polite">${statusText}</p>
+                <div class="map-stage" style="--map-ratio: ${ratio}">
+                    <div class="board-panel--map">
+                        <svg class="board-map-svg${revealed ? ' is-revealed' : ''}" viewBox="${this._escape(viewBox)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte interactive, glisser pour se déplacer" data-board-map-svg data-base-viewbox="${this._escape(baseViewBox)}">
+                            <defs><g id="board-map-land">${landHtml}</g><g id="board-map-context">${contextHtml}</g></defs>
+                            <g class="board-map-shore"><use href="#board-map-context" /><use href="#board-map-land" /></g>
+                            <use class="board-map-context" href="#board-map-context" />
+                            <use class="board-map-edge" href="#board-map-land" />
+                            ${pathsHtml}
+                            ${ringsHtml}
+                        </svg>
                     </div>
+                    ${tagsHtml}
                 </div>
-                <div class="board-panel board-panel--map">
-                    <svg class="board-svg board-map-svg${(data.mapId || '') === 'france-regions' ? ' board-map-svg--flat' : ''}" viewBox="${this._escape(viewBox)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte interactive, glisser pour se déplacer" data-board-map-svg data-base-viewbox="${this._escape(baseViewBox)}">
-                        ${pathsHtml}
-                    </svg>
+                <div class="board-zoom-controls">
+                    <button type="button" class="btn board-zoom-btn" data-val="board-zoom-in" aria-label="Zoomer">+</button>
+                    <button type="button" class="btn board-zoom-btn" data-val="board-zoom-out" aria-label="Dézoomer">−</button>
                 </div>
             </div>
         `;

@@ -12,7 +12,7 @@ data/{niveau}.json                 l'exercice et ses params
        mapId: "europe-countries",        ← identifiant logique (Collection)
        mapFile: "data/maps/europe-countries.svg",  ← le dessin
        dataFile: "data/board_map_locate_europe.json", ← les questions
-       category: "cm1_map_pays_europe"
+       category: "cm1_map_europe_proche"
      }
 
 data/board_map_locate_*.json       banque de questions
@@ -35,12 +35,28 @@ js/app-grimoire.js → mapCollectionDefinitions   la Collection "Cartes du monde
 - **Mode Champions** : les exercices map-locate en sont exclus (le SVG n'y est
   pas préchargé, et une carte ne colle pas à un sprint chronométré) — filtre
   dans `startChampionMode`.
-- **Rendu** : `ui-board.js` recadre aléatoirement la vue autour de la zone
-  cible (`computedViewBox`, calculé une fois par question). La carte
-  France utilise la classe `board-map-svg--flat` (fills pastel, pas de stroke —
-  les tracés régionaux contiennent les frontières départementales).
+- **Rendu (v4.85.0, `UIBoard.renderMapLocate`)** : un atlas en aplats, de bas en
+  haut : mer, hauts-fonds (halo des côtes), voisins en gris, tranche du relief,
+  zones à toucher, pastilles des petits pays. Couleurs : jetons `--map-*` en fin
+  de `css/app.css`, un jeu par thème.
+  - `data-tone` (0 à 4) : couleur de la zone, calculée pour que deux voisines
+    n'aient jamais la même.
+  - `data-c="x y"` : point le plus à l'intérieur de la zone, où se pose son nom
+    après la réponse.
+  - `data-small="1"` : zone minuscule, entourée d'une pastille à toucher. Toucher
+    la mer à moins de 24 px d'une zone compte aussi pour elle ; entre plusieurs zones, la
+    carte zoome au lieu de compter une erreur (`UI.bindMapPan`).
+  - Le trait est peint **avant** l'aplat (`paint-order: stroke`) : les limites
+    internes (départements d'une région, pays d'un continent) disparaissent.
+  - Voisins (`App.getMapContextFile`) : `world-continents.svg` pour les cartes
+    `*-countries`, découpées dans le même planisphère ; `france-neighbours.svg`
+    pour les régions, calé une fois pour toutes sur le contour de la France.
+    Un simple décor : s'il manque, l'exercice se joue quand même.
+  - Tout attribut nouveau dans un SVG doit entrer dans la liste blanche de
+    `Validators.isSafeSvgMarkup`, sinon la carte est refusée.
 - **Ajout d'une carte** (checklist) :
-  1. SVG propre dans `data/maps/` (un path/zone, ids kebab-case, `data-name`),
+  1. SVG propre dans `data/maps/` (un path/zone, ids kebab-case, `data-name`,
+     `data-tone`, `data-c`),
      source + licence dans `CREDITS.md`
   2. Banque `data/board_map_locate_<nom>.json`
   3. Exercice(s) dans le(s) fichier(s) de niveau

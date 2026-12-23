@@ -60,4 +60,4 @@ $path = "data/french_lib.json"
 $json = Get-Content $path -Raw | ConvertFrom-Json
 $fixed = Repair-Node $json
 $output = $fixed | ConvertTo-Json -Depth 100
-[System.IO.File]::WriteAllText((Resolve-Path $path), $output, [System.Text.UTF8Encoding]::new($true))
+[System.IO.File]::WriteAllText((Resolve-Path $path), $output, [System.Text.UTF8Encoding]::new($false))

@@ -32,6 +32,8 @@ const App = {
         console.log("Initialisation de l'application...");
 
         this.applyPreferences();
+        // L'accueil de bienvenue ne doit pas clignoter pour un enfant déjà connu.
+        if (Storage.getPreference('onboarding_seen')) document.getElementById('screen-onboarding')?.classList.remove('active');
 
         // 1. Chargement résilient de la bibliothèque
         try {
@@ -83,10 +85,26 @@ const App = {
         // 4. Démarrage
         if (!Storage.getPreference('onboarding_seen')) {
             this.showOnboarding();
-        } else {
+        } else if (!(await this.resumeProfile())) {
             this.renderProfilesScreen();
         }
         console.log("Application prête.");
+    },
+
+    /** Reprend avec le dernier enfant, dans sa classe. Renvoie false s'il faut demander l'un ou l'autre. */
+    async resumeProfile() {
+        const gradeId = Storage.getProfileGrade();
+        if (!gradeId) return false;
+        try {
+            const index = await this.fetchJson(['data/index.json', './data/index.json']);
+            const grade = index?.grades?.find((g) => g.id === gradeId);
+            if (!grade) return false;
+            await this.loadGrade(grade);
+            return this.state.currentGrade?.gradeId === gradeId;
+        } catch (e) {
+            console.error('Reprise impossible', e);
+            return false;
+        }
     },
 
     showOnboarding() {
@@ -148,6 +166,8 @@ const App = {
             };
         }
 
+        document.addEventListener('keydown', (event) => this.handlePhysicalKey(event));
+
         // Navigation retour
         const btnRes = get('btn-results-menu');
         if (btnRes) btnRes.onclick = () => this.returnToThemes();
@@ -185,12 +205,12 @@ const App = {
         if (btnParentsGuide) btnParentsGuide.onclick = () => this.showGuide('screen-parents');
         const btnOpenGuide = get('btn-open-guide');
         if (btnOpenGuide) btnOpenGuide.onclick = () => this.showGuide('screen-profiles');
-        const btnOpenGrimoire = get('btn-open-grimoire');
-        if (btnOpenGrimoire) btnOpenGrimoire.onclick = () => this.showGrimoire();
         const btnOpenQuiz = get('btn-open-quiz');
         if (btnOpenQuiz) btnOpenQuiz.onclick = () => this.showQuizHome();
         const btnNews = get('btn-news');
         if (btnNews) btnNews.onclick = () => this.showNews();
+        const btnSwitch = get('btn-switch-profile');
+        if (btnSwitch) btnSwitch.onclick = () => this.goHome();
         const btnNewsClose = get('btn-news-close');
         if (btnNewsClose) btnNewsClose.onclick = () => this.closeNews();
         const newsOverlay = get('news-overlay');
@@ -219,108 +239,118 @@ const App = {
         return { spelling, conjugation, homophones, grammar, reading };
     },
 
-    async fetchJson(paths) {
-        const list = Array.isArray(paths) ? paths : [paths];
-        let lastError = null;
-        const useBundledFirst = window.location.protocol === 'file:';
-
-        for (const path of list) {
-            const readBundled = () => {
-                const normalizedPath = (path || "").toString().replace(/\\/g, '/').replace(/^\.\//, '');
-                const bundleKeys = [path, normalizedPath, `./${normalizedPath}`];
-
-                for (const key of bundleKeys) {
-                    const bundled = window.DataBundle?.[key];
-                    if (!bundled) continue;
-
-                    const binary = window.atob(bundled);
-                    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-                    const jsonText = new TextDecoder('utf-8').decode(bytes).replace(/^\uFEFF/, '');
-                    return JSON.parse(jsonText);
-                }
-
-                return null;
-            };
-
-            if (useBundledFirst) {
-                const bundledData = readBundled();
-                if (bundledData) return bundledData;
-            }
-
-            try {
-                const response = await fetch(path);
-                if (!response.ok) throw new Error(`Erreur réseau ${path}`);
-                const jsonText = (await response.text()).replace(/^\uFEFF/, '');
-                return JSON.parse(jsonText);
-            } catch (error) {
-                lastError = error;
-                if (!useBundledFirst) {
-                    try {
-                        const bundledData = readBundled();
-                        if (bundledData) return bundledData;
-                    } catch (bundleError) {
-                        lastError = bundleError;
-                    }
-                }
-            }
+    /**
+     * Charge js/data-bundle.js (≈ 12 Mo) seulement quand il sert : en file://,
+     * où fetch() est interdit, ou en secours si le réseau échoue. Le charger à
+     * chaque démarrage retardait l'application de plusieurs secondes sur un
+     * téléphone, pour des données jamais lues en ligne.
+     */
+    ensureDataBundle() {
+        if (window.DataBundle?.__meta) return Promise.resolve(true);
+        if (!this._dataBundlePromise) {
+            this._dataBundlePromise = new Promise((resolve) => {
+                const script = document.createElement('script');
+                script.src = 'js/data-bundle.js';
+                script.onload = () => resolve(true);
+                script.onerror = () => {
+                    // Un échec réseau n'est pas définitif : on pourra réessayer.
+                    script.remove();
+                    this._dataBundlePromise = null;
+                    resolve(false);
+                };
+                document.head.appendChild(script);
+            });
         }
-
-        if (window.location.protocol === 'file:') {
-            throw new Error("Chargement impossible en mode fichier local sans données embarquées.");
-        }
-
-        throw lastError || new Error("Chargement JSON impossible");
+        return this._dataBundlePromise;
     },
 
-    async fetchText(paths) {
+    async _readBundledText(path) {
+        if (!(await this.ensureDataBundle())) return null;
+        const normalizedPath = (path || '').toString().replace(/\\/g, '/').replace(/^\.\//, '');
+        const bundled = window.DataBundle?.[path] || window.DataBundle?.[normalizedPath];
+        if (!bundled) return null;
+        const bytes = Uint8Array.from(window.atob(bundled), (char) => char.charCodeAt(0));
+        return new TextDecoder('utf-8').decode(bytes);
+    },
+
+    /** Lecture d'une ressource de data/ : réseau d'abord en ligne, bundle d'abord en file://. */
+    async _fetchResource(paths, parse, label) {
         const list = Array.isArray(paths) ? paths : [paths];
+        const isLocalFile = window.location.protocol === 'file:';
+        const clean = (text) => parse(text.replace(/^\uFEFF/, ''));
+        const fromNetwork = async (path) => {
+            const response = await fetch(path);
+            if (!response.ok) throw new Error(`Erreur réseau ${path}`);
+            return clean(await response.text());
+        };
+        const fromBundle = async (path) => {
+            const text = await this._readBundledText(path);
+            if (text === null) throw new Error(`Absent des données embarquées : ${path}`);
+            return clean(text);
+        };
+        const sources = isLocalFile ? [fromBundle, fromNetwork] : [fromNetwork, fromBundle];
         let lastError = null;
-        const useBundledFirst = window.location.protocol === 'file:';
 
         for (const path of list) {
-            const readBundled = () => {
-                const normalizedPath = (path || "").toString().replace(/\\/g, '/').replace(/^\.\//, '');
-                const bundleKeys = [path, normalizedPath, `./${normalizedPath}`];
-
-                for (const key of bundleKeys) {
-                    const bundled = window.DataBundle?.[key];
-                    if (!bundled) continue;
-
-                    const binary = window.atob(bundled);
-                    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-                    return new TextDecoder('utf-8').decode(bytes).replace(/^﻿/, '');
-                }
-
-                return null;
-            };
-
-            if (useBundledFirst) {
-                const bundledText = readBundled();
-                if (bundledText) return bundledText;
-            }
-
-            try {
-                const response = await fetch(path);
-                if (!response.ok) throw new Error(`Erreur réseau ${path}`);
-                return (await response.text()).replace(/^﻿/, '');
-            } catch (error) {
-                lastError = error;
-                if (!useBundledFirst) {
-                    try {
-                        const bundledText = readBundled();
-                        if (bundledText) return bundledText;
-                    } catch (bundleError) {
-                        lastError = bundleError;
-                    }
+            for (const read of sources) {
+                try {
+                    return await read(path);
+                } catch (error) {
+                    lastError = error;
                 }
             }
         }
 
-        if (window.location.protocol === 'file:') {
+        if (isLocalFile) {
             throw new Error("Chargement impossible en mode fichier local sans données embarquées.");
         }
+        throw lastError || new Error(`Chargement ${label} impossible`);
+    },
 
-        throw lastError || new Error("Chargement texte impossible");
+    fetchJson(paths) {
+        return this._fetchResource(paths, JSON.parse, 'JSON');
+    },
+
+    fetchText(paths) {
+        return this._fetchResource(paths, (text) => text, 'texte');
+    },
+
+    /**
+     * Clavier physique (ordinateur, tablette avec clavier) : chaque touche
+     * actionne la touche correspondante du clavier affiché. Passer par le
+     * bouton garantit exactement le même comportement qu'au doigt.
+     */
+    handlePhysicalKey(event) {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.repeat && event.key !== 'Backspace') return;
+        const screen = document.getElementById('screen-game');
+        const keyboard = document.getElementById('keyboard-num');
+        if (!screen || !keyboard || !keyboard.offsetParent) return;
+        if (document.querySelector('[role="dialog"]:not([hidden]):not(.is-hidden)')?.offsetParent) return;
+        const focused = document.activeElement;
+        if (focused?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+
+        const focusOnKey = !!focused && keyboard.contains(focused);
+        const isEnter = event.key === 'Enter';
+        // Un bouton atteint avec Tab garde son Entrée / Espace natif.
+        if ((isEnter || event.key === ' ') && focused?.matches?.('button, a, [data-val]') && (!focusOnKey || focused.matches(':focus-visible'))) return;
+
+        const keys = Array.from(keyboard.querySelectorAll('.key[data-val]'));
+        let target = null;
+        if (keyboard.dataset.layout === 'choices') {
+            // Réponses à choix : 1, 2, 3… désignent la 1re, la 2e, la 3e réponse.
+            if (/^[1-9]$/.test(event.key)) target = keys[Number(event.key) - 1] || null;
+        } else {
+            const wanted = isEnter ? 'ok'
+                : event.key === 'Backspace' ? 'backspace'
+                    : event.key === '.' ? ','
+                        : event.key === '’' ? "'"
+                            : event.key.length === 1 ? event.key.toLowerCase() : null;
+            if (wanted) target = keys.find((key) => (key.getAttribute('data-val') || '').toLowerCase() === wanted) || null;
+        }
+        if (!target || target.disabled) return;
+        event.preventDefault();
+        if (focusOnKey) focused.blur();
+        target.click();
     },
 
     stopCurrentExercise() {
@@ -381,7 +411,7 @@ const App = {
         const problem = this.state.problemData;
         if (problem?.visualType === 'audioSpelling' && problem.data) {
             problem.data.audioStatus = status;
-            problem.data.audioSupported = this.supportsSpeechSynthesis();
+            problem.data.audioSupported = this.canSpeak(problem.data.lang);
             this.refreshUI();
         }
     },
@@ -405,9 +435,9 @@ const App = {
         if (!matchingVoices.length) return null;
 
         const preferredNames = langCode === 'en'
-            ? [/samantha/i, /karen/i, /daniel/i, /moira/i, /tessa/i]
+            ? [/sonia/i, /libby/i, /daniel/i, /kate/i, /serena/i, /hazel/i, /samantha/i, /karen/i]
             : [/hortense/i, /denise/i, /amelie/i, /audrey/i, /brigitte/i, /thomas/i, /paul/i];
-        const preferredLocale = langCode === 'en' ? 'en-us' : 'fr-fr';
+        const preferredLocale = langCode === 'en' ? 'en-gb' : 'fr-fr';
 
         const ranked = [...matchingVoices].sort((a, b) => {
             const score = (voice) => {
@@ -436,29 +466,66 @@ const App = {
         const text = (problem.data?.audioText || this.state.targetAnswer || "").toString().trim();
         if (!text) return false;
 
-        this.stopSpeech();
         this.setAudioSpellingStatus('playing');
-        const lang = (problem.data?.lang || 'fr').toString().toLowerCase();
-        const baseRate = Number.isFinite(Number(problem.data?.speechRate)) ? Number(problem.data.speechRate) : 0.72;
-        const multiplier = Storage.getSpeechRateMultiplier();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = lang === 'en' ? 'en-US' : 'fr-FR';
-        utterance.rate = Math.min(2, Math.max(0.4, baseRate * multiplier));
-        utterance.pitch = Number.isFinite(Number(problem.data?.speechPitch)) ? Number(problem.data.speechPitch) : 1.15;
-        utterance.volume = Number.isFinite(Number(problem.data?.speechVolume)) ? Number(problem.data.speechVolume) : 0.9;
-        const voice = this.getVoiceForLang(lang);
+        const number = (value, fallback) => (Number.isFinite(Number(value)) ? Number(value) : fallback);
+        const spoken = this.speak(text, {
+            lang: problem.data?.lang,
+            rate: number(problem.data?.speechRate, 0.72),
+            pitch: number(problem.data?.speechPitch, 1.15),
+            volume: number(problem.data?.speechVolume, 0.9),
+            onend: () => this.setAudioSpellingStatus('ready'),
+            onerror: () => this.setAudioSpellingStatus('error')
+        });
+        if (!spoken) this.setAudioSpellingStatus('error');
+        return spoken;
+    },
+
+    /**
+     * L'appareil sait-il dire cette langue ? Une voix française qui lit de
+     * l'anglais apprendrait une prononciation fausse : mieux vaut dire non.
+     * La liste des voix arrive parfois en retard ; tant qu'elle est vide, on
+     * laisse sa chance au navigateur.
+     */
+    canSpeak(lang = 'fr') {
+        if (!this.supportsSpeechSynthesis()) return false;
+        if (lang === 'fr') return true;
+        const voices = window.speechSynthesis.getVoices?.() || [];
+        return voices.length === 0 || !!this.getVoiceForLang(lang);
+    },
+
+    /** Dit un texte à voix haute. Renvoie false si rien ne sera entendu. */
+    speak(text, { lang = 'fr', rate = 0.85, pitch = 1, volume = 1, onend = null, onerror = null } = {}) {
+        const code = (lang || 'fr').toString().toLowerCase();
+        const content = (text || '').toString().trim();
+        if (!content || !this.canSpeak(code)) return false;
+
+        this.stopSpeech();
+        const utterance = new SpeechSynthesisUtterance(content);
+        utterance.lang = code === 'en' ? 'en-GB' : 'fr-FR';
+        utterance.rate = Math.min(2, Math.max(0.4, rate * Storage.getSpeechRateMultiplier()));
+        utterance.pitch = pitch;
+        utterance.volume = volume;
+        const voice = this.getVoiceForLang(code);
         if (voice) utterance.voice = voice;
-        utterance.onend = () => this.setAudioSpellingStatus('ready');
-        utterance.onerror = () => this.setAudioSpellingStatus('error');
+        utterance.onend = onend;
+        utterance.onerror = onerror;
 
         try {
             window.speechSynthesis.speak(utterance);
             return true;
         } catch (error) {
             console.warn("Lecture audio impossible", error);
-            this.setAudioSpellingStatus('error');
             return false;
         }
+    },
+
+    /** Question à écouter : on la dit une première fois dès son affichage. */
+    autoSpeakQuestion(problem) {
+        const audio = problem?.data?.audio;
+        if (!audio?.text) return;
+        setTimeout(() => {
+            if (this.state.problemData === problem) this.speak(audio.text, { lang: audio.lang });
+        }, 320);
     },
 
     setSpeechRateLevel(level) {
@@ -510,6 +577,7 @@ const App = {
             currentExercise.title
         ].map(normalize).join(' ');
 
+        if (/\benglish\b|-anglais-/.test(haystack)) return 'english';
         if (/(history|histoire|chrono|frise)/.test(haystack)) return 'history';
         if (/(geography|geographie|geo\b)/.test(haystack)) return 'geography';
         if (/(science|sciences)/.test(haystack)) return 'science';
@@ -564,6 +632,12 @@ const App = {
         appShell.classList.toggle('theme-dark', Storage.getPreference('dark_mode'));
         appShell.classList.toggle('reduced-motion', Storage.getPreference('reduced_motion'));
         appShell.classList.toggle('quiet-mode', Storage.getPreference('quiet_mode'));
+        // Les barres du téléphone (heure, gestes) prennent la couleur de l'application.
+        const fond = getComputedStyle(appShell).backgroundColor;
+        const barre = getComputedStyle(appShell).getPropertyValue('--section-bar').trim();
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', barre || fond);
+        document.documentElement.style.background = fond;
+        document.body.style.background = fond;
     },
 
     toggleDarkMode() {
@@ -587,7 +661,7 @@ const App = {
 
     goHome() {
         this.stopCurrentExercise();
-        UI.closeNavSheet?.(false);
+        this.state.pendingBrowseMode = null;
         this.state.currentGrade = null;
         this.state.currentBrowseMode = null;
         this.state.currentSubject = null;
@@ -610,100 +684,127 @@ const App = {
             showBack: !isProfileRoot,
             backLabel: '←',
             backTitle: isGame ? 'Quitter cet exercice' : 'Retour',
-            showMenu: !isProfileRoot,
-            menuLabel: '☰',
-            menuTitle: 'Navigation'
+            tab: this.getTabForScreen(screenId),
+            section: this.getSectionForScreen(screenId)
         };
+    },
+
+    /** Rubrique dont l'écran porte la couleur : son onglet, ou celle d'où vient l'exercice en cours. */
+    getSectionForScreen(screenId) {
+        if (screenId === 'screen-game') return this.state.championMode ? 'home' : 'train';
+        if (screenId === 'screen-quiz-play') return 'home';
+        return this.getTabForScreen(screenId);
+    },
+
+    /** Onglet allumé pour un écran ; null = écran sans onglets. */
+    getTabForScreen(screenId) {
+        const browse = this.state.currentBrowseMode === 'lessons' ? 'learn' : 'train';
+        // Classe pas encore choisie : on reste dans la rubrique que l'enfant vient de toucher.
+        const grades = { lessons: 'learn', exercises: 'train' }[this.state.pendingBrowseMode] || 'home';
+        const tabs = {
+            'screen-grades': grades, 'screen-mode': 'home',
+            'screen-champion-setup': 'home', 'screen-champion-results': 'home',
+            'screen-quiz-home': 'home', 'screen-quiz-results': 'home',
+            'screen-library': 'learn', 'screen-lesson': 'learn',
+            'screen-themes': browse, 'screen-levels': browse, 'screen-exercises': browse,
+            'screen-results': 'train',
+            'screen-grimoire': 'grimoire',
+            'screen-me': 'me', 'screen-progress': 'me', 'screen-collection': 'me'
+        };
+        return tabs[screenId] || null;
+    },
+
+    /** Change de rubrique. Sans classe choisie, on la demande puis on reprend où l'enfant allait. */
+    openTab(tab) {
+        this.stopCurrentExercise();
+        this.state.quiz = null;
+        this.state.pendingBrowseMode = null;
+
+        if (tab === 'grimoire') return this.showGrimoire();
+        if (tab === 'me') return this.showMeScreen();
+
+        const mode = { learn: 'lessons', train: 'exercises' }[tab];
+        return mode ? this.openBrowseMode(mode) : this.showHome();
+    },
+
+    showHome() {
+        const grade = this.state.currentGrade;
+        if (!grade) return this.loadGradesMenu();
+        this.state.currentBrowseMode = null;
+        this.state.currentSubject = null;
+        this.state.currentTheme = null;
+        this.state.currentLessonOrigin = null;
+        this.applyVisualContext();
+        UI.updateHeader(`${grade.title || grade.gradeId || 'Classe'}`);
+        return this.showBrowseModeMenu();
+    },
+
+    openBrowseMode(mode) {
+        const grade = this.state.currentGrade;
+        if (!grade) {
+            this.state.pendingBrowseMode = mode;
+            return this.loadGradesMenu();
+        }
+        UI.updateHeader(`${grade.title || grade.gradeId || 'Classe'}`);
+        this.state.currentSubject = null;
+        this.state.currentTheme = null;
+        this.applyVisualContext();
+        return this.selectBrowseMode(mode);
+    },
+
+    showMeScreen() {
+        const grade = this.state.currentGrade;
+        const streak = Storage.getStreak()?.current || 0;
+        const stars = Storage.getTotalStars();
+        const coins = Storage.getCoins();
+        const s = (n) => (n > 1 ? 's' : '');
+        const version = typeof window.APP_VERSION === 'string' ? `Version ${window.APP_VERSION}` : 'Chercher la dernière version';
+
+        UI.renderMe({
+            name: Storage.getCurrentUser() || 'Invité',
+            className: !grade ? 'Classe à choisir'
+                : (Storage.getProfileGrade() || grade.gradeId) === grade.gradeId ? `Classe : ${grade.title || grade.gradeId}`
+                    : `En visite : ${grade.title || grade.gradeId}`,
+            stats: [
+                { value: stars, label: `étoile${s(stars)}` },
+                { value: coins, label: `pièce${s(coins)}` },
+                { value: streak, label: `jour${s(streak)} de suite` }
+            ],
+            sections: [
+                {
+                    title: 'Mon parcours',
+                    rows: [
+                        { icon: '📊', title: 'Ma progression', subtitle: 'Mes étoiles et mes scores', onSelect: () => this.openBrowseMode('progress') },
+                        { icon: '🏅', title: 'Ma collection', subtitle: 'Mes badges et mes cartes du monde', onSelect: () => this.showCollectionScreen() },
+                        { icon: '🎒', title: 'Changer de classe', subtitle: 'Visiter les autres, du CP au CM2', onSelect: () => this.loadGradesMenu() },
+                        { icon: '👋', title: 'Changer de profil', subtitle: "Laisser la place à quelqu'un d'autre", onSelect: () => this.goHome() }
+                    ]
+                },
+                {
+                    title: 'Réglages',
+                    rows: [
+                        { icon: '🌙', title: 'Thème sombre', subtitle: 'Plus doux le soir', checked: !!Storage.getPreference('dark_mode'), onSelect: () => this.toggleDarkMode() },
+                        { icon: '🔔', title: 'Sons', subtitle: 'Quand la réponse est juste ou fausse', checked: !Storage.getPreference('sound_muted'), onSelect: () => this.toggleSoundMuted() },
+                        { icon: '✨', title: 'Animations', subtitle: 'Mouvements et effets', checked: !Storage.getPreference('reduced_motion'), onSelect: () => this.toggleReducedMotion() },
+                        { icon: '🎉', title: 'Récompenses', subtitle: 'Badges, confettis et défi du jour', checked: !Storage.getPreference('quiet_mode'), onSelect: () => this.toggleQuietMode() }
+                    ]
+                },
+                {
+                    title: 'Pour les adultes',
+                    rows: [
+                        { icon: '🔒', title: 'Espace parents', subtitle: 'Suivi protégé par un code', onSelect: () => this.openParentsGate('screen-me') },
+                        { icon: '🔄', title: "Mettre à jour l'application", subtitle: version, onSelect: () => this.forceAppUpdate() }
+                    ]
+                }
+            ]
+        });
+        UI.showScreen('screen-me');
     },
 
     confirmLeaveExercise() {
         const currentScreen = document.querySelector('.screen.active, .screen.active--back')?.id || '';
         if (currentScreen !== 'screen-game') return true;
         return confirm("Quitter cet exercice et perdre la progression en cours ?");
-    },
-
-    openNavMenu() {
-        const currentScreen = document.querySelector('.screen.active, .screen.active--back')?.id || '';
-        const actions = [];
-
-        if (currentScreen !== 'screen-profiles') {
-            actions.push({
-                title: 'Retour',
-                subtitle: currentScreen === 'screen-game' ? "Revenir sans terminer l'exercice" : 'Écran précédent',
-                onSelect: () => this.goBack()
-            });
-        }
-
-        if (this.state.currentGrade) {
-            actions.push({
-                title: 'Parcours',
-                subtitle: 'Revenir à la matière / aux thèmes',
-                onSelect: () => {
-                    if (!this.confirmLeaveExercise()) return;
-                    this.returnToThemes();
-                }
-            });
-            actions.push({
-                title: 'Changer de classe',
-                subtitle: 'Revenir au choix de classe',
-                onSelect: () => {
-                    if (!this.confirmLeaveExercise()) return;
-                    this.stopCurrentExercise();
-                    UI.showScreen('screen-grades');
-                }
-            });
-        }
-
-        actions.push({
-            title: 'Changer de profil',
-            subtitle: 'Retour à la sélection des profils',
-            variant: 'warning',
-            onSelect: () => {
-                if (!this.confirmLeaveExercise()) return;
-                this.goHome();
-            }
-        });
-
-        actions.push({
-            title: 'Espace parents',
-            subtitle: 'Suivi de progression protégé par code',
-            onSelect: () => {
-                if (!this.confirmLeaveExercise()) return;
-                this.openParentsGate();
-            }
-        });
-
-        actions.push({
-            title: Storage.getPreference('dark_mode') ? 'Mode clair' : 'Mode sombre',
-            subtitle: 'Changer l\'apparence de l\'application',
-            onSelect: () => this.toggleDarkMode()
-        });
-
-        actions.push({
-            title: Storage.getPreference('reduced_motion') ? 'Réactiver les animations' : 'Réduire les animations',
-            subtitle: 'Limiter les effets visuels et mouvements',
-            onSelect: () => this.toggleReducedMotion()
-        });
-
-        actions.push({
-            title: Storage.getPreference('sound_muted') ? 'Réactiver les sons' : 'Couper les sons',
-            subtitle: 'Sons de validation et de réussite',
-            onSelect: () => this.toggleSoundMuted()
-        });
-
-        actions.push({
-            title: Storage.getPreference('quiet_mode') ? 'Réactiver la gamification' : 'Mode sans distraction',
-            subtitle: 'Masquer badges, confettis et défi du jour',
-            onSelect: () => this.toggleQuietMode()
-        });
-
-        actions.push({
-            title: 'Mettre à jour l\'application',
-            subtitle: (typeof window.APP_VERSION === 'string' ? `Version actuelle : ${window.APP_VERSION} — ` : '') + 'forcer le téléchargement des dernières nouveautés',
-            onSelect: () => this.forceAppUpdate()
-        });
-
-        UI.openNavSheet?.(actions);
     },
 
     /**
@@ -719,45 +820,24 @@ const App = {
         }
 
         try {
-            const registration = await navigator.serviceWorker.getRegistration();
-            if (!registration) {
+            // Le gestionnaire de mises à jour vit dans bootstrap.js (window.dnUpdates).
+            // Absent (service worker désactivé en développement local) : simple rechargement.
+            const updates = window.dnUpdates;
+            if (!updates) {
                 window.location.reload();
                 return;
             }
 
-            // Un nouveau worker mis à jour passe d'abord par "installing" puis
-            // "installed" avant d'apparaître dans registration.waiting : on
-            // écoute ce cycle plutôt que de vérifier "waiting" juste après
-            // update(), sinon on arrive trop tôt (le téléchargement du
-            // précache n'est pas encore terminé).
-            let detectedUpdate = false;
-            const onUpdateFound = () => {
-                const worker = registration.installing;
-                if (!worker) return;
-                detectedUpdate = true;
-                worker.addEventListener('statechange', () => {
-                    if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-                        worker.postMessage({ type: 'SKIP_WAITING' });
-                    }
-                });
-            };
-            registration.addEventListener('updatefound', onUpdateFound);
+            UI.showSimpleToast?.('🔄', 'Recherche d\'une mise à jour…');
+            const outcome = await updates.checkNow({
+                onDownloading: () => UI.showSimpleToast?.('⬇️', 'Téléchargement de la mise à jour…')
+            });
 
-            await registration.update();
-
-            // Laisse le temps à "updatefound" de se déclencher si une nouvelle
-            // version existe (l'événement est synchrone dès que update()
-            // détecte une différence, donc un court délai suffit à le capter).
-            await new Promise((resolve) => setTimeout(resolve, 300));
-            registration.removeEventListener('updatefound', onUpdateFound);
-
-            if (registration.waiting) {
-                registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-                return; // Le rechargement est déclenché par "controllerchange" (bootstrap.js).
-            }
-
-            if (!detectedUpdate) {
+            // 'applying' : le rechargement est déclenché par "controllerchange" (bootstrap.js).
+            if (outcome === 'uptodate') {
                 UI.showSimpleToast?.('✅', 'Tu as déjà la dernière version !');
+            } else if (outcome === 'error') {
+                alert("Impossible de vérifier les mises à jour pour le moment. Vérifie ta connexion et réessaie.");
             }
         } catch (error) {
             console.error('forceAppUpdate a échoué', error);
@@ -844,26 +924,23 @@ const App = {
         if (this._goBackInFlight) return;
         if (!this.confirmLeaveExercise()) return;
         this._goBackInFlight = true;
-        UI.closeNavSheet?.(false);
         const wasChampionMode = !!this.state.championMode;
         const currentScreen = document.querySelector('.screen.active, .screen.active--back')?.id;
         this.stopCurrentExercise();
         const actions = {
-            'screen-progress': () => UI.showScreen('screen-mode'),
-            'screen-collection': () => UI.showScreen('screen-progress'),
-            'screen-parents-pin': () => this.renderProfilesScreen(),
-            'screen-parents': () => this.renderProfilesScreen(),
+            'screen-me': () => this.showHome(),
+            'screen-progress': () => this.showMeScreen(),
+            'screen-collection': () => this.showMeScreen(),
+            'screen-parents-pin': () => this.leaveParents(),
+            'screen-parents': () => this.leaveParents(),
             'screen-parents-program': () => UI.showScreen('screen-parents'),
             'screen-parents-guide': () => this.leaveGuide(),
-            'screen-grimoire': () => {
-                this.refreshCoinsDisplays();
-                UI.showScreen('screen-grades');
-            },
+            'screen-grimoire': () => this.showHome(),
             'screen-champion-setup': () => UI.showScreen('screen-mode'),
             'screen-champion-results': () => UI.showScreen('screen-mode'),
             'screen-quiz-home': () => {
                 this.state.quiz = null;
-                UI.showScreen('screen-grades');
+                return this.showHome();
             },
             'screen-quiz-play': () => {
                 this.state.quiz = null;
@@ -900,7 +977,11 @@ const App = {
                 }
                 this.showExercisesScreen();
             },
-            'screen-library': () => UI.showScreen('screen-mode'),
+            'screen-library': () => {
+                if (!Number.isInteger(this.state.libraryActiveSubject)) return UI.showScreen('screen-mode');
+                this.showLibrarySubjects();
+                UI.showScreen('screen-library');
+            },
             'screen-exercises': () => {
                 if ((this.state.currentBrowseMode || 'exercises') === 'lessons' && this.state.currentLessonOrigin === 'library') {
                     UI.showScreen('screen-library');
@@ -919,7 +1000,7 @@ const App = {
                 this.state.currentBrowseMode = null;
                 this.state.currentSubject = null;
                 this.state.currentTheme = null;
-                UI.showScreen('screen-grades');
+                return this.loadGradesMenu();
             },
             'screen-grades': () => {
                 this.state.currentGrade = null;
@@ -1011,11 +1092,7 @@ const App = {
                 profiles,
                 (p) => {
                     Storage.setCurrentUser(p.name);
-                    this.loadGradesMenu();
-                },
-                (id) => {
-                    Storage.removeProfile(id);
-                    this.renderProfilesScreen();
+                    this.resumeProfile().then((ok) => ok || this.loadGradesMenu());
                 }
             );
         }
@@ -1070,6 +1147,11 @@ const App = {
     showProfileCustomize(profile) {
         this.state.customizingProfile = profile.name;
         this.renderProfileCustomizeScreen(profile);
+        document.getElementById('btn-profile-delete').onclick = () => {
+            if (!confirm(`Veux-tu vraiment supprimer le profil de ${profile.name} ?\n\nSes étoiles, ses badges et ses cartes seront perdus.`)) return;
+            Storage.removeProfile(profile.name);
+            this.renderProfilesScreen();
+        };
         UI.showScreen('screen-profile-customize');
     },
 
@@ -1084,11 +1166,17 @@ const App = {
             const check = window.Validators?.validateIndexData(d);
             if (check && !check.valid) throw new Error(check.reason);
             this.applyVisualContext();
-            UI.renderMenu('grades-list', d.grades, (g) => this.loadGrade(g));
-            const coinsEl = document.getElementById('grimoire-entry-coins');
-            if (coinsEl) coinsEl.textContent = `🪙 ${Storage.getCoins()}`;
+            // Le Grand Quiz occupe la case laissée libre par les cinq classes.
+            const quizTile = document.getElementById('btn-open-quiz');
+            const mine = Storage.getProfileGrade();
+            UI.renderMenu('grades-list', d.grades.map((g) => (g.id === mine ? { ...g, subtitle: 'Ma classe' } : g)), (g) => this.loadGrade(g));
+            document.querySelectorAll('#grades-list .menu-card').forEach((card, i) => card.classList.toggle('is-mine', d.grades[i]?.id === mine));
+            if (quizTile) document.getElementById('grades-list').append(quizTile);
             UI.renderStreakBanner(Storage.getStreak(), Storage.getPreference('quiet_mode'));
-            this.refreshNewsBadge();
+            const attente = this.state.pendingBrowseMode;
+            document.querySelector('#screen-grades h2').textContent = attente ? 'Dans quelle classe ?' : 'Ta classe ?';
+            document.getElementById('grades-lead').textContent = attente === 'lessons' ? 'Choisis ta classe pour voir ses leçons.'
+                : attente ? 'Choisis ta classe pour voir ses exercices.' : 'Choisis ta classe pour retrouver les bonnes activités.';
             UI.showScreen('screen-grades');
         } catch (e) { 
             console.error(e);
@@ -1108,25 +1196,61 @@ const App = {
             if (!Array.isArray(topLevelEntries) || topLevelEntries.length === 0) throw new Error("Aucun thème disponible.");
             this.state.currentGrade = { ...d, themes: this.normalizeGradeThemes(d) };
             this.state.currentGrade.gradeId = g.id || d.id || "unknown_grade";
+            // La première classe choisie est la sienne ; les suivantes sont des visites.
+            if (!Storage.getProfileGrade()) Storage.setProfileGrade(this.state.currentGrade.gradeId);
             this.state.currentBrowseMode = null;
             this.state.currentSubject = null;
             this.state.currentTheme = null;
             this.applyVisualContext();
-            this.showBrowseModeMenu();
+            const pending = this.state.pendingBrowseMode;
+            this.state.pendingBrowseMode = null;
+            if (pending) this.selectBrowseMode(pending);
+            else this.showBrowseModeMenu();
         } catch (e) {
             console.error(e);
             alert(`Impossible de charger ce niveau.\n${e.message || ""}`.trim());
         }
     },
 
+    /** En visite dans une autre classe : revenir à la sienne, ou adopter celle-ci (passage en classe supérieure). */
+    renderVisitBar(mine) {
+        const bar = document.getElementById('visit-bar');
+        if (!bar) return;
+        bar.classList.toggle('is-hidden', !mine);
+        bar.replaceChildren();
+        if (!mine) return;
+        const add = (text, onclick) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = text;
+            button.onclick = onclick;
+            bar.append(button);
+        };
+        add(`← Retour au ${mine.toUpperCase()}`, () => this.resumeProfile().then((ok) => ok || this.loadGradesMenu()));
+        add("C'est ma classe", () => {
+            Storage.setProfileGrade(this.state.currentGrade.gradeId);
+            this.showHome();
+        });
+    },
+
     showBrowseModeMenu() {
         const grade = this.state.currentGrade;
         if (!grade) return;
 
-        UI.renderDailyChallenge(Storage.getCurrentUser() ? Storage.getDailyChallenge() : null);
+        const mine = Storage.getProfileGrade();
+        const visiting = !!mine && mine !== grade.gradeId;
+        this.renderVisitBar(visiting ? mine : null);
+        document.querySelector('#screen-mode h2').textContent = visiting
+            ? `Visite du ${grade.title || grade.gradeId}`
+            : Storage.getCurrentUser() || 'Choisis ton parcours';
+        document.getElementById('btn-switch-profile')?.classList.toggle('is-hidden', visiting || Storage.getProfiles().length < 2);
+        this.refreshNewsBadge();
+
+        UI.renderDailyChallenge(Storage.getCurrentUser() && !visiting ? Storage.getDailyChallenge() : null);
         UI.renderTodayRecap(
             Storage.getCurrentUser() ? Storage.getTodayActivity() : null,
-            Storage.getAvatarEvolutionState()?.emoji || '🦉'
+            Storage.getAvatarEvolutionState()?.emoji || '🦉',
+            Storage.getPreference('quiet_mode') ? 0 : Storage.getStreak()?.current
         );
 
         const modes = [];
@@ -1150,19 +1274,8 @@ const App = {
                 mode: 'exercises',
                 icon: '✏️',
                 title: "Je m'entraîne",
-                subtitle: `${exercisesCount} exercice${exercisesCount > 1 ? 's' : ''} pour jouer et réussir`,
+                subtitle: `${exercisesCount} exercice${exercisesCount > 1 ? 's' : ''} pour réussir`,
                 helper: "Je m'entraîne tout de suite."
-            });
-        }
-
-        if (exercisesCount > 0) {
-            modes.push({
-                id: 'browse-progress',
-                mode: 'progress',
-                icon: '📊',
-                title: 'Ma progression',
-                subtitle: 'Mes étoiles et mes scores',
-                helper: 'Je regarde ce que j\'ai déjà réussi.'
             });
         }
 
@@ -1188,6 +1301,15 @@ const App = {
             });
         }
 
+        modes.push({
+            id: 'browse-quiz',
+            mode: 'quiz',
+            icon: '🧠',
+            title: 'Le Grand Quiz',
+            subtitle: 'Culture générale, en famille',
+            helper: "Je défie quelqu'un de la maison."
+        });
+
         const weakCount = this.getWeakExercises().length;
         if (weakCount > 0) {
             modes.push({
@@ -1200,7 +1322,10 @@ const App = {
             });
         }
 
-        UI.renderBrowseModes(modes, (entry) => this.selectBrowseMode(entry.mode));
+        const isMain = (entry) => entry.mode === 'lessons' || entry.mode === 'exercises';
+        const onSelect = (entry) => this.selectBrowseMode(entry.mode);
+        UI.renderBrowseModes(modes.filter(isMain), onSelect);
+        UI.renderBrowseModes(modes.filter((entry) => !isMain(entry)), onSelect, 'mode-extras');
         UI.showScreen('screen-mode');
     },
 
@@ -1329,7 +1454,25 @@ const App = {
         { version: 1, icon: '🖼️', text: "Tes cartes en avatar : choisis ta préférée avec le bouton ✏️ de ton profil." },
         { version: 1, icon: '🧠', text: "Le Grand Quiz : 900 questions de culture générale — défie toute ta famille !" },
         { version: 1, icon: '📚', text: "Des centaines de nouvelles questions et leçons dans toutes les matières." },
-        { version: 1, icon: '✍️', text: "En CM : le passé simple et l'atelier d'écriture font leur entrée !" }
+        { version: 1, icon: '✍️', text: "En CM : le passé simple et l'atelier d'écriture font leur entrée !" },
+        { version: 2, icon: '📏', text: "La ligne graduée : place un nombre ou une fraction au bon endroit, du CP au CM1." },
+        { version: 2, icon: '🔢', text: "Les opérations à virgule : pose-les comme les grands, virgules bien alignées." },
+        { version: 2, icon: '🎲', text: "En CM2 : les probabilités, les algorithmes et le nombre manquant arrivent." },
+        { version: 2, icon: '➗', text: "En CE2 : additions, soustractions et multiplications posées, enfin au complet." },
+        { version: 2, icon: '🗺️', text: "La carte des régions de France arrive en CE1 et en CE2 : à toi de les retrouver !" },
+        { version: 2, icon: '🤝', text: "En EMC : stéréotypes et préjugés au CE1, la République et le maire au CE2." },
+        { version: 2, icon: '💻', text: "En CM : bien se comporter en ligne, et comprendre les traces qu'on y laisse." },
+        { version: 3, icon: '🔟', text: "En CM1 : les grands nombres jusqu'aux millions, la soustraction de fractions et la symétrie, chacun avec sa leçon." },
+        { version: 4, icon: '➕', text: "En CE1 : poser une addition ou une soustraction, et les signes < = > ont enfin leur leçon. Le quadrillage affiche ses numéros !" },
+        { version: 5, icon: '🚀', text: "L'application démarre bien plus vite, et tu peux répondre avec le clavier de l'ordinateur." },
+        { version: 5, icon: '🌱', text: "En CP, CE1 et CE2 : suites de nombres, monuments, symboles de la République, naissance des animaux…" },
+        { version: 5, icon: '🎓', text: "En CM1 et CM2 : comparer des fractions, le hasard, le conditionnel, la Renaissance, le cycle de l'eau…" },
+        { version: 6, icon: '💬', text: "L'anglais arrive, du CP au CM2 : touche un mot, écoute-le et répète !" },
+        { version: 7, icon: '🧭', text: "Nouveau menu : tes cinq rubriques sont toujours sous la main, et tes réglages sont dans « Moi »." },
+        { version: 8, icon: '✨', text: "Leçons et exercices plus faciles à trouver, et une écriture plus lisible." },
+        { version: 9, icon: '🎨', text: "Chaque rubrique a maintenant sa couleur : ocre pour apprendre, vert pour s'entraîner." },
+        { version: 10, icon: '🎒', text: "L'application se souvient de ta classe. Tu peux toujours visiter les autres !" },
+        { version: 11, icon: '🗺️', text: "Les cartes de géographie sont toutes neuves, et elles t'apprennent le nom des pays que tu touches." }
     ],
 
     get latestNewsVersion() {
@@ -1372,6 +1515,10 @@ const App = {
     selectBrowseMode(mode) {
         if (mode === 'progress') {
             this.showProgressScreen();
+            return;
+        }
+        if (mode === 'quiz') {
+            this.showQuizHome();
             return;
         }
         if (mode === 'champion') {
@@ -1578,7 +1725,6 @@ const App = {
 
         const title = document.querySelector('#screen-library h2');
         const lead = document.getElementById('library-lead');
-        if (title) title.textContent = `Bibliothèque ${grade.title || grade.gradeId || ''}`.trim();
 
         this.state.libraryActiveSubject = null;
         const onSelectLesson = (entry) => {
@@ -1591,23 +1737,34 @@ const App = {
 
         const renderLibraryList = () => {
             const activeIndex = this.state.libraryActiveSubject;
-            const activeGroups = Number.isInteger(activeIndex) ? [groups[activeIndex]] : groups;
-            const entries = [];
-            for (const group of activeGroups) entries.push(group.section, ...group.lessons);
-
-            if (lead) {
-                lead.textContent = Number.isInteger(activeIndex)
-                    ? `Leçons de ${groups[activeIndex].title}.`
-                    : "Choisis une leçon à revoir. Elles sont rangées par matière pour retrouver l'essentiel plus vite.";
-            }
-
-            UI.renderJumpBar('library-jumpbar', groups, activeIndex, (index) => {
+            const active = groups[activeIndex] || null;
+            const choose = (index) => {
                 this.state.libraryActiveSubject = index;
                 renderLibraryList();
                 const screen = document.getElementById('screen-library');
                 if (screen) screen.scrollTop = 0;
-            });
-            UI.renderMenu('library-list', entries, onSelectLesson);
+            };
+
+            if (title) title.textContent = active ? active.title : 'Choisis une matière';
+            if (lead) lead.textContent = active ? 'Choisis une leçon.' : 'Choisis une matière pour voir ses leçons.';
+            UI.renderJumpBar('library-jumpbar', active ? groups : [], activeIndex, choose);
+            if (active) {
+                UI.renderMenu('library-list', active.lessons, onSelectLesson);
+                return;
+            }
+            // À l'arrivée, les matières : toutes les leçons d'un coup faisaient dix écrans à dérouler.
+            const subjects = this.state.currentGrade?.subjects || [];
+            UI.renderMenu('library-list', groups.map((group, index) => ({
+                id: `library-subject-${index}`,
+                icon: subjects.find((subject) => subject.title === group.title)?.icon || group.icon,
+                title: group.title,
+                subtitle: `${group.lessons.length} leçon${group.lessons.length > 1 ? 's' : ''}`,
+                index
+            })), (entry) => choose(entry.index));
+        };
+        this.showLibrarySubjects = () => {
+            this.state.libraryActiveSubject = null;
+            renderLibraryList();
         };
 
         renderLibraryList();
@@ -1628,7 +1785,7 @@ const App = {
                 alert("Aucun contenu disponible pour ce parcours.");
                 return this.showBrowseModeMenu();
             }
-            const title = mode === 'lessons' ? 'Choisis une matière pour apprendre' : 'Choisis une matière pour t’entraîner';
+            const title = 'Choisis une matière';
             const screenTitle = document.querySelector('#screen-themes h2');
             if (screenTitle) screenTitle.textContent = title;
             if (themesLead) {
@@ -1706,7 +1863,7 @@ const App = {
                     subthemes,
                     subtitle: mode === 'lessons'
                         ? `${total} leçon${total > 1 ? 's' : ''} à découvrir`
-                        : `${total} exercice${total > 1 ? 's' : ''} pour s'entraîner`
+                        : `${total} exercice${total > 1 ? 's' : ''}`
                 };
             })
             .filter(Boolean);
@@ -2107,8 +2264,21 @@ const App = {
             }
         }
 
+        // Pays voisins, en gris derrière la carte : un décor, dont l'absence n'empêche pas de jouer.
+        let mapContextSvg = "";
+        const contextFile = mapSvg && this.getMapContextFile(e.params.mapId);
+        if (contextFile) {
+            try {
+                const decor = await this.fetchText([contextFile, `./${contextFile}`]);
+                if (window.Validators?.isSafeSvgMarkup?.(decor)) mapContextSvg = decor;
+            } catch (error) {
+                console.warn('Carte sans ses voisins', error);
+            }
+        }
+
         // Reset propre de l'état
         this.state.currentExercise = e;
+        this.state.currentExerciseMapContextSvg = mapContextSvg;
         this.state.currentExerciseMapSvg = mapSvg;
         this.state.currentExerciseData = exerciseData;
         this.state.currentQuestion = 0;
@@ -2146,6 +2316,7 @@ const App = {
             ...(this.state.currentExercise.params || {}),
             dataSet: this.state.currentExerciseData,
             mapSvg: this.state.currentExerciseMapSvg || "",
+            mapContextSvg: this.state.currentExerciseMapContextSvg || "",
             usedSet: this.state.usedQuestionsSet
         };
         const problem = Engines.run(this.state.currentExercise.engine, cfg, this.state.frenchLib);
@@ -2164,7 +2335,7 @@ const App = {
         this.state.problemData = problem; 
         this.state.targetAnswer = problem.answer;
         if (problem.visualType === 'audioSpelling' && problem.data) {
-            problem.data.audioSupported = this.supportsSpeechSynthesis();
+            problem.data.audioSupported = this.canSpeak(problem.data.lang);
             problem.data.audioStatus = problem.data.audioSupported ? 'ready' : 'unsupported';
         }
         if (problem.visualType === 'timelineOrder' && Array.isArray(problem.data?.currentOrder)) {
@@ -2177,6 +2348,7 @@ const App = {
 
         UI.updateKeyboardLayout(problem.inputType || "numeric", problem);
         this.refreshUI();
+        this.autoSpeakQuestion(problem);
         if (problem.visualType === 'audioSpelling') {
             setTimeout(() => {
                 if (this.state.problemData === problem) this.replayAudioSpelling();
@@ -2393,7 +2565,9 @@ const App = {
                 'fraction-build': { selectedSlices: [] },
                 'angle-classify': { selectedId: null },
                 'angle-measure': { selectedDegrees: null },
-                'construction-report': { selectedIndex: null }
+                'construction-report': { selectedIndex: null },
+                'number-line-place': { tickIndex: null },
+                'number-line-frame': { tickIndices: [] }
             };
             if (resetStates[d.boardKind]) d.userState = resetStates[d.boardKind];
             d.revealed = false;
@@ -2422,6 +2596,11 @@ const App = {
                 const index = d.userState?.selectedIndex;
                 const point = Number.isInteger(index) && Array.isArray(d.candidates) ? d.candidates[index] : null;
                 this.state.userInput = EnginesBoard.canonicalizePoint(point);
+            } else if (d.boardKind === 'number-line-place') {
+                this.state.userInput = EnginesBoard.canonicalizeTick(d.userState?.tickIndex);
+            } else if (d.boardKind === 'number-line-frame') {
+                const indices = Array.isArray(d.userState?.tickIndices) ? d.userState.tickIndices : [];
+                this.state.userInput = EnginesBoard.canonicalizeTicks(indices);
             }
             d.revealed = true;
             this.refreshUI();
@@ -2525,6 +2704,36 @@ const App = {
             return;
         }
 
+        if (val.startsWith('board-place-tick:') && d.boardKind === 'number-line-place') {
+            const index = parseInt(val.replace('board-place-tick:', ''), 10);
+            if (isNaN(index)) return;
+            if (!d.userState) d.userState = { tickIndex: null };
+            d.userState.tickIndex = index;
+            this.state.userInput = EnginesBoard.canonicalizeTick(index);
+            this.refreshUI();
+            return;
+        }
+
+        if (val.startsWith('board-toggle-tick:') && d.boardKind === 'number-line-frame') {
+            const index = parseInt(val.replace('board-toggle-tick:', ''), 10);
+            if (isNaN(index)) return;
+            if (!d.userState) d.userState = { tickIndices: [] };
+            if (!Array.isArray(d.userState.tickIndices)) d.userState.tickIndices = [];
+            const existingIdx = d.userState.tickIndices.indexOf(index);
+            if (existingIdx > -1) {
+                d.userState.tickIndices.splice(existingIdx, 1);
+            } else {
+                // Une seule paire de bornes à la fois : un 3e clic remplace la
+                // plus ancienne sélection plutôt que d'être ignoré ou de
+                // bloquer, pour rester fluide au tactile.
+                if (d.userState.tickIndices.length >= 2) d.userState.tickIndices.shift();
+                d.userState.tickIndices.push(index);
+            }
+            this.state.userInput = EnginesBoard.canonicalizeTicks(d.userState.tickIndices);
+            this.refreshUI();
+            return;
+        }
+
         if (val.startsWith('board-select-zone:') && d.boardKind === 'map-locate') {
             if (d.revealed) return;
             const zoneId = val.replace('board-select-zone:', '');
@@ -2607,6 +2816,12 @@ const App = {
         UI.updateGameDisplay(this.state.problemData, this.state.userInput, prog);
     },
 
+    /** Les cartes de pays sont découpées dans le même planisphère : il sert de décor sans aucun calage. */
+    getMapContextFile(mapId) {
+        if (mapId === 'france-regions') return 'data/maps/france-neighbours.svg';
+        return /-countries$/.test(mapId || '') ? 'data/maps/world-continents.svg' : '';
+    },
+
     validateAnswer(hasAnswered = true) {
         // 🛑 ANTI-SPAM : Si déjà en cours, on arrête tout de suite
         if (this.state.isValidating) return;
@@ -2636,18 +2851,45 @@ const App = {
         let isCorrect = false;
         if (hasAnswered) {
             isCorrect = (uInput === tAnswer);
+            // Remise en ordre : la réponse est une suite de POSITIONS (« 0,1,2,3 »).
+            // Quand une phrase contient deux mots identiques (« le chien de la
+            // voisine de Léa »), permuter les deux « de » donne exactement la même
+            // phrase, mais une autre suite de positions : elle était comptée fausse.
+            // On compare donc les mots eux-mêmes, en plus des positions. Cela
+            // n'accepte jamais plus qu'une phrase identique mot pour mot.
+            if (!isCorrect && problemData.visualType === 'wordOrder' && Array.isArray(problemData.data?.sentence) && String(userInput || '').trim() !== '') {
+                const unites = problemData.data.sentence;
+                const enMots = (suite) => String(suite).split(',').map((i) => unites[Number(i)]);
+                const saisis = enMots(userInput);
+                const attendus = enMots(targetAnswer);
+                const memesMots = (liste) => saisis.length === liste.length
+                    && saisis.every((mot, i) => mot !== undefined && mot === liste[i]);
+                // + les variantes déclarées dans les données (adverbe avant ou après le participe...)
+                isCorrect = memesMots(attendus)
+                    || (Array.isArray(problemData.data.variantes) && problemData.data.variantes.some(memesMots));
+            }
             // Mots composés (spelling/audioSpelling) : le tiret/espace n'est
             // pas la compétence testée (c'est l'orthographe des lettres) —
             // on accepte "sous-marin", "sous marin" et "sousmarin" comme
             // équivalents, dans les deux sens (saisie et réponse attendue).
+            // Même logique pour « œ » : ce sont les lettres o et e, liées par
+            // la typographie. Un clavier physique AZERTY n'a pas de touche œ,
+            // donc « oeil » est accepté pour « œil », et inversement.
             if (!isCorrect && ['spelling', 'audioSpelling'].includes(problemData.visualType)) {
-                const collapse = s => s.replace(/[-\s]+/g, " ").trim();
-                const strip = s => s.replace(/[-\s]/g, "");
+                const lig = s => s.replace(/œ/g, "oe").replace(/æ/g, "ae");
+                const collapse = s => lig(s).replace(/[-\s]+/g, " ").trim();
+                const strip = s => lig(s).replace(/[-\s]/g, "");
                 isCorrect = collapse(uInput) === collapse(tAnswer) || strip(uInput) === strip(tAnswer);
             }
             // Tolérance horloge : accepte "1h30" écrit "130" sans le zéro initial (heures 1-9)
             if (!isCorrect && problemData.visualType === 'clock' && /^\d{3}$/.test(uInput) && /^\d{4}$/.test(tAnswer)) {
                 isCorrect = ("0" + uInput) === tAnswer;
+            }
+            // Réponse décimale : « 157 » vaut « 157,0 » et « 12,4 » vaut « 12,40 » (la leçon le dit :
+            // « 12,4 et 12,40 valent la même chose »). La comparaison de chaînes refusait un nombre
+            // juste dès que la réponse attendue finissait par un zéro (15 % des additions de dixièmes).
+            if (!isCorrect && /^\d+,\d+$/.test(tAnswer) && /^\d+(?:[.,]\d+)?$/.test(uInput)) {
+                isCorrect = Number(uInput.replace(',', '.')) === Number(tAnswer.replace(',', '.'));
             }
         }
 

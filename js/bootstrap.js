@@ -229,6 +229,163 @@
         });
     }
 
+    // --- Mises à jour de l'application -------------------------------------
+    // Détection : reg.update() au chargement, au retour au premier plan, à la
+    // reconnexion et toutes les 30 min (sw.js est enregistré avec
+    // updateViaCache:'none', donc sw.js et version.js ne passent jamais par le
+    // cache HTTP). Application : jamais automatique, un bandeau « Actualiser »
+    // laisse l'enfant ou le parent choisir le moment ; il reste caché pendant
+    // un exercice ou un quiz.
+    const UPDATE_CHECK_MIN_GAP_MS = 10 * 60 * 1000;
+    const UPDATE_CHECK_INTERVAL_MS = 30 * 60 * 1000;
+    const UPDATE_INSTALL_TIMEOUT_MS = 60 * 1000;
+    const UPDATE_APPLY_FALLBACK_MS = 15 * 1000;
+    const WARMUP_DELAY_MS = 8 * 1000;
+    const BUSY_SCREENS = ['screen-game', 'screen-quiz-play'];
+
+    const Updates = {
+        reg: null,
+        pending: false,
+        dismissed: false,
+        applying: false,
+        reloading: false,
+        hadController: false,
+        lastCheck: 0,
+        banner: null,
+
+        currentScreenId() {
+            return document.querySelector('.screen.active, .screen.active--back')?.id || '';
+        },
+
+        isBusy() {
+            return BUSY_SCREENS.includes(this.currentScreenId());
+        },
+
+        ensureBanner() {
+            if (this.banner) return this.banner;
+            const el = document.createElement('div');
+            el.id = 'update-banner';
+            el.className = 'update-banner';
+            el.setAttribute('role', 'status');
+            el.hidden = true;
+            el.innerHTML =
+                '<span class="update-banner-text">✨ Nouvelle version disponible</span>' +
+                '<button type="button" class="update-banner-btn">Actualiser</button>' +
+                '<button type="button" class="update-banner-close" aria-label="Plus tard" title="Plus tard">✕</button>';
+            el.querySelector('.update-banner-btn').addEventListener('click', () => this.apply());
+            el.querySelector('.update-banner-close').addEventListener('click', () => {
+                this.dismissed = true;
+                this.renderBanner();
+            });
+            // Dans #app (et non dans <body>) pour hériter des jetons du thème sombre.
+            (document.getElementById('app') || document.body).appendChild(el);
+            this.banner = el;
+            return el;
+        },
+
+        renderBanner() {
+            const show = this.pending && !this.dismissed && !this.isBusy();
+            if (!show && !this.banner) return;
+            this.ensureBanner().hidden = !show;
+        },
+
+        markPending() {
+            this.pending = true;
+            this.dismissed = false;
+            this.renderBanner();
+        },
+
+        // Surveille les nouveaux workers : « installed » alors qu'un worker
+        // contrôle déjà la page = une version prête, en attente d'activation.
+        watch(reg) {
+            this.reg = reg;
+            this.hadController = !!navigator.serviceWorker.controller;
+            const track = (worker) => {
+                if (!worker) return;
+                const onState = () => {
+                    if (worker.state === 'installed' && navigator.serviceWorker.controller) this.markPending();
+                };
+                worker.addEventListener('statechange', onState);
+                onState();
+            };
+            track(reg.waiting); // installée lors d'une visite précédente
+            reg.addEventListener('updatefound', () => track(reg.installing));
+        },
+
+        check(force = false) {
+            if (!this.reg || navigator.onLine === false) return Promise.resolve(false);
+            const now = Date.now();
+            if (!force && now - this.lastCheck < 60 * 1000) return Promise.resolve(false);
+            this.lastCheck = now;
+            return this.reg.update().then(() => true).catch(() => false);
+        },
+
+        // Active la version prête puis recharge (via « controllerchange »).
+        apply() {
+            this.applying = true;
+            const waiting = this.reg && this.reg.waiting;
+            if (!waiting) {
+                this.reloadOnce();
+                return;
+            }
+            waiting.postMessage({ type: 'SKIP_WAITING' });
+            // Filet : si le changement de worker n'arrive jamais, on recharge quand même.
+            setTimeout(() => this.reloadOnce(), UPDATE_APPLY_FALLBACK_MS);
+        },
+
+        reloadOnce() {
+            if (this.reloading) return;
+            this.reloading = true;
+            window.location.reload();
+        },
+
+        // Vérification demandée (menu « Mettre à jour l'application ») : renvoie
+        // 'applying' | 'uptodate' | 'error'. onDownloading() est appelé si une
+        // version est en cours de téléchargement.
+        async checkNow(options = {}) {
+            if (!this.reg) return 'error';
+            try {
+                await this.reg.update();
+            } catch (error) {
+                return 'error';
+            }
+            this.lastCheck = Date.now();
+
+            const installing = this.reg.installing;
+            if (installing && installing.state === 'installing') {
+                if (typeof options.onDownloading === 'function') options.onDownloading();
+                await new Promise((resolve) => {
+                    const timer = setTimeout(resolve, UPDATE_INSTALL_TIMEOUT_MS);
+                    installing.addEventListener('statechange', () => {
+                        if (installing.state !== 'installing') {
+                            clearTimeout(timer);
+                            resolve();
+                        }
+                    });
+                });
+            }
+
+            if (this.reg.waiting || this.pending) {
+                this.apply();
+                return 'applying';
+            }
+            return this.reg.installing ? 'error' : 'uptodate';
+        },
+
+        // Télécharge les cartes du Grimoire en arrière-plan (une fois par appareil) :
+        // elles ne font plus partie de l'installation d'une version (voir sw.js).
+        scheduleWarmup() {
+            if (navigator.connection && navigator.connection.saveData) return;
+            const run = () => navigator.serviceWorker.ready
+                .then((reg) => { if (reg.active) reg.active.postMessage({ type: 'WARM_CARDS' }); })
+                .catch(() => {});
+            setTimeout(() => {
+                if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 10000 });
+                else run();
+            }, WARMUP_DELAY_MS);
+        }
+    };
+
     function registerServiceWorker() {
         const isLocalLive =
             ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname) ||
@@ -258,33 +415,47 @@
                 return;
             }
 
-            let refreshing = false;
+            // Le rechargement n'a lieu que si l'utilisateur a demandé la mise à jour :
+            // plus de rechargement parasite à la première installation, ni en plein exercice.
             navigator.serviceWorker.addEventListener('controllerchange', () => {
-                if (refreshing) return;
-                refreshing = true;
-                window.location.reload();
+                if (Updates.applying) {
+                    Updates.reloadOnce();
+                } else if (Updates.hadController) {
+                    // Une autre fenêtre a activé une nouvelle version : celle-ci reste
+                    // sur l'ancien code tant qu'on ne la recharge pas.
+                    Updates.markPending();
+                }
             });
 
-            navigator.serviceWorker.register('./sw.js')
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
                 .then((reg) => {
-                    if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-                    reg.addEventListener('updatefound', () => {
-                        const worker = reg.installing;
-                        if (!worker) return;
-                        worker.addEventListener('statechange', () => {
-                            if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-                                worker.postMessage({ type: 'SKIP_WAITING' });
-                            }
-                        });
-                    });
+                    Updates.watch(reg);
                     console.log('[SW] inscrit', reg.scope);
 
-                    // Sur iOS/Safari (surtout en PWA plein écran), le check de
-                    // mise à jour automatique du navigateur est peu fiable et
-                    // peut ne jamais se déclencher pendant des jours. On force
-                    // ici une vérification à chaque ouverture d'app plutôt que
-                    // de compter uniquement sur ce cycle natif.
-                    reg.update().catch(() => {});
+                    // Sur iOS/Safari (surtout en PWA plein écran), le contrôle de
+                    // mise à jour natif est peu fiable et peut ne jamais se
+                    // déclencher pendant des jours : on le provoque nous-mêmes.
+                    Updates.check(true);
+                    Updates.scheduleWarmup();
+
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.visibilityState === 'visible'
+                            && Date.now() - Updates.lastCheck >= UPDATE_CHECK_MIN_GAP_MS) {
+                            Updates.check();
+                        }
+                    });
+                    window.addEventListener('online', () => Updates.check());
+                    setInterval(() => {
+                        if (document.visibilityState === 'visible') Updates.check();
+                    }, UPDATE_CHECK_INTERVAL_MS);
+                    window.addEventListener('dn:screenchange', () => Updates.renderBanner());
+
+                    window.dnUpdates = {
+                        check: (force) => Updates.check(force),
+                        checkNow: (options) => Updates.checkNow(options),
+                        apply: () => Updates.apply(),
+                        hasPending: () => Updates.pending
+                    };
                 })
                 .catch((err) => console.log('[SW] echec', err));
         });

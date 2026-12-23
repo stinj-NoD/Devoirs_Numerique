@@ -546,7 +546,7 @@ const Storage = {
         return { cards: results, refundTotal };
     },
 
-    _canonicalSubjects: ['maths', 'francais', 'histoire', 'geo', 'sciences', 'emc'],
+    _canonicalSubjects: ['maths', 'francais', 'histoire', 'geo', 'sciences', 'emc', 'anglais'],
 
     // Matière canonique d'après l'id d'un nœud sujet des fichiers de niveaux
     // (ex: 'cm1-maths-subject' → 'maths'). Source de vérité pour classer un
@@ -560,6 +560,7 @@ const Storage = {
         if (id.includes('geographie') || id.includes('geo')) return 'geo';
         if (id.includes('sciences')) return 'sciences';
         if (id.includes('emc')) return 'emc';
+        if (id.includes('anglais')) return 'anglais';
         return null;
     },
 
@@ -603,6 +604,17 @@ const Storage = {
         }
 
         this._setItem(this._currentUserKey, resolvedName);
+    },
+
+    /** Classe habituelle d'un enfant : retrouvée à chaque ouverture (visiter une autre classe ne la change pas). */
+    getProfileGrade(name = this.getCurrentUser()) {
+        const id = name ? this._getItem(`grade_${name}`) : null;
+        return /^[a-z0-9_-]{1,20}$/i.test(id || '') ? id : null;
+    },
+
+    setProfileGrade(gradeId, name = this.getCurrentUser()) {
+        if (!name || !/^[a-z0-9_-]{1,20}$/i.test(gradeId || '')) return;
+        this._setItem(`grade_${name}`, gradeId);
     },
 
     getCurrentUser() {
@@ -917,6 +929,7 @@ const Storage = {
         this._removeItem(`cards_${resolvedName}`);
         this._removeItem(this._getAppearanceKey(resolvedName));
         this._removeItem(`news_seen_${resolvedName}`);
+        this._removeItem(`grade_${resolvedName}`);
         this._removeQuizScoresOf(resolvedName);
 
         if (this._normalizeProfileName(this.getCurrentUser()) === normalized) {
@@ -1184,6 +1197,7 @@ const Storage = {
                     lessonViews: this._readLessonViews(cleanName).views,
                     streak: { current: streak.current, best: streak.best, lastDay: streak.lastDay },
                     appearance: this.getProfileAppearance(cleanName),
+                    grade: this.getProfileGrade(cleanName),
                     avatarState: this._safeParseObject(this._getItem(`avatar_state_${cleanName}`)),
                     activityLog: this._safeParseObject(this._getItem(`activity_log_${cleanName}`)),
                     champion: this._safeParseObject(this._getItem(`champion_${cleanName}`)),
@@ -1266,6 +1280,7 @@ const Storage = {
             }
             // L'apparence en dernier : le déblocage d'un accessoire dépend des
             // badges, donc des records qui viennent d'être restaurés.
+            if (typeof profile.grade === 'string') this.setProfileGrade(profile.grade, cleanName);
             if (profile.appearance && typeof profile.appearance === 'object') {
                 this.setProfileAppearance(cleanName, {
                     accent: profile.appearance.accent,
@@ -1309,6 +1324,20 @@ const Storage = {
             attempts: Math.max(0, Number(entry?.attempts) || 0),
             stars: Math.max(0, Number(entry?.stars) || 0)
         };
+    },
+
+    /** Exercices faits par jour, du plus ancien à aujourd'hui (jours comptés en UTC, comme le journal). */
+    getLastSevenDays(name = this.getCurrentUser()) {
+        const key = this._getActivityLogKey(name);
+        const log = key ? this._safeParseObject(this._getItem(key)) : {};
+        const today = this._dayNumber(Date.now());
+        return Array.from({ length: 7 }, (_, i) => {
+            const day = today - 6 + i;
+            return {
+                name: new Date(day * 86400000).toLocaleDateString('fr-FR', { weekday: 'long', timeZone: 'UTC' }),
+                attempts: Math.max(0, Number(log[day]?.attempts) || 0)
+            };
+        });
     },
 
     getWeeklyActivity(name = this.getCurrentUser()) {
@@ -1626,6 +1655,7 @@ const Storage = {
         { id: 'master-histoire', icon: '🏛️', label: 'Historien en herbe', test: (s) => (s.subjectMastery['histoire'] || 0) >= 5 },
         { id: 'master-sciences', icon: '🔬', label: 'Petit scientifique', test: (s) => (s.subjectMastery['sciences'] || 0) >= 5 },
         { id: 'master-geo', icon: '🗺️', label: 'Géographe en herbe', test: (s) => (s.subjectMastery['geo'] || 0) >= 5 },
+        { id: 'master-anglais', icon: '💬', label: 'Super en anglais', test: (s) => (s.subjectMastery['anglais'] || 0) >= 5 },
         // Persévérance : exercices "rattrapés" (< 50 % transformé en ≥ 75 %)
         { id: 'rattrapage-1', icon: '🎯', label: 'Premier rattrapage', test: (s) => s.redemptions >= 1 },
         { id: 'rattrapage-5', icon: '💪', label: '5 rattrapages', test: (s) => s.redemptions >= 5 },
@@ -1681,7 +1711,8 @@ const Storage = {
         geographie: 'geo', geo: 'geo', plan: 'geo',
         sciences: 'sciences',
         // EMC : pas de badge pour l'instant, mais compté pour usage futur
-        emc: 'emc'
+        emc: 'emc',
+        anglais: 'anglais'
     },
 
     _extractSubjectFromExerciseId(exerciseId) {

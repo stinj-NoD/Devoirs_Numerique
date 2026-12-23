@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#4A90E2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Application éducative pour réviser le calcul et le français du CP au CM2.">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,19 +38,15 @@
             <span id="header-avatar" class="header-avatar is-hidden" aria-hidden="true"></span>
             <strong id="app-title">DEVOIR NUMÉRIQUE</strong>
         </span>
-        <button id="btn-home" type="button" class="btn btn--header btn-header" aria-label="Menu">☰</button>
+        <button id="btn-coins" type="button" class="header-coins" hidden></button>
+        <nav id="tab-bar" class="tab-bar" aria-label="Rubriques" hidden>
+            <button type="button" class="tab" data-tab="home"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span class="tab-label">Accueil</span></button>
+            <button type="button" class="tab" data-tab="learn"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7C10 5.3 7 5 4 5v13c3 0 6 .3 8 2 2-1.700 5-2 8-2V5c-3 0-6 .3-8 2z"/><path d="M12 7v13"/></svg><span class="tab-label">Apprendre</span></button>
+            <button type="button" class="tab" data-tab="train"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 16-1 4 4-1L19 8l-3-3z"/><path d="m14 7 3 3"/></svg><span class="tab-label">S'entraîner</span></button>
+            <button type="button" class="tab" data-tab="grimoire"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="4" width="11" height="15" rx="2"/><path d="M5 7.500v11A2.500 2.500 0 0 0 7.500 21H15"/><path d="m13.500 8.500.9 2 2.100.900-2.100.900-.9 2-.9-2-2.100-.900 2.100-.900z"/></svg><span class="tab-label">Grimoire</span></button>
+            <button type="button" class="tab" data-tab="me"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.6-3.600 3.400-5.500 7-5.500s6.400 1.900 7 5.500"/></svg><span class="tab-label">Moi</span></button>
+        </nav>
     </header>
-    <div id="nav-sheet" class="nav-sheet" hidden aria-hidden="true">
-        <button id="nav-sheet-backdrop" type="button" class="nav-sheet-backdrop" aria-label="Fermer le menu"></button>
-        <aside class="nav-sheet-panel" role="dialog" aria-modal="true" aria-label="Menu navigation">
-            <div class="nav-sheet-head">
-                <strong>Navigation</strong>
-                <button id="nav-sheet-close" type="button" class="btn btn--header btn-header" aria-label="Fermer">✕</button>
-            </div>
-            <div id="nav-sheet-actions" class="nav-sheet-actions"></div>
-        </aside>
-    </div>
-
     <section id="screen-onboarding" class="screen active onboarding-screen">
         <h1>Bienvenue !</h1>
         <p class="screen-lead">Devoir Numérique t'aide à apprendre et t'entraîner, classe par classe.</p>
@@ -132,26 +128,47 @@
 
     <section id="screen-parents" class="screen">
         <h2>Suivi des enfants</h2>
-        <p class="screen-lead">Progression cumulée sur toutes les classes, profil par profil.</p>
+        <div id="parents-children" class="parents-children" role="group" aria-label="Choisir un enfant"></div>
         <div id="parents-dashboard-list" class="parents-dashboard-list"></div>
-        <button id="btn-parents-export" type="button" class="btn card card--action">
-            <span class="card-title">💾 EXPORTER LES DONNÉES</span>
-        </button>
+        <div class="parents-actions">
+            <div>
+                <h3 class="me-section-title">Sauvegarde</h3>
+                <div class="me-rows">
+                    <button id="btn-parents-export" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">💾</span>
+                        <span class="me-row-text"><span class="me-row-title">Exporter les données</span><span class="me-row-subtitle">Pour changer d'appareil sans rien perdre</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                    <button id="btn-parents-import" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">📥</span>
+                        <span class="me-row-text"><span class="me-row-title">Restaurer une sauvegarde</span><span class="me-row-subtitle">Depuis un fichier exporté</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <h3 class="me-section-title">Aide et sécurité</h3>
+                <div class="me-rows">
+                    <button id="btn-parents-program" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">📘</span>
+                        <span class="me-row-text"><span class="me-row-title">Programme couvert</span><span class="me-row-subtitle">Les notions, classe par classe</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                    <button id="btn-parents-guide" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">❓</span>
+                        <span class="me-row-text"><span class="me-row-title">Mode d'emploi</span><span class="me-row-subtitle">L'essentiel en une page</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                    <button id="btn-parents-change-pin" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">🔑</span>
+                        <span class="me-row-text"><span class="me-row-title">Changer le code parent</span><span class="me-row-subtitle">4 chiffres</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                </div>
+            </div>
+        </div>
         <a id="parents-export-link" class="u-hidden" download="devoir-numerique-export.json" aria-hidden="true"></a>
-        <button id="btn-parents-import" type="button" class="btn card card--action">
-            <span class="card-title">📥 RESTAURER UNE SAUVEGARDE</span>
-        </button>
         <input id="parents-import-file" type="file" accept=".json,application/json" class="u-hidden" aria-hidden="true">
-
-        <button id="btn-parents-program" type="button" class="btn card card--action">
-            <span class="card-title">📘 VOIR LE PROGRAMME COUVERT</span>
-        </button>
-        <button id="btn-parents-guide" type="button" class="btn card card--action">
-            <span class="card-title">❓ MODE D'EMPLOI</span>
-        </button>
-        <button id="btn-parents-change-pin" type="button" class="btn card card--action">
-            <span class="card-title">CHANGER LE CODE PARENT</span>
-        </button>
     </section>
 
     <section id="screen-parents-guide" class="screen">
@@ -257,6 +274,7 @@
             <div class="profile-customize-title">Ton avatar (cartes du Grimoire)</div>
             <div id="profile-customize-card-avatar" class="profile-customize-card-avatar"></div>
         </div>
+        <button id="btn-profile-delete" type="button" class="profile-delete">Supprimer ce profil</button>
         <button id="btn-profile-customize-done" class="btn card card--action card--action-primary">
             <span class="card-title card-title-on-dark">TERMINÉ</span>
         </button>
@@ -266,27 +284,10 @@
         <h2>Ta classe ?</h2>
         <p id="grades-lead" class="screen-lead">Choisis ta classe pour retrouver les bonnes activités.</p>
         <div id="streak-banner" class="streak-banner is-hidden" aria-live="polite"></div>
-        <button id="btn-news" type="button" class="news-pill is-hidden">
-            <span class="news-pill-spark" aria-hidden="true">✨</span> Nouveautés !
-        </button>
-        <div id="news-overlay" class="news-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Les nouveautés">
-            <div class="news-panel">
-                <h3 class="news-title">✨ Quoi de neuf ?</h3>
-                <ul id="news-list" class="news-list"></ul>
-                <button id="btn-news-close" type="button" class="btn card card--action card--action-primary">
-                    <span class="card-title card-title-on-dark">C'EST PARTI !</span>
-                </button>
-            </div>
-        </div>
         <div id="grades-list" class="grid-menu"></div>
-        <button id="btn-open-grimoire" type="button" class="btn card card--action grimoire-entry-btn">
-            <span class="card-icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 64 64" focusable="false"><defs><linearGradient id="grimoire-gold-entry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f3b13c"/></linearGradient></defs><path d="M8 46 C16 40 26 40 32 44 C38 40 48 40 56 46 L56 24 C48 18 38 18 32 22 C26 18 16 18 8 24 Z" fill="url(#grimoire-gold-entry)" stroke="#8a5b00" stroke-width="2" stroke-linejoin="round"/><path d="M32 22 L32 44" stroke="#8a5b00" stroke-width="2"/><path d="M13 27 C19 24 25 24 29 26 M13 33 C19 30 25 30 29 32 M35 26 C39 24 45 24 51 27 M35 32 C39 30 45 30 51 33" stroke="#b8862f" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32 2 L35 10 L43 13 L35 16 L32 24 L29 16 L21 13 L29 10 Z" fill="#fff"/><path d="M32 5 L34.2 10.8 L40 13 L34.2 15.2 L32 21 L29.8 15.2 L24 13 L29.8 10.8 Z" fill="url(#grimoire-gold-entry)"/><path d="M14 8 l1.4 3 3 1.4 -3 1.4 -1.4 3 -1.4 -3 -3 -1.4 3 -1.4 Z" fill="#ffe9a8"/><path d="M50 6 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2 Z" fill="#ffe9a8"/></svg></span>
-            <span class="card-title">MON GRIMOIRE</span>
-            <span id="grimoire-entry-coins" class="grimoire-entry-coins"></span>
-        </button>
         <button id="btn-open-quiz" type="button" class="btn card card--action quiz-entry-btn">
             <span class="card-icon" aria-hidden="true">🧠</span>
-            <span class="card-title">LE GRAND QUIZ</span>
+            <span class="card-title">Le Grand Quiz</span>
             <span class="quiz-entry-subtitle">Culture générale — défie ta famille !</span>
         </button>
     </section>
@@ -331,9 +332,24 @@
     <section id="screen-mode" class="screen">
         <h2>Choisis ton parcours</h2>
         <p class="screen-intro">Tu peux d'abord comprendre avec une leçon ou t'entraîner avec des exercices.</p>
+        <button id="btn-news" type="button" class="head-action news-pill is-hidden" aria-label="Nouveautés">
+            <span class="news-pill-spark" aria-hidden="true">✨</span> <span class="news-pill-text">Nouveautés</span>
+        </button>
+        <div id="news-overlay" class="news-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Les nouveautés">
+            <div class="news-panel">
+                <h3 class="news-title">✨ Quoi de neuf ?</h3>
+                <ul id="news-list" class="news-list"></ul>
+                <button id="btn-news-close" type="button" class="btn card card--action card--action-primary">
+                    <span class="card-title card-title-on-dark">C'EST PARTI !</span>
+                </button>
+            </div>
+        </div>
+        <button id="btn-switch-profile" type="button" class="head-action is-hidden" aria-label="Changer d'enfant" title="Changer d'enfant"><span aria-hidden="true">👥</span><span class="head-action-text">Changer</span></button>
+        <div id="visit-bar" class="visit-bar is-hidden"></div>
         <div id="today-recap" class="today-recap is-hidden"></div>
         <div id="daily-challenge-card" class="daily-challenge-card is-hidden"></div>
-        <div id="mode-list" class="mode-grid"></div>
+        <div id="mode-list" class="home-main"></div>
+        <div id="mode-extras" class="home-extras"></div>
     </section>
     <section id="screen-grimoire" class="screen">
         <h2>Mon Grimoire</h2>
@@ -421,6 +437,11 @@
         </button>
     </section>
 
+    <section id="screen-me" class="screen">
+        <h2>Moi</h2>
+        <div id="me-view" class="me-view"></div>
+    </section>
+
     <section id="screen-progress" class="screen">
         <h2>Ma progression</h2>
         <p id="progress-lead" class="screen-lead">Regarde le chemin parcouru dans cette classe.</p>
@@ -483,7 +504,6 @@
 <script src="js/ui-visuals.js"></script>
 <script src="js/ui-board.js"></script>
 <script src="js/ui.js"></script>
-<script src="js/data-bundle.js"></script>
 <script src="js/validators.js"></script>
 <script src="js/app.js"></script>
 <script src="js/app-parents.js"></script>
