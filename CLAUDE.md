@@ -21,6 +21,13 @@ node scripts/build-content-index.js --write   # régénère CONTENT_INDEX.json (
 ```
 Puis vérifier manuellement au minimum : une leçon, un exercice maths, un exercice français, un exercice documentaire, un retour vers résultats.
 
+**Tout contrôler en une commande (≈ 25 s, en parallèle)** — à lancer avant chaque commit :
+```bash
+node scripts/check-all.js            # données, index, quiz, audits, syntaxe, navigateur ; attendu : CHECK_ALL_OK
+node scripts/check-all.js --rapide   # sans les tests navigateur
+node scripts/smoke-ui.js             # interface seule : clavier physique, contraste ≥ 4,5 (tous les exercices, 2 thèmes), file://, hors ligne
+```
+
 **Validateurs complémentaires (Node, sans dépendance) :**
 ```bash
 node scripts/validate-subjects.js   # chaque sujet des 5 niveaux doit être reconnu par Storage.canonicalizeSubjectId (sinon ses records n'ont pas de matière pour les badges)
@@ -47,7 +54,7 @@ node --check js/app.js
 
 **Créer des exercices en lot sans doublon** : l'agent `exercise-author` (`.claude/agents/exercise-author.md`) produit des lots d'exercices/leçons sur un niveau + sous-thème donnés, en consultant `CONTENT_INDEX.json` pour ne pas dupliquer un vivier existant, puis déroule tout le workflow de validation ci-dessus. Voir aussi `docs/engine-registry.md`.
 
-Il n'y a pas de suite de tests automatisés au sens classique — la vérification passe par les validateurs ci-dessus + un test manuel dans le navigateur.
+Il n'y a pas de tests unitaires : la vérification passe par `check-all.js` ci-dessus + un regard sur l'écran modifié (`SMOKE_UI_SHOTS=<dossier>` enregistre les captures).
 
 ## Lancer l'app
 
@@ -80,7 +87,7 @@ Niveau → `subjects[]` → `subthemes[]` → `lessons[]` et/ou `exercises[]`. U
 
 ### Bundle et offline
 
-`js/data-bundle.js` embarque **tout** `data/**/*.{json,svg}` en base64 (sauf `data/maps/*.json`, jamais lus au runtime, exclus par le script). Il doit être régénéré après **tout** changement dans `data/`, sinon le mode `file://` et le fallback offline servent du contenu périmé.
+**Chargé à la demande depuis v4.77.0** (`App.ensureDataBundle`) : jamais dans `index.html` ni dans le précache, car ses 12 Mo retardaient le démarrage de plusieurs secondes sur téléphone. Conséquence : tout nouveau fichier de `data/` lu par l'app doit être ajouté à `APP_ASSETS` dans `sw.js`. `js/data-bundle.js` embarque **tout** `data/**/*.{json,svg}` en base64 (sauf `data/maps/*.json`, jamais lus au runtime, exclus par le script). Il doit être régénéré après **tout** changement dans `data/`, sinon le mode `file://` et le fallback offline servent du contenu périmé.
 
 `sw.js` : le `CACHE_NAME` dérive de `APP_VERSION` (`js/version.js`, source unique, aussi affichée dans l'UI) — `APP_VERSION` doit être incrémentée à **chaque** déploiement modifiant `data/*.json` ou du code JS/CSS, sans ça le navigateur considère `sw.js` inchangé et ne retélécharge jamais rien (particulièrement bloquant sur iOS/Safari). Mise à jour (v4.72.0) : l'installation d'une version ne précache que le code, les données et le catalogue (≈ 4 Mo) ; les 227 images de cartes (23 Mo) vivent dans un cache **persistant** `dn-cards-rN`, rempli en arrière-plan (`WARM_CARDS`) — remplacer une image en place = incrémenter `rN` dans `sw.js`. Le gestionnaire de `js/bootstrap.js` cherche une nouvelle version tout seul (chargement, retour au premier plan, reconnexion, toutes les 30 min) et affiche un bandeau « Actualiser » (caché pendant un exercice) : le nouveau worker n'est jamais activé sans demande. Le bouton « Mettre à jour l'application » (`App.forceAppUpdate()` → `window.dnUpdates.checkNow()`) force la vérification et applique tout de suite. Tout changement de `sw.js` ou du gestionnaire se vérifie avec `node scripts/smoke-update.js` (attendu : `SMOKE_UPDATE_OK`) en plus de `smoke-exercises.js`.
 

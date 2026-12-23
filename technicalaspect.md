@@ -44,6 +44,7 @@ Principes structurants :
 - [scripts/validate-data.ps1](scripts/validate-data.ps1)
 - [scripts/regenerate-data-bundle.ps1](scripts/regenerate-data-bundle.ps1)
 - `scripts/validate-subjects.js`, `scripts/validate-maps.js` : validateurs complémentaires Node
+- `scripts/check-all.js` : tous les contrôles en une commande ; `scripts/smoke-ui.js` : interface, clavier, contraste, `file://` et hors ligne
 - [sw.js](sw.js)
 - [preview-local.html](preview-local.html)
 
@@ -241,7 +242,7 @@ Deux couches doivent rester synchronisées :
 - validation hors runtime :
   - [validate-data.ps1](scripts/validate-data.ps1)
 - validation au runtime réel, sur la totalité du contenu :
-  - [smoke-exercises.js](scripts/smoke-exercises.js) — démarre les 1082 exercices dans un navigateur
+  - [smoke-exercises.js](scripts/smoke-exercises.js) — démarre tous les exercices dans un navigateur
 
 Règle absolue :
 - aucun changement de contrat JSON sans mise à jour des deux validateurs
@@ -252,6 +253,8 @@ QCM dont la bonne réponse n'est pas proposée : seul `smoke-exercises.js`, qui
 exécute réellement les moteurs, attrape ces cas.
 
 ## 7. Bundle et offline
+
+`js/data-bundle.js` (≈ 12 Mo) n'est **pas** référencé par `index.html` ni précaché : `App.ensureDataBundle()` l'injecte à la demande, en `file://` (où `fetch()` est interdit) ou si une lecture réseau échoue. Hors ligne, ce sont les fichiers `data/` précachés par `sw.js` qui servent : **tout nouveau fichier de `data/` lu par l'application doit donc être ajouté à `APP_ASSETS`** (`smoke-ui.js` vérifie le jeu hors ligne).
 
 Le projet embarque un bundle local :
 - [data-bundle.js](js/data-bundle.js)

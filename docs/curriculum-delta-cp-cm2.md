@@ -104,6 +104,21 @@ Manques **vérifiés dans les données** par les audits, non encore traités. D�
 - **Qualité du CE1 (audit du 2026-09-30) : 27 Majeurs sur 28 corrigés en v4.54.0.** Trois leçons ajoutées (signes <, = et >, addition posée, soustraction posée), 14 quiz de géographie raccourcis, une banque de vocabulaire réécrite, 4 copies exactes retirées. Détail dans `docs/content-quality-audit-ce1.md`.
 - **⏸ Arbitrage en attente — la carte des régions de France au CE1** (`ce1-geo-carte-regions`). Les deux audits se contredisent : la couverture du 2026-09-27 la juge « conforme au programme 2020 », la qualité la classe en fuite de niveau (région = CE2, organisation administrative = CM1 dans le référentiel). L'exercice est publié, sans leçon ni étiquettes, avec 6 cibles pour 5 questions. Options : le garder tel quel, y ajouter une leçon et des étiquettes, ou le reporter au CE2. **Décision à prendre par l'utilisateur** : aucun des deux audits ne suffit à trancher, et le supprimer serait un recul.
 
+## Tri du 2026-12-23 (v4.77.0) : pertinent, déjà fait, sans intérêt
+
+Le tableau du diagnostic transverse date du 28/09 : il est antérieur aux 34 leçons et 42 exercices de la v4.77.0.
+
+**Pertinent, reste à faire (par ordre d'intérêt)**
+1. Reproduction de figures sur quadrillage, règle graduée, aire par pavage : de la manipulation, pas du QCM de plus (chantier moteur).
+2. Anglais : attendu dès le CP et absent ; la synthèse vocale sait déjà parler anglais. Décision de périmètre à prendre.
+3. Noms composés et temps simples / composés au CM1, liberté et copie guidée au CP.
+
+**Déjà couvert, à ne pas refaire** : futur et imparfait au CM2, accord sujet-verbe au CM2, notre ère au CE2, solides au CP, agrandissement au CM2, patrons au CM1.
+
+**À trancher par un adulte** : puberté et reproduction humaine (CM1), état gazeux (CP).
+
+**Sans intérêt ou absurde ici** : noter automatiquement l'oral ou la lecture à voix haute, classement public d'enfants, notifications insistantes, réécriture sous un framework, empiler du QCM sur une notion déjà couverte.
+
 ## Priorisation
 
 ### P1 — bloquant pour la fidélité au nouveau programme
@@ -124,7 +139,7 @@ Manques **vérifiés dans les données** par les audits, non encore traités. D�
 
 ### P3 — contenu ponctuel, gain rapide
 - ~~CE2 `operation-posed`~~ **fait** (v4.47.0 : add/sub niveaux 2 et 3, mult niveau 1)
-- CM2 homophones lexicaux
+- ~~CM2 homophones lexicaux~~ **fait** (v4.77.0)
 - ~~CP points cardinaux~~ **fait** (v4.47.0) ; ~~repères temporels CP : alternance jour/nuit et les 12 mois~~ **fait** (v4.50.0), avec l'ordonnancement d'évènements — le moteur `timeline` étant inutilisable au CP (`history_chrono.json` n'a que des repères CM1/CM2 datés en années), tout passe par `word-order`
 - ~~CP décomposition d/u, rangement d'une série, singulier/pluriel, dictée de syllabes et de phrase~~ **fait** (v4.50.0). **Restent ouverts au CP** : la copie d'un texte court et la compréhension d'un texte suivi — d'où le `Partiel` maintenu en français.
 - ~~CE1 sommets d'un polygone, cinq sens en QCM, fractions 6/8/10, vocabulaire décrire-raconter, volume des textes suivis~~ **fait** (v4.50.0). Le manque « sommets » était un manque de **vocabulaire** : la leçon disait « coins » là où le programme attend « sommets ».

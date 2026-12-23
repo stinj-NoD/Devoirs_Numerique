@@ -79,7 +79,7 @@ Fichiers principaux :
 - [engines-board.js](js/engines-board.js) : activités interactives (cartes, classement, mémoire, fractions, cartes `map-locate`...)
 - [storage.js](js/storage.js) : profils, records, badges, économie Grimoire, streak, PIN parental, export/import
 - [validators.js](js/validators.js) : validation runtime
-- [data-bundle.js](js/data-bundle.js) : bundle `data/**/*.{json,svg}` encodé en base64 pour `file://` et le fallback offline
+- [data-bundle.js](js/data-bundle.js) : bundle `data/**/*.{json,svg}` encodé en base64, chargé à la demande pour `file://` et en secours
 - [sw.js](sw.js) : cache offline/PWA
 - [preview-local.html](preview-local.html) : aperçu autonome des leçons hors flux SPA complet, utile pour itérer vite sur le contenu
 

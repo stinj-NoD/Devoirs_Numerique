@@ -80,7 +80,7 @@ Limite importante :
 - sert [offline.html](offline.html) comme fallback de navigation
 - n'accepte que des requêtes de sa propre origine et ne met en cache que des types de réponse listés (`isAllowedRequest`, `isCacheableResponse`)
 
-Le bundle [data-bundle.js](js/data-bundle.js) offre un filet de sécurité local si certains chargements JSON échouent.
+Le bundle [data-bundle.js](js/data-bundle.js) offre un filet de sécurité local si certains chargements JSON échouent ; il est chargé à la demande, depuis la même origine uniquement (chemin fixe dans `App.ensureDataBundle`).
 
 ### 5. Surface d'entrée utilisateur
 
