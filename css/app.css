@@ -1796,7 +1796,7 @@ button,
 .lesson-check-explanation {
     margin: var(--space-3) 0 0;
     padding: var(--space-2) var(--space-3);
-    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-md);
     background: var(--color-primary-soft);
     color: var(--color-text);
     font-size: var(--font-size-sm);
@@ -8989,11 +8989,14 @@ button.collection-map--fact {
 #app .section-head .screen-lead,
 #app .section-head .screen-intro { max-width: none; margin: 4px 0 0; color: #fff; font-size: var(--font-size-sm); text-align: left; }
 
-/* Apprendre : des fiches à tranche, comme des livres. S'entraîner : des boutons ronds à lancer. */
+/* Apprendre : des cartes pleines, sans contour. S'entraîner : des cartes blanches, icône ronde et bouton à lancer. */
 #app[data-section="learn"] .menu-card:not(#screen-grades .menu-card) {
-    border-left: 6px solid var(--section);
-    background: var(--color-surface);
+    border-color: transparent;
+    background: var(--color-primary-soft);
+    box-shadow: none;
 }
+#app[data-section="learn"] .menu-card:not(#screen-grades .menu-card) .card-icon { background: var(--color-surface); }
+#app[data-section="learn"] .menu-card:not(#screen-grades .menu-card) .card-subtitle { color: var(--color-accent-text); }
 #app[data-section="train"] .menu-card:not(#screen-grades .menu-card) { background: var(--color-surface); }
 #app[data-section="train"] .menu-card:not(#screen-grades .menu-card) .card-icon { border-radius: 50%; }
 #app[data-section="train"] #screen-themes .menu-card::after,
