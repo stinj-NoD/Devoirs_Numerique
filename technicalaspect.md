@@ -235,7 +235,10 @@ contrôlée par `scripts/check-lesson-quiz.js`.
 - Sans classe choisie, « Apprendre » et « S'entraîner » la demandent (`state.pendingBrowseMode`), puis reprennent leur route.
 - La page « Moi » (`App.showMeScreen`, `UI.renderMe`) regroupe progression, collection, changement de classe ou de profil, réglages (interrupteurs) et accès des adultes. Elle remplace l'ancien panneau latéral.
 - Mise en page : barre fixée en bas sur téléphone debout ; dans l'en-tête à partir de 700 px ou en paysage peu haut (≤ 500 px). `#app` occupe toute la largeur ; le contenu est borné par `--screen-max` (1120 px, 816 px pour lire et jouer).
-- `node scripts/smoke-ui.js` contrôle les cinq rubriques sur dix formats (320 à 2560 px), dans les deux thèmes.
+- Cartes de menu (v4.80.0) : une ligne par leçon, matière ou exercice (icône, texte, état). Un exercice fait affiche trois étoiles, creuses si elles ne sont pas gagnées. Les classes et les profils restent des tuiles.
+- Espace parents (v4.80.0) : un enfant à la fois (`UI.renderParentsDashboard(profils, nom, onSelect)`). `Storage.getLastSevenDays` donne les sept derniers jours ; le détail par matière porte sur la classe du dernier exercice fait.
+- Police : Lexend, livrée dans `css/fonts/` et précachée par `sw.js`. Aucun appel à un serveur externe. Les caractères absents du fichier (→, ★, émojis) viennent de la police de l'appareil.
+- `node scripts/smoke-ui.js` contrôle les cinq rubriques, une liste d'exercices et l'espace parents sur dix formats (320 à 2560 px), dans les deux thèmes.
 
 Flux actuel :
 
