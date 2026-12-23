@@ -110,12 +110,12 @@ Le tableau du diagnostic transverse date du 28/09 : il est antérieur aux 34 le�
 
 **Pertinent, reste à faire (par ordre d'intérêt)**
 1. Reproduction de figures sur quadrillage, règle graduée, aire par pavage : de la manipulation, pas du QCM de plus (chantier moteur).
-2. Anglais : attendu dès le CP et absent ; la synthèse vocale sait déjà parler anglais. Décision de périmètre à prendre.
+2. ~~Anglais~~ : ouvert du CP au CM2 en v4.78.0 (31 leçons, 43 exercices). Reste hors de portée : l'expression orale.
 3. Noms composés et temps simples / composés au CM1, liberté et copie guidée au CP.
 
 **Déjà couvert, à ne pas refaire** : futur et imparfait au CM2, accord sujet-verbe au CM2, notre ère au CE2, solides au CP, agrandissement au CM2, patrons au CM1.
 
-**À trancher par un adulte** : puberté et reproduction humaine (CM1), état gazeux (CP).
+**À trancher par un adulte** : changements du corps à la puberté (CM1), organes reproducteurs, menstruations et fécondation (CM2, texte en vigueur en 2027-2028), état gazeux (CP).
 
 **Sans intérêt ou absurde ici** : noter automatiquement l'oral ou la lecture à voix haute, classement public d'enfants, notifications insistantes, réécriture sous un framework, empiler du QCM sur une notion déjà couverte.
 

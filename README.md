@@ -124,6 +124,8 @@ Blocs supportés :
 - `tip`
 - `bullets`
 - `mini-table`
+- `listen` (mots à écouter, en français ou en anglais)
+- `check` (quiz de fin de leçon)
 
 ## Parcours utilisateur
 

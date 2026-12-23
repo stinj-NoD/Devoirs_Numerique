@@ -176,7 +176,15 @@ Responsable de :
 - `tip`
 - `bullets`
 - `mini-table`
+- `listen` — mots à écouter : `{ type, label?, lang: "fr"|"en", items: [{ text, meaning, icon? }] }`
 - `check` — quiz d'ancrage de fin de leçon (voir ci-dessous)
+
+### Écoute et langue (anglais)
+
+- Toute lecture à voix haute passe par `App.speak(texte, { lang })` ; `App.canSpeak(lang)` dit si une voix existe. Un texte anglais n'est **jamais** lu par une voix française : sans voix anglaise, le mot est écrit à l'écran.
+- `factual-qcm` : un item peut porter `audio` (texte à dire). La langue vient de `lang: "en"` en tête du fichier de données. La question est dite une fois à l'affichage, puis à la demande (« Écouter », « Lentement »).
+- `audio-spelling` : `params.lang` (`fr` par défaut, `en`) et `hint` sur un mot (« Ça veut dire : … »).
+- Contenu : `data/english_{cp,ce1,ce2,cm1,cm2}.json` ; les mots de dictée sont dans `data/french/spelling.json` (`english_words_cm1`, `english_words_cm2`).
 
 ### Bloc `check` (quiz d'ancrage)
 

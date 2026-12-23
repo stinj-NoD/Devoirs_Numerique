@@ -20,9 +20,9 @@ d'un arrêté distinct, plus ancien (BO du 13 juin 2024), dont le déploiement e
 | Histoire / Géographie | **Nouveau** (depuis 2026-2027, BO n°22 du 28/05/2026) | Ancien (« Questionner le monde », 2020) | Ancien (2020) | **Nouveau** (depuis 2026-2027, même texte) | Ancien (2020), bascule prévue 2027-2028 |
 | Sciences et technologie | **Nouveau** (depuis 2026-2027) | Ancien (2020) | Ancien (2020) | **Nouveau** (depuis 2026-2027) | Ancien (2020), bascule prévue 2027-2028 |
 | EMC | **Nouveau** (depuis 2024-2025, BO du 13/06/2024) | **Nouveau** (depuis 2025-2026, même texte) | **Nouveau** (depuis 2026-2027, même texte) | **Nouveau** (depuis 2024-2025, même texte) | **Nouveau** (depuis 2025-2026, même texte) |
-| Langues vivantes | Nouveau (paliers CECRL, pré-A1 visé) | Ancien | Ancien | Nouveau (paliers CECRL) | Ancien |
+| Langues vivantes | **Nouveau** (depuis 2026-2027, BO n°12 du 19/03/2026, pré-A1) | Ancien, bascule prévue 2027-2028 (pré-A1) | Ancien, bascule prévue 2027-2028 (premiers écrits) | **Nouveau** (depuis 2026-2027, A1) | Ancien, bascule prévue 2027-2028 (A1 consolidé) |
 
-Langues vivantes est **hors périmètre de l'application** — non couvert par le contenu actuel, mentionné dans le tableau pour information seulement.
+Langues vivantes : l'**anglais** est couvert du CP au CM2 depuis la v4.78.0 (écoute seule au CP et au CE1, premiers mots lus au CE2, lecture et écriture au CM1 et au CM2). L'expression orale et les autres langues restent hors périmètre.
 
 **Ce que ça veut dire concrètement pour ce dépôt**, à la rentrée 2026-2027 :
 

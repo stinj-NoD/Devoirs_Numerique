@@ -81,7 +81,7 @@ Modules `engines-*.js` :
 
 ### Structure du contenu (`data/`)
 
-Niveau → `subjects[]` → `subthemes[]` → `lessons[]` et/ou `exercises[]`. Une leçon est `{ id, title, subtitle, format: "lesson-card", blocks[] }`, blocs supportés : `paragraph`, `example`, `tip`, `bullets`, `mini-table`. Voir `technicalaspect.md` section 4 pour le modèle complet et `docs/lesson-guidelines.md` pour la règle éditoriale (une notion par leçon, exemple concret obligatoire, 3-5 blocs).
+Niveau → `subjects[]` → `subthemes[]` → `lessons[]` et/ou `exercises[]`. Une leçon est `{ id, title, subtitle, format: "lesson-card", blocks[] }`, blocs supportés : `paragraph`, `example`, `tip`, `bullets`, `mini-table`, `listen` (mots à écouter, `lang` fr|en), `check` (quiz de fin). Voir `technicalaspect.md` section 4 pour le modèle complet et `docs/lesson-guidelines.md` pour la règle éditoriale (une notion par leçon, exemple concret obligatoire, 3-5 blocs).
 
 `data/french/*.json` (spelling, conjugation, homophones, grammar, reading) est une bibliothèque partagée chargée une fois, indépendante des fichiers de niveau, passée en `lib` aux moteurs français.
 

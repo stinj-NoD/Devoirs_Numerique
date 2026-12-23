@@ -1,5 +1,7 @@
 # Audit programme CE2
 
+> **Mise à jour du 2026-12-23 (v4.78.0)** : le niveau compte **122 leçons et 215 exercices** (+6 leçons, +8 exercices) : ouverture de l'**anglais** (`ce2-anglais`) : menu, vêtements, mois et saisons, nombres jusqu'à 100, maison et positions, se présenter. Limite connue : la compréhension est travaillée, l'expression orale ne l'est pas (l'application n'écoute pas l'élève). Ce n'est pas une relecture intégrale de l'audit.
+>
 > **Mise à jour du 2026-12-23 (v4.77.0)** : le niveau compte **116 leçons et 207 exercices** (+6 leçons, +8 exercices). Chaque manque a été revérifié dans `data/` avant production. Comblés : additions et soustractions de tête, fractions jusqu'aux dixièmes, ranger jusqu'à 10 000, accord sujet-verbe, pronoms personnels, radical et terminaison, ovipares et vivipares. Les lignes correspondantes du tableau et des recommandations ci-dessous en sont satisfaites. Ce n'est pas une relecture intégrale de l'audit.
 >
 > **Mise à jour du 2026-11-08 (v4.76.0)** : le niveau compte **110 leçons et 199 exercices** (+1 leçon, +1 exercice) : « **avant / après notre ère** » est posé par la leçon `ce2-lesson-notre-ere`, la catégorie `ce2-notre-ere` (8 items) et l'exercice `ce2-histoire-notre-ere` ; la ligne « Se situer dans le temps long » du tableau et le manque cité plus haut sont comblés (le point de départ de la frise est posé, le compte à rebours d'avant J.-C. est un item).

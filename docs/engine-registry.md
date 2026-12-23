@@ -138,7 +138,7 @@ ce qu'un même exercice ne soit plus identique d'un niveau à l'autre (contrôle
 `homophone-duel` accepte `level` (`ce1`, `ce2`, `cm1`, `cm2`) : les phrases de `data/french/homophones.json` portent un champ `level`, et un exercice ne tire que
 celles de son niveau (une phrase sans champ reste disponible pour tous). `mix_all` tire d'abord une catégorie qui compte au moins une phrase du niveau.
 
-¹³ Ajouts de la passe « Mineurs du CP » (v4.65.0), optionnels : `audio-spelling` accepte `unit` (`mot` par défaut, `syllabe`) qui fixe
+¹³ Ajouts de la passe « Mineurs du CP » (v4.65.0), optionnels : `audio-spelling` accepte `unit` (`mot` par défaut, `syllabe`) qui fixe Depuis la v4.78.0 : `lang` (`fr` par défaut, `en`) choisit la voix, et un mot peut porter `hint`, son sens en français. Un item de `factual-qcm` peut porter `audio`, dit dans la langue `lang` du fichier de données.
 la consigne affichée et lue (une réponse à espaces est reconnue comme phrase : « Écoute la phrase puis écris-la ») ; un item de `reading` accepte
 `plain: true` (le mot s'affiche d'un bloc, sans coloration des syllabes). Le générateur procédural d'un `math-input`, d'un `conversion`, d'un `clock`
 ou d'un `counting` ne répète plus une question dans une série (`Engines.unique` : jusqu'à 30 retirages) ; la pastille Jour/Nuit de `clock` n'apparaît

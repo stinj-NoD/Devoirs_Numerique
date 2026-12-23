@@ -10,21 +10,21 @@ Objectif : repérer rapidement les manques de contenu (sous-thèmes sans leçon,
 
 ## Vue d'ensemble
 
-- **1172 exercices** et **555 leçons** répartis sur 5 niveaux (CP à CM2).
+- **1215 exercices** et **586 leçons** répartis sur 5 niveaux (CP à CM2).
 - Moteurs utilisés :
 
 | Moteur | Nombre d'exercices |
 |---|---|
-| `choice-engine` | 620 |
+| `choice-engine` | 657 |
 | `math-input` | 202 |
 | `reading` | 61 |
-| `board-interactive` | 59 |
+| `board-interactive` | 60 |
 | `matching` | 50 |
-| `audio-spelling` | 47 |
+| `audio-spelling` | 49 |
 | `conjugation` | 47 |
 | `conversion` | 29 |
+| `word-order` | 23 |
 | `timeline` | 23 |
-| `word-order` | 20 |
 | `clock` | 6 |
 | `cloze-fill-in` | 6 |
 | `counting` | 2 |
@@ -37,7 +37,7 @@ Objectif : repérer rapidement les manques de contenu (sous-thèmes sans leçon,
 | `tap-features` | 12 |
 | `point-on-grid` | 7 |
 | `number-line-place` | 5 |
-| `memory-match` | 4 |
+| `memory-match` | 5 |
 | `symmetry-complete` | 4 |
 | `angle-measure` | 4 |
 | `number-line-frame` | 3 |
@@ -312,6 +312,33 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Être et avoir au présent `(cp-conj-etre-avoir)` — engine: `conjugation`, category=etre_avoir_p, tenses=présent, questions=5
   - Verbes en -er au présent `(cp-conj-verbes-simples)` — engine: `conjugation`, category=present_1, tenses=présent, questions=5
   - Défi : être et avoir `(cp-bonus-conj-etre-avoir)` — engine: `conjugation`, category=etre_avoir_p, tenses=présent, questions=8, bonus (seuil=2)
+
+### Anglais (cp-anglais)
+
+#### Dire bonjour en anglais `(cp-anglais-parler-subtheme)`
+
+- **Leçons** (2) :
+  - Hello! Goodbye! `(cp-lesson-anglais-saluer)` — blocs: paragraph, listen, example, tip, check, check
+  - Stand up! Sit down! `(cp-lesson-anglais-consignes)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (3) :
+  - Hello! Goodbye! `(cp-anglais-saluer)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cp.json, category=cp-anglais-saluer, questions=5
+  - Écoute la consigne `(cp-anglais-consignes)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cp.json, category=cp-anglais-consignes, questions=5
+  - Que répondre ? `(cp-anglais-dialogues)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cp.json, category=cp-anglais-dialogues, questions=5
+
+#### Mes premiers mots anglais `(cp-anglais-mots-subtheme)`
+
+- **Leçons** (4) :
+  - Les couleurs `(cp-lesson-anglais-couleurs)` — blocs: paragraph, listen, example, tip, check, check
+  - Compter jusqu'à 10 `(cp-lesson-anglais-nombres)` — blocs: paragraph, listen, example, tip, check, check
+  - Les animaux `(cp-lesson-anglais-animaux)` — blocs: paragraph, listen, example, tip, check, check
+  - I like, I don't like `(cp-lesson-anglais-gouts)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (6) :
+  - Les couleurs `(cp-anglais-couleurs)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cp.json, category=cp-anglais-couleurs, questions=5
+  - Compter jusqu'à 10 `(cp-anglais-nombres)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cp.json, category=cp-anglais-nombres, questions=5
+  - Les animaux `(cp-anglais-animaux)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cp.json, category=cp-anglais-animaux, questions=5
+  - À table ! `(cp-anglais-aliments)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cp.json, category=cp-anglais-aliments, questions=5
+  - J'aime, je n'aime pas `(cp-anglais-gouts)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cp.json, category=cp-anglais-gouts, questions=5
+  - Défi : deux mots à la fois `(cp-anglais-mots-ensemble)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cp.json, category=cp-anglais-mots-ensemble, questions=5
 
 ### Questionner le temps (cp-histoire-subject)
 
@@ -795,6 +822,38 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Être et avoir (2) `(ce1-conj-etre-avoir-plus)` — engine: `conjugation`, category=etre_avoir_p, tenses=présent, questions=8
   - Défi : Verbe-o-tron expert `(ce1-bonus-conj-verbe-o-tron-expert)` — engine: `conjugation`, category=present_1, questions=15, bonus (seuil=2)
 
+### Anglais (ce1-anglais)
+
+#### Le jour et le temps qu'il fait `(ce1-anglais-jour-subtheme)`
+
+- **Leçons** (2) :
+  - Les jours de la semaine `(ce1-lesson-anglais-semaine)` — blocs: paragraph, listen, example, tip, check, check
+  - What's the weather like? `(ce1-lesson-anglais-meteo)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (2) :
+  - Les jours de la semaine `(ce1-anglais-semaine)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce1.json, category=ce1-anglais-semaine, questions=5
+  - Quel temps fait-il ? `(ce1-anglais-meteo)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce1.json, category=ce1-anglais-meteo, questions=5
+
+#### Moi et ma famille `(ce1-anglais-moi-subtheme)`
+
+- **Leçons** (3) :
+  - Ma famille `(ce1-lesson-anglais-famille)` — blocs: paragraph, listen, example, tip, check, check
+  - Mon corps `(ce1-lesson-anglais-corps)` — blocs: paragraph, listen, example, tip, check, check
+  - How are you? `(ce1-lesson-anglais-emotions)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (3) :
+  - Ma famille `(ce1-anglais-famille)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce1.json, category=ce1-anglais-famille, questions=5
+  - Mon corps `(ce1-anglais-corps)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce1.json, category=ce1-anglais-corps, questions=5
+  - Comment ça va ? `(ce1-anglais-emotions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce1.json, category=ce1-anglais-emotions, questions=4
+
+#### En classe `(ce1-anglais-classe-subtheme)`
+
+- **Leçons** (2) :
+  - What's this? `(ce1-lesson-anglais-classe)` — blocs: paragraph, listen, example, tip, check, check
+  - Compter jusqu'à 20 `(ce1-lesson-anglais-nombres)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (3) :
+  - Dans mon cartable `(ce1-anglais-classe)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce1.json, category=ce1-anglais-classe, questions=5
+  - Compter jusqu'à 20 `(ce1-anglais-nombres)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce1.json, category=ce1-anglais-nombres, questions=5
+  - Écoute et agis `(ce1-anglais-consignes)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce1.json, category=ce1-anglais-consignes, questions=5
+
 ### Questionner le temps (ce1-histoire-subject)
 
 #### Le temps `(ce1-histoire-temps-subtheme)`
@@ -1238,6 +1297,37 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Les animaux `(ce2-audio-animaux)` — engine: `audio-spelling`, category=animals_ce2, speechRate=0.8, questions=6
   - L'école `(ce2-audio-ecole)` — engine: `audio-spelling`, category=school_ce2, speechRate=0.8, questions=6
   - La maison `(ce2-audio-maison)` — engine: `audio-spelling`, category=house_ce2, speechRate=0.8, questions=6
+
+### Anglais (ce2-anglais)
+
+#### Tous les jours en anglais `(ce2-anglais-quotidien-subtheme)`
+
+- **Leçons** (2) :
+  - At the restaurant `(ce2-lesson-anglais-menu)` — blocs: paragraph, listen, example, tip, check, check
+  - My clothes `(ce2-lesson-anglais-vetements)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (2) :
+  - Au restaurant `(ce2-anglais-menu)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce2.json, category=ce2-anglais-menu, questions=6
+  - Les vêtements `(ce2-anglais-vetements)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce2.json, category=ce2-anglais-vetements, questions=6
+
+#### Le calendrier et les nombres `(ce2-anglais-temps-subtheme)`
+
+- **Leçons** (2) :
+  - Les mois et les saisons `(ce2-lesson-anglais-mois)` — blocs: paragraph, listen, example, tip, check, check
+  - Compter jusqu'à 100 `(ce2-lesson-anglais-nombres)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (2) :
+  - Les mois de l'année `(ce2-anglais-mois)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce2.json, category=ce2-anglais-mois, questions=6
+  - Compter jusqu'à 100 `(ce2-anglais-nombres)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce2.json, category=ce2-anglais-nombres, questions=6
+
+#### Chez moi `(ce2-anglais-maison-subtheme)`
+
+- **Leçons** (2) :
+  - Where is the cat? `(ce2-lesson-anglais-ou)` — blocs: paragraph, listen, example, tip, check, check
+  - All about me `(ce2-lesson-anglais-se-presenter)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (4) :
+  - Où est le chat ? `(ce2-anglais-ou)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce2.json, category=ce2-anglais-ou, questions=6
+  - Lire une carte postale `(ce2-anglais-lire-carte)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_ce2.json, category=ce2-anglais-lire-carte, questions=5
+  - Jeu de mémoire anglais `(ce2-anglais-memoire)` — engine: `board-interactive`, type=memory-match, dataFile=data/english_ce2.json, category=ce2-anglais-memoire, questions=3
+  - Phrases mélangées `(ce2-anglais-ordre-mots)` — engine: `word-order`, dataFile=data/english_ce2.json, category=ce2-anglais-ordre-mots, questions=4
 
 ### Questionner le temps (ce2-histoire-subject)
 
@@ -1796,6 +1886,38 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Mots pièges `(cm1-audio-homophones)` — engine: `audio-spelling`, category=cm1_orthographe_homophones, speechRate=0.85, questions=8
   - Nature et sciences `(cm1-audio-nature-sciences)` — engine: `audio-spelling`, category=cm1_nature_sciences, speechRate=0.85, questions=8
   - Défi : dictée à vitesse réelle `(cm1-bonus-dictee-vitesse-reelle)` — engine: `audio-spelling`, category=cm1_orthographe_defi, speechRate=1, questions=10, bonus (seuil=2)
+
+### Anglais (cm1-anglais)
+
+#### Construire des phrases `(cm1-anglais-phrases-subtheme)`
+
+- **Leçons** (3) :
+  - I am, you are, he is `(cm1-lesson-anglais-be)` — blocs: paragraph, listen, example, tip, check, check
+  - He's got blue eyes `(cm1-lesson-anglais-description)` — blocs: paragraph, listen, example, tip, check, check
+  - I can swim `(cm1-lesson-anglais-can)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (3) :
+  - Am, is ou are ? `(cm1-anglais-be)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm1.json, category=cm1-anglais-be, questions=6
+  - Qui est-ce ? `(cm1-anglais-description)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm1.json, category=cm1-anglais-description, questions=5
+  - Can ou can't ? `(cm1-anglais-can)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm1.json, category=cm1-anglais-can, questions=5
+
+#### Poser des questions `(cm1-anglais-echanger-subtheme)`
+
+- **Leçons** (2) :
+  - Who, what, where, when? `(cm1-lesson-anglais-questions)` — blocs: paragraph, listen, example, tip, check, check
+  - What time is it? `(cm1-lesson-anglais-heure)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (3) :
+  - La bonne question `(cm1-anglais-questions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm1.json, category=cm1-anglais-questions, questions=6
+  - Quelle heure est-il ? `(cm1-anglais-heure)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm1.json, category=cm1-anglais-heure, questions=5
+  - Phrases mélangées `(cm1-anglais-ordre-mots)` — engine: `word-order`, dataFile=data/english_cm1.json, category=cm1-anglais-ordre-mots, questions=5
+
+#### Lire, écrire, découvrir `(cm1-anglais-lire-ecrire-subtheme)`
+
+- **Leçons** (1) :
+  - Welcome to the UK `(cm1-lesson-anglais-royaume-uni)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (3) :
+  - Découvrir le Royaume-Uni `(cm1-anglais-royaume-uni)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm1.json, category=cm1-anglais-royaume-uni, questions=6
+  - Lire un petit message `(cm1-anglais-lire)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm1.json, category=cm1-anglais-lire, questions=5
+  - Dictée de mots anglais `(cm1-anglais-dictee)` — engine: `audio-spelling`, category=english_words_cm1, lang=en, speechRate=0.75, questions=6
 
 ### Histoire (cm1-histoire-subject)
 
@@ -2393,6 +2515,38 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Vocabulaire citoyen `(cm2-audio-citoyennete)` — engine: `audio-spelling`, category=cm2_vocabulaire_citoyennete, speechRate=0.9, questions=6
   - Dictée de phrases `(cm2-audio-phrases)` — engine: `audio-spelling`, category=cm2_phrases_dictee, speechRate=0.85, questions=5
   - Défi : dictée sans ralenti `(cm2-bonus-audio-orthographe-rapide)` — engine: `audio-spelling`, category=cm2_orthographe_avancee_defi, speechRate=1, questions=8, bonus (seuil=2)
+
+### Anglais (cm2-anglais)
+
+#### Parler de sa vie `(cm2-anglais-phrases-subtheme)`
+
+- **Leçons** (3) :
+  - My day `(cm2-lesson-anglais-routine)` — blocs: paragraph, listen, example, tip, check, check
+  - Do you…? I don't… `(cm2-lesson-anglais-negation)` — blocs: paragraph, listen, example, tip, check, check
+  - I'm reading `(cm2-lesson-anglais-en-train)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (3) :
+  - Avec ou sans « s » ? `(cm2-anglais-routine)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm2.json, category=cm2-anglais-routine, questions=6
+  - Do, does, don't, doesn't `(cm2-anglais-negation)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm2.json, category=cm2-anglais-negation, questions=6
+  - Que font-ils ? `(cm2-anglais-en-train)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm2.json, category=cm2-anglais-en-train, questions=5
+
+#### En ville `(cm2-anglais-ville-subtheme)`
+
+- **Leçons** (2) :
+  - Turn left, go straight on `(cm2-lesson-anglais-directions)` — blocs: paragraph, listen, example, tip, check, check
+  - How much is it? `(cm2-lesson-anglais-magasin)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (2) :
+  - Trouver son chemin `(cm2-anglais-directions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm2.json, category=cm2-anglais-directions, questions=6
+  - Combien ça coûte ? `(cm2-anglais-prix)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm2.json, category=cm2-anglais-prix, questions=5
+
+#### Lire, écrire, découvrir `(cm2-anglais-lire-ecrire-subtheme)`
+
+- **Leçons** (1) :
+  - English around the world `(cm2-lesson-anglais-monde)` — blocs: paragraph, listen, example, tip, check, check
+- **Exercices** (4) :
+  - Le tour du monde en anglais `(cm2-anglais-monde)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm2.json, category=cm2-anglais-monde, questions=6
+  - Lire un message `(cm2-anglais-lire)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/english_cm2.json, category=cm2-anglais-lire, questions=5
+  - Dictée de mots anglais `(cm2-anglais-dictee)` — engine: `audio-spelling`, category=english_words_cm2, lang=en, speechRate=0.8, questions=6
+  - Phrases mélangées `(cm2-anglais-ordre-mots)` — engine: `word-order`, dataFile=data/english_cm2.json, category=cm2-anglais-ordre-mots, questions=5
 
 ### Histoire (cm2-histoire-subject)
 

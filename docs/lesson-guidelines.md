@@ -31,6 +31,7 @@ Blocs de contenu autorisés :
 - `tip`
 - `bullets`
 - `mini-table`
+- `listen` — mots ou phrases à écouter, avec leur sens. Ses items comptent dans la prose pour la règle R1 : ne pas demander en quiz un mot recopiable depuis la liste, mais une situation où l'employer.
 
 Bloc de fin, en plus des blocs de contenu :
 - `check` — le quiz d'ancrage (voir la section dédiée ci-dessous)
