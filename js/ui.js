@@ -70,6 +70,11 @@ const UI = {
             const text = head.querySelector('.section-head-text');
             text.append(title);
             if (lead?.matches('.screen-lead, .screen-intro')) text.append(lead);
+            // Ce qui concerne toute la page loge dans le bandeau plutôt que de repousser le contenu.
+            const recap = screen.querySelector(':scope > #today-recap');
+            if (recap) text.append(recap);
+            const news = screen.querySelector(':scope > #btn-news');
+            if (news) head.append(news);
         }
         const name = tab.querySelector('.tab-label').textContent;
         head.querySelector('.section-head-icon').replaceChildren(tab.querySelector('svg').cloneNode(true));
@@ -605,9 +610,9 @@ const UI = {
     /**
      * Barre de pastilles au-dessus d'une liste à sections (ex: bibliothèque
      * de leçons) : une pastille par matière qui bascule l'affichage sur
-     * cette seule matière (plus une pastille "Toutes"), pour éviter de
+     * cette seule matière (plus un retour aux matières), pour éviter de
      * devoir tout parcourir pour changer de matière. `onSelect(sectionIndex|null)`
-     * est appelé avec `null` pour "Toutes".
+     * est appelé avec `null` pour revenir aux matières.
      */
     renderJumpBar(barId, groups, activeIndex, onSelect) {
         const bar = document.getElementById(barId);
@@ -631,7 +636,7 @@ const UI = {
             return chip;
         };
 
-        bar.appendChild(makeChip('Toutes', null));
+        bar.appendChild(makeChip('← Matières', null));
         safeGroups.forEach((group, index) => {
             const label = group.icon ? `${group.icon} ${group.title}` : (group.title || 'Matière');
             bar.appendChild(makeChip(label, index));
@@ -2334,10 +2339,10 @@ const UI = {
             return;
         }
         const ex = `${activity.attempts} exercice${activity.attempts > 1 ? 's' : ''}`;
-        const stars = activity.stars > 0 ? ` et gagné ${activity.stars} ⭐` : '';
+        const stars = activity.stars > 0 ? ` et ${activity.stars} ⭐` : '';
         banner.innerHTML = `
             <span class="today-recap-icon" aria-hidden="true">${this.safeIcon(companionEmoji, '🦉')}</span>
-            <span class="today-recap-text">Aujourd'hui, tu as déjà fait ${this._escapeText(ex)}${this._escapeText(stars)}. Bravo !</span>
+            <span class="today-recap-text">Déjà ${this._escapeText(ex)}${this._escapeText(stars)} aujourd'hui !</span>
         `;
         banner.classList.remove('is-hidden');
     },

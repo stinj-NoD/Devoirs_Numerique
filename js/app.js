@@ -955,7 +955,11 @@ const App = {
                 }
                 this.showExercisesScreen();
             },
-            'screen-library': () => UI.showScreen('screen-mode'),
+            'screen-library': () => {
+                if (!Number.isInteger(this.state.libraryActiveSubject)) return UI.showScreen('screen-mode');
+                this.showLibrarySubjects();
+                UI.showScreen('screen-library');
+            },
             'screen-exercises': () => {
                 if ((this.state.currentBrowseMode || 'exercises') === 'lessons' && this.state.currentLessonOrigin === 'library') {
                     UI.showScreen('screen-library');
@@ -1140,12 +1144,14 @@ const App = {
             const check = window.Validators?.validateIndexData(d);
             if (check && !check.valid) throw new Error(check.reason);
             this.applyVisualContext();
+            // Le Grand Quiz occupe la case laissée libre par les cinq classes.
+            const quizTile = document.getElementById('btn-open-quiz');
             UI.renderMenu('grades-list', d.grades, (g) => this.loadGrade(g));
+            if (quizTile) document.getElementById('grades-list').append(quizTile);
             UI.renderStreakBanner(Storage.getStreak(), Storage.getPreference('quiet_mode'));
             this.refreshNewsBadge();
             const attente = this.state.pendingBrowseMode;
-            document.querySelector('#screen-grades h2').textContent = attente === 'lessons' ? "Apprendre dans quelle classe ?"
-                : attente ? "S'entraîner dans quelle classe ?" : 'Ta classe ?';
+            document.querySelector('#screen-grades h2').textContent = attente ? 'Dans quelle classe ?' : 'Ta classe ?';
             document.getElementById('grades-lead').textContent = attente === 'lessons' ? 'Choisis ta classe pour voir ses leçons.'
                 : attente ? 'Choisis ta classe pour voir ses exercices.' : 'Choisis ta classe pour retrouver les bonnes activités.';
             UI.showScreen('screen-grades');
@@ -1212,7 +1218,7 @@ const App = {
                 mode: 'exercises',
                 icon: '✏️',
                 title: "Je m'entraîne",
-                subtitle: `${exercisesCount} exercice${exercisesCount > 1 ? 's' : ''} pour jouer et réussir`,
+                subtitle: `${exercisesCount} exercice${exercisesCount > 1 ? 's' : ''} pour réussir`,
                 helper: "Je m'entraîne tout de suite."
             });
         }
@@ -1661,7 +1667,6 @@ const App = {
 
         const title = document.querySelector('#screen-library h2');
         const lead = document.getElementById('library-lead');
-        if (title) title.textContent = `Bibliothèque ${grade.title || grade.gradeId || ''}`.trim();
 
         this.state.libraryActiveSubject = null;
         const onSelectLesson = (entry) => {
@@ -1674,23 +1679,34 @@ const App = {
 
         const renderLibraryList = () => {
             const activeIndex = this.state.libraryActiveSubject;
-            const activeGroups = Number.isInteger(activeIndex) ? [groups[activeIndex]] : groups;
-            const entries = [];
-            for (const group of activeGroups) entries.push(group.section, ...group.lessons);
-
-            if (lead) {
-                lead.textContent = Number.isInteger(activeIndex)
-                    ? `Leçons de ${groups[activeIndex].title}.`
-                    : "Choisis une leçon à revoir. Elles sont rangées par matière.";
-            }
-
-            UI.renderJumpBar('library-jumpbar', groups, activeIndex, (index) => {
+            const active = groups[activeIndex] || null;
+            const choose = (index) => {
                 this.state.libraryActiveSubject = index;
                 renderLibraryList();
                 const screen = document.getElementById('screen-library');
                 if (screen) screen.scrollTop = 0;
-            });
-            UI.renderMenu('library-list', entries, onSelectLesson);
+            };
+
+            if (title) title.textContent = active ? active.title : 'Choisis une matière';
+            if (lead) lead.textContent = active ? 'Choisis une leçon.' : 'Choisis une matière pour voir ses leçons.';
+            UI.renderJumpBar('library-jumpbar', active ? groups : [], activeIndex, choose);
+            if (active) {
+                UI.renderMenu('library-list', active.lessons, onSelectLesson);
+                return;
+            }
+            // À l'arrivée, les matières : toutes les leçons d'un coup faisaient dix écrans à dérouler.
+            const subjects = this.state.currentGrade?.subjects || [];
+            UI.renderMenu('library-list', groups.map((group, index) => ({
+                id: `library-subject-${index}`,
+                icon: subjects.find((subject) => subject.title === group.title)?.icon || group.icon,
+                title: group.title,
+                subtitle: `${group.lessons.length} leçon${group.lessons.length > 1 ? 's' : ''}`,
+                index
+            })), (entry) => choose(entry.index));
+        };
+        this.showLibrarySubjects = () => {
+            this.state.libraryActiveSubject = null;
+            renderLibraryList();
         };
 
         renderLibraryList();
@@ -1711,7 +1727,7 @@ const App = {
                 alert("Aucun contenu disponible pour ce parcours.");
                 return this.showBrowseModeMenu();
             }
-            const title = mode === 'lessons' ? 'Choisis une matière pour apprendre' : 'Choisis une matière pour t’entraîner';
+            const title = 'Choisis une matière';
             const screenTitle = document.querySelector('#screen-themes h2');
             if (screenTitle) screenTitle.textContent = title;
             if (themesLead) {
@@ -1789,7 +1805,7 @@ const App = {
                     subthemes,
                     subtitle: mode === 'lessons'
                         ? `${total} leçon${total > 1 ? 's' : ''} à découvrir`
-                        : `${total} exercice${total > 1 ? 's' : ''} pour s'entraîner`
+                        : `${total} exercice${total > 1 ? 's' : ''}`
                 };
             })
             .filter(Boolean);

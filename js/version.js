@@ -6,5 +6,5 @@
  */
 (function (scope) {
     'use strict';
-    scope.APP_VERSION = '4.82.0';
+    scope.APP_VERSION = '4.83.0';
 })(typeof self !== 'undefined' ? self : window);
