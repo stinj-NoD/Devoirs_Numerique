@@ -284,18 +284,6 @@
         <h2>Ta classe ?</h2>
         <p id="grades-lead" class="screen-lead">Choisis ta classe pour retrouver les bonnes activités.</p>
         <div id="streak-banner" class="streak-banner is-hidden" aria-live="polite"></div>
-        <button id="btn-news" type="button" class="news-pill is-hidden">
-            <span class="news-pill-spark" aria-hidden="true">✨</span> Nouveautés
-        </button>
-        <div id="news-overlay" class="news-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Les nouveautés">
-            <div class="news-panel">
-                <h3 class="news-title">✨ Quoi de neuf ?</h3>
-                <ul id="news-list" class="news-list"></ul>
-                <button id="btn-news-close" type="button" class="btn card card--action card--action-primary">
-                    <span class="card-title card-title-on-dark">C'EST PARTI !</span>
-                </button>
-            </div>
-        </div>
         <div id="grades-list" class="grid-menu"></div>
         <button id="btn-open-quiz" type="button" class="btn card card--action quiz-entry-btn">
             <span class="card-icon" aria-hidden="true">🧠</span>
@@ -344,6 +332,20 @@
     <section id="screen-mode" class="screen">
         <h2>Choisis ton parcours</h2>
         <p class="screen-intro">Tu peux d'abord comprendre avec une leçon ou t'entraîner avec des exercices.</p>
+        <button id="btn-news" type="button" class="head-action news-pill is-hidden" aria-label="Nouveautés">
+            <span class="news-pill-spark" aria-hidden="true">✨</span> <span class="news-pill-text">Nouveautés</span>
+        </button>
+        <div id="news-overlay" class="news-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Les nouveautés">
+            <div class="news-panel">
+                <h3 class="news-title">✨ Quoi de neuf ?</h3>
+                <ul id="news-list" class="news-list"></ul>
+                <button id="btn-news-close" type="button" class="btn card card--action card--action-primary">
+                    <span class="card-title card-title-on-dark">C'EST PARTI !</span>
+                </button>
+            </div>
+        </div>
+        <button id="btn-switch-profile" type="button" class="head-action is-hidden" aria-label="Changer d'enfant" title="Changer d'enfant"><span aria-hidden="true">👥</span><span class="head-action-text">Changer</span></button>
+        <div id="visit-bar" class="visit-bar is-hidden"></div>
         <div id="today-recap" class="today-recap is-hidden"></div>
         <div id="daily-challenge-card" class="daily-challenge-card is-hidden"></div>
         <div id="mode-list" class="home-main"></div>

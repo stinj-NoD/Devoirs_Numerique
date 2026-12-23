@@ -73,8 +73,7 @@ const UI = {
             // Ce qui concerne toute la page loge dans le bandeau plutôt que de repousser le contenu.
             const recap = screen.querySelector(':scope > #today-recap');
             if (recap) text.append(recap);
-            const news = screen.querySelector(':scope > #btn-news');
-            if (news) head.append(news);
+            head.append(...screen.querySelectorAll(':scope > .head-action'));
         }
         const name = tab.querySelector('.tab-label').textContent;
         head.querySelector('.section-head-icon').replaceChildren(tab.querySelector('svg').cloneNode(true));
@@ -2330,19 +2329,24 @@ const UI = {
 
     // Petit bandeau "ton aventure du jour" : valorise ce qui est déjà fait
     // aujourd'hui (on peut s'arrêter fier), sans pousser à continuer.
-    renderTodayRecap(activity, companionEmoji) {
+    renderTodayRecap(activity, companionEmoji, streakDays = 0) {
         const banner = document.getElementById('today-recap');
         if (!banner) return;
+        if (!activity?.attempts && streakDays > 1) {
+            banner.innerHTML = `<span class="today-recap-text">🔥 ${Number(streakDays)} jours de suite, continue !</span>`;
+            banner.classList.remove('is-hidden');
+            return;
+        }
         if (!activity || activity.attempts === 0) {
             banner.classList.add('is-hidden');
             banner.innerHTML = '';
             return;
         }
         const ex = `${activity.attempts} exercice${activity.attempts > 1 ? 's' : ''}`;
-        const stars = activity.stars > 0 ? ` et ${activity.stars} ⭐` : '';
+        const stars = activity.stars > 0 ? `, ${activity.stars} ⭐` : '';
         banner.innerHTML = `
             <span class="today-recap-icon" aria-hidden="true">${this.safeIcon(companionEmoji, '🦉')}</span>
-            <span class="today-recap-text">Déjà ${this._escapeText(ex)}${this._escapeText(stars)} aujourd'hui !</span>
+            <span class="today-recap-text">Aujourd'hui : ${this._escapeText(ex)}${this._escapeText(stars)}</span>
         `;
         banner.classList.remove('is-hidden');
     },

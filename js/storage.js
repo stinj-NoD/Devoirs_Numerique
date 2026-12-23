@@ -606,6 +606,17 @@ const Storage = {
         this._setItem(this._currentUserKey, resolvedName);
     },
 
+    /** Classe habituelle d'un enfant : retrouvée à chaque ouverture (visiter une autre classe ne la change pas). */
+    getProfileGrade(name = this.getCurrentUser()) {
+        const id = name ? this._getItem(`grade_${name}`) : null;
+        return /^[a-z0-9_-]{1,20}$/i.test(id || '') ? id : null;
+    },
+
+    setProfileGrade(gradeId, name = this.getCurrentUser()) {
+        if (!name || !/^[a-z0-9_-]{1,20}$/i.test(gradeId || '')) return;
+        this._setItem(`grade_${name}`, gradeId);
+    },
+
     getCurrentUser() {
         const rawUser = this.currentUser || this._getItem(this._currentUserKey) || "";
         const cleanUser = this._sanitize(rawUser).slice(0, this._profileNameMaxLength);
@@ -918,6 +929,7 @@ const Storage = {
         this._removeItem(`cards_${resolvedName}`);
         this._removeItem(this._getAppearanceKey(resolvedName));
         this._removeItem(`news_seen_${resolvedName}`);
+        this._removeItem(`grade_${resolvedName}`);
         this._removeQuizScoresOf(resolvedName);
 
         if (this._normalizeProfileName(this.getCurrentUser()) === normalized) {
@@ -1185,6 +1197,7 @@ const Storage = {
                     lessonViews: this._readLessonViews(cleanName).views,
                     streak: { current: streak.current, best: streak.best, lastDay: streak.lastDay },
                     appearance: this.getProfileAppearance(cleanName),
+                    grade: this.getProfileGrade(cleanName),
                     avatarState: this._safeParseObject(this._getItem(`avatar_state_${cleanName}`)),
                     activityLog: this._safeParseObject(this._getItem(`activity_log_${cleanName}`)),
                     champion: this._safeParseObject(this._getItem(`champion_${cleanName}`)),
@@ -1267,6 +1280,7 @@ const Storage = {
             }
             // L'apparence en dernier : le déblocage d'un accessoire dépend des
             // badges, donc des records qui viennent d'être restaurés.
+            if (typeof profile.grade === 'string') this.setProfileGrade(profile.grade, cleanName);
             if (profile.appearance && typeof profile.appearance === 'object') {
                 this.setProfileAppearance(cleanName, {
                     accent: profile.appearance.accent,

@@ -32,6 +32,8 @@ const App = {
         console.log("Initialisation de l'application...");
 
         this.applyPreferences();
+        // L'accueil de bienvenue ne doit pas clignoter pour un enfant déjà connu.
+        if (Storage.getPreference('onboarding_seen')) document.getElementById('screen-onboarding')?.classList.remove('active');
 
         // 1. Chargement résilient de la bibliothèque
         try {
@@ -83,10 +85,26 @@ const App = {
         // 4. Démarrage
         if (!Storage.getPreference('onboarding_seen')) {
             this.showOnboarding();
-        } else {
+        } else if (!(await this.resumeProfile())) {
             this.renderProfilesScreen();
         }
         console.log("Application prête.");
+    },
+
+    /** Reprend avec le dernier enfant, dans sa classe. Renvoie false s'il faut demander l'un ou l'autre. */
+    async resumeProfile() {
+        const gradeId = Storage.getProfileGrade();
+        if (!gradeId) return false;
+        try {
+            const index = await this.fetchJson(['data/index.json', './data/index.json']);
+            const grade = index?.grades?.find((g) => g.id === gradeId);
+            if (!grade) return false;
+            await this.loadGrade(grade);
+            return this.state.currentGrade?.gradeId === gradeId;
+        } catch (e) {
+            console.error('Reprise impossible', e);
+            return false;
+        }
     },
 
     showOnboarding() {
@@ -191,6 +209,8 @@ const App = {
         if (btnOpenQuiz) btnOpenQuiz.onclick = () => this.showQuizHome();
         const btnNews = get('btn-news');
         if (btnNews) btnNews.onclick = () => this.showNews();
+        const btnSwitch = get('btn-switch-profile');
+        if (btnSwitch) btnSwitch.onclick = () => this.goHome();
         const btnNewsClose = get('btn-news-close');
         if (btnNewsClose) btnNewsClose.onclick = () => this.closeNews();
         const newsOverlay = get('news-overlay');
@@ -742,7 +762,9 @@ const App = {
 
         UI.renderMe({
             name: Storage.getCurrentUser() || 'Invité',
-            className: grade ? `Classe : ${grade.title || grade.gradeId}` : 'Classe à choisir',
+            className: !grade ? 'Classe à choisir'
+                : (Storage.getProfileGrade() || grade.gradeId) === grade.gradeId ? `Classe : ${grade.title || grade.gradeId}`
+                    : `En visite : ${grade.title || grade.gradeId}`,
             stats: [
                 { value: stars, label: `étoile${s(stars)}` },
                 { value: coins, label: `pièce${s(coins)}` },
@@ -754,7 +776,7 @@ const App = {
                     rows: [
                         { icon: '📊', title: 'Ma progression', subtitle: 'Mes étoiles et mes scores', onSelect: () => this.openBrowseMode('progress') },
                         { icon: '🏅', title: 'Ma collection', subtitle: 'Mes badges et mes cartes du monde', onSelect: () => this.showCollectionScreen() },
-                        { icon: '🎒', title: 'Changer de classe', subtitle: 'Du CP au CM2', onSelect: () => this.loadGradesMenu() },
+                        { icon: '🎒', title: 'Changer de classe', subtitle: 'Visiter les autres, du CP au CM2', onSelect: () => this.loadGradesMenu() },
                         { icon: '👋', title: 'Changer de profil', subtitle: "Laisser la place à quelqu'un d'autre", onSelect: () => this.goHome() }
                     ]
                 },
@@ -978,7 +1000,7 @@ const App = {
                 this.state.currentBrowseMode = null;
                 this.state.currentSubject = null;
                 this.state.currentTheme = null;
-                UI.showScreen('screen-grades');
+                return this.loadGradesMenu();
             },
             'screen-grades': () => {
                 this.state.currentGrade = null;
@@ -1070,7 +1092,7 @@ const App = {
                 profiles,
                 (p) => {
                     Storage.setCurrentUser(p.name);
-                    this.loadGradesMenu();
+                    this.resumeProfile().then((ok) => ok || this.loadGradesMenu());
                 }
             );
         }
@@ -1146,10 +1168,11 @@ const App = {
             this.applyVisualContext();
             // Le Grand Quiz occupe la case laissée libre par les cinq classes.
             const quizTile = document.getElementById('btn-open-quiz');
-            UI.renderMenu('grades-list', d.grades, (g) => this.loadGrade(g));
+            const mine = Storage.getProfileGrade();
+            UI.renderMenu('grades-list', d.grades.map((g) => (g.id === mine ? { ...g, subtitle: 'Ma classe' } : g)), (g) => this.loadGrade(g));
+            document.querySelectorAll('#grades-list .menu-card').forEach((card, i) => card.classList.toggle('is-mine', d.grades[i]?.id === mine));
             if (quizTile) document.getElementById('grades-list').append(quizTile);
             UI.renderStreakBanner(Storage.getStreak(), Storage.getPreference('quiet_mode'));
-            this.refreshNewsBadge();
             const attente = this.state.pendingBrowseMode;
             document.querySelector('#screen-grades h2').textContent = attente ? 'Dans quelle classe ?' : 'Ta classe ?';
             document.getElementById('grades-lead').textContent = attente === 'lessons' ? 'Choisis ta classe pour voir ses leçons.'
@@ -1173,6 +1196,8 @@ const App = {
             if (!Array.isArray(topLevelEntries) || topLevelEntries.length === 0) throw new Error("Aucun thème disponible.");
             this.state.currentGrade = { ...d, themes: this.normalizeGradeThemes(d) };
             this.state.currentGrade.gradeId = g.id || d.id || "unknown_grade";
+            // La première classe choisie est la sienne ; les suivantes sont des visites.
+            if (!Storage.getProfileGrade()) Storage.setProfileGrade(this.state.currentGrade.gradeId);
             this.state.currentBrowseMode = null;
             this.state.currentSubject = null;
             this.state.currentTheme = null;
@@ -1187,14 +1212,45 @@ const App = {
         }
     },
 
+    /** En visite dans une autre classe : revenir à la sienne, ou adopter celle-ci (passage en classe supérieure). */
+    renderVisitBar(mine) {
+        const bar = document.getElementById('visit-bar');
+        if (!bar) return;
+        bar.classList.toggle('is-hidden', !mine);
+        bar.replaceChildren();
+        if (!mine) return;
+        const add = (text, onclick) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = text;
+            button.onclick = onclick;
+            bar.append(button);
+        };
+        add(`← Retour au ${mine.toUpperCase()}`, () => this.resumeProfile().then((ok) => ok || this.loadGradesMenu()));
+        add("C'est ma classe", () => {
+            Storage.setProfileGrade(this.state.currentGrade.gradeId);
+            this.showHome();
+        });
+    },
+
     showBrowseModeMenu() {
         const grade = this.state.currentGrade;
         if (!grade) return;
 
-        UI.renderDailyChallenge(Storage.getCurrentUser() ? Storage.getDailyChallenge() : null);
+        const mine = Storage.getProfileGrade();
+        const visiting = !!mine && mine !== grade.gradeId;
+        this.renderVisitBar(visiting ? mine : null);
+        document.querySelector('#screen-mode h2').textContent = visiting
+            ? `Visite du ${grade.title || grade.gradeId}`
+            : Storage.getCurrentUser() || 'Choisis ton parcours';
+        document.getElementById('btn-switch-profile')?.classList.toggle('is-hidden', visiting || Storage.getProfiles().length < 2);
+        this.refreshNewsBadge();
+
+        UI.renderDailyChallenge(Storage.getCurrentUser() && !visiting ? Storage.getDailyChallenge() : null);
         UI.renderTodayRecap(
             Storage.getCurrentUser() ? Storage.getTodayActivity() : null,
-            Storage.getAvatarEvolutionState()?.emoji || '🦉'
+            Storage.getAvatarEvolutionState()?.emoji || '🦉',
+            Storage.getPreference('quiet_mode') ? 0 : Storage.getStreak()?.current
         );
 
         const modes = [];
@@ -1414,7 +1470,8 @@ const App = {
         { version: 6, icon: '💬', text: "L'anglais arrive, du CP au CM2 : touche un mot, écoute-le et répète !" },
         { version: 7, icon: '🧭', text: "Nouveau menu : tes cinq rubriques sont toujours sous la main, et tes réglages sont dans « Moi »." },
         { version: 8, icon: '✨', text: "Leçons et exercices plus faciles à trouver, et une écriture plus lisible." },
-        { version: 9, icon: '🎨', text: "Chaque rubrique a maintenant sa couleur : ocre pour apprendre, vert pour s'entraîner." }
+        { version: 9, icon: '🎨', text: "Chaque rubrique a maintenant sa couleur : ocre pour apprendre, vert pour s'entraîner." },
+        { version: 10, icon: '🎒', text: "L'application se souvient de ta classe. Tu peux toujours visiter les autres !" }
     ],
 
     get latestNewsVersion() {

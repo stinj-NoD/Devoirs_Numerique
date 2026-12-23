@@ -8989,15 +8989,14 @@ button.collection-map--fact {
 #app .section-head .screen-lead,
 #app .section-head .screen-intro { max-width: none; margin: 4px 0 0; color: #fff; font-size: var(--font-size-sm); text-align: left; }
 
-/* Apprendre : des cartes pleines, sans contour. S'entraîner : des cartes blanches, icône ronde et bouton à lancer. */
-#app[data-section="learn"] .menu-card:not(#screen-grades .menu-card) {
+/* Cartes pleines, sans contour, à la couleur de la rubrique. S'entraîner s'en distingue par l'icône ronde et le bouton à lancer. */
+#app:is([data-section="learn"], [data-section="train"]) .menu-card:not(#screen-grades .menu-card) {
     border-color: transparent;
     background: var(--color-primary-soft);
     box-shadow: none;
 }
-#app[data-section="learn"] .menu-card:not(#screen-grades .menu-card) .card-icon { background: var(--color-surface); }
-#app[data-section="learn"] .menu-card:not(#screen-grades .menu-card) .card-subtitle { color: var(--color-accent-text); }
-#app[data-section="train"] .menu-card:not(#screen-grades .menu-card) { background: var(--color-surface); }
+#app:is([data-section="learn"], [data-section="train"]) .menu-card:not(#screen-grades .menu-card) .card-icon { background: var(--color-surface); }
+#app:is([data-section="learn"], [data-section="train"]) .menu-card:not(#screen-grades .menu-card) .card-subtitle { color: var(--color-accent-text); }
 #app[data-section="train"] .menu-card:not(#screen-grades .menu-card) .card-icon { border-radius: 50%; }
 #app[data-section="train"] #screen-themes .menu-card::after,
 #app[data-section="train"] #screen-levels .menu-card::after {
@@ -9031,9 +9030,16 @@ button.collection-map--fact {
    Arrivée dans une rubrique : tout se voit sans défiler sur un téléphone
    courant. Contrôlé par smoke-devices.js.
    ========================================================================== */
-#app .section-head .news-pill {
+#app .section-head .head-action {
     flex: 0 0 auto;
-    margin: 0 0 0 auto;
+    min-height: 44px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    cursor: pointer;
     padding: 0 var(--space-3);
     background: #fff;
     color: var(--color-accent-text);
@@ -9041,9 +9047,8 @@ button.collection-map--fact {
     animation: none;
     white-space: nowrap;
 }
-#app.theme-dark .section-head .news-pill { color: #2a62a3; }
-#app:not([data-section="home"]) .section-head .news-pill,
-#app .section-head .news-pill.is-hidden { display: none; }
+#app.theme-dark .section-head .head-action { color: #2a62a3; }
+#app .section-head .head-action.is-hidden { display: none; }
 
 .section-head .today-recap { margin: 2px 0 0; padding: 0; border: 0; background: none; }
 .section-head .today-recap-icon { display: none; }
@@ -9236,11 +9241,47 @@ button.collection-map--fact {
 @media (max-width: 699px) and (max-height: 800px) {
     .home-main .mode-card-subtitle { font-size: 0.88rem; }
 }
-@media (max-width: 350px) {
-    #app .section-head .news-pill { justify-content: center; width: 44px; padding: 0; font-size: 0; }
+@media (max-width: 699px) {
+    #app .section-head .news-pill { justify-content: center; width: 44px; padding: 0; }
+    .news-pill-text { display: none; }
     .news-pill-spark { font-size: 1.3rem; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
     .me-section:nth-of-type(n) .me-rows { display: block; }
     .me-section:nth-of-type(n) .me-row { min-height: 42px; }
+}
+
+.section-head-text { flex: 1; min-width: 0; }
+#screen-mode .section-head h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Sa propre classe, dans le choix des classes, et la visite des autres. */
+#screen-grades .menu-card.is-mine { border: 2px solid var(--section); background: var(--color-primary-soft); }
+#screen-grades .menu-card.is-mine .card-subtitle { display: block; color: var(--color-accent-text); font-weight: 700; }
+.visit-bar { display: flex; gap: var(--space-2); width: 100%; max-width: 680px; margin: 0 auto; }
+.visit-bar.is-hidden { display: none; }
+.visit-bar button {
+    flex: 1;
+    min-height: 44px;
+    padding: var(--space-1) var(--space-2);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-accent-text);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.visit-bar button:first-child { background: var(--section); color: #fff; }
+.daily-challenge-card.is-hidden { display: none; }
+#btn-switch-profile { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); }
+.section-head .today-recap-text { font-size: 0.82rem; }
+@media (max-width: 699px) {
+    #app #btn-switch-profile { width: 44px; padding: 0; font-size: 1.2rem; }
+    .head-action-text { display: none; }
+    /* Deux boutons : le prénom garde la place. */
+    .section-head:has(.news-pill:not(.is-hidden)):has(#btn-switch-profile:not(.is-hidden)) .today-recap { display: none; }
+}
+@media (orientation: landscape) and (max-height: 340px) {
+    .home-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
