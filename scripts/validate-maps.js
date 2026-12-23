@@ -185,7 +185,8 @@ const usedSvgs = new Set(boardExercises
     .filter((e) => e.params?.mapFile)
     .map((e) => path.basename(e.params.mapFile)));
 for (const svg of allSvgs) {
-    if (!usedSvgs.has(svg)) {
+    // france-neighbours.svg : décor chargé par App.getMapContextFile, jamais cité par un exercice.
+    if (!usedSvgs.has(svg) && svg !== 'france-neighbours.svg') {
         warnings.push(`SVG orphelin : data/maps/${svg}`);
     }
 }

@@ -251,3 +251,4 @@ Le backlog initial est largement couvert ; les prochaines vagues doivent mainten
 | 2026-12-23 | L123 | Arrivée dans une rubrique sans défiler | Terminé (v4.83.0) — bandeau sur une ligne, « Nouveautés » dedans, leçons rangées par matière dès l'arrivée, accueil et Moi compactés. Aucun contenu modifié |
 | 2026-12-23 | L124 | Cartes d'Apprendre redessinées | Terminé (v4.83.1) — liseré coloré à gauche supprimé (listes et explication des quiz), cartes pleines ocre. Aucun contenu modifié |
 | 2026-12-23 | L125 | Enfant et classe retenus à l'ouverture | Terminé (v4.84.0) — reprise directe, visite des autres classes sans perdre la sienne, cartes pleines vertes dans S'entraîner. Aucun contenu modifié |
+| 2026-12-23 | L126 | Cartes de géographie redessinées | Terminé (v4.85.0) — atlas en aplats, pays voisins, noms affichés après la réponse, petits pays faciles à toucher, les 7 cartes. Aucune question modifiée |

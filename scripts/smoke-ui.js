@@ -339,6 +339,33 @@ async function navigation(browser, sombre) {
     verifier(await page.evaluate(() => Storage.getProfileGrade()) === 'ce2', `menu (${theme}) : « C'est ma classe » sans effet`);
     await page.evaluate(async () => { Storage.setProfileGrade('ce1'); await App.resumeProfile(); });
 
+    // Cartes : toucher la mer entre plusieurs îles agrandit la carte, toucher un pays y écrit son nom
+    if (!sombre) {
+        await page.evaluate(ouvrirNiveau, 'cm1');
+        await page.evaluate(demarrer, 'cm1-geo-carte-amerique-nord-pays');
+        await page.waitForSelector('.board-map-zone');
+        await page.waitForTimeout(500);
+        const point = (nom, dx = 0, dy = 0) => page.evaluate(([n, x, y]) => {
+            const svg = document.querySelector('.board-map-svg'), m = svg.getScreenCTM();
+            const [cx, cy] = svg.querySelector(`[data-zone-name="${n}"]`).dataset.anchor.split(' ').map(Number);
+            return [m.a * cx + m.e + x, m.d * cy + m.f + y];
+        }, [nom, dx, dy]);
+        const vue = () => page.getAttribute('.board-map-svg', 'viewBox');
+        const avant = await vue();
+        // Vrai toucher (et non un clic) : lui seul est recalé par le navigateur sur le pays voisin
+        const doigt = await page.context().newCDPSession(page);
+        const [dx, dy] = await point('Jamaïque', 0, 18);
+        await doigt.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: dx, y: dy }] });
+        await doigt.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await page.waitForTimeout(400);
+        verifier(await vue() !== avant && !await page.locator('.map-tag').count(), 'carte : la mer entre deux îles compte comme une réponse');
+        verifier(await page.locator('.board-map-context path, #board-map-context path').count() > 0, 'carte : pays voisins absents');
+        await page.mouse.click(...await point('Jamaïque'));
+        verifier((await page.locator('.map-tag').allTextContents()).some((t) => t.includes('Jamaïque')), 'carte : le pays touché ne dit pas son nom');
+        await page.evaluate(() => App.openTab('home'));
+        await page.evaluate(ouvrirNiveau, 'ce1');
+    }
+
     // Deux enfants, des exercices réussis et ratés : cartes à étoiles et suivi remplis
     await page.evaluate(() => {
         const exos = App.state.currentGrade.subjects[0].subthemes.find((t) => (t.exercises || []).length > 3).exercises;

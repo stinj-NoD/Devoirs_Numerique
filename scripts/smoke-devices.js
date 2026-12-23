@@ -87,7 +87,7 @@ const JEUX = {
     cp: ['add-1', 'cp-suites-nombres', 'cp-ligne-numerique-0-100', 'cp-geo-quadrillage', 'cp-lesson-solides'],
     ce1: ['ce1-sciences-tap-plante', 'ce1-geo-deplacements-quadrillage', 'ce1-geo-carte-regions'],
     ce2: ['ce2-anglais-memoire', 'ce2-geo-symetrie-pratique', 'ce2-anglais-lire-carte'],
-    cm1: ['cm1-frac-build', 'cm1-geo-angle-classify', 'cm1-geo-angle-measure', 'cm1-geo-construction-compas', 'cm1-geo-classement-formes', 'cm1-anglais-dictee', 'cm1-anglais-ordre-mots', 'cm1-emc-appariement'],
+    cm1: ['cm1-geo-carte-asie-pays', 'cm1-frac-build', 'cm1-geo-angle-classify', 'cm1-geo-angle-measure', 'cm1-geo-construction-compas', 'cm1-geo-classement-formes', 'cm1-anglais-dictee', 'cm1-anglais-ordre-mots', 'cm1-emc-appariement'],
     cm2: ['cm2-place-value-milliards', 'cm2-tableau-double-entree', 'cm2-sciences-digestion-circulation']
 };
 
