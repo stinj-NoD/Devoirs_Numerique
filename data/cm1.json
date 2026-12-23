@@ -48,6 +48,18 @@
                             }
                         },
                         {
+                            "id": "cm1-m-comparer-grands-nombres",
+                            "title": "Comparer et encadrer",
+                            "subtitle": "Les nombres jusqu'au million",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_nombres_cm1.json",
+                                "category": "cm1-comparer-grands-nombres",
+                                "questions": 8
+                            }
+                        },
+                        {
                             "id": "cm1-m-position-chiffre-million",
                             "title": "Le chiffre à sa place",
                             "subtitle": "Repérer un chiffre jusqu'aux centaines de mille",
@@ -469,6 +481,59 @@
                             "format": "lesson-card",
                             "id": "cm1-lesson-lire-romains",
                             "subtitle": "Des lettres qui valent des nombres"
+                        },
+                        {
+                            "id": "cm1-lesson-comparer-grands-nombres",
+                            "title": "Comparer et ranger les grands nombres",
+                            "subtitle": "Classe par classe, de gauche à droite",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le nombre qui a le plus de chiffres est le plus grand. À égalité, on compare les chiffres un par un en partant de la gauche."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Comparons 45 820 et 45 280. Les dizaines de mille et les milliers sont égaux. Aux centaines, 8 est plus grand que 2, donc 45 820 > 45 280."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "compter les chiffres",
+                                        "comparer à partir de la gauche",
+                                        "s'arrêter au premier chiffre différent"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Encadrer 45 820 au millier près, c'est écrire 45 000 < 45 820 < 46 000."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Entre quels milliers se trouve 128 640 ?",
+                                    "choices": [
+                                        "128 000 et 129 000",
+                                        "120 000 et 130 000",
+                                        "128 600 et 128 700"
+                                    ],
+                                    "answer": "128 000 et 129 000",
+                                    "explanation": "128 640 a dépassé 128 000 sans atteindre 129 000. 120 000 et 130 000 l'encadrent à la dizaine de mille."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Pourquoi 99 999 est-il plus petit que 100 000 ?",
+                                    "choices": [
+                                        "Il a un chiffre de moins",
+                                        "Il se termine par un 9",
+                                        "Il a trop de chiffres 9"
+                                    ],
+                                    "answer": "Il a un chiffre de moins",
+                                    "explanation": "99 999 a cinq chiffres et 100 000 en a six."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -568,6 +633,18 @@
                                 "dataFile": "data/board_number_line_cm1.json",
                                 "category": "cm1_fractions_equivalentes",
                                 "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm1-fractions-comparer",
+                            "title": "Comparer des fractions",
+                            "subtitle": "Entre elles et avec 1",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_nombres_cm1.json",
+                                "category": "cm1-comparer-fractions",
+                                "questions": 8
                             }
                         },
                         {
@@ -976,6 +1053,59 @@
                                     "explanation": "En alignant par la droite, le 4 (des dixièmes) tombe sous le 5 (des centièmes) : les rangs ne se correspondent plus. Il faut écrire 6,40 et aligner les virgules."
                                 }
                             ]
+                        },
+                        {
+                            "id": "cm1-lesson-comparer-fractions",
+                            "title": "Comparer des fractions",
+                            "subtitle": "Même dénominateur, ou comparer à 1",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Quand deux fractions ont le même dénominateur, les parts ont la même taille : la plus grande est celle qui a le plus de parts."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "5/8 > 3/8, car 5 parts, c'est plus que 3 parts de même taille."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "même dénominateur : je compare les numérateurs",
+                                        "même numérateur : plus le dénominateur est grand, plus la part est petite",
+                                        "numérateur plus grand que le dénominateur : la fraction dépasse 1"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "1/4 est plus petit que 1/3 : partager en 4 donne des parts plus petites que partager en 3."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Rose mange 2/6 d'une tarte, Jean 2/10 de la même tarte. Qui mange le plus ?",
+                                    "choices": [
+                                        "Rose",
+                                        "Jean",
+                                        "Autant l'un que l'autre"
+                                    ],
+                                    "answer": "Rose",
+                                    "explanation": "Même nombre de parts, mais un sixième est plus grand qu'un dixième."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Laquelle de ces fractions est plus grande que 1 ?",
+                                    "choices": [
+                                        "9/7",
+                                        "7/9",
+                                        "7/7"
+                                    ],
+                                    "answer": "9/7",
+                                    "explanation": "Il faut 7 septièmes pour faire 1. Avec 9 septièmes, on dépasse 1."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -1077,6 +1207,48 @@
                                 "operator": "mult",
                                 "level": 2,
                                 "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm1-additions-de-tete",
+                            "title": "Additions de tête",
+                            "subtitle": "Des nombres jusqu'à 250",
+                            "engine": "math-input",
+                            "params": {
+                                "type": "calc-mental",
+                                "operator": "+",
+                                "range": [
+                                    25,
+                                    250
+                                ],
+                                "questions": 10
+                            }
+                        },
+                        {
+                            "id": "cm1-soustractions-de-tete",
+                            "title": "Soustractions de tête",
+                            "subtitle": "Des nombres jusqu'à 250",
+                            "engine": "math-input",
+                            "params": {
+                                "type": "calc-mental",
+                                "operator": "-",
+                                "range": [
+                                    25,
+                                    250
+                                ],
+                                "questions": 10
+                            }
+                        },
+                        {
+                            "id": "cm1-nombre-inconnu",
+                            "title": "Le nombre mystère",
+                            "subtitle": "Compléter une égalité",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_nombres_cm1.json",
+                                "category": "cm1_nombre_inconnu",
+                                "questions": 8
                             }
                         },
                         {
@@ -1262,6 +1434,59 @@
                                     "explanation": "Un reste doit être plus petit que le diviseur. Avec 13 plus grand que 7, on peut encore partager : le quotient est 8 et le reste 6, car 7 × 8 + 6 = 62."
                                 }
                             ]
+                        },
+                        {
+                            "id": "cm1-lesson-nombre-inconnu",
+                            "title": "Trouver le nombre inconnu",
+                            "subtitle": "L'égalité est une balance",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le signe = veut dire que les deux côtés ont la même valeur, comme une balance en équilibre. On peut chercher un nombre caché."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "? + 15 = 40. Je cherche ce qui manque à 15 pour faire 40 : 40 − 15 = 25. Je vérifie : 25 + 15 = 40."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "une addition à trou se résout par une soustraction",
+                                        "une multiplication à trou se résout par une division",
+                                        "je remplace pour vérifier"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Le signe = ne veut pas dire « voici le résultat » : on peut écrire 12 + 8 = 4 × 5."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "3 cahiers identiques coûtent 21 €. Quelle égalité décrit la situation ?",
+                                    "choices": [
+                                        "3 × ? = 21",
+                                        "3 + ? = 21",
+                                        "? × 21 = 3"
+                                    ],
+                                    "answer": "3 × ? = 21",
+                                    "explanation": "Trois fois le prix d'un cahier font 21 € : le prix est 21 ÷ 3 = 7 €."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel nombre rend cette égalité vraie : 30 + 10 = 50 − ? ?",
+                                    "choices": [
+                                        "10",
+                                        "40",
+                                        "20"
+                                    ],
+                                    "answer": "10",
+                                    "explanation": "À gauche, il y a 40. Il faut 50 − 10 pour avoir 40 aussi à droite."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -1348,6 +1573,30 @@
                                 ],
                                 "maxMultiple": 8,
                                 "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm1-problemes-etapes",
+                            "title": "Problèmes à étapes",
+                            "subtitle": "Deux ou trois calculs",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_word_problems_cycle3.json",
+                                "category": "cm1-problemes-multi-etapes",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm1-probabilites-decouverte",
+                            "title": "Le hasard et les chances",
+                            "subtitle": "Certain, possible, impossible",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_nombres_cm1.json",
+                                "category": "cm1_probabilites_decouverte",
+                                "questions": 7
                             }
                         },
                         {
@@ -1651,6 +1900,113 @@
                                     ],
                                     "answer": "3 élèves",
                                     "explanation": "10 % est un dixième : 30 : 10 = 3 élèves absents. 27 est le nombre d'élèves présents, et 10 est le pourcentage lui-même."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm1-lesson-problemes-etapes",
+                            "title": "Résoudre un problème à étapes",
+                            "subtitle": "Chercher la question cachée",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Dans certains problèmes, un seul calcul ne suffit pas. Il faut d'abord trouver un résultat intermédiaire : c'est la question cachée."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Un cinéma vend 3 places à 6 € et un pop-corn à 4 €. Question cachée : combien coûtent les places ? 3 × 6 = 18. Puis 18 + 4 = 22 €."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "je relis la question posée",
+                                        "je cherche ce qu'il me manque pour répondre",
+                                        "je calcule dans l'ordre, étape par étape"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Écris une phrase pour chaque calcul : tu sauras toujours ce que représente le nombre trouvé."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Paul a 50 €. Il achète 4 livres à 9 €. Combien lui reste-t-il ? Que faut-il calculer en premier ?",
+                                    "choices": [
+                                        "Le prix des 4 livres",
+                                        "Ce qu'il reste à Paul",
+                                        "La somme 50 + 4 + 9"
+                                    ],
+                                    "answer": "Le prix des 4 livres",
+                                    "explanation": "Sans le prix total des livres (36 €), on ne peut pas trouver le reste : 50 − 36 = 14 €."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Un car a 52 places. 3 classes de 15 élèves montent. Combien de places sont vides ?",
+                                    "choices": [
+                                        "7",
+                                        "45",
+                                        "34"
+                                    ],
+                                    "answer": "7",
+                                    "explanation": "3 × 15 = 45 élèves, puis 52 − 45 = 7 places. 45 est seulement l'étape."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm1-lesson-probabilites",
+                            "title": "Certain, possible, impossible",
+                            "subtitle": "Découvrir les probabilités",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Quand on ne peut pas prévoir un résultat, on parle de hasard. On peut pourtant dire si un évènement est certain, possible ou impossible."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Un sac contient 4 billes rouges et 1 bille verte. Tirer une bille rouge est possible et plus probable que tirer la verte. Tirer une bleue est impossible."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "certain : cela arrive à coup sûr",
+                                        "possible : cela peut arriver ou non",
+                                        "impossible : cela ne peut jamais arriver",
+                                        "plus il y a de cas favorables, plus c'est probable"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Le hasard n'a pas de mémoire : après trois « pile », la pièce a toujours une chance sur deux de tomber sur « pile »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "On lance un dé à six faces. Obtenir un nombre plus petit que 7 est…",
+                                    "choices": [
+                                        "certain",
+                                        "possible",
+                                        "impossible"
+                                    ],
+                                    "answer": "certain",
+                                    "explanation": "Toutes les faces, de 1 à 6, sont plus petites que 7 : cela arrive à coup sûr."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Une boîte a 3 jetons jaunes et 3 jetons noirs. Que peut-on dire ?",
+                                    "choices": [
+                                        "Jaune et noir ont autant de chances",
+                                        "Jaune a plus de chances que noir",
+                                        "On tirera un jaune puis un noir"
+                                    ],
+                                    "answer": "Jaune et noir ont autant de chances",
+                                    "explanation": "Il y a autant de jetons de chaque couleur : les chances sont égales."
                                 }
                             ]
                         }
@@ -2819,6 +3175,59 @@
                                     "explanation": "Les coordonnées se lisent dans un ordre fixe : (2 ; 6) est dans la colonne 2 et la ligne 6, alors que (6 ; 2) est dans la colonne 6 et la ligne 2. Ce sont deux points bien distincts."
                                 }
                             ]
+                        },
+                        {
+                            "id": "cm1-lesson-algorithme",
+                            "title": "Suivre un algorithme",
+                            "subtitle": "Des instructions dans l'ordre",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Un algorithme est une suite d'instructions précises, à suivre dans l'ordre, pour arriver à un résultat."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Un robot regarde vers la droite. Programme : avance de 2 ; tourne à gauche ; avance de 1. Il finit 2 cases plus à droite et 1 case plus haut."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "on exécute une instruction à la fois",
+                                        "l'ordre des instructions compte",
+                                        "« répète 3 fois » évite de tout réécrire"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Tourner change la direction du regard, pas la case où se trouve le robot."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Programme : « répète 4 fois : avance de 2, tourne à droite ». Que trace le robot ?",
+                                    "choices": [
+                                        "Un carré",
+                                        "Une ligne droite",
+                                        "Un triangle"
+                                    ],
+                                    "answer": "Un carré",
+                                    "explanation": "Quatre côtés égaux et quatre quarts de tour : c'est un carré."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Une recette dit : « Cuire le gâteau. Verser la pâte dans le moule. » Quel est le problème ?",
+                                    "choices": [
+                                        "L'ordre est inversé",
+                                        "Il manque une couleur",
+                                        "Il y a trop d'étapes"
+                                    ],
+                                    "answer": "L'ordre est inversé",
+                                    "explanation": "On ne peut pas cuire avant d'avoir versé la pâte : l'ordre des instructions compte."
+                                }
+                            ]
                         }
                     ],
                     "exercises": [
@@ -2892,6 +3301,18 @@
                                 "dataFile": "data/board_construction_cm1.json",
                                 "category": "cm1_construction_report",
                                 "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cm1-algorithme-robot",
+                            "title": "Programme le robot",
+                            "subtitle": "Exécuter des instructions",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_nombres_cm1.json",
+                                "category": "cm1_algorithme_robot",
+                                "questions": 7
                             }
                         },
                         {
@@ -4603,6 +5024,39 @@
                             }
                         },
                         {
+                            "id": "cm1-g-accord-sujet-verbe",
+                            "title": "Accorder le verbe",
+                            "subtitle": "Sujet éloigné, inversé ou multiple",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "grammar-cloze",
+                                "category": "accord_sujet_verbe_cm1",
+                                "questions": 8
+                            }
+                        },
+                        {
+                            "id": "cm1-g-complements",
+                            "title": "COD, COI ou circonstanciel ?",
+                            "subtitle": "Trouver la fonction du groupe",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "word-class-choice",
+                                "category": "complements_cm1",
+                                "questions": 8
+                            }
+                        },
+                        {
+                            "id": "cm1-g-phrase-complexe",
+                            "title": "Simple ou complexe ?",
+                            "subtitle": "Repérer les propositions",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "word-class-choice",
+                                "category": "phrase_complexe_cm1",
+                                "questions": 8
+                            }
+                        },
+                        {
                             "id": "cm1-bonus-grammaire-accords",
                             "title": "Défi : accords sans filet",
                             "subtitle": "Adjectifs, participes et verbes en rafale",
@@ -4924,6 +5378,165 @@
                                     ],
                                     "answer": "Il dit à qui appartiennent les amis",
                                     "explanation": "« Leurs » est un possessif : il indique à qui appartiennent les amis. L'article présenterait un ami au hasard, et le démonstratif (ces) le montrerait."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm1-lesson-accord-sujet-verbe",
+                            "title": "L'accord sujet-verbe difficile",
+                            "subtitle": "Sujet éloigné, inversé ou multiple",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le verbe s'accorde toujours avec son sujet, même quand le sujet est loin, placé après le verbe ou formé de plusieurs noms."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Dans la cour jouent les enfants. Qui joue ? Les enfants : le sujet est après le verbe, et le verbe est au pluriel."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "je pose la question « qui est-ce qui… ? »",
+                                        "plusieurs noms sujets : le verbe est au pluriel",
+                                        "un complément entre le sujet et le verbe ne change rien"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Attention aux petits mots placés juste avant le verbe : dans « il les regarde », « les » n'est pas le sujet."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans « Au loin brillent deux phares », quel est le sujet ?",
+                                    "choices": [
+                                        "deux phares",
+                                        "Au loin",
+                                        "brillent"
+                                    ],
+                                    "answer": "deux phares",
+                                    "explanation": "Qu'est-ce qui brille ? Deux phares : le sujet est inversé."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : « Le panier de cerises ___ sur la table. »",
+                                    "choices": [
+                                        "est",
+                                        "sont",
+                                        "ont"
+                                    ],
+                                    "answer": "est",
+                                    "explanation": "Qu'est-ce qui est sur la table ? Le panier : singulier."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm1-lesson-complements",
+                            "title": "COD, COI et complément circonstanciel",
+                            "subtitle": "Trois compléments à reconnaître",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le complément d'objet complète le verbe : on ne peut en général ni le supprimer ni le déplacer. Le complément circonstanciel précise la situation : on peut le déplacer."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Ce matin, Lucie téléphone à sa grand-mère. « À sa grand-mère » est un COI ; « Ce matin » est un complément circonstanciel de temps."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "COD : directement après le verbe (elle mange une pomme)",
+                                        "COI : après à ou de (il parle de son match)",
+                                        "complément circonstanciel : où, quand, comment"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Teste le déplacement : « Lucie téléphone à sa grand-mère ce matin » a le même sens."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans « Hugo répare son vélo dans le garage », quel groupe peut-on déplacer ?",
+                                    "choices": [
+                                        "dans le garage",
+                                        "son vélo",
+                                        "répare"
+                                    ],
+                                    "answer": "dans le garage",
+                                    "explanation": "« Dans le garage, Hugo répare son vélo » : c'est le complément circonstanciel de lieu."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans « Nous pensons à nos vacances », « à nos vacances » est…",
+                                    "choices": [
+                                        "un COI",
+                                        "un COD",
+                                        "le sujet"
+                                    ],
+                                    "answer": "un COI",
+                                    "explanation": "Il complète le verbe « penser » avec la préposition « à » : c'est un COI."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm1-lesson-phrase-complexe",
+                            "title": "Phrase simple, phrase complexe",
+                            "subtitle": "Compter les verbes conjugués",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Une proposition est un groupe de mots organisé autour d'un verbe conjugué. La phrase simple en a une seule, la phrase complexe en a plusieurs."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« Le soleil se couche. » : un verbe conjugué. « Le soleil se couche et les oiseaux se taisent. » : deux verbes conjugués, donc deux propositions."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "juxtaposées : séparées par une virgule ou deux points",
+                                        "coordonnées : reliées par mais, ou, et, donc, or, ni, car",
+                                        "un infinitif n'est pas un verbe conjugué"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Une phrase longue peut être simple : c'est le nombre de verbes conjugués qui compte, pas la longueur."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "« Pendant les vacances d'été, mes cousins de Lille adorent nager dans la mer. » Cette phrase est…",
+                                    "choices": [
+                                        "simple",
+                                        "complexe",
+                                        "sans verbe conjugué"
+                                    ],
+                                    "answer": "simple",
+                                    "explanation": "Un seul verbe est conjugué : « adorent ». « Nager » est à l'infinitif."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel mot relie les propositions dans « Je reste, car il pleut » ?",
+                                    "choices": [
+                                        "car",
+                                        "il",
+                                        "reste"
+                                    ],
+                                    "answer": "car",
+                                    "explanation": "« Car » est une conjonction de coordination."
                                 }
                             ]
                         }
@@ -5520,6 +6133,60 @@
                                     "explanation": "On peut vérifier avec un thermomètre que l'eau bout à 100 °C : c'est un fait. « Délicieuse » et « trop chaud » dépendent de chacun."
                                 }
                             ]
+                        },
+                        {
+                            "id": "cm1-lesson-prefixes-suffixes",
+                            "title": "Préfixes et suffixes",
+                            "subtitle": "Fabriquer des mots",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Beaucoup de mots sont construits à partir d'un radical. Un préfixe s'ajoute avant, un suffixe s'ajoute après."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Dans « impossible », le préfixe im- donne le sens contraire de « possible ». Dans « fillette », le suffixe -ette veut dire « petite »."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "re- : encore (refaire)",
+                                        "in-, im-, ir-, dé- : le contraire (inconnu, défaire)",
+                                        "-eur, -ier : celui qui fait (danseur, fermier)",
+                                        "-ette, -eau : petit (maisonnette, éléphanteau)"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Le suffixe change souvent la nature du mot : « lent » est un adjectif, « lentement » est un adverbe."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Que veut dire « relire » ?",
+                                    "choices": [
+                                        "Lire de nouveau",
+                                        "Ne pas savoir lire",
+                                        "Lire à voix haute"
+                                    ],
+                                    "answer": "Lire de nouveau",
+                                    "explanation": "Le préfixe re- indique que l'action se répète."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel mot désigne un petit loup ?",
+                                    "choices": [
+                                        "louveteau",
+                                        "louve",
+                                        "louvoyer"
+                                    ],
+                                    "answer": "louveteau",
+                                    "explanation": "Le suffixe -eau indique le petit de l'animal. La louve est la femelle."
+                                }
+                            ]
                         }
                     ],
                     "exercises": [
@@ -5630,6 +6297,28 @@
                             "engine": "reading",
                             "params": {
                                 "category": "cm1_lecture_documentaire_long",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cm1-vocab-prefixes-suffixes",
+                            "title": "Préfixes et suffixes",
+                            "subtitle": "Comprendre comment un mot est fait",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "word-class-choice",
+                                "category": "prefixes_suffixes_cm1",
+                                "questions": 8
+                            }
+                        },
+                        {
+                            "id": "cm1-vocab-ordre-dictionnaire",
+                            "title": "L'ordre du dictionnaire",
+                            "subtitle": "Des mots qui commencent pareil",
+                            "engine": "word-order",
+                            "params": {
+                                "category": "alpha_order_cm1",
+                                "dataFile": "data/french_word_order.json",
                                 "questions": 5
                             }
                         },

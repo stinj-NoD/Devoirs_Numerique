@@ -684,6 +684,440 @@
                 "answer": "moins lourd",
                 "explanation": "500 g, c'est la moitié de 1 000 g : deux paquets de 500 g font 1 kg !"
             }
+        ],
+        "ce1-ranger-nombres": [
+            {
+                "sentence": "245 254 425 452",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "245 et 254 ont 2 centaines : 4 dizaines avant 5. Même méthode pour 425 et 452."
+            },
+            {
+                "sentence": "98 189 198 891",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "98 n'a pas de centaine : il est le premier. 189 est avant 198, puis vient 891."
+            },
+            {
+                "sentence": "307 370 703 730",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "Avec 3 centaines : 307 puis 370. Avec 7 centaines : 703 puis 730."
+            },
+            {
+                "sentence": "599 600 601 610",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "599 a 5 centaines. Ensuite, 600, 601 et 610 se rangent par dizaines et unités."
+            },
+            {
+                "sentence": "126 162 216 261",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "On compare les centaines, puis les dizaines : 126, 162, 216, 261."
+            },
+            {
+                "sentence": "80 108 180 801",
+                "instruction": "Range ces nombres du plus petit au plus grand.",
+                "explanation": "80 n'a pas de centaine. 108 est avant 180, et 801 a 8 centaines."
+            },
+            {
+                "sentence": "911 191 119 91",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "On commence par le plus grand : 911, puis 191, puis 119. 91 n'a pas de centaine."
+            },
+            {
+                "sentence": "540 504 450 405",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "Avec 5 centaines : 540 puis 504. Avec 4 centaines : 450 puis 405."
+            },
+            {
+                "sentence": "876 867 786 768",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "Avec 8 centaines : 876 puis 867. Avec 7 centaines : 786 puis 768."
+            },
+            {
+                "sentence": "1000 999 990 909",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "1000 est le plus grand. Puis 999, 990 et 909 : on compare les dizaines."
+            },
+            {
+                "sentence": "333 330 303 300",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "Tous ont 3 centaines. On compare les dizaines, puis les unités."
+            },
+            {
+                "sentence": "614 461 416 146",
+                "instruction": "Range ces nombres du plus grand au plus petit.",
+                "explanation": "614 a 6 centaines, 461 et 416 en ont 4, 146 en a 1."
+            }
+        ],
+        "ce1-deplacements-quadrillage": [
+            {
+                "question": "Pars du point A. Avance de 3 cases vers la droite, puis de 2 cases vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point B",
+                "explanation": "Depuis A, je compte 3 cases vers la droite, puis 2 cases vers le bas : j'arrive au point B. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 1,
+                            "y": 1
+                        },
+                        {
+                            "nom": "B",
+                            "x": 4,
+                            "y": 3
+                        },
+                        {
+                            "nom": "C",
+                            "x": 3,
+                            "y": 4
+                        },
+                        {
+                            "nom": "D",
+                            "x": 4,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 4 cases vers la gauche, puis de 2 cases vers le haut. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point C",
+                "explanation": "Depuis A, je compte 4 cases vers la gauche, puis 2 cases vers le haut : j'arrive au point C. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 6,
+                            "y": 4
+                        },
+                        {
+                            "nom": "B",
+                            "x": 2,
+                            "y": 6
+                        },
+                        {
+                            "nom": "C",
+                            "x": 2,
+                            "y": 2
+                        },
+                        {
+                            "nom": "D",
+                            "x": 4,
+                            "y": 0
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 4 cases vers la droite, puis de 3 cases vers le haut. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point D",
+                "explanation": "Depuis A, je compte 4 cases vers la droite, puis 3 cases vers le haut : j'arrive au point D. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 2,
+                            "y": 5
+                        },
+                        {
+                            "nom": "B",
+                            "x": 5,
+                            "y": 1
+                        },
+                        {
+                            "nom": "C",
+                            "x": 6,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 6,
+                            "y": 2
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 3 cases vers la gauche, puis de 4 cases vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point B",
+                "explanation": "Depuis A, je compte 3 cases vers la gauche, puis 4 cases vers le bas : j'arrive au point B. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 7,
+                            "y": 1
+                        },
+                        {
+                            "nom": "B",
+                            "x": 4,
+                            "y": 5
+                        },
+                        {
+                            "nom": "C",
+                            "x": 3,
+                            "y": 4
+                        },
+                        {
+                            "nom": "D",
+                            "x": 4,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 5 cases vers la droite, puis de 2 cases vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point C",
+                "explanation": "Depuis A, je compte 5 cases vers la droite, puis 2 cases vers le bas : j'arrive au point C. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 1,
+                            "y": 3
+                        },
+                        {
+                            "nom": "B",
+                            "x": 6,
+                            "y": 3
+                        },
+                        {
+                            "nom": "C",
+                            "x": 6,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 6,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 2 cases vers la gauche, puis de 4 cases vers le haut. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point D",
+                "explanation": "Depuis A, je compte 2 cases vers la gauche, puis 4 cases vers le haut : j'arrive au point D. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 5,
+                            "y": 5
+                        },
+                        {
+                            "nom": "B",
+                            "x": 1,
+                            "y": 3
+                        },
+                        {
+                            "nom": "C",
+                            "x": 7,
+                            "y": 1
+                        },
+                        {
+                            "nom": "D",
+                            "x": 3,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 4 cases vers la droite, puis de 3 cases vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point B",
+                "explanation": "Depuis A, je compte 4 cases vers la droite, puis 3 cases vers le bas : j'arrive au point B. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 3,
+                            "y": 2
+                        },
+                        {
+                            "nom": "B",
+                            "x": 7,
+                            "y": 5
+                        },
+                        {
+                            "nom": "C",
+                            "x": 6,
+                            "y": 6
+                        },
+                        {
+                            "nom": "D",
+                            "x": 7,
+                            "y": 2
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 5 cases vers la gauche, puis de 2 cases vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point C",
+                "explanation": "Depuis A, je compte 5 cases vers la gauche, puis 2 cases vers le bas : j'arrive au point C. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 6,
+                            "y": 3
+                        },
+                        {
+                            "nom": "B",
+                            "x": 1,
+                            "y": 3
+                        },
+                        {
+                            "nom": "C",
+                            "x": 1,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 1,
+                            "y": 1
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 3 cases vers la droite, puis de 1 case vers le haut. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point D",
+                "explanation": "Depuis A, je compte 3 cases vers la droite, puis 1 case vers le haut : j'arrive au point D. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 2,
+                            "y": 4
+                        },
+                        {
+                            "nom": "B",
+                            "x": 3,
+                            "y": 1
+                        },
+                        {
+                            "nom": "C",
+                            "x": 5,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 5,
+                            "y": 3
+                        }
+                    ]
+                }
+            },
+            {
+                "question": "Pars du point A. Avance de 4 cases vers la gauche, puis de 3 cases vers le bas. Où arrives-tu ?",
+                "choices": [
+                    "Au point B",
+                    "Au point C",
+                    "Au point D"
+                ],
+                "answer": "Au point B",
+                "explanation": "Depuis A, je compte 4 cases vers la gauche, puis 3 cases vers le bas : j'arrive au point B. Je compte les cases traversées, pas le point de départ.",
+                "figure": {
+                    "forme": "quadrillage",
+                    "largeur": 8,
+                    "hauteur": 6,
+                    "points": [
+                        {
+                            "nom": "A",
+                            "x": 5,
+                            "y": 1
+                        },
+                        {
+                            "nom": "B",
+                            "x": 1,
+                            "y": 4
+                        },
+                        {
+                            "nom": "C",
+                            "x": 2,
+                            "y": 5
+                        },
+                        {
+                            "nom": "D",
+                            "x": 1,
+                            "y": 1
+                        }
+                    ]
+                }
+            }
         ]
     }
 }

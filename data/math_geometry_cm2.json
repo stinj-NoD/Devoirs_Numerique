@@ -1371,6 +1371,118 @@
                     ]
                 }
             }
+        ],
+        "cm2-solides-patrons": [
+            {
+                "question": "Combien de sommets a un pavé droit ?",
+                "choices": [
+                    "8",
+                    "6",
+                    "12"
+                ],
+                "answer": "8",
+                "explanation": "8 sommets, 12 arêtes et 6 faces."
+            },
+            {
+                "question": "Quel solide a 6 faces carrées ?",
+                "choices": [
+                    "La pyramide",
+                    "Le cylindre",
+                    "Le cube"
+                ],
+                "answer": "Le cube",
+                "explanation": "Toutes les faces du cube sont des carrés identiques."
+            },
+            {
+                "question": "De quoi est fait le patron d'un cylindre ?",
+                "choices": [
+                    "2 carrés et 4 rectangles",
+                    "2 disques et 1 rectangle",
+                    "1 disque et 1 triangle"
+                ],
+                "answer": "2 disques et 1 rectangle",
+                "explanation": "Le rectangle s'enroule autour des deux disques."
+            },
+            {
+                "question": "Un prisme droit a deux bases en triangle. Combien a-t-il de faces en tout ?",
+                "choices": [
+                    "5",
+                    "3",
+                    "6"
+                ],
+                "answer": "5",
+                "explanation": "2 triangles et 3 rectangles : 5 faces."
+            },
+            {
+                "question": "Combien de faces a une pyramide à base carrée ?",
+                "choices": [
+                    "4",
+                    "6",
+                    "5"
+                ],
+                "answer": "5",
+                "explanation": "1 base carrée et 4 triangles."
+            },
+            {
+                "question": "Quel solide n'a aucune arête ?",
+                "choices": [
+                    "La pyramide",
+                    "La boule",
+                    "Le cube"
+                ],
+                "answer": "La boule",
+                "explanation": "La boule n'a ni face plane, ni arête, ni sommet."
+            },
+            {
+                "question": "Une arête, c'est…",
+                "choices": [
+                    "le côté commun à deux faces",
+                    "un coin pointu du solide",
+                    "une surface plane du solide"
+                ],
+                "answer": "le côté commun à deux faces",
+                "explanation": "Le coin est un sommet ; la surface plane est une face."
+            },
+            {
+                "question": "Un patron est fait de six carrés alignés en une seule bande. Donne-t-il un cube ?",
+                "choices": [
+                    "Oui, il y a bien six carrés",
+                    "Non, il manque deux carrés",
+                    "Non, des faces se superposent"
+                ],
+                "answer": "Non, des faces se superposent",
+                "explanation": "En pliant, les cinquième et sixième carrés recouvrent les premiers : le dessus et le dessous restent ouverts."
+            },
+            {
+                "question": "Sur un dessin en perspective, que représentent les traits en pointillés ?",
+                "choices": [
+                    "Les axes de symétrie",
+                    "Les arêtes cachées",
+                    "Les traits de pliage"
+                ],
+                "answer": "Les arêtes cachées",
+                "explanation": "On les dessine en pointillés parce qu'on ne les voit pas."
+            },
+            {
+                "question": "Quel solide a une seule base et un sommet opposé à cette base ?",
+                "choices": [
+                    "La pyramide",
+                    "Le prisme droit",
+                    "Le pavé droit"
+                ],
+                "answer": "La pyramide",
+                "explanation": "Le prisme et le pavé ont deux bases identiques."
+            },
+            {
+                "question": "Un pavé droit mesure 5 cm, 3 cm et 2 cm. Quelle face trouve-t-on sur son patron ?",
+                "choices": [
+                    "Un carré de 5 cm de côté",
+                    "Un rectangle de 8 cm sur 2 cm",
+                    "Un rectangle de 5 cm sur 3 cm"
+                ],
+                "answer": "Un rectangle de 5 cm sur 3 cm",
+                "explanation": "Les faces mesurent 5 × 3, 5 × 2 et 3 × 2, chacune deux fois."
+            }
         ]
     },
     "subjectId": "math"

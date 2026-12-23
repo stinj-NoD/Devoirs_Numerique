@@ -270,6 +270,59 @@
                                     "explanation": "Les deux nombres sont très proches : l'écart n'est que de 4. Les deux autres méthodes donnent le même résultat, mais demandent beaucoup plus de temps pour rien."
                                 }
                             ]
+                        },
+                        {
+                            "id": "cm2-lesson-ordre-de-grandeur",
+                            "title": "Arrondir et estimer",
+                            "subtitle": "Vérifier si un résultat est possible",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Arrondir un nombre, c'est le remplacer par un nombre rond proche. Avec des nombres arrondis, on trouve vite un ordre de grandeur du résultat."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Pour 398 × 21, je calcule 400 × 20 = 8 000. Le résultat exact, 8 358, est bien proche de 8 000."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "chiffre suivant 0, 1, 2, 3 ou 4 : on arrondit en dessous",
+                                        "chiffre suivant 5, 6, 7, 8 ou 9 : on arrondit au-dessus",
+                                        "l'ordre de grandeur sert à repérer une erreur"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Un ordre de grandeur n'est pas la réponse exacte : c'est un contrôle."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Nora calcule 612 + 289 et trouve 3 502. Pourquoi est-ce impossible ?",
+                                    "choices": [
+                                        "La somme est proche de 900",
+                                        "La somme est proche de 3 000",
+                                        "La somme doit être impaire"
+                                    ],
+                                    "answer": "La somme est proche de 900",
+                                    "explanation": "600 + 300 = 900 : 3 502 est beaucoup trop grand. Le résultat exact est 901."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel est l'arrondi de 7,86 au dixième ?",
+                                    "choices": [
+                                        "7,9",
+                                        "7,8",
+                                        "8"
+                                    ],
+                                    "answer": "7,9",
+                                    "explanation": "Le chiffre des centièmes est 6 : on arrondit au-dessus, 7,9."
+                                }
+                            ]
                         }
                     ],
                     "exercises": [
@@ -419,6 +472,18 @@
                                 "type": "factual-qcm",
                                 "dataFile": "data/math_word_problems_cycle3.json",
                                 "category": "cm2-problemes-multi-etapes",
+                                "questions": 8
+                            }
+                        },
+                        {
+                            "id": "cm2-ordre-de-grandeur",
+                            "title": "Arrondir et estimer",
+                            "subtitle": "L'ordre de grandeur d'un résultat",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_nombres_cm2.json",
+                                "category": "cm2_ordre_de_grandeur",
                                 "questions": 8
                             }
                         },
@@ -2549,6 +2614,60 @@
                                     "explanation": "Le cube a trois dimensions égales : 3 × 3 × 3 = 27 cm³. 9 est l'aire d'une face, et 12 le tour d'une face."
                                 }
                             ]
+                        },
+                        {
+                            "id": "cm2-lesson-solides-patrons",
+                            "title": "Solides et patrons",
+                            "subtitle": "Faces, arêtes, sommets",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Un solide a des faces, des arêtes et des sommets. Son patron est la figure plane qui, une fois pliée, forme le solide."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Le pavé droit a 6 faces, 12 arêtes et 8 sommets. Son patron est fait de 6 rectangles, égaux deux à deux."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "le cube : 6 faces carrées",
+                                        "le prisme droit : 2 bases identiques et des faces rectangulaires",
+                                        "la pyramide : 1 base et des faces en triangle",
+                                        "le cylindre : 2 disques et 1 rectangle enroulé"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Avoir le bon nombre de faces ne suffit pas : mal placées, elles se superposent quand on plie."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Un patron est formé d'un carré et de quatre triangles. Quel solide donne-t-il ?",
+                                    "choices": [
+                                        "Une pyramide",
+                                        "Un cube",
+                                        "Un prisme droit"
+                                    ],
+                                    "answer": "Une pyramide",
+                                    "explanation": "Le carré est la base et les quatre triangles se rejoignent au sommet."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Sur une boîte cubique, on colle un ruban sur chaque arête. Combien faut-il de rubans ?",
+                                    "choices": [
+                                        "12",
+                                        "8",
+                                        "6"
+                                    ],
+                                    "answer": "12",
+                                    "explanation": "Un cube a 12 arêtes. 8 est le nombre de sommets et 6 le nombre de faces."
+                                }
+                            ]
                         }
                     ],
                     "exercises": [
@@ -2775,6 +2894,18 @@
                                 "dataFile": "data/board_angle_measure_cm2.json",
                                 "category": "cm2_angle_measure",
                                 "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cm2-geo-solides-patrons",
+                            "title": "Solides et patrons",
+                            "subtitle": "Du plan au volume",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_geometry_cm2.json",
+                                "category": "cm2-solides-patrons",
+                                "questions": 8
                             }
                         },
                         {
@@ -3430,6 +3561,39 @@
                             }
                         },
                         {
+                            "id": "cm2-conj-plus-que-parfait",
+                            "title": "Le plus-que-parfait",
+                            "subtitle": "Former et reconnaître",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "grammar-cloze",
+                                "category": "plus_que_parfait_cm2",
+                                "questions": 8
+                            }
+                        },
+                        {
+                            "id": "cm2-conj-conditionnel",
+                            "title": "Le conditionnel présent",
+                            "subtitle": "Si j'avais…, je ferais…",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "grammar-cloze",
+                                "category": "conditionnel_present_cm2",
+                                "questions": 8
+                            }
+                        },
+                        {
+                            "id": "cm2-conj-imperatif",
+                            "title": "L'impératif présent",
+                            "subtitle": "Ordres, conseils, consignes",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "grammar-cloze",
+                                "category": "imperatif_present_cm2",
+                                "questions": 8
+                            }
+                        },
+                        {
                             "id": "cm2-bonus-conj-pc-3-expert",
                             "title": "Défi : passé composé expert",
                             "subtitle": "Verbes en être et participes irréguliers",
@@ -3806,6 +3970,165 @@
                                 }
                             ],
                             "format": "lesson-card"
+                        },
+                        {
+                            "id": "cm2-lesson-plus-que-parfait",
+                            "title": "Le plus-que-parfait",
+                            "subtitle": "Le passé avant le passé",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le plus-que-parfait raconte une action terminée avant une autre action passée. C'est un temps composé."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Quand je suis arrivé, le train avait déjà quitté la gare. Le départ du train a eu lieu avant mon arrivée."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "auxiliaire être ou avoir à l'imparfait + participe passé",
+                                        "j'avais fini, tu étais venu, nous avions mangé",
+                                        "avec être, le participe s'accorde avec le sujet"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Ne confonds pas : « il a mangé » est au passé composé, car l'auxiliaire est au présent."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quelle phrase est au plus-que-parfait ?",
+                                    "choices": [
+                                        "Elles étaient parties tôt.",
+                                        "Elles sont parties tôt.",
+                                        "Elles partaient très tôt."
+                                    ],
+                                    "answer": "Elles étaient parties tôt.",
+                                    "explanation": "L'auxiliaire « étaient » est à l'imparfait, suivi du participe « parties »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "« Léa a rendu le livre qu'elle avait lu. » Qu'a-t-elle fait en premier ?",
+                                    "choices": [
+                                        "Elle a lu le livre",
+                                        "Elle a rendu le livre",
+                                        "Les deux en même temps"
+                                    ],
+                                    "answer": "Elle a lu le livre",
+                                    "explanation": "« Avait lu » est au plus-que-parfait : c'est l'action la plus ancienne."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm2-lesson-conditionnel-present",
+                            "title": "Le conditionnel présent",
+                            "subtitle": "Un souhait, une politesse, une condition",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le conditionnel présent exprime un souhait, une demande polie ou ce qui se passerait à une condition."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Si j'avais des ailes, je volerais au-dessus de la ville. La condition est à l'imparfait, le résultat est au conditionnel."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "radical du futur + terminaisons de l'imparfait",
+                                        "-ais, -ais, -ait, -ions, -iez, -aient",
+                                        "je serais, tu aurais, il ferait, nous irions"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Pour choisir entre -rai et -rais, remplace « je » par « nous » : nous volerons (futur), nous volerions (conditionnel)."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "« Je ___ un verre d'eau, s'il vous plaît. » Quelle forme est la plus polie ?",
+                                    "choices": [
+                                        "voudrais",
+                                        "veux",
+                                        "voudrai"
+                                    ],
+                                    "answer": "voudrais",
+                                    "explanation": "Le conditionnel adoucit la demande."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quelle phrase est correcte ?",
+                                    "choices": [
+                                        "Si tu venais, je serais ravi.",
+                                        "Si tu viendrais, je serais ravi.",
+                                        "Si tu venais, je serai ravi."
+                                    ],
+                                    "answer": "Si tu venais, je serais ravi.",
+                                    "explanation": "Après « si », la condition se met à l'imparfait, jamais au conditionnel."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm2-lesson-imperatif",
+                            "title": "L'impératif présent",
+                            "subtitle": "Donner un ordre ou un conseil",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "L'impératif sert à donner un ordre, un conseil ou une consigne. Il n'a que trois personnes et il s'emploie sans sujet."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Range tes affaires. Rangeons nos affaires. Rangez vos affaires."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "verbes en -er : pas de -s à la 2e personne du singulier (mange, parle)",
+                                        "autres verbes : un -s (finis, prends, viens)",
+                                        "être : sois, soyons, soyez ; avoir : aie, ayons, ayez"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« Aller » fait « va » : on écrit « va au lit » sans -s."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tu conseilles à un ami d'écouter. Qu'écris-tu ?",
+                                    "choices": [
+                                        "Écoute bien !",
+                                        "Écoutes bien !",
+                                        "Écouter bien !"
+                                    ],
+                                    "answer": "Écoute bien !",
+                                    "explanation": "« Écouter » est un verbe en -er : pas de -s à l'impératif."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quelle phrase est à l'impératif ?",
+                                    "choices": [
+                                        "Fermez la porte.",
+                                        "Vous fermez la porte.",
+                                        "Il faut fermer la porte."
+                                    ],
+                                    "answer": "Fermez la porte.",
+                                    "explanation": "Il n'y a pas de sujet et la phrase donne un ordre."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -3920,6 +4243,17 @@
                                 ],
                                 "questions": 10,
                                 "level": "cm2"
+                            }
+                        },
+                        {
+                            "id": "cm2-homophones-lexicaux",
+                            "title": "Mer, mère ou maire ?",
+                            "subtitle": "Choisir selon le sens",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "grammar-cloze",
+                                "category": "homophones_lexicaux_cm2",
+                                "questions": 10
                             }
                         },
                         {
@@ -4112,6 +4446,59 @@
                             "format": "lesson-card",
                             "id": "cm2-lesson-homophones-remplacement",
                             "subtitle": "Une stratégie utile pour les homophones"
+                        },
+                        {
+                            "id": "cm2-lesson-homophones-lexicaux",
+                            "title": "Mer, mère ou maire ?",
+                            "subtitle": "Même son, sens différents",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Certains mots se prononcent de la même façon mais n'ont ni le même sens ni la même orthographe. La phrase permet de choisir."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Le maire a inauguré l'école. Ma mère nage dans la mer."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "cherche le sens de la phrase",
+                                        "pense à un mot de la même famille : sang → sanguin, cent → centaine",
+                                        "regarde la nature : nom, verbe ou préposition"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Un mot de la même famille révèle souvent la lettre muette : dent → dentiste, champ → champêtre, chant → chanter."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel mot de la même famille aide à écrire le « t » de « saut » ?",
+                                    "choices": [
+                                        "sauter",
+                                        "seau",
+                                        "sot"
+                                    ],
+                                    "answer": "sauter",
+                                    "explanation": "Dans « sauter », on entend le t."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : « Le ___ de dessin commence à 14 h. »",
+                                    "choices": [
+                                        "cours",
+                                        "cour",
+                                        "court"
+                                    ],
+                                    "answer": "cours",
+                                    "explanation": "Un cours est une leçon : il prend un -s, même au singulier. La cour est un lieu, un court sert à jouer au tennis."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -4290,6 +4677,17 @@
                             "params": {
                                 "type": "grammar-cloze",
                                 "category": "grammar_pp_accord_cm2",
+                                "questions": 8
+                            }
+                        },
+                        {
+                            "id": "cm2-g-propositions",
+                            "title": "Principale ou subordonnée ?",
+                            "subtitle": "Analyser une phrase complexe",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "word-class-choice",
+                                "category": "propositions_cm2",
                                 "questions": 8
                             }
                         },
@@ -4675,6 +5073,59 @@
                                     ],
                                     "answer": "Parce que « surveille » n'est pas un verbe d'état",
                                     "explanation": "L'attribut du sujet n'existe qu'après un verbe d'état (être, sembler, paraître, devenir, rester). « Surveiller » est un verbe d'action : « les visiteurs » en est le COD, pas un attribut."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm2-lesson-propositions-subordonnees",
+                            "title": "Principale et subordonnée",
+                            "subtitle": "Une proposition qui dépend d'une autre",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Dans une phrase complexe, une proposition peut dépendre d'une autre. Celle qui dépend est la subordonnée ; l'autre est la principale."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« Je crois qu'il viendra. » « Je crois » est la principale. « qu'il viendra » est la subordonnée : seule, elle n'a pas de sens complet."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "la subordonnée commence par que, qui, quand, si, parce que, lorsque…",
+                                        "chaque proposition a son verbe conjugué",
+                                        "la subordonnée peut être placée en premier"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« Et », « mais » ou « car » ne créent pas de subordonnée : ils relient deux propositions indépendantes."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans « Quand la cloche sonne, les élèves sortent », quelle est la principale ?",
+                                    "choices": [
+                                        "les élèves sortent",
+                                        "Quand la cloche sonne",
+                                        "la cloche"
+                                    ],
+                                    "answer": "les élèves sortent",
+                                    "explanation": "« Les élèves sortent » peut exister seul ; l'autre proposition commence par « quand »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Laquelle de ces phrases contient une subordonnée ?",
+                                    "choices": [
+                                        "Il rit parce qu'il gagne.",
+                                        "Il rit et il gagne.",
+                                        "Il rit, car il gagne."
+                                    ],
+                                    "answer": "Il rit parce qu'il gagne.",
+                                    "explanation": "« Parce que » introduit une subordonnée ; « et » et « car » coordonnent."
                                 }
                             ]
                         }
@@ -5607,6 +6058,18 @@
                             }
                         },
                         {
+                            "id": "cm2-histoire-renaissance",
+                            "title": "La Renaissance",
+                            "subtitle": "Artistes, savants et châteaux",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/history_cm2.json",
+                                "category": "cm2-renaissance",
+                                "questions": 7
+                            }
+                        },
+                        {
                             "id": "cm2-bonus-histoire-xxe-expert",
                             "title": "Défi : XXe siècle expert",
                             "subtitle": "Causes, conséquences et chronologie",
@@ -5673,6 +6136,59 @@
                                     ],
                                     "answer": "Pour les surveiller et les occuper loin de tout complot",
                                     "explanation": "Occupés par les cérémonies de la cour, les nobles sont tenus sous le regard du roi et ne peuvent pas comploter. Versailles a coûté très cher, et le roi y gouverne seul."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm2-lesson-renaissance",
+                            "title": "La Renaissance",
+                            "subtitle": "Arts, savoirs et rois au XVIe siècle",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "La Renaissance est un mouvement né en Italie au XVe siècle. Artistes et savants s'inspirent de l'Antiquité et placent l'être humain au centre de leurs œuvres."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "En 1516, le roi François Ier fait venir en France Léonard de Vinci, peintre de La Joconde, ingénieur et savant."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "les humanistes veulent instruire et réfléchir librement",
+                                        "l'imprimerie de Gutenberg, vers 1450, diffuse les livres",
+                                        "les rois bâtissent des châteaux dans le val de Loire, comme Chambord"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "En 1539, l'ordonnance de Villers-Cotterêts impose le français dans les actes officiels, à la place du latin."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Avant l'imprimerie, un livre était recopié à la main. Qu'a changé l'imprimerie ?",
+                                    "choices": [
+                                        "Les idées circulent plus vite",
+                                        "Les livres deviennent plus rares",
+                                        "Les moines écrivent davantage"
+                                    ],
+                                    "answer": "Les idées circulent plus vite",
+                                    "explanation": "On produit beaucoup plus de livres, moins chers : les idées voyagent."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Chambord a de grandes fenêtres et peu de défenses. Que montre ce choix ?",
+                                    "choices": [
+                                        "On veut un château pour le plaisir",
+                                        "On craint une attaque chaque jour",
+                                        "On manque de pierres pour les murs"
+                                    ],
+                                    "answer": "On veut un château pour le plaisir",
+                                    "explanation": "À la Renaissance, le château devient un lieu de fête et de prestige, et non plus une forteresse."
                                 }
                             ]
                         },
@@ -8214,6 +8730,59 @@
                                     "explanation": "L'oreille interne peut être abîmée sans douleur, et ses cellules ne se renouvellent pas. Baisser le volume protège l'audition pour la vie."
                                 }
                             ]
+                        },
+                        {
+                            "id": "cm2-lesson-digestion-circulation",
+                            "title": "Digestion et circulation",
+                            "subtitle": "Comment le corps se nourrit",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "La digestion transforme les aliments en nutriments, assez petits pour passer dans le sang. Le sang les distribue à tous les organes."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Une bouchée de pain est broyée dans la bouche, descend par l'œsophage, est brassée dans l'estomac, puis ses nutriments passent dans le sang au niveau de l'intestin grêle."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "trajet : bouche, œsophage, estomac, intestin grêle, gros intestin",
+                                        "le cœur est un muscle qui pompe le sang",
+                                        "le sang transporte aussi l'oxygène venu des poumons"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Pendant un effort, les muscles ont besoin de plus d'oxygène et de nutriments : le cœur bat plus vite."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Pourquoi le cœur accélère-t-il quand on court ?",
+                                    "choices": [
+                                        "Les muscles ont besoin d'oxygène",
+                                        "Les aliments descendent plus vite",
+                                        "Les poumons s'arrêtent un moment"
+                                    ],
+                                    "answer": "Les muscles ont besoin d'oxygène",
+                                    "explanation": "Le sang apporte l'oxygène et les nutriments : il doit circuler plus vite."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Que deviennent les restes d'aliments qui ne passent pas dans le sang ?",
+                                    "choices": [
+                                        "Ils sont éliminés dans les selles",
+                                        "Ils restent dans l'estomac",
+                                        "Ils remontent vers la bouche"
+                                    ],
+                                    "answer": "Ils sont éliminés dans les selles",
+                                    "explanation": "Le gros intestin récupère l'eau, puis le reste est évacué."
+                                }
+                            ]
                         }
                     ],
                     "exercises": [
@@ -8274,6 +8843,18 @@
                                 "category": "matching_sciences_cm2_corps",
                                 "dataFile": "data/science_matching.json",
                                 "questions": 2
+                            }
+                        },
+                        {
+                            "id": "cm2-sciences-digestion-circulation",
+                            "title": "Digestion et circulation",
+                            "subtitle": "Le trajet des aliments et du sang",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/science_cm2.json",
+                                "category": "cm2-digestion-circulation",
+                                "questions": 8
                             }
                         },
                         {
@@ -8473,6 +9054,60 @@
                                     "explanation": "Le bruit et la coupe ne sont pas le vrai problème. Tondue sans arrêt, l'herbe ne fleurit jamais : les insectes n'ont ni nectar ni pollen. En laissant pousser, on leur rend leur garde-manger."
                                 }
                             ]
+                        },
+                        {
+                            "id": "cm2-lesson-cycle-eau",
+                            "title": "Le cycle de l'eau",
+                            "subtitle": "Un voyage qui recommence toujours",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Sur Terre, l'eau circule sans arrêt entre les mers, l'air et le sol. Sa quantité totale ne change presque pas."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Le soleil chauffe la mer : une partie de l'eau s'évapore. En altitude, la vapeur refroidit et forme des nuages. L'eau retombe, puis les rivières la ramènent à la mer."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "évaporation : l'eau liquide devient vapeur",
+                                        "condensation : la vapeur redevient de fines gouttes",
+                                        "précipitations : pluie, neige ou grêle",
+                                        "ruissellement et infiltration : l'eau coule ou entre dans le sol"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Un nuage n'est pas de la vapeur : il est fait de minuscules gouttes d'eau ou de cristaux de glace."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Une vitre froide se couvre de buée dans une cuisine chaude. Quelle étape du cycle cela rappelle-t-il ?",
+                                    "choices": [
+                                        "La condensation",
+                                        "L'évaporation",
+                                        "L'infiltration"
+                                    ],
+                                    "answer": "La condensation",
+                                    "explanation": "La vapeur d'eau de l'air refroidit au contact de la vitre et redevient liquide."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Après l'orage, une flaque disparaît au soleil. Où est passée l'eau ?",
+                                    "choices": [
+                                        "Une partie est dans l'air",
+                                        "Elle n'existe plus du tout",
+                                        "Elle est devenue du sable"
+                                    ],
+                                    "answer": "Une partie est dans l'air",
+                                    "explanation": "L'eau s'est évaporée ou infiltrée : elle continue son cycle."
+                                }
+                            ]
                         }
                     ],
                     "exercises": [
@@ -8533,6 +9168,18 @@
                                 "dataFile": "data/science_cm2.json",
                                 "category": "cm2-matiere-objets",
                                 "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm2-sciences-cycle-eau",
+                            "title": "Le cycle de l'eau",
+                            "subtitle": "Évaporation, nuages, pluie",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/science_cm2.json",
+                                "category": "cm2-cycle-eau",
+                                "questions": 7
                             }
                         },
                         {
@@ -9544,6 +10191,59 @@
                                     "explanation": "Croiser les sources permet de repérer ce qui est un fait et ce qui est un avis, et donc de choisir en connaissance de cause. Aucune loi n'impose de s'informer, et si les candidats disaient tous la même chose, il n'y aurait pas d'élection."
                                 }
                             ]
+                        },
+                        {
+                            "id": "cm2-lesson-nationalite-citoyennete",
+                            "title": "Nationalité et citoyenneté",
+                            "subtitle": "Deux notions à distinguer",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "La nationalité est le lien juridique entre une personne et un État. La citoyenneté, c'est le droit de participer à la vie politique, par exemple en votant."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Yanis a 10 ans et il est français : il a la nationalité, mais il ne votera qu'à 18 ans. Ana est portugaise et vit à Nantes : citoyenne européenne, elle peut voter aux élections municipales."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "on peut être français par ses parents, par la naissance et la vie en France, ou par naturalisation",
+                                        "à 18 ans, un Français peut voter, par exemple pour élire le président",
+                                        "tous les habitants, français ou étrangers, doivent respecter la loi"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Voter est un droit et un devoir civique : la loi n'oblige pas à voter, mais c'est ainsi que chacun participe."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Une Française de 12 ans peut-elle élire le président ?",
+                                    "choices": [
+                                        "Non, elle n'a pas 18 ans",
+                                        "Oui, car elle est française",
+                                        "Non, elle n'est pas française"
+                                    ],
+                                    "answer": "Non, elle n'a pas 18 ans",
+                                    "explanation": "Elle a la nationalité, mais le droit de vote commence à 18 ans."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Un touriste étranger roule trop vite en France. Doit-il payer une amende ?",
+                                    "choices": [
+                                        "Oui, la loi vaut pour tous",
+                                        "Non, il n'est pas français",
+                                        "Non, il ne vote pas ici"
+                                    ],
+                                    "answer": "Oui, la loi vaut pour tous",
+                                    "explanation": "Toute personne présente en France doit respecter la loi."
+                                }
+                            ]
                         }
                     ],
                     "exercises": [
@@ -9591,6 +10291,18 @@
                                 "category": "matching_emc_cm2_engagement",
                                 "dataFile": "data/emc_matching.json",
                                 "questions": 3
+                            }
+                        },
+                        {
+                            "id": "cm2-emc-nationalite-citoyennete",
+                            "title": "Nationalité et citoyenneté",
+                            "subtitle": "Droits, devoirs et enfants",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/emc_cm2.json",
+                                "category": "cm2-nationalite-citoyennete",
+                                "questions": 7
                             }
                         }
                     ]

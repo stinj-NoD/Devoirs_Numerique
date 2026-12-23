@@ -1,0 +1,557 @@
+{
+    "title": "Mathématiques",
+    "gradeId": "cm1",
+    "subjectId": "math",
+    "categories": {
+    "cm1-comparer-grands-nombres": [
+        {
+            "question": "Quel est le plus grand nombre ?",
+            "choices": [
+                "72 450",
+                "72 405",
+                "72 045"
+            ],
+            "answer": "72 450",
+            "explanation": "Après 72, on compare les centaines (4, 4, 0), puis les dizaines : 5 > 0."
+        },
+        {
+            "question": "Quel est le plus petit nombre ?",
+            "choices": [
+                "308 909",
+                "380 090",
+                "308 099"
+            ],
+            "answer": "308 099",
+            "explanation": "À la dizaine de mille, 380 090 est plus grand. Puis 0 centaine est plus petit que 9."
+        },
+        {
+            "question": "Quel signe convient : 64 210 … 64 201 ?",
+            "choices": [
+                "=",
+                ">",
+                "<"
+            ],
+            "answer": ">",
+            "explanation": "Tout est égal jusqu'aux dizaines : 1 dizaine > 0 dizaine."
+        },
+        {
+            "question": "Encadre 37 582 au millier près.",
+            "choices": [
+                "37 000 < 37 582 < 38 000",
+                "37 500 < 37 582 < 37 600",
+                "30 000 < 37 582 < 40 000"
+            ],
+            "answer": "37 000 < 37 582 < 38 000",
+            "explanation": "Au millier : 37 000 et 38 000. Les autres encadrements sont à la centaine et à la dizaine de mille."
+        },
+        {
+            "question": "Encadre 254 300 à la dizaine de mille près.",
+            "choices": [
+                "254 000 < 254 300 < 255 000",
+                "200 000 < 254 300 < 300 000",
+                "250 000 < 254 300 < 260 000"
+            ],
+            "answer": "250 000 < 254 300 < 260 000",
+            "explanation": "254 300 contient 25 dizaines de mille : il est entre 25 et 26 dizaines de mille."
+        },
+        {
+            "question": "Quelle liste est dans l'ordre croissant ?",
+            "choices": [
+                "98 700 ; 98 070 ; 9 870",
+                "9 870 ; 98 070 ; 98 700",
+                "98 070 ; 98 700 ; 9 870"
+            ],
+            "answer": "9 870 ; 98 070 ; 98 700",
+            "explanation": "9 870 n'a que quatre chiffres. Ensuite 0 centaine est avant 7 centaines."
+        },
+        {
+            "question": "Quelle liste est dans l'ordre décroissant ?",
+            "choices": [
+                "510 200 ; 501 200 ; 500 210",
+                "500 210 ; 501 200 ; 510 200",
+                "510 200 ; 500 210 ; 501 200"
+            ],
+            "answer": "510 200 ; 501 200 ; 500 210",
+            "explanation": "Décroissant : du plus grand au plus petit. 1 dizaine de mille, puis 1 millier, puis 0."
+        },
+        {
+            "question": "Quel nombre vient juste avant 400 000 ?",
+            "choices": [
+                "390 000",
+                "399 000",
+                "399 999"
+            ],
+            "answer": "399 999",
+            "explanation": "On retire 1 : 400 000 − 1 = 399 999."
+        },
+        {
+            "question": "Quel nombre est entre 86 900 et 87 100 ?",
+            "choices": [
+                "86 090",
+                "87 010",
+                "87 190"
+            ],
+            "answer": "87 010",
+            "explanation": "87 010 dépasse 86 900 et reste sous 87 100."
+        },
+        {
+            "question": "Quel nombre arrondi au millier donne 63 000 ?",
+            "choices": [
+                "62 870",
+                "62 380",
+                "63 720"
+            ],
+            "answer": "62 870",
+            "explanation": "62 870 est plus proche de 63 000 que de 62 000. 62 380 donne 62 000 et 63 720 donne 64 000."
+        },
+        {
+            "question": "Combien de milliers entiers y a-t-il dans 145 200 ?",
+            "choices": [
+                "5",
+                "14",
+                "145"
+            ],
+            "answer": "145",
+            "explanation": "145 200, c'est 145 milliers et 200 unités. 5 est seulement le chiffre des milliers."
+        },
+        {
+            "question": "Lequel de ces nombres est le plus grand ?",
+            "choices": [
+                "990 000",
+                "1 000 000",
+                "999 999"
+            ],
+            "answer": "1 000 000",
+            "explanation": "Un million a sept chiffres ; les autres n'en ont que six."
+        }
+    ],
+    "cm1-comparer-fractions": [
+        {
+            "question": "Quelle est la plus grande fraction ?",
+            "choices": [
+                "7/9",
+                "4/9",
+                "2/9"
+            ],
+            "answer": "7/9",
+            "explanation": "Même dénominateur : 7 neuvièmes, c'est plus que 4 ou 2 neuvièmes."
+        },
+        {
+            "question": "Quelle est la plus petite fraction ?",
+            "choices": [
+                "1/2",
+                "1/5",
+                "1/8"
+            ],
+            "answer": "1/8",
+            "explanation": "Plus on partage en parts nombreuses, plus chaque part est petite."
+        },
+        {
+            "question": "Quel signe convient : 3/5 … 3/4 ?",
+            "choices": [
+                "=",
+                "<",
+                ">"
+            ],
+            "answer": "<",
+            "explanation": "Même numérateur : un cinquième est plus petit qu'un quart, donc 3/5 < 3/4."
+        },
+        {
+            "question": "Quelle fraction est égale à 1 ?",
+            "choices": [
+                "6/6",
+                "1/6",
+                "6/1"
+            ],
+            "answer": "6/6",
+            "explanation": "6 sixièmes font un entier. 6/1 vaut 6."
+        },
+        {
+            "question": "Quelle fraction est plus grande que 1 ?",
+            "choices": [
+                "4/5",
+                "3/4",
+                "5/4"
+            ],
+            "answer": "5/4",
+            "explanation": "4 quarts font 1 : 5 quarts dépassent 1."
+        },
+        {
+            "question": "Quelle fraction est plus petite que 1 ?",
+            "choices": [
+                "10/10",
+                "8/10",
+                "10/8"
+            ],
+            "answer": "8/10",
+            "explanation": "Il manque 2 dixièmes pour faire 1."
+        },
+        {
+            "question": "Range de la plus petite à la plus grande.",
+            "choices": [
+                "1/7 ; 3/7 ; 6/7",
+                "6/7 ; 3/7 ; 1/7",
+                "3/7 ; 1/7 ; 6/7"
+            ],
+            "answer": "1/7 ; 3/7 ; 6/7",
+            "explanation": "Même dénominateur : on range les numérateurs 1, 3, 6."
+        },
+        {
+            "question": "Range ces parts de la plus petite à la plus grande.",
+            "choices": [
+                "1/2 ; 1/4 ; 1/10",
+                "1/4 ; 1/2 ; 1/10",
+                "1/10 ; 1/4 ; 1/2"
+            ],
+            "answer": "1/10 ; 1/4 ; 1/2",
+            "explanation": "Un dixième est la plus petite part, un demi la plus grande."
+        },
+        {
+            "question": "Quelle fraction est plus grande que 1/2 ?",
+            "choices": [
+                "4/8",
+                "5/8",
+                "3/8"
+            ],
+            "answer": "5/8",
+            "explanation": "La moitié de 8 est 4 : 4/8 = 1/2, donc 5/8 dépasse 1/2."
+        },
+        {
+            "question": "Entre quels entiers se trouve 7/3 ?",
+            "choices": [
+                "Entre 2 et 3",
+                "Entre 1 et 2",
+                "Entre 3 et 7"
+            ],
+            "answer": "Entre 2 et 3",
+            "explanation": "6/3 = 2 et 9/3 = 3 : 7/3 est entre 2 et 3."
+        },
+        {
+            "question": "Quel signe convient : 2/4 … 1/2 ?",
+            "choices": [
+                "<",
+                ">",
+                "="
+            ],
+            "answer": "=",
+            "explanation": "Deux quarts et un demi représentent la même quantité."
+        },
+        {
+            "question": "Max a bu 3/10 de la gourde, Lou 7/10. Qui a bu le plus ?",
+            "choices": [
+                "Ils ont bu autant",
+                "Lou",
+                "Max"
+            ],
+            "answer": "Lou",
+            "explanation": "Les parts sont égales : 7 dixièmes, c'est plus que 3 dixièmes."
+        }
+    ],
+    "cm1_probabilites_decouverte": [
+        {
+            "question": "On lance un dé à six faces. Obtenir 8 est…",
+            "choices": [
+                "impossible",
+                "possible",
+                "certain"
+            ],
+            "answer": "impossible",
+            "explanation": "Les faces vont de 1 à 6 : 8 n'existe pas sur ce dé."
+        },
+        {
+            "question": "On lance une pièce. Obtenir « face » est…",
+            "choices": [
+                "certain",
+                "impossible",
+                "possible"
+            ],
+            "answer": "possible",
+            "explanation": "La pièce peut tomber sur face ou sur pile."
+        },
+        {
+            "question": "Un sac contient 5 billes bleues et rien d'autre. Tirer une bille bleue est…",
+            "choices": [
+                "impossible",
+                "certain",
+                "possible"
+            ],
+            "answer": "certain",
+            "explanation": "Toutes les billes sont bleues : cela arrive à coup sûr."
+        },
+        {
+            "question": "Un sac a 7 billes rouges et 2 vertes. Quelle couleur est la plus probable ?",
+            "choices": [
+                "Rouge",
+                "Vert",
+                "Les deux autant"
+            ],
+            "answer": "Rouge",
+            "explanation": "Il y a plus de billes rouges que de vertes."
+        },
+        {
+            "question": "Une roue a 4 parts égales : 1 jaune et 3 bleues. Quelle est la chance de tomber sur le jaune ?",
+            "choices": [
+                "1 chance sur 3",
+                "3 chances sur 4",
+                "1 chance sur 4"
+            ],
+            "answer": "1 chance sur 4",
+            "explanation": "Une part sur quatre est jaune."
+        },
+        {
+            "question": "On lance un dé. Combien de chances a-t-on d'obtenir 5 ?",
+            "choices": [
+                "1 chance sur 5",
+                "1 chance sur 6",
+                "5 chances sur 6"
+            ],
+            "answer": "1 chance sur 6",
+            "explanation": "Une seule face sur six porte le 5."
+        },
+        {
+            "question": "Dans quel sac a-t-on le plus de chances de tirer une bille noire ?",
+            "choices": [
+                "3 noires et 1 blanche",
+                "3 noires et 9 blanches",
+                "1 noire et 3 blanches"
+            ],
+            "answer": "3 noires et 1 blanche",
+            "explanation": "Dans le premier sac, 3 billes sur 4 sont noires. Il faut regarder aussi les autres billes."
+        },
+        {
+            "question": "Une pièce est tombée trois fois sur pile. Au prochain lancer…",
+            "choices": [
+                "face est certain de sortir enfin",
+                "pile est devenu impossible",
+                "pile et face ont autant de chances"
+            ],
+            "answer": "pile et face ont autant de chances",
+            "explanation": "La pièce ne se souvient pas des lancers précédents."
+        },
+        {
+            "question": "On tire une carte parmi 1, 2, 3, 4, 5, 6. Obtenir un nombre pair, c'est…",
+            "choices": [
+                "6 chances sur 6",
+                "3 chances sur 6",
+                "2 chances sur 6"
+            ],
+            "answer": "3 chances sur 6",
+            "explanation": "Les nombres pairs sont 2, 4 et 6 : trois cartes sur six."
+        },
+        {
+            "question": "« Demain, il pleuvra ou il ne pleuvra pas. » Cet évènement est…",
+            "choices": [
+                "certain",
+                "impossible",
+                "peu probable"
+            ],
+            "answer": "certain",
+            "explanation": "L'un des deux arrive forcément."
+        }
+    ],
+    "cm1_nombre_inconnu": [
+        {
+            "question": "? + 28 = 60. Quel est le nombre caché ?",
+            "choices": [
+                "32",
+                "42",
+                "88"
+            ],
+            "answer": "32",
+            "explanation": "60 − 28 = 32. Je vérifie : 32 + 28 = 60."
+        },
+        {
+            "question": "7 × ? = 56. Quel est le nombre caché ?",
+            "choices": [
+                "9",
+                "49",
+                "8"
+            ],
+            "answer": "8",
+            "explanation": "56 ÷ 7 = 8. 49 vient d'une soustraction."
+        },
+        {
+            "question": "? − 15 = 45. Quel est le nombre caché ?",
+            "choices": [
+                "50",
+                "60",
+                "30"
+            ],
+            "answer": "60",
+            "explanation": "On a enlevé 15 : le nombre de départ est 45 + 15 = 60."
+        },
+        {
+            "question": "80 − ? = 35. Quel est le nombre caché ?",
+            "choices": [
+                "45",
+                "55",
+                "115"
+            ],
+            "answer": "45",
+            "explanation": "80 − 35 = 45. Je vérifie : 80 − 45 = 35."
+        },
+        {
+            "question": "? ÷ 4 = 9. Quel est le nombre caché ?",
+            "choices": [
+                "13",
+                "5",
+                "36"
+            ],
+            "answer": "36",
+            "explanation": "Je fais l'inverse d'une division : 9 × 4 = 36."
+        },
+        {
+            "question": "12 + 8 = 4 × ?. Quel est le nombre caché ?",
+            "choices": [
+                "16",
+                "5",
+                "20"
+            ],
+            "answer": "5",
+            "explanation": "À gauche, il y a 20 : 4 × 5 = 20."
+        },
+        {
+            "question": "Quelle égalité est vraie ?",
+            "choices": [
+                "6 × 4 = 30 − 6",
+                "6 + 4 = 30 − 6",
+                "6 × 4 = 30 + 6"
+            ],
+            "answer": "6 × 4 = 30 − 6",
+            "explanation": "6 × 4 = 24 et 30 − 6 = 24."
+        },
+        {
+            "question": "Je pense à un nombre. J'ajoute 10 et je trouve 34. Quel est ce nombre ?",
+            "choices": [
+                "44",
+                "340",
+                "24"
+            ],
+            "answer": "24",
+            "explanation": "Je fais l'inverse : 34 − 10 = 24."
+        },
+        {
+            "question": "Je pense à un nombre. Je le double et je trouve 50. Quel est ce nombre ?",
+            "choices": [
+                "48",
+                "25",
+                "100"
+            ],
+            "answer": "25",
+            "explanation": "L'inverse du double est la moitié : 50 ÷ 2 = 25."
+        },
+        {
+            "question": "Deux paquets identiques et 5 bonbons font 25 bonbons. Combien y a-t-il de bonbons dans un paquet ?",
+            "choices": [
+                "10",
+                "20",
+                "15"
+            ],
+            "answer": "10",
+            "explanation": "25 − 5 = 20 pour deux paquets, donc 20 ÷ 2 = 10 par paquet."
+        }
+    ],
+    "cm1_algorithme_robot": [
+        {
+            "question": "Programme : avance de 3, puis avance de 2. De combien de cases le robot a-t-il avancé ?",
+            "choices": [
+                "5 cases",
+                "6 cases",
+                "3 cases"
+            ],
+            "answer": "5 cases",
+            "explanation": "3 + 2 = 5 cases."
+        },
+        {
+            "question": "Programme : « répète 5 fois : avance de 2 ». De combien de cases avance-t-il ?",
+            "choices": [
+                "7 cases",
+                "5 cases",
+                "10 cases"
+            ],
+            "answer": "10 cases",
+            "explanation": "5 fois 2 cases : 5 × 2 = 10."
+        },
+        {
+            "question": "Le robot regarde vers le haut et tourne à droite. Où regarde-t-il ?",
+            "choices": [
+                "Vers la gauche",
+                "Vers la droite",
+                "Vers le bas"
+            ],
+            "answer": "Vers la droite",
+            "explanation": "Un quart de tour à droite depuis le haut mène vers la droite."
+        },
+        {
+            "question": "Le robot regarde vers la droite et tourne à droite. Où regarde-t-il ?",
+            "choices": [
+                "Vers le bas",
+                "Vers le haut",
+                "Vers la gauche"
+            ],
+            "answer": "Vers le bas",
+            "explanation": "Un quart de tour à droite, dans le sens des aiguilles d'une montre, mène vers le bas."
+        },
+        {
+            "question": "Programme : avance de 4, recule de 1. À combien de cases du départ est-il ?",
+            "choices": [
+                "5 cases",
+                "4 cases",
+                "3 cases"
+            ],
+            "answer": "3 cases",
+            "explanation": "4 − 1 = 3 cases."
+        },
+        {
+            "question": "Le robot fait deux quarts de tour à gauche. Que se passe-t-il ?",
+            "choices": [
+                "Il avance de deux cases",
+                "Il fait demi-tour",
+                "Il revient à sa case"
+            ],
+            "answer": "Il fait demi-tour",
+            "explanation": "Deux quarts de tour font un demi-tour, sans changer de case."
+        },
+        {
+            "question": "Quelle instruction remplace « avance, avance, avance » ?",
+            "choices": [
+                "Répète 3 fois : avance",
+                "Avance puis répète",
+                "Répète 2 fois : avance"
+            ],
+            "answer": "Répète 3 fois : avance",
+            "explanation": "On répète trois fois la même action."
+        },
+        {
+            "question": "Programme : « répète 2 fois : avance de 3, recule de 1 ». À combien de cases du départ est-il ?",
+            "choices": [
+                "8 cases",
+                "2 cases",
+                "4 cases"
+            ],
+            "answer": "4 cases",
+            "explanation": "Chaque tour fait avancer de 3 − 1 = 2 cases ; deux tours : 4 cases."
+        },
+        {
+            "question": "Le robot doit avancer de 6 cases. Quel programme convient ?",
+            "choices": [
+                "Répète 2 fois : avance de 2",
+                "Répète 3 fois : avance de 2",
+                "Répète 3 fois : avance de 3"
+            ],
+            "answer": "Répète 3 fois : avance de 2",
+            "explanation": "3 × 2 = 6. Les autres donnent 9 et 4."
+        },
+        {
+            "question": "« Si le feu est rouge, attends. Sinon, avance. » Le feu est vert. Que fait le robot ?",
+            "choices": [
+                "Il avance",
+                "Il attend",
+                "Il recule"
+            ],
+            "answer": "Il avance",
+            "explanation": "La condition « feu rouge » est fausse : il exécute ce qui suit « sinon »."
+        }
+    ]
+}
+}

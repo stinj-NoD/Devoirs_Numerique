@@ -1,10 +1,10 @@
 {
   "_comment": "Index machine-lisible généré par scripts/build-content-index.js. Ne pas éditer à la main : relancer le script après tout ajout de contenu. Artefact d'outillage, NON embarqué dans le bundle runtime.",
   "totals": {
-    "exercises": 1130,
-    "lessons": 521,
+    "exercises": 1172,
+    "lessons": 555,
     "levels": 5,
-    "banks": 76
+    "banks": 79
   },
   "entries": [
     {
@@ -239,6 +239,17 @@
       "contractHash": null
     },
     {
+      "id": "cp-lesson-suites-nombres",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-maths",
+      "subthemeId": "cp-nombres-comparaison",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "math-count-1",
       "kind": "exercise",
       "level": "cp",
@@ -380,6 +391,17 @@
       "paramsType": null,
       "pool": "data/math_geometry_cp.json::cp-ranger-decroissant",
       "contractHash": "word-order|{\"category\":\"cp-ranger-decroissant\",\"dataFile\":\"data/math_geometry_cp.json\"}"
+    },
+    {
+      "id": "cp-suites-nombres",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-maths",
+      "subthemeId": "cp-nombres-comparaison",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_nombres_cp.json::cp-suites-nombres",
+      "contractHash": "choice-engine|{\"category\":\"cp-suites-nombres\",\"dataFile\":\"data/math_nombres_cp.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cp-lesson-cibles-comprendre",
@@ -1636,6 +1658,17 @@
       "contractHash": "choice-engine|{\"category\":\"cp_comprendre_histoire\",\"dataFile\":\"data/french_cp_grammar.json\",\"type\":\"factual-qcm\"}"
     },
     {
+      "id": "cp-lecture-texte-suivi",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-francais",
+      "subthemeId": "cp-lecture-comprehension",
+      "engine": "reading",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "reading|{\"category\":\"cp_lecture_texte_suivi\"}"
+    },
+    {
       "id": "cp-lesson-la-phrase",
       "kind": "lesson",
       "level": "cp",
@@ -2010,6 +2043,17 @@
       "contractHash": null
     },
     {
+      "id": "cp-lesson-monuments-celebres",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-histoire-subject",
+      "subthemeId": "cp-histoire-traces-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cp-histoire-traces",
       "kind": "exercise",
       "level": "cp",
@@ -2052,6 +2096,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/history_cp.json::cp-objets-anciens",
       "contractHash": "choice-engine|{\"category\":\"cp-objets-anciens\",\"dataFile\":\"data/history_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-histoire-monuments-celebres",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-histoire-subject",
+      "subthemeId": "cp-histoire-traces-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/history_cp.json::cp-monuments-celebres",
+      "contractHash": "choice-engine|{\"category\":\"cp-monuments-celebres\",\"dataFile\":\"data/history_cp.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cp-bonus-traces-passe-defi",
@@ -2582,6 +2637,17 @@
       "contractHash": null
     },
     {
+      "id": "cp-lesson-groupes-aliments",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-sciences-subject",
+      "subthemeId": "cp-sciences-corps-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cp-sciences-corps",
       "kind": "exercise",
       "level": "cp",
@@ -2624,6 +2690,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/science_cp.json::cp-hygiene-quotidienne",
       "contractHash": "choice-engine|{\"category\":\"cp-hygiene-quotidienne\",\"dataFile\":\"data/science_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-sciences-groupes-aliments",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-sciences-subject",
+      "subthemeId": "cp-sciences-corps-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/science_cp.json::cp-groupes-aliments",
+      "contractHash": "choice-engine|{\"category\":\"cp-groupes-aliments\",\"dataFile\":\"data/science_cp.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cp-bonus-corps-sens-defi",
@@ -2912,6 +2989,17 @@
       "contractHash": null
     },
     {
+      "id": "cp-lesson-stop-moqueries",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-emc-subject",
+      "subthemeId": "cp-emc-vivre-ensemble-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cp-emc-vivre-ensemble",
       "kind": "exercise",
       "level": "cp",
@@ -2965,6 +3053,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/emc_cp.json::cp-politesse-classe",
       "contractHash": "choice-engine|{\"category\":\"cp-politesse-classe\",\"dataFile\":\"data/emc_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-emc-stop-moqueries",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-emc-subject",
+      "subthemeId": "cp-emc-vivre-ensemble-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/emc_cp.json::cp-stop-moqueries",
+      "contractHash": "choice-engine|{\"category\":\"cp-stop-moqueries\",\"dataFile\":\"data/emc_cp.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cp-lesson-securite-quotidienne",
@@ -3077,6 +3176,17 @@
       "contractHash": null
     },
     {
+      "id": "cp-lesson-confiance-en-soi",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-emc-subject",
+      "subthemeId": "cp-emc-emotions-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cp-emc-emotions",
       "kind": "exercise",
       "level": "cp",
@@ -3108,6 +3218,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/emc_cp.json::cp-emotions-reconnaitre",
       "contractHash": "choice-engine|{\"category\":\"cp-emotions-reconnaitre\",\"dataFile\":\"data/emc_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-emc-confiance-en-soi",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-emc-subject",
+      "subthemeId": "cp-emc-emotions-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/emc_cp.json::cp-confiance-en-soi",
+      "contractHash": "choice-engine|{\"category\":\"cp-confiance-en-soi\",\"dataFile\":\"data/emc_cp.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cp-bonus-emc-emotions-defi",
@@ -3473,6 +3594,17 @@
       "contractHash": null
     },
     {
+      "id": "ce1-lesson-ranger-nombres",
+      "kind": "lesson",
+      "level": "ce1",
+      "subjectId": "ce1-maths",
+      "subthemeId": "ce1-nombres-calculs",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "ce1-additions-20",
       "kind": "exercise",
       "level": "ce1",
@@ -3770,6 +3902,28 @@
       "contractHash": "board-interactive|{\"category\":\"ce1_number_line_frame_centaines\",\"dataFile\":\"data/board_number_line_ce1.json\",\"type\":\"number-line-frame\"}"
     },
     {
+      "id": "ce1-ranger-nombres",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-maths",
+      "subthemeId": "ce1-nombres-calculs",
+      "engine": "word-order",
+      "paramsType": null,
+      "pool": "data/math_geometry_ce1.json::ce1-ranger-nombres",
+      "contractHash": "word-order|{\"category\":\"ce1-ranger-nombres\",\"dataFile\":\"data/math_geometry_ce1.json\"}"
+    },
+    {
+      "id": "ce1-nombres-en-lettres",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-maths",
+      "subthemeId": "ce1-nombres-calculs",
+      "engine": "math-input",
+      "paramsType": "dictée-nombres",
+      "pool": null,
+      "contractHash": "math-input|{\"max\":999,\"min\":100,\"type\":\"dictée-nombres\"}"
+    },
+    {
       "id": "ce1-addition-posee-centaines",
       "kind": "exercise",
       "level": "ce1",
@@ -3988,6 +4142,17 @@
       "paramsType": null,
       "pool": "data/math_matching.json::matching_math_ce1_mesures",
       "contractHash": "matching|{\"category\":\"matching_math_ce1_mesures\",\"dataFile\":\"data/math_matching.json\"}"
+    },
+    {
+      "id": "ce1-geo-deplacements-quadrillage",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-maths",
+      "subthemeId": "ce1-geometrie-mesures-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_geometry_ce1.json::ce1-deplacements-quadrillage",
+      "contractHash": "choice-engine|{\"category\":\"ce1-deplacements-quadrillage\",\"dataFile\":\"data/math_geometry_ce1.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "ce1-bonus-geo-lire-heure",
@@ -6069,6 +6234,17 @@
       "contractHash": null
     },
     {
+      "id": "ce1-lesson-symboles-republique",
+      "kind": "lesson",
+      "level": "ce1",
+      "subjectId": "ce1-emc-subject",
+      "subthemeId": "ce1-emc-citoyen-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "ce1-emc-citoyen",
       "kind": "exercise",
       "level": "ce1",
@@ -6078,6 +6254,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/emc_ce1.json::ce1-citoyen",
       "contractHash": "choice-engine|{\"category\":\"ce1-citoyen\",\"dataFile\":\"data/emc_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce1-emc-symboles-republique",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-emc-subject",
+      "subthemeId": "ce1-emc-citoyen-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/emc_ce1.json::ce1-symboles-republique",
+      "contractHash": "choice-engine|{\"category\":\"ce1-symboles-republique\",\"dataFile\":\"data/emc_ce1.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "ce1-bonus-emc-citoyen-defi",
@@ -6487,6 +6674,28 @@
       "contractHash": null
     },
     {
+      "id": "ce2-lesson-calcul-de-tete",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-maths",
+      "subthemeId": "ce2-nombres-calcul-mental",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce2-lesson-ranger-nombres",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-maths",
+      "subthemeId": "ce2-nombres-calcul-mental",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "ce2-nb-lecture-ecriture",
       "kind": "exercise",
       "level": "ce2",
@@ -6496,6 +6705,39 @@
       "paramsType": "dictée-nombres",
       "pool": null,
       "contractHash": "math-input|{\"max\":10000,\"type\":\"dictée-nombres\"}"
+    },
+    {
+      "id": "ce2-additions-de-tete",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-maths",
+      "subthemeId": "ce2-nombres-calcul-mental",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"operator\":\"+\",\"range\":[11,59],\"type\":\"calc-mental\"}"
+    },
+    {
+      "id": "ce2-soustractions-de-tete",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-maths",
+      "subthemeId": "ce2-nombres-calcul-mental",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"operator\":\"-\",\"range\":[11,89],\"type\":\"calc-mental\"}"
+    },
+    {
+      "id": "ce2-ranger-nombres",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-maths",
+      "subthemeId": "ce2-nombres-calcul-mental",
+      "engine": "word-order",
+      "paramsType": null,
+      "pool": "data/math_geometry_ce2.json::ce2-ranger-nombres",
+      "contractHash": "word-order|{\"category\":\"ce2-ranger-nombres\",\"dataFile\":\"data/math_geometry_ce2.json\"}"
     },
     {
       "id": "ce2-grands-nombres-chiffre-position",
@@ -6650,6 +6892,17 @@
       "paramsType": "fraction-view",
       "pool": null,
       "contractHash": "math-input|{\"maxDenom\":5,\"type\":\"fraction-view\"}"
+    },
+    {
+      "id": "ce2-fractions-jusqu-aux-dixiemes",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-maths",
+      "subthemeId": "ce2-nombres-calcul-mental",
+      "engine": "math-input",
+      "paramsType": "fraction-view",
+      "pool": null,
+      "contractHash": "math-input|{\"maxDenom\":10,\"type\":\"fraction-view\"}"
     },
     {
       "id": "ce2-maths-memoire",
@@ -7268,6 +7521,28 @@
       "contractHash": null
     },
     {
+      "id": "ce2-lesson-accord-sujet-verbe",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-francais",
+      "subthemeId": "ce2-orthographe-grammaire",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce2-lesson-pronoms-personnels",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-francais",
+      "subthemeId": "ce2-orthographe-grammaire",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "ce2-h-et",
       "kind": "exercise",
       "level": "ce2",
@@ -7521,6 +7796,28 @@
       "contractHash": "choice-engine|{\"category\":\"grammar_phrase_complexite_ce2\",\"type\":\"grammar-cloze\"}"
     },
     {
+      "id": "ce2-g-accord-sujet-verbe",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-francais",
+      "subthemeId": "ce2-orthographe-grammaire",
+      "engine": "choice-engine",
+      "paramsType": "grammar-cloze",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"accord_sujet_verbe_ce2\",\"type\":\"grammar-cloze\"}"
+    },
+    {
+      "id": "ce2-g-pronoms-personnels",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-francais",
+      "subthemeId": "ce2-orthographe-grammaire",
+      "engine": "choice-engine",
+      "paramsType": "word-class-choice",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"pronoms_personnels_ce2\",\"type\":\"word-class-choice\"}"
+    },
+    {
       "id": "ce2-bonus-ordre-mots-expert",
       "kind": "exercise",
       "level": "ce2",
@@ -7621,6 +7918,17 @@
     },
     {
       "id": "ce2-lesson-verbes-3e-groupe",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-francais",
+      "subthemeId": "ce2-conjugaison-subject",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce2-lesson-radical-terminaison",
       "kind": "lesson",
       "level": "ce2",
       "subjectId": "ce2-francais",
@@ -7761,6 +8069,17 @@
       "paramsType": null,
       "pool": null,
       "contractHash": "conjugation|{\"category\":\"pc_1\",\"tenses\":\"passé composé\",\"verbs\":[\"tomber\",\"monter\",\"arriver\",\"entrer\",\"rester\"]}"
+    },
+    {
+      "id": "ce2-conj-radical-terminaison",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-francais",
+      "subthemeId": "ce2-conjugaison-subject",
+      "engine": "choice-engine",
+      "paramsType": "word-class-choice",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"radical_terminaison_ce2\",\"type\":\"word-class-choice\"}"
     },
     {
       "id": "ce2-bonus-conj-trois-temps",
@@ -8819,6 +9138,17 @@
       "contractHash": null
     },
     {
+      "id": "ce2-lesson-naissance-animaux",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-sciences-subject",
+      "subthemeId": "ce2-sciences-vivant-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "ce2-sciences-vivant",
       "kind": "exercise",
       "level": "ce2",
@@ -8850,6 +9180,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/science_ce2.json::ce2-chaines-alimentaires-simples",
       "contractHash": "choice-engine|{\"category\":\"ce2-chaines-alimentaires-simples\",\"dataFile\":\"data/science_ce2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce2-sciences-naissance-animaux",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-sciences-subject",
+      "subthemeId": "ce2-sciences-vivant-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/science_ce2.json::ce2-reproduction-animaux",
+      "contractHash": "choice-engine|{\"category\":\"ce2-reproduction-animaux\",\"dataFile\":\"data/science_ce2.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "ce2-bonus-sciences-chaines-alimentaires-defi",
@@ -9677,6 +10018,17 @@
       "contractHash": null
     },
     {
+      "id": "cm1-lesson-comparer-grands-nombres",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-nombres-grands",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm1-m-big-2",
       "kind": "exercise",
       "level": "cm1",
@@ -9708,6 +10060,17 @@
       "paramsType": "dictée-nombres",
       "pool": null,
       "contractHash": "math-input|{\"max\":1000000,\"min\":500000,\"type\":\"dictée-nombres\"}"
+    },
+    {
+      "id": "cm1-m-comparer-grands-nombres",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-nombres-grands",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_nombres_cm1.json::cm1-comparer-grands-nombres",
+      "contractHash": "choice-engine|{\"category\":\"cm1-comparer-grands-nombres\",\"dataFile\":\"data/math_nombres_cm1.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm1-m-position-chiffre-million",
@@ -9897,6 +10260,17 @@
       "contractHash": null
     },
     {
+      "id": "cm1-lesson-comparer-fractions",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-fractions-decimaux",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm1-frac-1",
       "kind": "exercise",
       "level": "cm1",
@@ -9983,6 +10357,17 @@
       "paramsType": "number-line-place",
       "pool": "data/board_number_line_cm1.json::cm1_fractions_equivalentes",
       "contractHash": "board-interactive|{\"category\":\"cm1_fractions_equivalentes\",\"dataFile\":\"data/board_number_line_cm1.json\",\"type\":\"number-line-place\"}"
+    },
+    {
+      "id": "cm1-fractions-comparer",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-fractions-decimaux",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_nombres_cm1.json::cm1-comparer-fractions",
+      "contractHash": "choice-engine|{\"category\":\"cm1-comparer-fractions\",\"dataFile\":\"data/math_nombres_cm1.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm1-dec-pos-1",
@@ -10095,6 +10480,17 @@
       "contractHash": null
     },
     {
+      "id": "cm1-lesson-nombre-inconnu",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-calcul-pose-mental",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm1-div-1",
       "kind": "exercise",
       "level": "cm1",
@@ -10183,6 +10579,39 @@
       "contractHash": "math-input|{\"level\":2,\"operator\":\"mult\",\"type\":\"operation-posed\"}"
     },
     {
+      "id": "cm1-additions-de-tete",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-calcul-pose-mental",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"operator\":\"+\",\"range\":[25,250],\"type\":\"calc-mental\"}"
+    },
+    {
+      "id": "cm1-soustractions-de-tete",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-calcul-pose-mental",
+      "engine": "math-input",
+      "paramsType": "calc-mental",
+      "pool": null,
+      "contractHash": "math-input|{\"operator\":\"-\",\"range\":[25,250],\"type\":\"calc-mental\"}"
+    },
+    {
+      "id": "cm1-nombre-inconnu",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-calcul-pose-mental",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_nombres_cm1.json::cm1_nombre_inconnu",
+      "contractHash": "choice-engine|{\"category\":\"cm1_nombre_inconnu\",\"dataFile\":\"data/math_nombres_cm1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
       "id": "cm1-bonus-grands-calculs",
       "kind": "exercise",
       "level": "cm1",
@@ -10239,6 +10668,28 @@
     },
     {
       "id": "cm1-lesson-pourcentage",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-problemes-proportionnalite",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-lesson-problemes-etapes",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-problemes-proportionnalite",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-lesson-probabilites",
       "kind": "lesson",
       "level": "cm1",
       "subjectId": "cm1-maths-subject",
@@ -10313,6 +10764,28 @@
       "paramsType": "pourcentage",
       "pool": null,
       "contractHash": "math-input|{\"maxMultiple\":8,\"type\":\"pourcentage\",\"values\":[10,20,25,50]}"
+    },
+    {
+      "id": "cm1-problemes-etapes",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-problemes-proportionnalite",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_word_problems_cycle3.json::cm1-problemes-multi-etapes",
+      "contractHash": "choice-engine|{\"category\":\"cm1-problemes-multi-etapes\",\"dataFile\":\"data/math_word_problems_cycle3.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm1-probabilites-decouverte",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-problemes-proportionnalite",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_nombres_cm1.json::cm1_probabilites_decouverte",
+      "contractHash": "choice-engine|{\"category\":\"cm1_probabilites_decouverte\",\"dataFile\":\"data/math_nombres_cm1.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm1-bonus-proportionnalite-expert",
@@ -10645,6 +11118,17 @@
       "contractHash": null
     },
     {
+      "id": "cm1-lesson-algorithme",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-geometrie-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm1-geo-polygones",
       "kind": "exercise",
       "level": "cm1",
@@ -10709,6 +11193,17 @@
       "paramsType": "construction-report",
       "pool": "data/board_construction_cm1.json::cm1_construction_report",
       "contractHash": "board-interactive|{\"category\":\"cm1_construction_report\",\"dataFile\":\"data/board_construction_cm1.json\",\"type\":\"construction-report\"}"
+    },
+    {
+      "id": "cm1-algorithme-robot",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-maths-subject",
+      "subthemeId": "cm1-geometrie-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_nombres_cm1.json::cm1_algorithme_robot",
+      "contractHash": "choice-engine|{\"category\":\"cm1_algorithme_robot\",\"dataFile\":\"data/math_nombres_cm1.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm1-bonus-geo-angles-expert",
@@ -11426,6 +11921,39 @@
       "contractHash": null
     },
     {
+      "id": "cm1-lesson-accord-sujet-verbe",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-francais-subject",
+      "subthemeId": "cm1-francais-grammaire",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-lesson-complements",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-francais-subject",
+      "subthemeId": "cm1-francais-grammaire",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-lesson-phrase-complexe",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-francais-subject",
+      "subthemeId": "cm1-francais-grammaire",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm1-g-article-qcm",
       "kind": "exercise",
       "level": "cm1",
@@ -11534,6 +12062,39 @@
       "paramsType": null,
       "pool": "data/french_word_order.json::story_order_cm1",
       "contractHash": "word-order|{\"category\":\"story_order_cm1\",\"dataFile\":\"data/french_word_order.json\"}"
+    },
+    {
+      "id": "cm1-g-accord-sujet-verbe",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-francais-subject",
+      "subthemeId": "cm1-francais-grammaire",
+      "engine": "choice-engine",
+      "paramsType": "grammar-cloze",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"accord_sujet_verbe_cm1\",\"type\":\"grammar-cloze\"}"
+    },
+    {
+      "id": "cm1-g-complements",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-francais-subject",
+      "subthemeId": "cm1-francais-grammaire",
+      "engine": "choice-engine",
+      "paramsType": "word-class-choice",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"complements_cm1\",\"type\":\"word-class-choice\"}"
+    },
+    {
+      "id": "cm1-g-phrase-complexe",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-francais-subject",
+      "subthemeId": "cm1-francais-grammaire",
+      "engine": "choice-engine",
+      "paramsType": "word-class-choice",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"phrase_complexe_cm1\",\"type\":\"word-class-choice\"}"
     },
     {
       "id": "cm1-bonus-grammaire-accords",
@@ -11690,6 +12251,17 @@
       "contractHash": null
     },
     {
+      "id": "cm1-lesson-prefixes-suffixes",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-francais-subject",
+      "subthemeId": "cm1-francais-lecture-vocabulaire-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm1-lecture-idee-principale",
       "kind": "exercise",
       "level": "cm1",
@@ -11809,6 +12381,28 @@
       "paramsType": null,
       "pool": null,
       "contractHash": "reading|{\"category\":\"cm1_lecture_documentaire_long\"}"
+    },
+    {
+      "id": "cm1-vocab-prefixes-suffixes",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-francais-subject",
+      "subthemeId": "cm1-francais-lecture-vocabulaire-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "word-class-choice",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"prefixes_suffixes_cm1\",\"type\":\"word-class-choice\"}"
+    },
+    {
+      "id": "cm1-vocab-ordre-dictionnaire",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-francais-subject",
+      "subthemeId": "cm1-francais-lecture-vocabulaire-subtheme",
+      "engine": "word-order",
+      "paramsType": null,
+      "pool": "data/french_word_order.json::alpha_order_cm1",
+      "contractHash": "word-order|{\"category\":\"alpha_order_cm1\",\"dataFile\":\"data/french_word_order.json\"}"
     },
     {
       "id": "cm1-bonus-vocabulaire-polysemie",
@@ -14000,6 +14594,17 @@
       "contractHash": null
     },
     {
+      "id": "cm2-lesson-ordre-de-grandeur",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm2-calcul-mental-additif",
       "kind": "exercise",
       "level": "cm2",
@@ -14108,6 +14713,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/math_word_problems_cycle3.json::cm2-problemes-multi-etapes",
       "contractHash": "choice-engine|{\"category\":\"cm2-problemes-multi-etapes\",\"dataFile\":\"data/math_word_problems_cycle3.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-ordre-de-grandeur",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-calcul-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_nombres_cm2.json::cm2_ordre_de_grandeur",
+      "contractHash": "choice-engine|{\"category\":\"cm2_ordre_de_grandeur\",\"dataFile\":\"data/math_nombres_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm2-bonus-tables-x-21-25",
@@ -14825,6 +15441,17 @@
       "contractHash": null
     },
     {
+      "id": "cm2-lesson-solides-patrons",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-geometrie-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm2-geo-droites-angles",
       "kind": "exercise",
       "level": "cm2",
@@ -15032,6 +15659,17 @@
       "paramsType": "angle-measure",
       "pool": "data/board_angle_measure_cm2.json::cm2_angle_measure",
       "contractHash": "board-interactive|{\"category\":\"cm2_angle_measure\",\"dataFile\":\"data/board_angle_measure_cm2.json\",\"type\":\"angle-measure\"}"
+    },
+    {
+      "id": "cm2-geo-solides-patrons",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-maths-subject",
+      "subthemeId": "cm2-geometrie-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/math_geometry_cm2.json::cm2-solides-patrons",
+      "contractHash": "choice-engine|{\"category\":\"cm2-solides-patrons\",\"dataFile\":\"data/math_geometry_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm2-bonus-geo-angle-measure-defi",
@@ -15320,6 +15958,39 @@
       "contractHash": null
     },
     {
+      "id": "cm2-lesson-plus-que-parfait",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-conjugaison",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-conditionnel-present",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-conjugaison",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-imperatif",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-conjugaison",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm2-conj-present-2g",
       "kind": "exercise",
       "level": "cm2",
@@ -15430,6 +16101,39 @@
       "contractHash": "conjugation|{\"category\":\"passe_simple_3_freq\",\"persons\":[\"Il\",\"Elle\",\"Ils\",\"Elles\"],\"tenses\":\"passé simple\"}"
     },
     {
+      "id": "cm2-conj-plus-que-parfait",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-conjugaison",
+      "engine": "choice-engine",
+      "paramsType": "grammar-cloze",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"plus_que_parfait_cm2\",\"type\":\"grammar-cloze\"}"
+    },
+    {
+      "id": "cm2-conj-conditionnel",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-conjugaison",
+      "engine": "choice-engine",
+      "paramsType": "grammar-cloze",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"conditionnel_present_cm2\",\"type\":\"grammar-cloze\"}"
+    },
+    {
+      "id": "cm2-conj-imperatif",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-conjugaison",
+      "engine": "choice-engine",
+      "paramsType": "grammar-cloze",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"imperatif_present_cm2\",\"type\":\"grammar-cloze\"}"
+    },
+    {
       "id": "cm2-bonus-conj-pc-3-expert",
       "kind": "exercise",
       "level": "cm2",
@@ -15453,6 +16157,17 @@
     },
     {
       "id": "cm2-lesson-homophones-remplacement",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-homophones",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-homophones-lexicaux",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-francais-subject",
@@ -15538,6 +16253,17 @@
       "paramsType": "homophone-duel",
       "pool": null,
       "contractHash": "choice-engine|{\"category\":\"on_ont\",\"choices\":[\"on\",\"ont\"],\"level\":\"cm2\",\"type\":\"homophone-duel\"}"
+    },
+    {
+      "id": "cm2-homophones-lexicaux",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-homophones",
+      "engine": "choice-engine",
+      "paramsType": "grammar-cloze",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"homophones_lexicaux_cm2\",\"type\":\"grammar-cloze\"}"
     },
     {
       "id": "cm2-bonus-homophones-mix-expert",
@@ -15629,6 +16355,17 @@
     },
     {
       "id": "cm2-lesson-attribut-sujet",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-grammaire",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-propositions-subordonnees",
       "kind": "lesson",
       "level": "cm2",
       "subjectId": "cm2-francais-subject",
@@ -15802,6 +16539,17 @@
       "paramsType": "grammar-cloze",
       "pool": null,
       "contractHash": "choice-engine|{\"category\":\"grammar_pp_accord_cm2\",\"type\":\"grammar-cloze\"}"
+    },
+    {
+      "id": "cm2-g-propositions",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-francais-subject",
+      "subthemeId": "cm2-francais-grammaire",
+      "engine": "choice-engine",
+      "paramsType": "word-class-choice",
+      "pool": null,
+      "contractHash": "choice-engine|{\"category\":\"propositions_cm2\",\"type\":\"word-class-choice\"}"
     },
     {
       "id": "cm2-bonus-grammaire-cloze-accord",
@@ -16189,6 +16937,17 @@
       "contractHash": null
     },
     {
+      "id": "cm2-lesson-renaissance",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-histoire-subject",
+      "subthemeId": "cm2-histoire-reperes",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm2-lesson-revolution-francaise",
       "kind": "lesson",
       "level": "cm2",
@@ -16396,6 +17155,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/history_cm2.json::cm2-temps-modernes",
       "contractHash": "choice-engine|{\"category\":\"cm2-temps-modernes\",\"dataFile\":\"data/history_cm2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-histoire-renaissance",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-histoire-subject",
+      "subthemeId": "cm2-histoire-reperes",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/history_cm2.json::cm2-renaissance",
+      "contractHash": "choice-engine|{\"category\":\"cm2-renaissance\",\"dataFile\":\"data/history_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm2-bonus-histoire-xxe-expert",
@@ -17223,6 +17993,17 @@
       "contractHash": null
     },
     {
+      "id": "cm2-lesson-digestion-circulation",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-sciences-subject",
+      "subthemeId": "cm2-sciences-corps-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm2-sciences-corps",
       "kind": "exercise",
       "level": "cm2",
@@ -17276,6 +18057,17 @@
       "paramsType": null,
       "pool": "data/science_matching.json::matching_sciences_cm2_corps",
       "contractHash": "matching|{\"category\":\"matching_sciences_cm2_corps\",\"dataFile\":\"data/science_matching.json\"}"
+    },
+    {
+      "id": "cm2-sciences-digestion-circulation",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-sciences-subject",
+      "subthemeId": "cm2-sciences-corps-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/science_cm2.json::cm2-digestion-circulation",
+      "contractHash": "choice-engine|{\"category\":\"cm2-digestion-circulation\",\"dataFile\":\"data/science_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm2-bonus-sciences-corps-defi",
@@ -17366,6 +18158,17 @@
       "contractHash": null
     },
     {
+      "id": "cm2-lesson-cycle-eau",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-sciences-subject",
+      "subthemeId": "cm2-sciences-environnement-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm2-sciences-environnement",
       "kind": "exercise",
       "level": "cm2",
@@ -17419,6 +18222,17 @@
       "paramsType": "factual-qcm",
       "pool": "data/science_cm2.json::cm2-matiere-objets",
       "contractHash": "choice-engine|{\"category\":\"cm2-matiere-objets\",\"dataFile\":\"data/science_cm2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-sciences-cycle-eau",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-sciences-subject",
+      "subthemeId": "cm2-sciences-environnement-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/science_cm2.json::cm2-cycle-eau",
+      "contractHash": "choice-engine|{\"category\":\"cm2-cycle-eau\",\"dataFile\":\"data/science_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm2-bonus-sciences-eco-gestes-expert",
@@ -17784,6 +18598,17 @@
       "contractHash": null
     },
     {
+      "id": "cm2-lesson-nationalite-citoyennete",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-emc-subject",
+      "subthemeId": "cm2-emc-citoyennete-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
       "id": "cm2-emc-citoyennete",
       "kind": "exercise",
       "level": "cm2",
@@ -17826,6 +18651,17 @@
       "paramsType": null,
       "pool": "data/emc_matching.json::matching_emc_cm2_engagement",
       "contractHash": "matching|{\"category\":\"matching_emc_cm2_engagement\",\"dataFile\":\"data/emc_matching.json\"}"
+    },
+    {
+      "id": "cm2-emc-nationalite-citoyennete",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-emc-subject",
+      "subthemeId": "cm2-emc-citoyennete-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/emc_cm2.json::cm2-nationalite-citoyennete",
+      "contractHash": "choice-engine|{\"category\":\"cm2-nationalite-citoyennete\",\"dataFile\":\"data/emc_cm2.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cm2-lesson-solidarite-bien-commun",
@@ -18386,7 +19222,8 @@
         "ce1-respect-differences": 16,
         "ce1-securite-urgence": 8,
         "ce1-stereotypes": 12,
-        "ce1-prejuges": 12
+        "ce1-prejuges": 12,
+        "ce1-symboles-republique": 10
       }
     },
     "data/emc_ce2.json": {
@@ -18453,7 +19290,8 @@
         "cm2-engagement-defi": 12,
         "cm2-assumer-responsabilites": 10,
         "cm2-projet-engagement": 9,
-        "cm2-institutions-debat-defi": 12
+        "cm2-institutions-debat-defi": 12,
+        "cm2-nationalite-citoyennete": 10
       }
     },
     "data/emc_cp.json": {
@@ -18466,8 +19304,10 @@
         "cp-emotions": 10,
         "cp-vote": 12,
         "cp-environnement": 12,
-        "cp-emotions-reconnaitre": 9,
-        "cp-emotions-exprimer": 9
+        "cp-emotions-reconnaitre": 13,
+        "cp-emotions-exprimer": 9,
+        "cp-confiance-en-soi": 10,
+        "cp-stop-moqueries": 10
       }
     },
     "data/emc_matching.json": {
@@ -18515,7 +19355,8 @@
         "story_order_cm1": 10,
         "story_order_cm2": 14,
         "alpha_order_ce1": 10,
-        "alpha_order_ce2": 10
+        "alpha_order_ce2": 10,
+        "alpha_order_cm1": 10
       }
     },
     "data/geography_capitals_cm1.json": {
@@ -18704,7 +19545,8 @@
         "cm2-recits-xxe": 12,
         "cm2-xxe-defi": 10,
         "cm2-recits-defi-rr": 10,
-        "cm2-recits-defi-mix": 10
+        "cm2-recits-defi-mix": 10,
+        "cm2-renaissance": 10
       }
     },
     "data/history_cp.json": {
@@ -18720,7 +19562,8 @@
         "cp-jour-nuit": 12,
         "cp-mois-annee": 14,
         "cp-mois-ordre": 10,
-        "cp-evenements-ordre": 10
+        "cp-evenements-ordre": 10,
+        "cp-monuments-celebres": 10
       }
     },
     "data/history_matching.json": {
@@ -18736,7 +19579,9 @@
         "ce1-formes-solides-planes": 23,
         "ce1-longueurs-mesures": 16,
         "ce1-reperes-journee": 16,
-        "ce1-masses-contenances": 16
+        "ce1-masses-contenances": 16,
+        "ce1-ranger-nombres": 12,
+        "ce1-deplacements-quadrillage": 10
       }
     },
     "data/math_geometry_ce2.json": {
@@ -18744,7 +19589,8 @@
         "ce2-figures-proprietes": 16,
         "ce2-angle-droit-equerre": 16,
         "ce2-symetrie-quadrillage": 24,
-        "ce2-symetrie-defi": 12
+        "ce2-symetrie-defi": 12,
+        "ce2-ranger-nombres": 12
       }
     },
     "data/math_geometry_cm1.json": {
@@ -18767,7 +19613,8 @@
         "cm2-symetrie-centrale": 14,
         "cm2-agrandissement-reduction": 14,
         "cm2-aire-figure-composee": 14,
-        "cm2-lire-coordonnees": 8
+        "cm2-lire-coordonnees": 8,
+        "cm2-solides-patrons": 11
       }
     },
     "data/math_geometry_cp.json": {
@@ -18793,6 +19640,25 @@
         "matching_math_cm1_nombres": 3,
         "matching_math_cm2_figures": 5,
         "matching_math_ce1_mesures": 4
+      }
+    },
+    "data/math_nombres_cm1.json": {
+      "categories": {
+        "cm1-comparer-grands-nombres": 12,
+        "cm1-comparer-fractions": 12,
+        "cm1_probabilites_decouverte": 10,
+        "cm1_nombre_inconnu": 10,
+        "cm1_algorithme_robot": 10
+      }
+    },
+    "data/math_nombres_cm2.json": {
+      "categories": {
+        "cm2_ordre_de_grandeur": 12
+      }
+    },
+    "data/math_nombres_cp.json": {
+      "categories": {
+        "cp-suites-nombres": 12
       }
     },
     "data/math_probabilites_algo_cm2.json": {
@@ -18833,7 +19699,8 @@
         "cm2-problemes-multi-etapes": 14,
         "cm1-donnees-tableaux": 10,
         "cm2-donnees-tableaux": 10,
-        "cm2-camembert": 12
+        "cm2-camembert": 12,
+        "cm1-problemes-multi-etapes": 10
       }
     },
     "data/quiz_culture.json": {
@@ -18878,7 +19745,8 @@
         "ce2-milieux-ecosystemes": 8,
         "ce2-milieux-biodiversite": 8,
         "ce2-milieux-protection": 7,
-        "ce2-vivant-besoins": 10
+        "ce2-vivant-besoins": 10,
+        "ce2-reproduction-animaux": 12
       }
     },
     "data/science_cm1.json": {
@@ -18961,7 +19829,9 @@
         "cm2-eco-gestes-defi": 12,
         "cm2-climat-defi": 10,
         "cm2-matiere-objets": 12,
-        "cm2-vivant-defi": 12
+        "cm2-vivant-defi": 12,
+        "cm2-digestion-circulation": 12,
+        "cm2-cycle-eau": 10
       }
     },
     "data/science_cp.json": {
@@ -18978,7 +19848,8 @@
         "cp-objets-quotidien": 12,
         "cp-chaud-froid": 10,
         "cp-temperature-thermometre": 12,
-        "cp-tri-trois-categories": 12
+        "cp-tri-trois-categories": 12,
+        "cp-groupes-aliments": 10
       }
     },
     "data/science_matching.json": {

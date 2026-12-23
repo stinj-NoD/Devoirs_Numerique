@@ -4,27 +4,27 @@ Document de référence listant, pour chaque niveau, chaque matière, chaque sou
 
 Objectif : repérer rapidement les manques de contenu (sous-thèmes sans leçon, sans exercice, catégories peu fournies) pour prioriser les ajouts.
 
-> Document généré automatiquement depuis `data/cp.json` à `data/cm2.json` le 2026-11-08 par `scripts/generate-content-architecture.js`. Ne pas éditer à la main : relancer le script après tout ajout de contenu.
+> Document généré automatiquement depuis `data/cp.json` à `data/cm2.json` le 2026-12-23 par `scripts/generate-content-architecture.js`. Ne pas éditer à la main : relancer le script après tout ajout de contenu.
 
 ---
 
 ## Vue d'ensemble
 
-- **1130 exercices** et **521 leçons** répartis sur 5 niveaux (CP à CM2).
+- **1172 exercices** et **555 leçons** répartis sur 5 niveaux (CP à CM2).
 - Moteurs utilisés :
 
 | Moteur | Nombre d'exercices |
 |---|---|
-| `choice-engine` | 588 |
-| `math-input` | 196 |
-| `reading` | 60 |
+| `choice-engine` | 620 |
+| `math-input` | 202 |
+| `reading` | 61 |
 | `board-interactive` | 59 |
 | `matching` | 50 |
 | `audio-spelling` | 47 |
 | `conjugation` | 47 |
 | `conversion` | 29 |
 | `timeline` | 23 |
-| `word-order` | 17 |
+| `word-order` | 20 |
 | `clock` | 6 |
 | `cloze-fill-in` | 6 |
 | `counting` | 2 |
@@ -86,7 +86,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Nombres & Comparaison `(cp-nombres-comparaison)`
 
-- **Leçons** (7) :
+- **Leçons** (8) :
   - Compter et comparer `(cp-lesson-compter-comparer)` — blocs: paragraph, example, bullets, tip, check, check
   - Plus, moins, autant `(cp-lesson-plus-moins-autant)` — blocs: paragraph, example, bullets, tip, check, check
   - Doubles et moitiés `(cp-lesson-doubles-moities)` — blocs: paragraph, example, bullets, tip, check, check
@@ -94,7 +94,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Comparer avec <, = et > `(cp-lesson-signes-comparer)` — blocs: paragraph, example, bullets, tip, check, check
   - Encadrer un nombre `(cp-lesson-encadrement)` — blocs: paragraph, example, bullets, tip, check, check
   - Ranger des nombres `(cp-lesson-ranger-nombres)` — blocs: paragraph, paragraph, example, bullets, tip, check, check
-- **Exercices** (13) :
+  - Compter par sauts `(cp-lesson-suites-nombres)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (14) :
   - Compter `(math-count-1)` — engine: `counting`, min=1, max=20, questions=5
   - Compter plus loin `(math-count-2)` — engine: `counting`, min=20, max=99, questions=5
   - Comparer jusqu'à 10 `(comp-1)` — engine: `choice-engine`, range=10, questions=5
@@ -108,6 +109,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Les moitiés `(cp-moities)` — engine: `math-input`, type=half, min=1, max=10, questions=5
   - Du plus petit au plus grand `(cp-ranger-croissant)` — engine: `word-order`, dataFile=data/math_geometry_cp.json, category=cp-ranger-croissant, questions=5
   - Du plus grand au plus petit `(cp-ranger-decroissant)` — engine: `word-order`, dataFile=data/math_geometry_cp.json, category=cp-ranger-decroissant, questions=5
+  - Continuer la suite `(cp-suites-nombres)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_nombres_cp.json, category=cp-suites-nombres, questions=6
 
 #### Cibles & Monnaie `(cp-cibles-monnaie)`
 
@@ -285,10 +287,11 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 - **Leçons** (1) :
   - Lire des mots `(cp-lesson-lire-mots)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (3) :
+- **Exercices** (4) :
   - Lire des mots simples `(cp-lecture-mots-simples)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/french_cp_grammar.json, category=cp_lire_mots_simples, questions=5
   - Comprendre une phrase `(cp-lecture-comprendre-phrase)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/french_cp_grammar.json, category=cp_comprendre_phrase, questions=5
   - Comprendre une petite histoire `(cp-lecture-comprendre-histoire)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/french_cp_grammar.json, category=cp_comprendre_histoire, questions=5
+  - Lire une histoire en entier `(cp-lecture-texte-suivi)` — engine: `reading`, category=cp_lecture_texte_suivi, questions=5
 
 #### Grammaire : nom, verbe et déterminants `(cp-gram-avance)`
 
@@ -346,14 +349,16 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Traces du passé `(cp-histoire-traces-subtheme)`
 
-- **Leçons** (2) :
+- **Leçons** (3) :
   - Les traces du passé `(cp-lesson-traces-passe)` — blocs: paragraph, example, bullets, tip, check, check
   - Les objets du passé `(cp-lesson-objets-passe)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (5) :
+  - Des monuments célèbres `(cp-lesson-monuments-celebres)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (6) :
   - Traces du passé `(cp-histoire-traces)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cp.json, category=cp-personnages-traces, questions=6
   - Observer les traces `(cp-histoire-observer-traces)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/history_cp.json, category=cp-personnages-traces
   - Photos et souvenirs `(cp-histoire-photos-souvenirs)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cp.json, category=cp-photos-souvenirs, questions=6
   - Objets anciens `(cp-histoire-objets-anciens)` — engine: `choice-engine`, type=factual-qcm, questions=6, dataFile=data/history_cp.json, category=cp-objets-anciens
+  - Des monuments célèbres `(cp-histoire-monuments-celebres)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cp.json, category=cp-monuments-celebres, questions=6
   - Défi : grand musée du passé `(cp-bonus-traces-passe-defi)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cp.json, category=cp-personnages-traces, questions=10, bonus (seuil=2)
 
 ### Questionner l'espace (cp-geographie-subject)
@@ -442,14 +447,16 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Corps et sens `(cp-sciences-corps-subtheme)`
 
-- **Leçons** (2) :
+- **Leçons** (3) :
   - Les cinq sens `(cp-lesson-corps-sens)` — blocs: paragraph, example, bullets, tip, check, check
   - Les organes des sens `(cp-lesson-organes-sens)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (6) :
+  - Les groupes d'aliments `(cp-lesson-groupes-aliments)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (7) :
   - Corps et sens `(cp-sciences-corps)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cp.json, category=cp-corps-sens, questions=6
   - Le corps et les sens `(cp-sciences-cinq-sens)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/science_cp.json, category=cp-corps-sens
   - Les besoins du corps `(cp-sciences-besoins-corps)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/science_cp.json, category=cp-besoins-corps
   - Hygiène quotidienne `(cp-sciences-hygiene-quotidienne)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cp.json, category=cp-hygiene-quotidienne, questions=6
+  - Les groupes d'aliments `(cp-sciences-groupes-aliments)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cp.json, category=cp-groupes-aliments, questions=6
   - Défi : grand expert du corps `(cp-bonus-corps-sens-defi)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cp.json, category=cp-corps-sens, questions=10, bonus (seuil=2)
   - Révision : le corps et les sens `(cp-sciences-corps-sens)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cp.json, category=cp-corps-sens, questions=6
 
@@ -497,17 +504,19 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Vivre ensemble `(cp-emc-vivre-ensemble-subtheme)`
 
-- **Leçons** (4) :
+- **Leçons** (5) :
   - Vivre ensemble à l'école `(cp-lesson-vivre-ensemble)` — blocs: paragraph, example, bullets, tip, check, check
   - Les règles de la classe `(cp-lesson-regles-classe)` — blocs: paragraph, example, bullets, tip, check, check
   - Les droits et les devoirs `(cp-lesson-droits-devoirs)` — blocs: paragraph, example, bullets, tip, check, check
   - Respecter le matériel `(cp-lesson-respect-materiel)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (5) :
+  - Stop aux moqueries `(cp-lesson-stop-moqueries)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (6) :
   - Vivre ensemble `(cp-emc-vivre-ensemble)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cp.json, category=cp-vivre-ensemble, questions=6
   - Respecter les autres `(cp-emc-respecter-autres)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/emc_cp.json, category=cp-vivre-ensemble
   - Politesse en classe `(cp-emc-politesse-classe)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/emc_cp.json, category=cp-politesse-classe
   - Politesse et émotions `(cp-emc-appariement)` — engine: `matching`, category=matching_emc_cp, dataFile=data/emc_matching.json, questions=3
   - Les mots de politesse `(cp-emc-sec-politesse)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cp.json, category=cp-politesse-classe, questions=6
+  - Stop aux moqueries `(cp-emc-stop-moqueries)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cp.json, category=cp-stop-moqueries, questions=6
 
 #### Sécurité `(cp-emc-securite-subtheme)`
 
@@ -529,13 +538,15 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Les émotions `(cp-emc-emotions-subtheme)`
 
-- **Leçons** (2) :
+- **Leçons** (3) :
   - Les émotions `(cp-lesson-emotions)` — blocs: paragraph, example, bullets, tip, check, check
   - Exprimer ses émotions `(cp-lesson-exprimer-emotions)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (4) :
+  - Avoir confiance en soi `(cp-lesson-confiance-en-soi)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (5) :
   - Mes émotions `(cp-emc-emotions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cp.json, category=cp-emotions, questions=6
   - Exprimer ses émotions `(cp-emc-exprimer-emotions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cp.json, category=cp-emotions-exprimer, questions=8
   - Reconnaître les émotions `(cp-emc-reconnaitre-emotions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cp.json, category=cp-emotions-reconnaitre, questions=6
+  - J'ose essayer `(cp-emc-confiance-en-soi)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cp.json, category=cp-confiance-en-soi, questions=6
   - Défi : émotions et réactions `(cp-bonus-emc-emotions-defi)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cp.json, category=cp-emotions, questions=8, bonus (seuil=2)
 
 #### Décider ensemble `(cp-emc-vote-subtheme)`
@@ -581,7 +592,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Nombres & Calculs `(ce1-nombres-calculs)`
 
-- **Leçons** (12) :
+- **Leçons** (13) :
   - Compléter jusqu'à 20 `(ce1-lesson-complements-20)` — blocs: paragraph, example, bullets, tip, check, check
   - Doubles et moitiés `(ce1-lesson-doubles-moities)` — blocs: paragraph, example, bullets, tip, check, check
   - Additionner jusqu'à 100 `(ce1-lesson-additionner-100)` — blocs: paragraph, example, bullets, tip, check, check
@@ -594,7 +605,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Comparer avec <, = et > `(ce1-lesson-signes-comparaison)` — blocs: paragraph, example, bullets, tip, check, check
   - Encadrer un nombre entre deux centaines `(ce1-lesson-encadrement-centaines)` — blocs: paragraph, example, bullets, tip, check, check
   - La fraction est un nombre `(ce1-lesson-fraction-sur-ligne)` — blocs: paragraph, example, tip, check, check
-- **Exercices** (35) :
+  - Ranger des nombres jusqu'à 1000 `(ce1-lesson-ranger-nombres)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (37) :
   - Additions jusqu'à 20 `(ce1-additions-20)` — engine: `math-input`, type=add-simple, min=10, maxSum=20, questions=10
   - Soustractions jusqu'à 20 `(ce1-soustractions-20)` — engine: `math-input`, type=sub-simple, min=5, max=20, questions=10
   - L'oiseau matheux `(ce1-oiseau-calcul)` — engine: `math-input`, type=oiseau-math, min=5, max=20, vitesse=8, questions=6
@@ -622,6 +634,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Centaines, dizaines, unités `(ce1-decomposition-cdu)` — engine: `math-input`, type=place-value, digitCount=3, ask=digit, questions=6
   - La valeur d'un chiffre `(ce1-valeur-chiffre-cdu)` — engine: `math-input`, type=place-value, digitCount=3, ask=value, questions=6
   - Encadrer entre deux centaines `(ce1-encadrement-centaines)` — engine: `board-interactive`, type=number-line-frame, dataFile=data/board_number_line_ce1.json, category=ce1_number_line_frame_centaines, questions=6
+  - Ranger jusqu'à 1000 `(ce1-ranger-nombres)` — engine: `word-order`, dataFile=data/math_geometry_ce1.json, category=ce1-ranger-nombres, questions=6
+  - Du mot au nombre `(ce1-nombres-en-lettres)` — engine: `math-input`, type=dictée-nombres, min=100, max=999, questions=8
   - Addition posée jusqu'à 1000 `(ce1-addition-posee-centaines)` — engine: `math-input`, type=operation-posed, operator=add, level=2, questions=6, maxResult=1000
   - Soustraction posée jusqu'à 1000 `(ce1-soustraction-posee-centaines)` — engine: `math-input`, type=operation-posed, operator=sub, level=2, questions=6
   - Nombres et opérations `(ce1-maths-appariement)` — engine: `matching`, category=matching_math_ce1_nombres, dataFile=data/math_matching.json, questions=3
@@ -640,13 +654,14 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Lire l'heure `(ce1-lesson-lire-heure)` — blocs: paragraph, example, bullets, tip, check, check
   - Masses et contenances `(ce1-lesson-masses-contenances)` — blocs: paragraph, example, bullets, tip, check, check
   - Se repérer sur un quadrillage `(ce1-lesson-quadrillage)` — blocs: paragraph, example, tip, check, check
-- **Exercices** (8) :
+- **Exercices** (9) :
   - Formes planes et solides `(ce1-geo-formes-solides-planes)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_ce1.json, category=ce1-formes-solides-planes, questions=8
   - Mesurer des longueurs `(ce1-geo-longueurs-mesures)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_ce1.json, category=ce1-longueurs-mesures, questions=8
   - Repères de la journée `(ce1-geo-reperes-journee)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_ce1.json, category=ce1-reperes-journee, questions=8
   - Lire l'heure `(ce1-clock-heures-quarts)` — engine: `clock`, level=2, questions=6
   - Masses et contenances `(ce1-geo-masses-contenances)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_ce1.json, category=ce1-masses-contenances, questions=8
   - Formes, mesures et temps `(ce1-maths-geo-appariement)` — engine: `matching`, category=matching_math_ce1_mesures, dataFile=data/math_matching.json, questions=3
+  - Suis le chemin `(ce1-geo-deplacements-quadrillage)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_ce1.json, category=ce1-deplacements-quadrillage, questions=6
   - Défi : lire l'heure `(ce1-bonus-geo-lire-heure)` — engine: `clock`, level=2, questions=10, bonus (seuil=2)
   - Le bon croisement `(ce1-geo-point-quadrillage)` — engine: `board-interactive`, type=point-on-grid, dataFile=data/board_point_on_grid_ce1.json, category=ce1_point_on_grid, questions=6
 
@@ -957,11 +972,13 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Être citoyen `(ce1-emc-citoyen-subtheme)`
 
-- **Leçons** (2) :
+- **Leçons** (3) :
   - Être citoyen `(ce1-lesson-citoyen-honnetete)` — blocs: paragraph, example, bullets, tip, check, check
   - Les numéros qui sauvent `(ce1-lesson-numeros-urgence)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (3) :
+  - Les symboles de la République `(ce1-lesson-symboles-republique)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (4) :
   - Être citoyen `(ce1-emc-citoyen)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_ce1.json, category=ce1-citoyen, questions=6
+  - Les symboles de la République `(ce1-emc-symboles-republique)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_ce1.json, category=ce1-symboles-republique, questions=6
   - Défi : être citoyen `(ce1-bonus-emc-citoyen-defi)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_ce1.json, category=ce1-citoyen, questions=9, bonus (seuil=2)
   - Les bons réflexes `(ce1-emc-securite-urgence)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_ce1.json, category=ce1-securite-urgence, questions=6
 
@@ -1016,7 +1033,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Nombres et calcul mental `(ce2-nombres-calcul-mental)`
 
-- **Leçons** (7) :
+- **Leçons** (9) :
   - Les grands nombres jusqu'à 10 000 `(ce2-lesson-grands-nombres)` — blocs: paragraph, example, mini-table, tip, check, check
   - Encadrer un nombre entre deux milliers `(ce2-lesson-encadrer-milliers)` — blocs: paragraph, example, tip, check, check
   - Chercher le complément `(ce2-lesson-complements-1000)` — blocs: paragraph, example, bullets, tip, check, check
@@ -1024,8 +1041,13 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Partager en parts égales `(ce2-lesson-partages-egaux)` — blocs: paragraph, example, bullets, tip, check, check
   - Les fractions simples `(ce2-lesson-fractions-simples)` — blocs: paragraph, bullets, tip, check, check
   - Numérateur et dénominateur `(ce2-lesson-fractions-numerateur)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (18) :
+  - Calculer de tête `(ce2-lesson-calcul-de-tete)` — blocs: paragraph, example, bullets, tip, check, check
+  - Ranger des nombres jusqu'à 10 000 `(ce2-lesson-ranger-nombres)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (22) :
   - Lire et écrire les grands nombres `(ce2-nb-lecture-ecriture)` — engine: `math-input`, type=dictée-nombres, max=10000, questions=8
+  - Additions de tête `(ce2-additions-de-tete)` — engine: `math-input`, type=calc-mental, operator=+, questions=10
+  - Soustractions de tête `(ce2-soustractions-de-tete)` — engine: `math-input`, type=calc-mental, operator=-, questions=10
+  - Ranger jusqu'à 10 000 `(ce2-ranger-nombres)` — engine: `word-order`, dataFile=data/math_geometry_ce2.json, category=ce2-ranger-nombres, questions=6
   - Le chiffre à sa place `(ce2-grands-nombres-chiffre-position)` — engine: `math-input`, type=place-value, digitCount=4, ask=digit, questions=6
   - La valeur d'un chiffre `(ce2-grands-nombres-valeur-position)` — engine: `math-input`, type=place-value, digitCount=4, ask=value, questions=6
   - Comparer jusqu'à 5 000 `(ce2-comp-1000-compare)` — engine: `choice-engine`, range=5000, questions=10
@@ -1040,6 +1062,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Le jeu de cibles `(ce2-cible-1)` — engine: `math-input`, type=cibles, nbFleches=5, questions=5
   - Trois nombres, une somme `(ce2-carre-magique-1)` — engine: `math-input`, type=carre-somme, solutionCount=3, targetMin=15, targetMax=25, gridSize=9, questions=6
   - Lire des fractions simples `(ce2-fractions-simples)` — engine: `math-input`, type=fraction-view, maxDenom=5, questions=8
+  - Lire des fractions `(ce2-fractions-jusqu-aux-dixiemes)` — engine: `math-input`, type=fraction-view, maxDenom=10, questions=8
   - Jeu de mémoire `(ce2-maths-memoire)` — engine: `board-interactive`, type=memory-match, dataFile=data/board_memory_match_ce2.json, category=ce2_memory_match, questions=5
   - Défi : trois nombres, une grande somme `(ce2-bonus-carre-magique-defi)` — engine: `math-input`, type=carre-somme, solutionCount=3, targetMin=25, targetMax=35, gridSize=9, questions=6, bonus (seuil=2)
   - Défi : compléments à 5 000 `(ce2-bonus-comp-5000)` — engine: `math-input`, type=complement, target=5000, questions=12, bonus (seuil=2)
@@ -1109,7 +1132,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Orthographe & Grammaire `(ce2-orthographe-grammaire)`
 
-- **Leçons** (12) :
+- **Leçons** (14) :
   - Choisir le bon homophone `(ce2-lesson-homophones-reperes)` — blocs: paragraph, example, bullets, tip, check, check
   - Accorder le groupe nominal `(ce2-lesson-accord-groupe-nominal)` — blocs: paragraph, example, bullets, tip, check, check
   - L'adjectif s'accorde `(ce2-lesson-accord-adjectif)` — blocs: paragraph, example, bullets, tip, check, check
@@ -1122,7 +1145,9 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - ce ou se ? ces ou ses ? `(ce2-lesson-ce-se-ces-ses)` — blocs: paragraph, example, bullets, tip, check, check
   - Les types de phrases `(ce2-lesson-types-phrases)` — blocs: paragraph, example, bullets, tip, check, check
   - La nature des mots `(ce2-lesson-nature-mots)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (25) :
+  - Accorder le verbe avec le sujet `(ce2-lesson-accord-sujet-verbe)` — blocs: paragraph, example, bullets, tip, check, check
+  - Le pronom personnel `(ce2-lesson-pronoms-personnels)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (27) :
   - Et ou Est ? `(ce2-h-et)` — engine: `choice-engine`, type=homophone-duel, category=et_est, questions=8, level=ce2
   - A ou à ? `(ce2-h-a)` — engine: `choice-engine`, type=homophone-duel, category=a_à, questions=8, level=ce2
   - Son ou Sont ? `(ce2-h-son)` — engine: `choice-engine`, type=homophone-duel, category=son_sont, questions=8, level=ce2
@@ -1146,12 +1171,14 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Types et formes de phrases `(ce2-g-types-phrases)` — engine: `choice-engine`, type=grammar-cloze, category=grammar_phrase_types_ce2, questions=8
   - Sujet, verbe ou complément `(ce2-g-fonction-qcm)` — engine: `choice-engine`, type=word-class-choice, category=grammar_sujet_verbe_ce2, questions=9
   - Phrase simple ou complexe ? `(ce2-g-phrase-complexite-qcm)` — engine: `choice-engine`, type=grammar-cloze, category=grammar_phrase_complexite_ce2, questions=8
+  - Accorder le verbe `(ce2-g-accord-sujet-verbe)` — engine: `choice-engine`, type=grammar-cloze, category=accord_sujet_verbe_ce2, questions=8
+  - Le bon pronom `(ce2-g-pronoms-personnels)` — engine: `choice-engine`, type=word-class-choice, category=pronoms_personnels_ce2, questions=8
   - Défi : phrases mélangées `(ce2-bonus-ordre-mots-expert)` — engine: `word-order`, category=word_order_ce2, dataFile=data/french_word_order.json, questions=10, bonus (seuil=2)
   - Raconte une histoire `(ce2-francais-raconte-histoire)` — engine: `word-order`, category=story_order_ce2, dataFile=data/french_word_order.json, questions=4
 
 #### Conjugaison `(ce2-conjugaison-subject)`
 
-- **Leçons** (8) :
+- **Leçons** (9) :
   - Le verbe aller au présent `(ce2-lesson-se-deplacer)` — blocs: paragraph, mini-table, example, tip, check, check
   - Être et avoir au présent `(ce2-lesson-etre-avoir-present)` — blocs: paragraph, mini-table, example, tip, check, check
   - Le futur simple `(ce2-lesson-futur-simple)` — blocs: paragraph, example, bullets, tip, check, check
@@ -1160,7 +1187,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Trouver l'infinitif d'un verbe `(ce2-lesson-trouver-infinitif)` — blocs: paragraph, example, bullets, tip, check, check
   - Les verbes comme finir `(ce2-lesson-verbes-2e-groupe)` — blocs: paragraph, example, bullets, tip, check, check
   - Les verbes du 3e groupe très utilisés `(ce2-lesson-verbes-3e-groupe)` — blocs: paragraph, example, mini-table, tip, check, check
-- **Exercices** (13) :
+  - Radical et terminaison `(ce2-lesson-radical-terminaison)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (14) :
   - Rappel : Le Présent `(ce2-conj-pres-all)` — engine: `conjugation`, category=present_1, tenses=présent, questions=10
   - Futur : Être et Avoir `(ce2-conj-etre-avoir-futur)` — engine: `conjugation`, category=etre_avoir_f, tenses=futur, questions=6
   - Futur : Verbes en -ER `(ce2-conj-futur-er)` — engine: `conjugation`, category=future_1, tenses=futur, questions=8
@@ -1173,6 +1201,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Présent : 2e groupe `(ce2-conj-present-2g)` — engine: `conjugation`, category=present_2, tenses=présent, questions=8
   - Passé composé : avoir `(ce2-conj-pc-avoir)` — engine: `conjugation`, category=pc_1, tenses=passé composé, questions=6
   - Passé composé : être `(ce2-conj-pc-etre)` — engine: `conjugation`, category=pc_1, tenses=passé composé, questions=6
+  - Radical ou terminaison ? `(ce2-conj-radical-terminaison)` — engine: `choice-engine`, type=word-class-choice, category=radical_terminaison_ce2, questions=8
   - Défi : présent, futur, imparfait `(ce2-bonus-conj-trois-temps)` — engine: `conjugation`, category=future_1, questions=12, bonus (seuil=2)
 
 #### Lecture et vocabulaire `(ce2-lecture-vocabulaire-subtheme)`
@@ -1325,7 +1354,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Le vivant `(ce2-sciences-vivant-subtheme)`
 
-- **Leçons** (8) :
+- **Leçons** (9) :
   - Les besoins des êtres vivants `(ce2-lesson-besoins-vivant)` — blocs: paragraph, example, bullets, tip, check, check
   - Les cinq sens `(ce2-lesson-cinq-sens)` — blocs: paragraph, example, bullets, tip, check, check
   - Os et muscles : bouger `(ce2-lesson-corps-bouger)` — blocs: paragraph, example, bullets, tip, check, check
@@ -1334,10 +1363,12 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Prendre soin de sa santé `(ce2-lesson-corps-hygiene)` — blocs: paragraph, example, bullets, tip, check, check
   - Qui mange qui ? `(ce2-lesson-chaines-alimentaires)` — blocs: paragraph, example, bullets, tip, check, check
   - Animaux ou végétaux ? `(ce2-lesson-classer-vivant)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (7) :
+  - Comment naissent les animaux `(ce2-lesson-naissance-animaux)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (8) :
   - Le vivant `(ce2-sciences-vivant)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_ce2.json, category=ce2-vivant, questions=8
   - Grandir et se nourrir `(ce2-sciences-grandir-nourrir)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/science_ce2.json, category=ce2-vivant-besoins
   - Chaînes alimentaires simples `(ce2-sciences-chaines-alimentaires)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_ce2.json, category=ce2-chaines-alimentaires-simples, questions=6
+  - Œuf ou ventre de la mère ? `(ce2-sciences-naissance-animaux)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_ce2.json, category=ce2-reproduction-animaux, questions=7
   - Défi : chaînes alimentaires `(ce2-bonus-sciences-chaines-alimentaires-defi)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_ce2.json, category=ce2-chaines-alimentaires-simples, questions=9, bonus (seuil=2)
   - Les articulations du corps `(ce2-sciences-tap-corps)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_tap_features_science.json, category=ce2_tap_corps_humain, questions=4
   - Le corps qui bouge, respire, digère `(ce2-sciences-corps-fonctions)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_ce2.json, category=ce2-corps-fonctions, questions=8
@@ -1470,15 +1501,17 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Grands nombres et numération `(cm1-nombres-grands)`
 
-- **Leçons** (4) :
+- **Leçons** (5) :
   - La position d'un chiffre dans un grand nombre `(cm1-lesson-position-valeur-grands-nombres)` — blocs: paragraph, example, mini-table, tip, check, check
   - La classe des millions `(cm1-lesson-classe-millions)` — blocs: paragraph, example, mini-table, tip, check, check
   - Multiplier et diviser par 10, 100, 1000 `(cm1-lesson-multiplier-diviser-10-100-1000)` — blocs: paragraph, example, tip, check, check
   - Lire les chiffres romains `(cm1-lesson-lire-romains)` — blocs: paragraph, example, mini-table, tip, check, check
-- **Exercices** (14) :
+  - Comparer et ranger les grands nombres `(cm1-lesson-comparer-grands-nombres)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (15) :
   - Grands nombres (1) `(cm1-m-big-2)` — engine: `math-input`, type=dictée-nombres, max=100000, questions=5
   - Grands nombres (2) `(cm1-m-big-3)` — engine: `math-input`, type=dictée-nombres, max=999999, questions=5, min=100000
   - Grands nombres (3) `(cm1-m-big)` — engine: `math-input`, type=dictée-nombres, max=1000000, questions=5, min=500000
+  - Comparer et encadrer `(cm1-m-comparer-grands-nombres)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_nombres_cm1.json, category=cm1-comparer-grands-nombres, questions=8
   - Le chiffre à sa place `(cm1-m-position-chiffre-million)` — engine: `math-input`, type=place-value, digitCount=6, ask=digit, questions=6
   - La valeur d'un chiffre `(cm1-m-valeur-chiffre-million)` — engine: `math-input`, type=place-value, digitCount=6, ask=value, questions=6
   - Grands nombres : le chiffre à sa place `(cm1-m-chiffre-classe-millions)` — engine: `math-input`, type=place-value, digitCount=7, ask=digit, questions=6
@@ -1493,14 +1526,15 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Fractions et décimaux `(cm1-fractions-decimaux)`
 
-- **Leçons** (6) :
+- **Leçons** (7) :
   - Lire une fraction `(cm1-lesson-fractions)` — blocs: paragraph, example, bullets, tip, check, check
   - Additionner des fractions de même dénominateur `(cm1-lesson-fractions-addition)` — blocs: paragraph, example, bullets, tip, check, check
   - Soustraire des fractions de même dénominateur `(cm1-lesson-fractions-soustraction)` — blocs: paragraph, example, bullets, tip, check, check
   - Des fractions équivalentes `(cm1-lesson-fractions-equivalentes)` — blocs: paragraph, example, bullets, tip, check, check
   - Repérer les décimaux `(cm1-lesson-decimaux-reperes)` — blocs: paragraph, example, bullets, tip, check, check
   - Poser une addition ou une soustraction de décimaux `(cm1-lesson-decimaux-operations-posees)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (15) :
+  - Comparer des fractions `(cm1-lesson-comparer-fractions)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (16) :
   - Fractions `(cm1-frac-1)` — engine: `math-input`, type=fraction-view, maxDenom=6, questions=10
   - Construis la fraction `(cm1-frac-build)` — engine: `board-interactive`, type=fraction-build, minDenom=2, maxDenom=8, questions=8
   - Lire des fractions `(cm1-frac-2)` — engine: `math-input`, type=fraction-view, maxDenom=8, questions=10
@@ -1509,6 +1543,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Soustrais des fractions `(cm1-frac-soustraction)` — engine: `math-input`, type=fraction-operation, operator=sub, level=1, questions=8
   - Fractions sur la ligne graduée `(cm1-fractions-droite-graduee)` — engine: `board-interactive`, type=number-line-place, dataFile=data/board_number_line_cm1.json, category=cm1_fractions_droite_graduee, questions=8
   - Fractions équivalentes sur la ligne `(cm1-fractions-equivalentes-droite)` — engine: `board-interactive`, type=number-line-place, dataFile=data/board_number_line_cm1.json, category=cm1_fractions_equivalentes, questions=6
+  - Comparer des fractions `(cm1-fractions-comparer)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_nombres_cm1.json, category=cm1-comparer-fractions, questions=8
   - Décimaux : Positions (1) `(cm1-dec-pos-1)` — engine: `math-input`, type=decimal-place, trap=false, questions=10
   - Décimaux : Positions (2) `(cm1-dec-pos-2)` — engine: `math-input`, type=decimal-place, trap=true, questions=10
   - Comparer des décimaux `(cm1-dec-compare)` — engine: `choice-engine`, type=compare-decimals, questions=10
@@ -1519,11 +1554,12 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Calcul posé et calcul mental `(cm1-calcul-pose-mental)`
 
-- **Leçons** (3) :
+- **Leçons** (4) :
   - Addition et soustraction posées `(cm1-lesson-addition-soustraction-posees)` — blocs: paragraph, example, example, bullets, tip, check, check
   - Multiplication posée par un nombre à 2 chiffres `(cm1-lesson-multiplication-posee-2-chiffres)` — blocs: paragraph, example, bullets, tip, check, check
   - La division euclidienne `(cm1-lesson-division-euclidienne)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (9) :
+  - Trouver le nombre inconnu `(cm1-lesson-nombre-inconnu)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (12) :
   - La Moitié `(cm1-div-1)` — engine: `math-input`, type=half, questions=10, min=100, max=1250
   - Divisions Simples `(cm1-div-2)` — engine: `math-input`, type=division-simple, questions=10
   - Le Juste Nombre `(cm1-div-3)` — engine: `math-input`, type=division-reste, questions=10
@@ -1532,23 +1568,30 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Division posée `(cm1-div-posed-1)` — engine: `math-input`, type=division-posed, level=1, questions=5
   - Division posée avec reste `(cm1-div-reste)` — engine: `math-input`, type=division-posed, level=1, ask=reste, questions=5
   - Multiplication posée par un nombre à 2 chiffres `(cm1-m-multiplication-posee-2-chiffres)` — engine: `math-input`, type=operation-posed, operator=mult, level=2, questions=6
+  - Additions de tête `(cm1-additions-de-tete)` — engine: `math-input`, type=calc-mental, operator=+, questions=10
+  - Soustractions de tête `(cm1-soustractions-de-tete)` — engine: `math-input`, type=calc-mental, operator=-, questions=10
+  - Le nombre mystère `(cm1-nombre-inconnu)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_nombres_cm1.json, category=cm1_nombre_inconnu, questions=8
   - Défi : grands calculs `(cm1-bonus-grands-calculs)` — engine: `math-input`, type=division-posed, level=1, questions=6, bonus (seuil=2)
 
 #### Problèmes et proportionnalité `(cm1-problemes-proportionnalite)`
 
-- **Leçons** (5) :
+- **Leçons** (7) :
   - Vérifier la réponse d'un problème `(cm1-lesson-problemes-calcul)` — blocs: paragraph, example, bullets, tip, check, check
   - Repérer les données utiles `(cm1-lesson-resoudre-probleme)` — blocs: paragraph, example, bullets, tip, check, check
   - La proportionnalité `(cm1-lesson-proportionnalite)` — blocs: paragraph, example, mini-table, bullets, tip, check, check
   - Lire une échelle `(cm1-lesson-echelle)` — blocs: paragraph, example, bullets, tip, check, check
   - Le pourcentage simple `(cm1-lesson-pourcentage)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (7) :
+  - Résoudre un problème à étapes `(cm1-lesson-problemes-etapes)` — blocs: paragraph, example, bullets, tip, check, check
+  - Certain, possible, impossible `(cm1-lesson-probabilites)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (9) :
   - Problèmes multiplications/divisions `(cm1-problemes-multi-division)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm1-problemes-multi-division, questions=8
   - Problèmes de mesures `(cm1-problemes-mesures)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm1-problemes-mesures, questions=8
   - Proportionnalité `(cm1-problemes-proportionnalite)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm1-problemes-proportionnalite, questions=8
   - Proportionnalité : la recette `(cm1-proportionnalite-1)` — engine: `math-input`, type=proportionnalite, maxCoef=5, maxBase=6, questions=6
   - Lire une échelle de plan `(cm1-echelle-1)` — engine: `math-input`, type=echelle, questions=6
   - Calculer un pourcentage simple `(cm1-pourcentage-1)` — engine: `math-input`, type=pourcentage, maxMultiple=8, questions=6
+  - Problèmes à étapes `(cm1-problemes-etapes)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm1-problemes-multi-etapes, questions=6
+  - Le hasard et les chances `(cm1-probabilites-decouverte)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_nombres_cm1.json, category=cm1_probabilites_decouverte, questions=7
   - Défi : proportionnalité experte `(cm1-bonus-proportionnalite-expert)` — engine: `math-input`, type=proportionnalite, maxCoef=9, maxBase=9, questions=8, bonus (seuil=2)
 
 #### Grandeurs et mesures `(cm1-grandeurs-mesures)`
@@ -1571,7 +1614,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Géométrie `(cm1-geometrie-subtheme)`
 
-- **Leçons** (16) :
+- **Leçons** (17) :
   - Reconnaître les polygones `(cm1-lesson-polygones)` — blocs: paragraph, example, bullets, tip, check, check
   - Quadrilatères particuliers `(cm1-lesson-triangles-quadrilateres)` — blocs: paragraph, example, bullets, tip, check, check
   - Reconnaître une figure grâce à ses propriétés `(cm1-lesson-formes-geometriques)` — blocs: paragraph, example, bullets, tip, check, check
@@ -1588,13 +1631,15 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Décrire un solide `(cm1-lesson-solides-patron)` — blocs: paragraph, example, mini-table, tip, check, check
   - La symétrie axiale `(cm1-lesson-symetrie-axiale)` — blocs: paragraph, example, bullets, tip, check, check
   - Se repérer sur un quadrillage `(cm1-lesson-reperage-quadrillage)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (19) :
+  - Suivre un algorithme `(cm1-lesson-algorithme)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (20) :
   - Reconnaître les polygones `(cm1-geo-polygones)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm1.json, category=cm1-polygones, questions=8
   - Périmètre et angle droit `(cm1-geo-perimetre-angles)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm1.json, category=cm1-perimetre-angles, questions=8
   - Touche les angles droits `(cm1-geo-angle-droit-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_tap_features_cm1.json, category=cm1_tap_angle_droit, questions=5
   - Aigu, droit ou obtus ? `(cm1-geo-angle-classify)` — engine: `board-interactive`, type=angle-classify, dataFile=data/board_angle_classify_cm1.json, category=cm1_angle_classify, questions=6
   - Mesure l'angle au rapporteur `(cm1-geo-angle-measure)` — engine: `board-interactive`, type=angle-measure, dataFile=data/board_angle_measure_cm1.json, category=cm1_angle_measure, questions=6
   - Le geste du compas `(cm1-geo-construction-compas)` — engine: `board-interactive`, type=construction-report, dataFile=data/board_construction_cm1.json, category=cm1_construction_report, questions=5
+  - Programme le robot `(cm1-algorithme-robot)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_nombres_cm1.json, category=cm1_algorithme_robot, questions=7
   - Défi : le maître des angles `(cm1-bonus-geo-angles-expert)` — engine: `board-interactive`, type=angle-measure, dataFile=data/board_angle_measure_cm1.json, category=cm1_angle_measure_expert, questions=6, bonus (seuil=2)
   - Droites perpendiculaires `(cm1-geo-perpendiculaires-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_geometry_cm1.json, category=cm1_perpendiculaires_tap, questions=3
   - Symétrie et repérage `(cm1-geo-symetrie-reperage)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm1.json, category=cm1-symetrie-reperage, questions=8
@@ -1680,13 +1725,16 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Grammaire `(cm1-francais-grammaire)`
 
-- **Leçons** (5) :
+- **Leçons** (8) :
   - Reconnaître la nature d'un mot `(cm1-lesson-nature-mots)` — blocs: paragraph, example, mini-table, tip, check, check
   - Sujet, verbe, complément `(cm1-lesson-sujet-verbe-complement)` — blocs: paragraph, example, bullets, tip, check, check
   - Les familles de mots `(cm1-lesson-familles-mots)` — blocs: paragraph, example, bullets, tip, check, check
   - Les connecteurs pour bien écrire `(cm1-lesson-connecteurs)` — blocs: paragraph, example, bullets, tip, check, check
   - Les déterminants `(cm1-lesson-determinants)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (13) :
+  - L'accord sujet-verbe difficile `(cm1-lesson-accord-sujet-verbe)` — blocs: paragraph, example, bullets, tip, check, check
+  - COD, COI et complément circonstanciel `(cm1-lesson-complements)` — blocs: paragraph, example, bullets, tip, check, check
+  - Phrase simple, phrase complexe `(cm1-lesson-phrase-complexe)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (16) :
   - Le bon article `(cm1-g-article-qcm)` — engine: `choice-engine`, type=article-choice, category=article_choice_cm1, questions=8
   - Le bon déterminant `(cm1-g-pluriel-qcm)` — engine: `choice-engine`, type=plural-choice, category=plural_choice_cm1, questions=8
   - Nom, verbe ou adjectif `(cm1-g-nature-qcm)` — engine: `choice-engine`, type=word-class-choice, category=word_class_choice_cm1, questions=8
@@ -1697,13 +1745,16 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Accorder le participe passé avec être `(cm1-g-pp-accord-etre)` — engine: `choice-engine`, type=grammar-cloze, category=grammar_pp_accord_etre_cm1, questions=8
   - Ordre des mots `(cm1-francais-ordre-mots)` — engine: `word-order`, category=word_order_cm1, dataFile=data/french_word_order.json, questions=5
   - Structurer un récit ou une lettre `(cm1-francais-structure-recit)` — engine: `word-order`, category=story_order_cm1, dataFile=data/french_word_order.json, questions=4
+  - Accorder le verbe `(cm1-g-accord-sujet-verbe)` — engine: `choice-engine`, type=grammar-cloze, category=accord_sujet_verbe_cm1, questions=8
+  - COD, COI ou circonstanciel ? `(cm1-g-complements)` — engine: `choice-engine`, type=word-class-choice, category=complements_cm1, questions=8
+  - Simple ou complexe ? `(cm1-g-phrase-complexe)` — engine: `choice-engine`, type=word-class-choice, category=phrase_complexe_cm1, questions=8
   - Défi : accords sans filet `(cm1-bonus-grammaire-accords)` — engine: `choice-engine`, type=grammar-cloze, category=grammar_agreement_cm1_defi, questions=8, bonus (seuil=2)
   - Les connecteurs `(cm1-redaction-connecteurs)` — engine: `choice-engine`, type=grammar-cloze, category=redaction_connecteurs_cm1, questions=8
   - La meilleure phrase `(cm1-redaction-meilleure-phrase)` — engine: `choice-engine`, type=word-class-choice, category=redaction_phrase_cm1, questions=6
 
 #### Lecture et vocabulaire `(cm1-francais-lecture-vocabulaire-subtheme)`
 
-- **Leçons** (11) :
+- **Leçons** (12) :
   - Comprendre un paragraphe `(cm1-lesson-comprendre-paragraphe)` — blocs: paragraph, example, bullets, tip, check, check
   - La famille de mots `(cm1-lesson-vocabulaire-famille-mots)` — blocs: paragraph, example, bullets, tip, check, check
   - Comprendre un mot par le contexte `(cm1-lesson-vocabulaire-sens-contexte)` — blocs: paragraph, example, bullets, tip, check, check
@@ -1715,7 +1766,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Les expressions imagées `(cm1-lesson-expressions-imagees)` — blocs: paragraph, example, bullets, tip, check, check
   - Lire entre les lignes `(cm1-lesson-lire-entre-les-lignes)` — blocs: paragraph, example, bullets, tip, check, check
   - Fait ou opinion ? `(cm1-lesson-fait-opinion)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (15) :
+  - Préfixes et suffixes `(cm1-lesson-prefixes-suffixes)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (17) :
   - Trouver l'idée principale `(cm1-lecture-idee-principale)` — engine: `reading`, category=cm1_lecture_idee_principale, questions=5
   - Comprendre un mot par le contexte `(cm1-vocabulaire-contexte)` — engine: `reading`, category=cm1_lecture_mot_contexte, questions=5
   - Un mot, plusieurs sens `(cm1-vocabulaire-polysemie)` — engine: `reading`, category=cm1_vocabulaire_polysemie, questions=6
@@ -1727,6 +1779,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Fait ou opinion ? `(cm1-lecture-fait-opinion)` — engine: `reading`, category=cm1_lecture_fait_opinion, questions=6
   - Lire entre les lignes `(cm1-lecture-recit-long)` — engine: `reading`, category=cm1_lecture_recit_long, questions=5
   - Comprendre un documentaire `(cm1-lecture-documentaire-long)` — engine: `reading`, category=cm1_lecture_documentaire_long, questions=5
+  - Préfixes et suffixes `(cm1-vocab-prefixes-suffixes)` — engine: `choice-engine`, type=word-class-choice, category=prefixes_suffixes_cm1, questions=8
+  - L'ordre du dictionnaire `(cm1-vocab-ordre-dictionnaire)` — engine: `word-order`, category=alpha_order_cm1, dataFile=data/french_word_order.json, questions=5
   - Défi : sens et contexte `(cm1-bonus-vocabulaire-polysemie)` — engine: `reading`, category=cm1_vocabulaire_polysemie, questions=10, bonus (seuil=2)
   - Trouver un synonyme `(cm1-vocabulaire-synonymes)` — engine: `reading`, category=cm1_lecture_synonymes, questions=6
   - Trouver un antonyme `(cm1-vocabulaire-antonymes)` — engine: `reading`, category=cm1_lecture_antonymes, questions=6
@@ -2062,9 +2116,10 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Calcul mental et calcul posé `(cm2-calcul-subtheme)`
 
-- **Leçons** (1) :
+- **Leçons** (2) :
   - Calculer de tête en passant par un nombre rond `(cm2-lesson-calcul-mental-additif)` — blocs: paragraph, example, tip, check, check
-- **Exercices** (11) :
+  - Arrondir et estimer `(cm2-lesson-ordre-de-grandeur)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (12) :
   - Additions de tête `(cm2-calcul-mental-additif)` — engine: `math-input`, type=calc-mental, operator=+, questions=10
   - Soustractions de tête `(cm2-calcul-mental-soustractif)` — engine: `math-input`, type=calc-mental, operator=-, questions=10
   - Division Mentale `(cm2_division_mentale)` — engine: `math-input`, type=calc-mental, operator=/, questions=10
@@ -2075,6 +2130,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Soustraction posée niveau expert `(cm2-m-soustraction-posee-experte)` — engine: `math-input`, type=operation-posed, operator=sub, level=5, questions=6, carry=true, showCarries=false
   - Multiplication posée niveau expert `(cm2-m-multiplication-posee-experte)` — engine: `math-input`, type=operation-posed, operator=mult, level=3, questions=6
   - Problèmes à étapes `(cm2-problemes-multi-etapes)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_word_problems_cycle3.json, category=cm2-problemes-multi-etapes, questions=8
+  - Arrondir et estimer `(cm2-ordre-de-grandeur)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_nombres_cm2.json, category=cm2_ordre_de_grandeur, questions=8
   - Défi : multiplier par 21 à 25 `(cm2-bonus-tables-x-21-25)` — engine: `math-input`, type=calc-mental, operator=x, questions=10, bonus (seuil=2)
 
 #### Fractions & décimaux `(cm2-fractions-decimaux)`
@@ -2155,7 +2211,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Géométrie `(cm2-geometrie-subtheme)`
 
-- **Leçons** (8) :
+- **Leçons** (9) :
   - Droites et angles `(cm2-lesson-droites-angles)` — blocs: paragraph, example, bullets, tip, check, check
   - Mesurer et classer les angles `(cm2-lesson-angles-rapporteur)` — blocs: paragraph, mini-table, example, tip, check, check
   - Polygones et cercle `(cm2-lesson-figures-cercle)` — blocs: paragraph, example, bullets, tip, check, check
@@ -2164,7 +2220,8 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Agrandir et réduire une figure `(cm2-lesson-agrandir-reduire)` — blocs: paragraph, example, bullets, tip, check, check
   - Calculer une aire `(cm2-lesson-aires-volumes)` — blocs: paragraph, example, example, bullets, tip, check, check
   - Le volume du pavé droit `(cm2-lesson-volume-pave)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (21) :
+  - Solides et patrons `(cm2-lesson-solides-patrons)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (22) :
   - Droites et angles `(cm2-geo-droites-angles)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-droites-angles, questions=8
   - Symétrie et figures `(cm2-geo-symetrie-figures)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-symetrie-figures, questions=8
   - Complète la figure symétrique `(cm2-geo-symetrie-pratique)` — engine: `board-interactive`, type=symmetry-complete, dataFile=data/board_symmetry_complete_cm2.json, category=cm2_symmetry_complete, questions=5
@@ -2184,6 +2241,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Angles droits `(cm2-geo-angles-droits-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_geometry_cm2.json, category=cm2_angles_droits_tap, questions=3
   - Droites perpendiculaires `(cm2-geo-perpendiculaires-pratique)` — engine: `board-interactive`, type=tap-features, dataFile=data/board_geometry_cm2.json, category=cm2_perpendiculaires_tap, questions=3
   - Mesurer un angle `(cm2-geo-angle-measure)` — engine: `board-interactive`, type=angle-measure, dataFile=data/board_angle_measure_cm2.json, category=cm2_angle_measure, questions=5
+  - Solides et patrons `(cm2-geo-solides-patrons)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/math_geometry_cm2.json, category=cm2-solides-patrons, questions=8
   - Défi : mesurer au degré près `(cm2-bonus-geo-angle-measure-defi)` — engine: `board-interactive`, type=angle-measure, dataFile=data/board_angle_measure_cm2.json, category=cm2_angle_measure_defi, questions=5, bonus (seuil=2)
   - Défi : volumes experts `(cm2-bonus-volume-pave-expert)` — engine: `math-input`, type=volume-pave, max=15, questions=6, bonus (seuil=2)
 
@@ -2219,14 +2277,17 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Conjugaison `(cm2-francais-conjugaison)`
 
-- **Leçons** (6) :
+- **Leçons** (9) :
   - Former le passé composé `(cm2-lesson-passe-compose)` — blocs: paragraph, example, bullets, tip, check, check
   - Futur et imparfait de tous les groupes `(cm2-lesson-futur-imparfait-tous-groupes)` — blocs: paragraph, bullets, example, tip, check, check
   - Le présent du 3e groupe : d'autres verbes `(cm2-lesson-present-3e-groupe-avance)` — blocs: paragraph, bullets, example, tip, check, check
   - Être et avoir à l'imparfait `(cm2-lesson-etre-avoir-imparfait)` — blocs: paragraph, example, mini-table, bullets, tip, check, check
   - Reconnaître le passé simple `(cm2-lesson-passe-simple)` — blocs: paragraph, example, bullets, tip, check, check
   - Conjuguer au passé simple `(cm2-lesson-passe-simple-conjuguer)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (11) :
+  - Le plus-que-parfait `(cm2-lesson-plus-que-parfait)` — blocs: paragraph, example, bullets, tip, check, check
+  - Le conditionnel présent `(cm2-lesson-conditionnel-present)` — blocs: paragraph, example, bullets, tip, check, check
+  - L'impératif présent `(cm2-lesson-imperatif)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (14) :
   - Présent du 2e groupe `(cm2-conj-present-2g)` — engine: `conjugation`, category=present_deuxieme_avance, tenses=présent, questions=10
   - Futur Simple `(cm2_conj_future)` — engine: `conjugation`, category=future_tous_groupes, tenses=futur, questions=10
   - L'Imparfait `(cm2_conj_imparfait)` — engine: `conjugation`, category=imparfait_tous_groupes, tenses=imparfait, questions=10
@@ -2237,14 +2298,18 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Reconnaître le passé simple `(cm2-conj-passe-simple-reco)` — engine: `choice-engine`, type=word-class-choice, category=passe_simple_recognition_cm2, questions=6
   - Le passé simple des verbes en -er `(cm2-conj-passe-simple-er)` — engine: `conjugation`, category=passe_simple_1, tenses=passé simple, questions=8
   - Le passé simple des verbes fréquents `(cm2-conj-passe-simple-3g)` — engine: `conjugation`, category=passe_simple_3_freq, tenses=passé simple, questions=8
+  - Le plus-que-parfait `(cm2-conj-plus-que-parfait)` — engine: `choice-engine`, type=grammar-cloze, category=plus_que_parfait_cm2, questions=8
+  - Le conditionnel présent `(cm2-conj-conditionnel)` — engine: `choice-engine`, type=grammar-cloze, category=conditionnel_present_cm2, questions=8
+  - L'impératif présent `(cm2-conj-imperatif)` — engine: `choice-engine`, type=grammar-cloze, category=imperatif_present_cm2, questions=8
   - Défi : passé composé expert `(cm2-bonus-conj-pc-3-expert)` — engine: `conjugation`, category=pc_3_cm2_defi, tenses=passé composé, questions=10, bonus (seuil=2)
 
 #### Homophones `(cm2-francais-homophones)`
 
-- **Leçons** (2) :
+- **Leçons** (3) :
   - Choisir le bon homophone `(cm2-lesson-homophones-strategie)` — blocs: paragraph, example, bullets, tip, check, check
   - Tester un remplacement `(cm2-lesson-homophones-remplacement)` — blocs: paragraph, example, mini-table, tip, check, check
-- **Exercices** (10) :
+  - Mer, mère ou maire ? `(cm2-lesson-homophones-lexicaux)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (11) :
   - Grand Mix Homophones `(cm2_homophones_mix)` — engine: `choice-engine`, type=homophone-duel, category=mix_all, questions=15, level=cm2
   - Ce ou se ? `(cm2_homophones_ce_se)` — engine: `choice-engine`, type=homophone-duel, category=ce_se, questions=10, level=cm2
   - Ces ou ses ? `(cm2_homophones_ces_ses)` — engine: `choice-engine`, type=homophone-duel, category=ces_ses, questions=10, level=cm2
@@ -2252,20 +2317,22 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Ou ou où ? `(cm2_homophones_ou_ou)` — engine: `choice-engine`, type=homophone-duel, category=ou_où, questions=10, level=cm2
   - Son ou Sont ? `(cm2-homophones-son-sont)` — engine: `choice-engine`, type=homophone-duel, category=son_sont, questions=10, level=cm2
   - On ou Ont ? `(cm2-homophones-on-ont)` — engine: `choice-engine`, type=homophone-duel, category=on_ont, questions=10, level=cm2
+  - Mer, mère ou maire ? `(cm2-homophones-lexicaux)` — engine: `choice-engine`, type=grammar-cloze, category=homophones_lexicaux_cm2, questions=10
   - Défi : grand mix expert `(cm2-bonus-homophones-mix-expert)` — engine: `choice-engine`, type=homophone-duel, category=mix_all, questions=20, level=cm2, bonus (seuil=2)
   - Leur ou Leurs ? `(cm2-h-leur)` — engine: `choice-engine`, type=homophone-duel, category=leur_leurs, questions=10, level=cm2
   - C'est ou S'est ? `(cm2-h-cest)` — engine: `choice-engine`, type=homophone-duel, category=c_est_s_est, questions=10, level=cm2
 
 #### Grammaire `(cm2-francais-grammaire)`
 
-- **Leçons** (6) :
+- **Leçons** (7) :
   - Accorder le groupe nominal `(cm2-lesson-accords-groupe-nominal)` — blocs: paragraph, example, mini-table, tip, check, check
   - Trouver le sujet et le verbe `(cm2-lesson-sujet-verbe)` — blocs: paragraph, example, bullets, tip, check, check
   - Comprendre le sens des mots `(cm2-lesson-sens-des-mots)` — blocs: paragraph, example, bullets, tip, check, check
   - Écrire des phrases riches et claires `(cm2-lesson-ecrire-phrases-riches)` — blocs: paragraph, example, bullets, tip, check, check
   - Nature et fonction d'un mot `(cm2-lesson-nature-fonction)` — blocs: paragraph, example, mini-table, tip, check, check
   - L'attribut du sujet `(cm2-lesson-attribut-sujet)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (18) :
+  - Principale et subordonnée `(cm2-lesson-propositions-subordonnees)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (19) :
   - Un ou Une ? `(cm2_g_abstrait)` — engine: `choice-engine`, type=gender-articles, category=gender_cm2_abstrait, questions=8
   - Le, La ou L' ? `(cm2_g_elision)` — engine: `choice-engine`, type=gender-articles, category=gender_cm2_elision, questions=8
   - Le bon article `(cm2_g_article_qcm)` — engine: `choice-engine`, type=article-choice, category=article_choice_cm2, questions=8
@@ -2281,6 +2348,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - Ordre des mots `(cm2-francais-ordre-mots)` — engine: `word-order`, category=word_order_cm2, dataFile=data/french_word_order.json, questions=5
   - Remettre un texte dans l'ordre `(cm2-francais-structure-recit)` — engine: `word-order`, category=story_order_cm2, dataFile=data/french_word_order.json, questions=5
   - Accord du participe passé `(cm2-g-pp-accord)` — engine: `choice-engine`, type=grammar-cloze, category=grammar_pp_accord_cm2, questions=8
+  - Principale ou subordonnée ? `(cm2-g-propositions)` — engine: `choice-engine`, type=word-class-choice, category=propositions_cm2, questions=8
   - Défi : accorder sans filet `(cm2-bonus-grammaire-cloze-accord)` — engine: `choice-engine`, type=grammar-cloze, category=grammar_agreement_cm2_defi, questions=10, bonus (seuil=2)
   - Les connecteurs experts `(cm2-redaction-connecteurs)` — engine: `choice-engine`, type=grammar-cloze, category=redaction_connecteurs_cm2, questions=8
   - L'atelier d'écriture `(cm2-redaction-meilleure-phrase)` — engine: `choice-engine`, type=word-class-choice, category=redaction_phrase_cm2, questions=6
@@ -2330,8 +2398,9 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Repères historiques `(cm2-histoire-reperes)`
 
-- **Leçons** (9) :
+- **Leçons** (10) :
   - Les Temps modernes `(cm2-lesson-temps-modernes)` — blocs: paragraph, example, bullets, tip, check, check
+  - La Renaissance `(cm2-lesson-renaissance)` — blocs: paragraph, example, bullets, tip, check, check
   - La Révolution française `(cm2-lesson-revolution-francaise)` — blocs: paragraph, example, bullets, tip, check, check
   - De Napoléon à la IIIe République `(cm2-lesson-empire-republiques)` — blocs: paragraph, mini-table, example, tip, check, check
   - Le temps de la République `(cm2-lesson-temps-republique)` — blocs: paragraph, example, bullets, tip, check, check
@@ -2340,7 +2409,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - La Première Guerre mondiale (1914-1918) `(cm2-lesson-premiere-guerre-mondiale)` — blocs: paragraph, example, bullets, tip, check, check
   - La Seconde Guerre mondiale (1939-1945) `(cm2-lesson-seconde-guerre-mondiale)` — blocs: paragraph, example, paragraph, bullets, tip, check, check
   - La décolonisation `(cm2-lesson-decolonisation)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (12) :
+- **Exercices** (13) :
   - Révolution `(cm2-histoire-revolution)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-revolution, questions=8
   - XXe siècle `(cm2-histoire-xxe)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-xxe-siecle, questions=8
   - République `(cm2-histoire-republique)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-republique, questions=6
@@ -2352,6 +2421,7 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
   - La Première Guerre mondiale `(cm2-histoire-premiere-guerre)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-premiere-guerre-mondiale, questions=8
   - La Seconde Guerre mondiale `(cm2-histoire-seconde-guerre)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-seconde-guerre-mondiale, questions=8
   - Les Temps modernes `(cm2-histoire-temps-modernes)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-temps-modernes, questions=6
+  - La Renaissance `(cm2-histoire-renaissance)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-renaissance, questions=7
   - Défi : XXe siècle expert `(cm2-bonus-histoire-xxe-expert)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/history_cm2.json, category=cm2-xxe-defi, questions=6, bonus (seuil=2)
 
 #### Frises historiques `(cm2-histoire-frises)`
@@ -2467,15 +2537,17 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Corps et santé `(cm2-sciences-corps-subtheme)`
 
-- **Leçons** (2) :
+- **Leçons** (3) :
   - Préserver sa santé `(cm2-lesson-corps-sante)` — blocs: paragraph, example, bullets, tip, check, check
   - Voir, entendre, se protéger `(cm2-lesson-cinq-sens)` — blocs: paragraph, mini-table, bullets, example, tip, check, check
-- **Exercices** (6) :
+  - Digestion et circulation `(cm2-lesson-digestion-circulation)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (7) :
   - Corps et santé `(cm2-sciences-corps)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-corps-sante, questions=8
   - Préserver sa santé `(cm2-sciences-preserver-sante)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/science_cm2.json, category=cm2-corps-hygiene
   - Hygiène et prévention `(cm2-sciences-corps-prevention)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-corps-prevention, questions=6
   - Voir, entendre, se protéger `(cm2-sciences-effort-lumiere-son)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-sens-protection, questions=6
   - Le corps : organes, gestes et effort `(cm2-sciences-corps-appariement)` — engine: `matching`, category=matching_sciences_cm2_corps, dataFile=data/science_matching.json, questions=2
+  - Digestion et circulation `(cm2-sciences-digestion-circulation)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-digestion-circulation, questions=8
   - Défi : corps et santé `(cm2-bonus-sciences-corps-defi)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-corps-defi, questions=8, bonus (seuil=2)
 
 #### Énergie `(cm2-sciences-energie-subtheme)`
@@ -2491,14 +2563,16 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Environnement `(cm2-sciences-environnement-subtheme)`
 
-- **Leçons** (1) :
+- **Leçons** (2) :
   - Protéger les milieux `(cm2-lesson-proteger-environnement-sciences)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (6) :
+  - Le cycle de l'eau `(cm2-lesson-cycle-eau)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (7) :
   - Environnement `(cm2-sciences-environnement)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-environnement, questions=6
   - Protéger les milieux `(cm2-sciences-proteger-milieux)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/science_cm2.json, category=cm2-milieux-proteger
   - Éco-gestes `(cm2-sciences-eco-gestes)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/science_cm2.json, category=cm2-eco-gestes
   - Gestes et environnement `(cm2-sciences-appariement)` — engine: `matching`, category=matching_sciences_cm2_environnement, dataFile=data/science_matching.json, questions=2
   - Les matières des objets `(cm2-sciences-consommation-responsable-matiere)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-matiere-objets, questions=6
+  - Le cycle de l'eau `(cm2-sciences-cycle-eau)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-cycle-eau, questions=7
   - Défi : éco-gestes au quotidien `(cm2-bonus-sciences-eco-gestes-expert)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/science_cm2.json, category=cm2-eco-gestes-defi, questions=8, bonus (seuil=2)
 
 #### Corps et effort `(cm2-sciences-effort-subtheme)`
@@ -2558,16 +2632,18 @@ _Aucun sous-thème sans leçon ni sans exercice détecté._
 
 #### Citoyenneté `(cm2-emc-citoyennete-subtheme)`
 
-- **Leçons** (4) :
+- **Leçons** (5) :
   - Droits et devoirs du citoyen `(cm2-lesson-citoyennete-droits-devoirs)` — blocs: paragraph, example, bullets, tip, check, check
   - La laïcité à l'école `(cm2-lesson-laicite-ecole)` — blocs: paragraph, example, bullets, tip, check, check
   - Les institutions de la République `(cm2-lesson-institutions-republique)` — blocs: paragraph, bullets, example, tip, check, check
   - Le rôle du citoyen `(cm2-lesson-institutions-republique-citoyens)` — blocs: paragraph, example, bullets, tip, check, check
-- **Exercices** (4) :
+  - Nationalité et citoyenneté `(cm2-lesson-nationalite-citoyennete)` — blocs: paragraph, example, bullets, tip, check, check
+- **Exercices** (5) :
   - Citoyenneté `(cm2-emc-citoyennete)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cm2.json, category=cm2-citoyennete, questions=6
   - Débattre et choisir `(cm2-emc-debattre-choisir)` — engine: `choice-engine`, type=factual-qcm, questions=8, dataFile=data/emc_cm2.json, category=cm2-debattre-choisir
   - Institutions et démocratie `(cm2-emc-appariement)` — engine: `matching`, category=matching_emc_cm2_institutions, dataFile=data/emc_matching.json, questions=3
   - Valeurs et engagement citoyen `(cm2-emc-appariement-2)` — engine: `matching`, category=matching_emc_cm2_engagement, dataFile=data/emc_matching.json, questions=3
+  - Nationalité et citoyenneté `(cm2-emc-nationalite-citoyennete)` — engine: `choice-engine`, type=factual-qcm, dataFile=data/emc_cm2.json, category=cm2-nationalite-citoyennete, questions=7
 
 #### Solidarité `(cm2-emc-solidarite-subtheme)`
 

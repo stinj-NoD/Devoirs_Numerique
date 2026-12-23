@@ -504,6 +504,18 @@
                                 "category": "cp-ranger-decroissant",
                                 "questions": 5
                             }
+                        },
+                        {
+                            "id": "cp-suites-nombres",
+                            "title": "Continuer la suite",
+                            "subtitle": "De 2 en 2, de 5 en 5, de 10 en 10",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_nombres_cp.json",
+                                "category": "cp-suites-nombres",
+                                "questions": 6
+                            }
                         }
                     ],
                     "lessons": [
@@ -873,6 +885,59 @@
                                     ],
                                     "answer": "Par 9",
                                     "explanation": "Dans l'ordre décroissant, on part du plus grand de tous, donc de 9. Chloé écrira ensuite 6, puis 4."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cp-lesson-suites-nombres",
+                            "title": "Compter par sauts",
+                            "subtitle": "De 2 en 2, de 5 en 5, de 10 en 10",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "On peut compter en faisant des sauts réguliers. À chaque saut, on ajoute toujours le même nombre."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "De 2 en 2 : 2, 4, 6, 8. De 5 en 5 : 5, 10, 15, 20. De 10 en 10 : 10, 20, 30, 40."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "je regarde l'écart entre deux nombres voisins",
+                                        "je vérifie que l'écart est toujours le même",
+                                        "j'ajoute cet écart pour trouver la suite"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "On peut aussi reculer : on enlève alors le même nombre à chaque saut."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Zoé écrit 12, 14, 16. Elle continue. Quel nombre écrit-elle ?",
+                                    "choices": [
+                                        "18",
+                                        "17",
+                                        "20"
+                                    ],
+                                    "answer": "18",
+                                    "explanation": "De 12 à 14, puis de 14 à 16, on ajoute 2. Je continue : 16 + 2 = 18."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans 25, 30, 35, 40, de combien avance-t-on à chaque saut ?",
+                                    "choices": [
+                                        "de 5",
+                                        "de 10",
+                                        "de 2"
+                                    ],
+                                    "answer": "de 5",
+                                    "explanation": "De 25 à 30, il y a 5. De 30 à 35, encore 5 : on compte de 5 en 5."
                                 }
                             ]
                         }
@@ -3425,6 +3490,16 @@
                                 "category": "cp_comprendre_histoire",
                                 "questions": 5
                             }
+                        },
+                        {
+                            "id": "cp-lecture-texte-suivi",
+                            "title": "Lire une histoire en entier",
+                            "subtitle": "Plusieurs phrases, une question",
+                            "engine": "reading",
+                            "params": {
+                                "category": "cp_lecture_texte_suivi",
+                                "questions": 5
+                            }
                         }
                     ],
                     "lessons": [
@@ -4394,6 +4469,18 @@
                             "subtitle": "Traces de la vie d'autrefois"
                         },
                         {
+                            "id": "cp-histoire-monuments-celebres",
+                            "title": "Des monuments célèbres",
+                            "subtitle": "Tour Eiffel, châteaux, cathédrales",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/history_cp.json",
+                                "category": "cp-monuments-celebres",
+                                "questions": 6
+                            }
+                        },
+                        {
                             "id": "cp-bonus-traces-passe-defi",
                             "title": "Défi : grand musée du passé",
                             "subtitle": "Traces et objets anciens, version longue",
@@ -4511,6 +4598,60 @@
                                     ],
                                     "answer": "Il servait vraiment, mais un objet plus pratique l'a remplacé",
                                     "explanation": "Chaque objet ancien rendait un vrai service à son époque ; il a juste été remplacé plus tard. Les gens ne s'encombraient pas d'objets inutiles, et la plupart servaient à travailler, pas à décorer."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cp-lesson-monuments-celebres",
+                            "title": "Des monuments célèbres",
+                            "subtitle": "Des traces du passé en France",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Un monument est une construction importante que l'on garde longtemps. Certains sont connus dans le monde entier."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "La tour Eiffel est à Paris. Elle est en fer. Elle a plus de 130 ans et des millions de gens la visitent."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "la tour Eiffel, à Paris",
+                                        "le château de Versailles, où vivait le roi Louis XIV",
+                                        "la cathédrale Notre-Dame de Paris",
+                                        "le pont du Gard, bâti par les Romains"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "On protège et on répare les monuments pour que les enfants de demain les voient aussi."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Notre-Dame de Paris a brûlé en 2019. Qu'a-t-on fait ensuite ?",
+                                    "choices": [
+                                        "On l'a réparée",
+                                        "On l'a oubliée",
+                                        "On l'a déplacée"
+                                    ],
+                                    "answer": "On l'a réparée",
+                                    "explanation": "On répare les monuments abîmés pour les garder. Notre-Dame a rouvert en 2024."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Lequel de ces bâtiments est un monument ancien ?",
+                                    "choices": [
+                                        "Un château de roi",
+                                        "Un garage neuf",
+                                        "Un supermarché"
+                                    ],
+                                    "answer": "Un château de roi",
+                                    "explanation": "Un château de roi raconte le passé : on le garde et on le visite."
                                 }
                             ]
                         }
@@ -5870,6 +6011,18 @@
                             }
                         },
                         {
+                            "id": "cp-sciences-groupes-aliments",
+                            "title": "Les groupes d'aliments",
+                            "subtitle": "Ranger ce que je mange",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/science_cp.json",
+                                "category": "cp-groupes-aliments",
+                                "questions": 6
+                            }
+                        },
+                        {
                             "id": "cp-bonus-corps-sens-defi",
                             "title": "Défi : grand expert du corps",
                             "subtitle": "Corps, sens et hygiène, version longue",
@@ -6002,6 +6155,60 @@
                                     ],
                                     "answer": "La peau",
                                     "explanation": "La peau recouvre tout le corps, même les pieds : c'est elle qui sent le chaud et le froid. La langue sert à goûter et les yeux à voir."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cp-lesson-groupes-aliments",
+                            "title": "Les groupes d'aliments",
+                            "subtitle": "Manger un peu de tout",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "On range les aliments dans des familles, les groupes d'aliments. Chaque groupe aide le corps à sa façon."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "À midi, Léo mange des carottes, du riz, du poisson et un yaourt. Il a mangé quatre groupes différents."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "les fruits et légumes : pomme, carotte",
+                                        "les féculents : pain, pâtes, riz",
+                                        "les produits laitiers : lait, fromage",
+                                        "les viandes, poissons et œufs"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "L'eau est la seule boisson dont le corps a vraiment besoin."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans quel groupe ranges-tu une banane ?",
+                                    "choices": [
+                                        "Avec les fruits",
+                                        "Avec les féculents",
+                                        "Avec les laitiers"
+                                    ],
+                                    "answer": "Avec les fruits",
+                                    "explanation": "La banane est un fruit, comme la pomme."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Emma mange seulement des pâtes, du pain et du riz. Quel est le problème ?",
+                                    "choices": [
+                                        "C'est toujours le même groupe",
+                                        "Ces aliments sont interdits",
+                                        "Ces aliments sont trop chauds"
+                                    ],
+                                    "answer": "C'est toujours le même groupe",
+                                    "explanation": "Pâtes, pain et riz sont tous des féculents : il manque les autres groupes."
                                 }
                             ]
                         }
@@ -6691,6 +6898,18 @@
                                 "category": "cp-politesse-classe",
                                 "questions": 6
                             }
+                        },
+                        {
+                            "id": "cp-emc-stop-moqueries",
+                            "title": "Stop aux moqueries",
+                            "subtitle": "Aider et se faire aider",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/emc_cp.json",
+                                "category": "cp-stop-moqueries",
+                                "questions": 6
+                            }
                         }
                     ],
                     "lessons": [
@@ -6902,6 +7121,59 @@
                                     ],
                                     "answer": "Le dire à l'adulte pour qu'on puisse le réparer",
                                     "explanation": "Le jeu appartient à toute la classe : le signaler permet de le réparer. Le remettre cassé ou le cacher fait perdre le jeu à tout le monde, alors que l'accident n'était pas grave."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cp-lesson-stop-moqueries",
+                            "title": "Stop aux moqueries",
+                            "subtitle": "Quand cela recommence, on en parle",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Se disputer une fois, cela arrive. Mais quand on embête toujours la même personne, encore et encore, c'est du harcèlement. C'est interdit."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Tous les jours, deux élèves cachent le bonnet de Malo et rient de lui. Malo ne veut plus venir à l'école."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "celui qui est embêté n'est jamais coupable",
+                                        "celui qui voit peut aider",
+                                        "un adulte doit être prévenu"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Prévenir un adulte pour protéger quelqu'un, ce n'est pas rapporter : c'est aider. Avec un adulte, on peut aussi appeler le 3018."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Chaque récréation, des élèves chassent Inès du jeu en riant. Pourquoi est-ce grave ?",
+                                    "choices": [
+                                        "Cela recommence toujours",
+                                        "Le jeu est trop difficile",
+                                        "La récréation est courte"
+                                    ],
+                                    "answer": "Cela recommence toujours",
+                                    "explanation": "Embêter toujours la même personne, encore et encore, c'est du harcèlement."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tu vois un élève se faire embêter tous les jours. Que fais-tu ?",
+                                    "choices": [
+                                        "Je le dis à la maîtresse",
+                                        "Je ris avec les autres",
+                                        "Je fais comme si de rien"
+                                    ],
+                                    "answer": "Je le dis à la maîtresse",
+                                    "explanation": "Quand on voit, on peut aider : on prévient un adulte de confiance."
                                 }
                             ]
                         }
@@ -7144,6 +7416,18 @@
                             }
                         },
                         {
+                            "id": "cp-emc-confiance-en-soi",
+                            "title": "J'ose essayer",
+                            "subtitle": "Avoir confiance en soi",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/emc_cp.json",
+                                "category": "cp-confiance-en-soi",
+                                "questions": 6
+                            }
+                        },
+                        {
                             "id": "cp-bonus-emc-emotions-defi",
                             "title": "Défi : émotions et réactions",
                             "subtitle": "Comment réagir selon ce qu'on ressent",
@@ -7262,6 +7546,59 @@
                                     ],
                                     "answer": "Les autres peuvent comprendre et aider",
                                     "explanation": "Personne ne devine ce qu'on ressent : le dire est ce qui permet à un adulte ou à un camarade de venir aider. Les mots ne font pas disparaître la tristesse d'un coup, et être triste n'est jamais interdit."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cp-lesson-confiance-en-soi",
+                            "title": "Avoir confiance en soi",
+                            "subtitle": "J'essaie, je me trompe, j'apprends",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Avoir confiance en soi, c'est se dire : « Je peux essayer. » On n'a pas besoin de tout réussir du premier coup."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Lina n'arrive pas à faire ses lacets. Elle recommence chaque matin. Au bout d'une semaine, elle y arrive seule."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "tout le monde se trompe en apprenant",
+                                        "chacun sait faire des choses différentes",
+                                        "je peux demander de l'aide"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Une erreur n'est pas une bêtise : elle montre ce qu'il reste à apprendre."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Adam rate son dessin et veut le jeter. Que peut-il se dire ?",
+                                    "choices": [
+                                        "Je vais encore essayer",
+                                        "Je suis nul en dessin",
+                                        "Je ne dessinerai plus"
+                                    ],
+                                    "answer": "Je vais encore essayer",
+                                    "explanation": "Un essai raté ne dit pas qu'on est nul : on progresse en recommençant."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Sara court moins vite que Noé, mais elle nage mieux. Qu'est-ce que cela montre ?",
+                                    "choices": [
+                                        "Chacun a ses points forts",
+                                        "Noé est le meilleur en tout",
+                                        "Sara doit arrêter la course"
+                                    ],
+                                    "answer": "Chacun a ses points forts",
+                                    "explanation": "On n'est pas tous forts pour la même chose, et on peut progresser partout."
                                 }
                             ]
                         }

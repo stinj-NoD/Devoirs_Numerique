@@ -353,6 +353,47 @@
                             }
                         },
                         {
+                            "id": "ce2-additions-de-tete",
+                            "title": "Additions de tête",
+                            "subtitle": "Deux nombres à deux chiffres",
+                            "engine": "math-input",
+                            "params": {
+                                "type": "calc-mental",
+                                "operator": "+",
+                                "range": [
+                                    11,
+                                    59
+                                ],
+                                "questions": 10
+                            }
+                        },
+                        {
+                            "id": "ce2-soustractions-de-tete",
+                            "title": "Soustractions de tête",
+                            "subtitle": "Deux nombres à deux chiffres",
+                            "engine": "math-input",
+                            "params": {
+                                "type": "calc-mental",
+                                "operator": "-",
+                                "range": [
+                                    11,
+                                    89
+                                ],
+                                "questions": 10
+                            }
+                        },
+                        {
+                            "id": "ce2-ranger-nombres",
+                            "title": "Ranger jusqu'à 10 000",
+                            "subtitle": "Ordre croissant ou décroissant",
+                            "engine": "word-order",
+                            "params": {
+                                "dataFile": "data/math_geometry_ce2.json",
+                                "category": "ce2-ranger-nombres",
+                                "questions": 6
+                            }
+                        },
+                        {
                             "id": "ce2-grands-nombres-chiffre-position",
                             "title": "Le chiffre à sa place",
                             "subtitle": "Retrouver un chiffre dans un grand nombre",
@@ -514,6 +555,17 @@
                             "params": {
                                 "type": "fraction-view",
                                 "maxDenom": 5,
+                                "questions": 8
+                            }
+                        },
+                        {
+                            "id": "ce2-fractions-jusqu-aux-dixiemes",
+                            "title": "Lire des fractions",
+                            "subtitle": "Parts jusqu'aux dixièmes",
+                            "engine": "math-input",
+                            "params": {
+                                "type": "fraction-view",
+                                "maxDenom": 10,
                                 "questions": 8
                             }
                         },
@@ -932,6 +984,112 @@
                                     ],
                                     "answer": "5/6",
                                     "explanation": "Le chocolat a 6 parts égales : le dénominateur est 6. Léa en prend 5 : le numérateur est 5. Elle a mangé 5/6. Écrire 6/5 inverse les deux nombres."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce2-lesson-calcul-de-tete",
+                            "title": "Calculer de tête",
+                            "subtitle": "Découper pour aller plus vite",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Pour additionner ou soustraire de tête, on découpe un nombre en dizaines et unités, ou on passe par un nombre rond."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "47 + 38 : j'ajoute 30, cela fait 77, puis j'ajoute 8, cela fait 85. Pour 62 − 19 : j'enlève 20, cela fait 42, puis je rends 1, cela fait 43."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "ajouter 9, c'est ajouter 10 puis enlever 1",
+                                        "enlever 9, c'est enlever 10 puis ajouter 1",
+                                        "on peut changer l'ordre d'une addition, jamais celui d'une soustraction"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Vérifie avec un calcul rond : 47 + 38 est proche de 50 + 40, donc proche de 90."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel calcul aide à trouver 56 + 29 ?",
+                                    "choices": [
+                                        "56 + 30 − 1",
+                                        "56 + 30 + 1",
+                                        "56 + 20 − 9"
+                                    ],
+                                    "answer": "56 + 30 − 1",
+                                    "explanation": "29, c'est 30 moins 1. J'ajoute 30, puis j'enlève 1 : 85."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Pour 73 − 28, Lila enlève 30 et trouve 43. Que doit-elle faire ensuite ?",
+                                    "choices": [
+                                        "Ajouter 2",
+                                        "Enlever 2",
+                                        "Ajouter 8"
+                                    ],
+                                    "answer": "Ajouter 2",
+                                    "explanation": "Elle a enlevé 2 de trop, car 30 = 28 + 2. Elle rend 2 : 45."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce2-lesson-ranger-nombres",
+                            "title": "Ranger des nombres jusqu'à 10 000",
+                            "subtitle": "Comparer chiffre par chiffre",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Pour ranger des nombres, on regarde d'abord combien ils ont de chiffres. S'ils en ont autant, on compare en partant de la gauche."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Pour 3 520, 3 250 et 985 : 985 n'a que trois chiffres, c'est le plus petit. Ensuite, 2 centaines, c'est moins que 5 centaines : 3 250 est avant 3 520."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "je compare les milliers",
+                                        "puis les centaines, les dizaines et les unités",
+                                        "je m'arrête au premier chiffre différent"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Avant de commencer, relis la consigne : croissant (en montant) ou décroissant (en descendant) ?"
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Pour comparer 6 418 et 6 481, quel chiffre permet de décider ?",
+                                    "choices": [
+                                        "Celui des dizaines",
+                                        "Celui des milliers",
+                                        "Celui des unités"
+                                    ],
+                                    "answer": "Celui des dizaines",
+                                    "explanation": "Les milliers et les centaines sont égaux. 1 dizaine est plus petit que 8 dizaines."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel nombre se place entre 4 099 et 4 900 ?",
+                                    "choices": [
+                                        "4 199",
+                                        "4 909",
+                                        "4 090"
+                                    ],
+                                    "answer": "4 199",
+                                    "explanation": "4 199 est plus grand que 4 099 et plus petit que 4 900. 4 090 est trop petit, 4 909 est trop grand."
                                 }
                             ]
                         }
@@ -2404,6 +2562,28 @@
                             }
                         },
                         {
+                            "id": "ce2-g-accord-sujet-verbe",
+                            "title": "Accorder le verbe",
+                            "subtitle": "Avec son sujet",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "grammar-cloze",
+                                "category": "accord_sujet_verbe_ce2",
+                                "questions": 8
+                            }
+                        },
+                        {
+                            "id": "ce2-g-pronoms-personnels",
+                            "title": "Le bon pronom",
+                            "subtitle": "Remplacer le sujet",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "word-class-choice",
+                                "category": "pronoms_personnels_ce2",
+                                "questions": 8
+                            }
+                        },
+                        {
                             "id": "ce2-bonus-ordre-mots-expert",
                             "title": "Défi : phrases mélangées",
                             "subtitle": "Super série sur l'ordre des mots",
@@ -3070,6 +3250,112 @@
                                     "explanation": "Un adjectif dit comment est le nom : la robe est rouge. Le verbe, lui, change avec le temps, et le déterminant se place devant le nom."
                                 }
                             ]
+                        },
+                        {
+                            "id": "ce2-lesson-accord-sujet-verbe",
+                            "title": "Accorder le verbe avec le sujet",
+                            "subtitle": "Qui fait l'action ?",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le verbe s'accorde avec son sujet. Si le sujet est au pluriel, le verbe se met au pluriel."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Le chien aboie. Les chiens aboient. Le sujet « les chiens » peut être remplacé par « ils » : le verbe prend -ent."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "je cherche le verbe",
+                                        "je demande « qui est-ce qui… ? » pour trouver le sujet",
+                                        "je remplace le sujet par il, elle, ils ou elles"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Au pluriel, le nom prend souvent un -s, mais le verbe prend -ent : les oiseaux chantent."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans « Ma sœur et mon frère ___ au ballon », quel mot remplace le sujet ?",
+                                    "choices": [
+                                        "ils",
+                                        "il",
+                                        "elle"
+                                    ],
+                                    "answer": "ils",
+                                    "explanation": "Il y a deux personnes, une fille et un garçon : on dit « ils »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : « Les enfants de la voisine ___ à la balle. »",
+                                    "choices": [
+                                        "jouent",
+                                        "joue",
+                                        "joues"
+                                    ],
+                                    "answer": "jouent",
+                                    "explanation": "Qui joue ? Les enfants, pas la voisine : « ils jouent »."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce2-lesson-pronoms-personnels",
+                            "title": "Le pronom personnel",
+                            "subtitle": "Un petit mot qui remplace un nom",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le pronom personnel sujet remplace un nom ou un groupe nominal. Il évite de répéter."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Emma prend son vélo. Emma va au parc. → Emma prend son vélo. Elle va au parc."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "je, tu : une personne",
+                                        "il, elle, on : une personne ou une chose dont on parle",
+                                        "nous, vous, ils, elles : plusieurs personnes ou choses"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Pour un groupe avec au moins un nom masculin, on emploie « ils »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel pronom remplace « Les tulipes » dans « Les tulipes fanent » ?",
+                                    "choices": [
+                                        "Elles",
+                                        "Ils",
+                                        "Elle"
+                                    ],
+                                    "answer": "Elles",
+                                    "explanation": "Une tulipe : c'est féminin. Il y en a plusieurs : « elles »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Pourquoi écrit-on « Tom a faim. Il mange. » et pas « Tom a faim. Tom mange. » ?",
+                                    "choices": [
+                                        "Pour éviter de répéter",
+                                        "Pour changer d'histoire",
+                                        "Pour parler d'un autre"
+                                    ],
+                                    "answer": "Pour éviter de répéter",
+                                    "explanation": "« Il » remplace « Tom » : on comprend et on ne répète pas."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -3594,6 +3880,59 @@
                                     "explanation": "Avec vous, faire donne « faites » : c'est une exception à -ez. « faisez » n'existe pas et « fait » s'emploie avec il ou elle."
                                 }
                             ]
+                        },
+                        {
+                            "id": "ce2-lesson-radical-terminaison",
+                            "title": "Radical et terminaison",
+                            "subtitle": "Les deux morceaux du verbe",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Un verbe conjugué a deux parties. Le radical porte le sens. La terminaison change avec la personne et le temps."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Dans « nous chantons », le radical est chant- et la terminaison est -ons. Dans « vous chantez », la terminaison devient -ez."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "le radical est au début du verbe",
+                                        "la terminaison est à la fin",
+                                        "avec « nous », la terminaison est presque toujours -ons"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Pour trouver le radical d'un verbe en -er, enlève -er à l'infinitif : parler → parl-."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans « ils sautent », quelle est la terminaison ?",
+                                    "choices": [
+                                        "-ent",
+                                        "saut-",
+                                        "-t"
+                                    ],
+                                    "answer": "-ent",
+                                    "explanation": "Le radical est saut- (sauter sans -er) ; il reste -ent."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel est le radical du verbe « dessiner » ?",
+                                    "choices": [
+                                        "dessin-",
+                                        "dess-",
+                                        "dessiner-"
+                                    ],
+                                    "answer": "dessin-",
+                                    "explanation": "J'enlève seulement -er : dessin-."
+                                }
+                            ]
                         }
                     ],
                     "exercises": [
@@ -3753,6 +4092,17 @@
                                 ],
                                 "tenses": "passé composé",
                                 "questions": 6
+                            }
+                        },
+                        {
+                            "id": "ce2-conj-radical-terminaison",
+                            "title": "Radical ou terminaison ?",
+                            "subtitle": "Découper un verbe",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "word-class-choice",
+                                "category": "radical_terminaison_ce2",
+                                "questions": 8
                             }
                         },
                         {
@@ -6322,6 +6672,18 @@
                             }
                         },
                         {
+                            "id": "ce2-sciences-naissance-animaux",
+                            "title": "Œuf ou ventre de la mère ?",
+                            "subtitle": "La reproduction des animaux",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/science_ce2.json",
+                                "category": "ce2-reproduction-animaux",
+                                "questions": 7
+                            }
+                        },
+                        {
                             "id": "ce2-bonus-sciences-chaines-alimentaires-defi",
                             "title": "Défi : chaînes alimentaires",
                             "subtitle": "Sans erreur",
@@ -6801,6 +7163,59 @@
                                     ],
                                     "answer": "Grandit-il et se reproduit-il ?",
                                     "explanation": "Un être vivant grandit et se reproduit. La couleur et la taille ne disent rien : une grenouille verte est vivante, mais un jouet vert ne l'est pas."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce2-lesson-naissance-animaux",
+                            "title": "Comment naissent les animaux",
+                            "subtitle": "Ovipares et vivipares",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Pour se reproduire, il faut le plus souvent un mâle et une femelle. Les petits ne naissent pas tous de la même façon."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Le poussin grandit dans un œuf pondu par la poule. Le chaton grandit dans le ventre de sa mère."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "ovipare : l'animal pond des œufs",
+                                        "vivipare : le petit se développe dans le ventre de la mère",
+                                        "certains petits ressemblent à leurs parents, d'autres se transforment en grandissant"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Le changement de forme du têtard en grenouille s'appelle une métamorphose."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "La tortue marine creuse le sable et y dépose ses œufs. Elle est…",
+                                    "choices": [
+                                        "ovipare",
+                                        "vivipare",
+                                        "végétale"
+                                    ],
+                                    "answer": "ovipare",
+                                    "explanation": "Elle pond des œufs : elle est ovipare."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "La jument porte son poulain onze mois avant la naissance. Elle est…",
+                                    "choices": [
+                                        "vivipare",
+                                        "ovipare",
+                                        "en métamorphose"
+                                    ],
+                                    "answer": "vivipare",
+                                    "explanation": "Le poulain se développe dans le ventre de sa mère : la jument est vivipare."
                                 }
                             ]
                         }

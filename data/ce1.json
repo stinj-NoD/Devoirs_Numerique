@@ -582,6 +582,29 @@
                             }
                         },
                         {
+                            "id": "ce1-ranger-nombres",
+                            "title": "Ranger jusqu'à 1000",
+                            "subtitle": "Ordre croissant ou décroissant",
+                            "engine": "word-order",
+                            "params": {
+                                "dataFile": "data/math_geometry_ce1.json",
+                                "category": "ce1-ranger-nombres",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "ce1-nombres-en-lettres",
+                            "title": "Du mot au nombre",
+                            "subtitle": "Écrire en chiffres jusqu'à 999",
+                            "engine": "math-input",
+                            "params": {
+                                "type": "dictée-nombres",
+                                "min": 100,
+                                "max": 999,
+                                "questions": 8
+                            }
+                        },
+                        {
                             "id": "ce1-addition-posee-centaines",
                             "title": "Addition posée jusqu'à 1000",
                             "subtitle": "Des nombres à 3 chiffres",
@@ -1357,6 +1380,59 @@
                                     "explanation": "Le milieu, c'est la moitié : on compte 2 parts sur les 4 que contient la ligne, soit 2/4. Cette fraction s'écrit aussi 1/2."
                                 }
                             ]
+                        },
+                        {
+                            "id": "ce1-lesson-ranger-nombres",
+                            "title": "Ranger des nombres jusqu'à 1000",
+                            "subtitle": "Du plus petit au plus grand, ou l'inverse",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Pour ranger des nombres, on compare d'abord les centaines. Si elles sont égales, on compare les dizaines, puis les unités."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Pour 348, 384 et 299 : 299 n'a que 2 centaines, il est le plus petit. Ensuite 348 est avant 384, car 4 dizaines, c'est moins que 8 dizaines."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "ordre croissant : du plus petit au plus grand",
+                                        "ordre décroissant : du plus grand au plus petit",
+                                        "un nombre à 2 chiffres est plus petit qu'un nombre à 3 chiffres"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Ne te fie pas au dernier chiffre : 199 finit par 9, mais il est plus petit que 201."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quelle série va du plus petit au plus grand ?",
+                                    "choices": [
+                                        "507, 570, 705",
+                                        "507, 705, 570",
+                                        "705, 570, 507"
+                                    ],
+                                    "answer": "507, 570, 705",
+                                    "explanation": "507 et 570 ont 5 centaines, et 0 dizaine est plus petit que 7 dizaines. 705 a 7 centaines : il vient en dernier."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Théo range 98, 610 et 160 dans l'ordre décroissant. Par quel nombre commence-t-il ?",
+                                    "choices": [
+                                        "610",
+                                        "98",
+                                        "160"
+                                    ],
+                                    "answer": "610",
+                                    "explanation": "L'ordre décroissant commence par le plus grand : 610 a 6 centaines. 98 n'a même pas de centaine."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -1752,6 +1828,18 @@
                                 "category": "matching_math_ce1_mesures",
                                 "dataFile": "data/math_matching.json",
                                 "questions": 3
+                            }
+                        },
+                        {
+                            "id": "ce1-geo-deplacements-quadrillage",
+                            "title": "Suis le chemin",
+                            "subtitle": "Se déplacer sur un quadrillage",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/math_geometry_ce1.json",
+                                "category": "ce1-deplacements-quadrillage",
+                                "questions": 6
                             }
                         },
                         {
@@ -6394,6 +6482,18 @@
                             }
                         },
                         {
+                            "id": "ce1-emc-symboles-republique",
+                            "title": "Les symboles de la République",
+                            "subtitle": "Drapeau, devise, hymne, Marianne",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/emc_ce1.json",
+                                "category": "ce1-symboles-republique",
+                                "questions": 6
+                            }
+                        },
+                        {
                             "id": "ce1-bonus-emc-citoyen-defi",
                             "title": "Défi : être citoyen",
                             "subtitle": "Sans erreur",
@@ -6525,6 +6625,60 @@
                                     ],
                                     "answer": "Composer le 112, qui passe quand même",
                                     "explanation": "Le 112 est prévu pour cela : il fonctionne sans crédit, partout en Europe. Croire qu'il faut du crédit, ou attendre, ferait perdre des minutes précieuses à la victime."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce1-lesson-symboles-republique",
+                            "title": "Les symboles de la République",
+                            "subtitle": "Drapeau, devise, hymne, Marianne",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "La France est une République. Des symboles la représentent : quand on les voit ou qu'on les entend, on pense à la France."
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Sur la mairie, on voit le drapeau bleu, blanc, rouge et les mots « Liberté, Égalité, Fraternité »."
+                                },
+                                {
+                                    "type": "bullets",
+                                    "label": "Je retiens",
+                                    "items": [
+                                        "le drapeau : bleu, blanc, rouge",
+                                        "la devise : Liberté, Égalité, Fraternité",
+                                        "l'hymne : La Marseillaise",
+                                        "Marianne : une femme au bonnet rouge"
+                                    ]
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "La fête nationale est le 14 juillet. Ces symboles appartiennent à tous les Français."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Avant un match, les joueurs de l'équipe de France chantent. Quel symbole est-ce ?",
+                                    "choices": [
+                                        "L'hymne national",
+                                        "La devise",
+                                        "Le drapeau"
+                                    ],
+                                    "answer": "L'hymne national",
+                                    "explanation": "L'hymne est le chant du pays : pour la France, c'est La Marseillaise."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans une mairie, on voit la statue d'une femme avec un bonnet. Qui représente-t-elle ?",
+                                    "choices": [
+                                        "La République",
+                                        "La reine de France",
+                                        "La maire de la ville"
+                                    ],
+                                    "answer": "La République",
+                                    "explanation": "C'est Marianne. Elle n'a pas existé : elle représente la République."
                                 }
                             ]
                         }
