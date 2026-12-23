@@ -27,6 +27,9 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const PORT = Number(process.env.SMOKE_UI_PORT || 8907);
+// En local, bootstrap.js recharge la page une fois pour vider les caches : sous charge, ce
+// rechargement tombait au milieu du test. Ce drapeau le lui fait croire déjà fait.
+const sansRechargement = () => { try { sessionStorage.setItem('dn_local_sw_reset', '1'); } catch (e) { /* indisponible */ } };
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
 const erreurs = [];
 let verifies = 0;
@@ -83,6 +86,7 @@ async function parcours(browser, { nom, width, height, sombre }) {
     const contexte = await browser.newContext({ viewport: { width, height } });
     const page = await contexte.newPage();
     page.on('pageerror', (e) => erreurs.push(`${nom} : erreur JS ${e.message}`));
+    await page.addInitScript(sansRechargement);
     await page.goto(`http://localhost:${PORT}/`);
     // En local, bootstrap.js recharge la page une fois : attendre que ce soit fait.
     await page.waitForTimeout(1500);
@@ -195,6 +199,7 @@ async function fichierLocal(browser) {
 async function lisibilite(browser, rang) {
     const contexte = await browser.newContext({ viewport: { width: 375, height: 740 } });
     const page = await contexte.newPage();
+    await page.addInitScript(sansRechargement);
     await page.goto(`http://localhost:${PORT}/`);
     await page.waitForTimeout(1500);
     await page.waitForFunction(() => window.App && window.Storage && window.UI);
@@ -252,6 +257,7 @@ async function ecouteAnglais(browser) {
         }, voix);
         const page = await contexte.newPage();
         page.on('pageerror', (e) => erreurs.push(`anglais (${voix}) : erreur JS ${e.message}`));
+        await page.addInitScript(sansRechargement);
         await page.goto(`http://localhost:${PORT}/`);
         await page.waitForTimeout(1500);
         await page.waitForFunction(() => window.App && window.Storage && window.UI);
@@ -292,6 +298,7 @@ async function navigation(browser, sombre) {
     const page = await contexte.newPage();
     const theme = sombre ? 'sombre' : 'clair';
     page.on('pageerror', (e) => erreurs.push(`menu (${theme}) : erreur JS ${e.message}`));
+    await page.addInitScript(sansRechargement);
     await page.goto(`http://localhost:${PORT}/`);
     await page.waitForTimeout(1500);
     await page.waitForFunction(() => window.App && window.Storage && window.UI);
@@ -303,6 +310,9 @@ async function navigation(browser, sombre) {
     await page.click('[data-tab="learn"]');
     await page.waitForTimeout(150);
     verifier(await actif() === 'screen-grades', `menu (${theme}) : Apprendre sans classe`);
+    const allume = () => page.evaluate(() => document.querySelector('.tab[aria-current]')?.dataset.tab);
+    await page.waitForFunction(() => document.querySelector('.tab[aria-current]')?.dataset.tab === 'learn', null, { timeout: 5000 }).catch(() => {});
+    verifier(await allume() === 'learn', `menu (${theme}) : sans classe, l'onglet touché ne s'allume pas (${await allume()})`);
     await page.locator('#grades-list .menu-card').nth(1).click();
     await page.waitForFunction(() => document.querySelector('.screen.active')?.id === 'screen-library', null, { timeout: 5000 }).catch(() => {});
     verifier(await actif() === 'screen-library', `menu (${theme}) : la classe choisie ne mène pas aux leçons`);
@@ -317,6 +327,7 @@ async function navigation(browser, sombre) {
     verifier(await page.evaluate(() => document.fonts.ready.then(() => [...document.fonts].some((f) => f.family.includes('Lexend') && f.status === 'loaded'))), `menu (${theme}) : police Lexend non chargée`);
 
     const ecrans = [['home', 'screen-mode'], ['learn', 'screen-library'], ['train', 'screen-themes'], ['grimoire', 'screen-grimoire'], ['me', 'screen-me']];
+    const couleurs = new Set();
     for (const [width, height] of FORMATS) {
         await page.setViewportSize({ width, height });
         const nom = `menu ${width}×${height} (${theme})`;
@@ -324,8 +335,10 @@ async function navigation(browser, sombre) {
             await page.click(`[data-tab="${onglet}"]`);
             await page.waitForFunction((id) => document.querySelector('.screen.active')?.id === id, ecran, { timeout: 5000 }).catch(() => {});
             verifier(await actif() === ecran, `${nom} : ${onglet} ouvre ${await actif()}`);
+            verifier(await allume() === onglet, `${nom} : ${onglet} ouvert, ${await allume()} allumé`);
             // L'écran arrive en glissant : on mesure une fois posé
             await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+            couleurs.add(await page.evaluate(() => getComputedStyle(document.querySelector('.screen.active .section-head') || document.body).backgroundColor));
             const defauts = await page.evaluate((onglet) => {
                 const d = [], boite = (e) => e.getBoundingClientRect();
                 const tabs = [...document.querySelectorAll('.tab')], barre = boite(document.getElementById('tab-bar'));
@@ -352,12 +365,13 @@ async function navigation(browser, sombre) {
             }, onglet);
             defauts.forEach((d) => verifier(false, `${nom} / ${onglet} : ${d}`));
             verifier(true, '');
-            for (const s of ['.tab:not([aria-current])', '.tab[aria-current]', '#btn-coins', '#app-title', ...(onglet === 'me' ? ['.me-row-subtitle', '.me-class', '.me-section-title'] : []), ...(onglet === 'home' ? ['#mode-extras .mode-card-subtitle'] : []), ...(onglet === 'learn' ? ['.menu-section-title', '.menu-section-subtitle', '#library-list .card-subtitle'] : [])]) {
+            for (const s of ['.tab:not([aria-current])', '.tab[aria-current]', '.screen.active .section-head h2', '.screen.active .section-head .screen-lead, .screen.active .section-head .screen-intro, .screen.active .section-head h2', '#btn-coins', '#app-title', ...(onglet === 'me' ? ['.me-row-subtitle', '.me-class', '.me-section-title'] : []), ...(onglet === 'home' ? ['#mode-extras .mode-card-subtitle'] : []), ...(onglet === 'learn' ? ['.menu-section-title', '.menu-section-subtitle', '#library-list .card-subtitle'] : [])]) {
                 const c = await page.evaluate(contraste, s);
                 verifier(c >= 4.5, `${nom} : ${s} contraste ${c.toFixed(1)}`);
             }
             if (process.env.SMOKE_UI_SHOTS) await page.screenshot({ path: path.join(process.env.SMOKE_UI_SHOTS, `menu-${theme}-${width}-${onglet}.png`) });
         }
+        verifier(couleurs.size === 5, `${nom} : ${couleurs.size} couleurs de rubrique au lieu de 5`);
         // Listes en lignes et suivi des parents : rien ne dépasse, rien n'est coupé
         const profonds = {
             exercices: () => { const s = App.state.currentGrade.subjects[0]; App.state.currentSubject = s; App.openTab('train'); document.querySelector('#themes-list .menu-card').click(); [...document.querySelectorAll('#levels-list .menu-card')][s.subthemes.filter((t) => (t.exercises || []).length).findIndex((t) => t.exercises.length > 3)].click(); },

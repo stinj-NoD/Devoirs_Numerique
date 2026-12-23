@@ -23,6 +23,9 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
 const PORT = Number(process.env.SMOKE_DEVICES_PORT || 8909);
 const SHOTS = process.env.SMOKE_DEVICES_SHOTS;
+// En local, bootstrap.js recharge la page une fois pour vider les caches : sous charge, ce
+// rechargement tombait au milieu du test. Ce drapeau le lui fait croire déjà fait.
+const sansRechargement = () => { try { sessionStorage.setItem('dn_local_sw_reset', '1'); } catch (e) { /* indisponible */ } };
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
 
 // Tailles en pixels CSS. bords = [haut, droite, bas, gauche] couverts par le système.
@@ -186,6 +189,7 @@ async function appareil(browser, a) {
         const [top, right, bottom, left] = bords;
         await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top, right, bottom, left } });
     }
+    await page.addInitScript(sansRechargement);
     await page.goto(`http://localhost:${PORT}/`);
     await page.waitForTimeout(1500); // bootstrap.js recharge une fois en local
     await page.waitForFunction(() => window.App && window.Storage && window.UI);

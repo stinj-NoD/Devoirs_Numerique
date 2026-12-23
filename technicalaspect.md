@@ -241,6 +241,8 @@ contrôlée par `scripts/check-lesson-quiz.js`.
 - `node scripts/smoke-ui.js` contrôle les cinq rubriques, une liste d'exercices et l'espace parents sur dix formats (320 à 2560 px), dans les deux thèmes.
 - `node scripts/smoke-devices.js` (v4.81.0) contrôle 19 écrans et 22 exercices ou leçons sur 23 appareils, de 320 à 1366 px, debout et couchés, avec encoches simulées et texte à 130 % : rien ne dépasse, clavier et réponse tapée visibles, énoncé non masqué, version visible à l'accueil. `SMOKE_DEVICES_SHOTS=<dossier>` enregistre les captures.
 - Écran d'exercice (v4.81.0) : clavier collé en bas (`position: sticky`), réponse collée juste au-dessus (`--clavier-h`, tenue à jour par `UIKeyboards`). En paysage jusqu'à 860 px de haut : énoncé à gauche, clavier à droite.
+- Identité des rubriques (v4.82.0) : `App.getSectionForScreen` donne la rubrique d'un écran (exercice en cours compris), `UI.syncSection` pose `#app[data-section]`, le bandeau `.section-head` (icône et nom de l'onglet) et la couleur de la barre du téléphone. Accueil bleu, Apprendre ocre, S'entraîner vert, Grimoire violet, Moi framboise : couleurs en fin de `css/app.css`. Forme aussi, pour ne pas dépendre de la seule couleur : fiches à tranche pour les leçons, pastilles rondes et « lecture » pour les exercices.
+- Sans classe choisie, toucher Apprendre ou S'entraîner allume cet onglet et l'écran des classes change de titre (`pendingBrowseMode`).
 - Accueil des profils (v4.81.0) : logo dans l'en-tête tant qu'aucun profil n'est choisi ; la suppression d'un profil est dans « Personnaliser » (crayon), plus sur la carte.
 - Couleur des barres du système : `manifest.json` (blanc) au lancement, puis `App.applyPreferences` suit le thème. L'orientation du manifeste est libre (`any`).
 
