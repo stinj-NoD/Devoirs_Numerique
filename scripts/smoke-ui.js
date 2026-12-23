@@ -153,6 +153,14 @@ async function parcours(browser, { nom, width, height, sombre }) {
         verifier(c >= 4.5, `${nom} : ${s} contraste ${c.toFixed(1)} (4,5 attendu)`);
     }
 
+    verifier(await page.evaluate(() => {
+        document.querySelectorAll('.confetti').forEach((c) => c.remove());
+        Storage.setPreference('quiet_mode', true); UI.launchCelebration();
+        const n = document.querySelectorAll('.confetti').length;
+        Storage.setPreference('quiet_mode', false);
+        return n;
+    }) === 0, `${nom} : confettis en mode sans distraction`);
+
     await page.evaluate(ouvrirNiveau, 'cm1');
     await page.evaluate(demarrer, 'cm1-additions-de-tete');
     verifier(await page.locator('.key-comma').count() === 1, `${nom} : virgule absente au CM1`);
