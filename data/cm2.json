@@ -329,14 +329,14 @@
                         {
                             "id": "cm2-calcul-mental-additif",
                             "title": "Additions de tête",
-                            "subtitle": "Deux nombres à deux chiffres",
+                            "subtitle": "Des nombres jusqu'à 500",
                             "engine": "math-input",
                             "params": {
                                 "type": "calc-mental",
                                 "operator": "+",
                                 "range": [
-                                    10,
-                                    99
+                                    50,
+                                    500
                                 ],
                                 "questions": 10
                             }
@@ -344,14 +344,14 @@
                         {
                             "id": "cm2-calcul-mental-soustractif",
                             "title": "Soustractions de tête",
-                            "subtitle": "Deux nombres à deux chiffres",
+                            "subtitle": "Des nombres jusqu'à 500",
                             "engine": "math-input",
                             "params": {
                                 "type": "calc-mental",
                                 "operator": "-",
                                 "range": [
-                                    10,
-                                    99
+                                    50,
+                                    500
                                 ],
                                 "questions": 10
                             }
@@ -4073,7 +4073,7 @@
                                         "Si tu venais, je serai ravi."
                                     ],
                                     "answer": "Si tu venais, je serais ravi.",
-                                    "explanation": "Après « si », la condition se met à l'imparfait, jamais au conditionnel."
+                                    "explanation": "Quand le résultat est au conditionnel (je serais), la condition se met à l'imparfait (si tu venais). On ne met jamais le conditionnel après ce « si »."
                                 }
                             ]
                         },
@@ -4097,7 +4097,7 @@
                                     "label": "Je retiens",
                                     "items": [
                                         "verbes en -er : pas de -s à la 2e personne du singulier (mange, parle)",
-                                        "autres verbes : un -s (finis, prends, viens)",
+                                        "autres verbes : un -s (finis, prends, viens), sauf quelques-uns : ouvre, offre, cueille, sache",
                                         "être : sois, soyons, soyez ; avoir : aie, ayons, ayez"
                                     ]
                                 },

@@ -1,6 +1,12 @@
 ﻿// « de » s'élide devant une voyelle : « le plus d'élèves », « combien d'œufs ».
 const deElide = (mot) => (/^[aeiouyàâäéèêëîïôöùûüœæ]/i.test(String(mot)) ? `d'${mot}` : `de ${mot}`);
 
+// Tire `n` libellés au hasard mais les rend dans leur ordre naturel (lundi avant mardi, CP avant CE1).
+const pickInOrder = (labels, n) => {
+    const gardes = new Set(Engines.utils.shuffle(labels).slice(0, n));
+    return labels.filter((label) => gardes.has(label));
+};
+
 const EnginesMath = {
     calculate(p) {
         const { rnd, pick, shuffle } = Engines.utils;
@@ -242,15 +248,18 @@ const EnginesMath = {
                 return { question: `<span class="small-question">${pct} % de ${base} = ?</span>`, answer: result, inputType: 'numeric', explanation: `${pct} % de ${base} = (${base} × ${pct}) ÷ 100 = ${result}.` };
             }
             case 'aire-rectangle': {
-                const longueur = rnd(2, p.max || 12);
+                let longueur = rnd(2, p.max || 12);
                 let largeur = rnd(2, p.max || 12);
                 // Un « rectangle » à deux côtés égaux est un carré : on le redessine.
                 if ((p.max || 12) >= 3) { while (largeur === longueur) largeur = rnd(2, p.max || 12); }
+                // La longueur est toujours le plus grand des deux côtés.
+                if (largeur > longueur) [longueur, largeur] = [largeur, longueur];
                 return { question: `<span class="small-question">Un rectangle mesure ${longueur} cm de longueur et ${largeur} cm de largeur.<br>Quelle est son aire (en cm²) ?</span>`, answer: longueur * largeur, inputType: 'numeric', explanation: `L'aire d'un rectangle = longueur × largeur = ${longueur} × ${largeur} = ${longueur * largeur} cm².` };
             }
             case 'volume-pave': {
-                const longueur = rnd(2, p.max || 6);
-                const largeur = rnd(2, p.max || 6);
+                const cotes = [rnd(2, p.max || 6), rnd(2, p.max || 6)];
+                const longueur = Math.max(...cotes);
+                const largeur = Math.min(...cotes);
                 const hauteur = rnd(2, p.max || 6);
                 return { question: `<span class="small-question">Un pavé droit mesure ${longueur} cm de longueur, ${largeur} cm de largeur et ${hauteur} cm de hauteur.<br>Quel est son volume (en cm³) ?</span>`, answer: longueur * largeur * hauteur, inputType: 'numeric', explanation: `Le volume d'un pavé droit = longueur × largeur × hauteur = ${longueur} × ${largeur} × ${hauteur} = ${longueur * largeur * hauteur} cm³.` };
             }
@@ -482,7 +491,7 @@ const EnginesMath = {
                 ];
                 const theme = pick(themes);
                 const barCount = Math.max(3, Math.min(theme.labels.length, p.maxBars || theme.labels.length));
-                const labels = shuffle(theme.labels).slice(0, barCount);
+                const labels = pickInOrder(theme.labels, barCount);
                 // maxVal doit pouvoir fournir au moins barCount valeurs
                 // distinctes dans [1, maxVal], sinon on l'élève au minimum
                 // nécessaire (évite tout risque de génération bloquante).
@@ -551,8 +560,8 @@ const EnginesMath = {
                 const theme = pick(themes);
                 const rowCount = Math.max(3, Math.min(theme.rowLabels.length, p.maxRows || theme.rowLabels.length));
                 const colCount = Math.max(2, Math.min(theme.colLabels.length, p.maxCols || theme.colLabels.length));
-                const rowLabels = shuffle(theme.rowLabels).slice(0, rowCount);
-                const colLabels = shuffle(theme.colLabels).slice(0, colCount);
+                const rowLabels = pickInOrder(theme.rowLabels, rowCount);
+                const colLabels = pickInOrder(theme.colLabels, colCount);
                 const maxCell = p.maxValue || 20;
 
                 // Grille de valeurs (avec répétitions possibles d'une cellule à
