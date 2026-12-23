@@ -546,7 +546,7 @@ const Storage = {
         return { cards: results, refundTotal };
     },
 
-    _canonicalSubjects: ['maths', 'francais', 'histoire', 'geo', 'sciences', 'emc'],
+    _canonicalSubjects: ['maths', 'francais', 'histoire', 'geo', 'sciences', 'emc', 'anglais'],
 
     // Matière canonique d'après l'id d'un nœud sujet des fichiers de niveaux
     // (ex: 'cm1-maths-subject' → 'maths'). Source de vérité pour classer un
@@ -560,6 +560,7 @@ const Storage = {
         if (id.includes('geographie') || id.includes('geo')) return 'geo';
         if (id.includes('sciences')) return 'sciences';
         if (id.includes('emc')) return 'emc';
+        if (id.includes('anglais')) return 'anglais';
         return null;
     },
 
@@ -1626,6 +1627,7 @@ const Storage = {
         { id: 'master-histoire', icon: '🏛️', label: 'Historien en herbe', test: (s) => (s.subjectMastery['histoire'] || 0) >= 5 },
         { id: 'master-sciences', icon: '🔬', label: 'Petit scientifique', test: (s) => (s.subjectMastery['sciences'] || 0) >= 5 },
         { id: 'master-geo', icon: '🗺️', label: 'Géographe en herbe', test: (s) => (s.subjectMastery['geo'] || 0) >= 5 },
+        { id: 'master-anglais', icon: '💬', label: 'Super en anglais', test: (s) => (s.subjectMastery['anglais'] || 0) >= 5 },
         // Persévérance : exercices "rattrapés" (< 50 % transformé en ≥ 75 %)
         { id: 'rattrapage-1', icon: '🎯', label: 'Premier rattrapage', test: (s) => s.redemptions >= 1 },
         { id: 'rattrapage-5', icon: '💪', label: '5 rattrapages', test: (s) => s.redemptions >= 5 },
@@ -1681,7 +1683,8 @@ const Storage = {
         geographie: 'geo', geo: 'geo', plan: 'geo',
         sciences: 'sciences',
         // EMC : pas de badge pour l'instant, mais compté pour usage futur
-        emc: 'emc'
+        emc: 'emc',
+        anglais: 'anglais'
     },
 
     _extractSubjectFromExerciseId(exerciseId) {

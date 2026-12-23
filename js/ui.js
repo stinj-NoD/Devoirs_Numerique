@@ -282,6 +282,7 @@ const UI = {
         if (/histoire|antiquite|moyen age|revolution|musee|passe/.test(text)) return '🏺';
         if (/geographie|geo|paysage|carte|continent|ville|espace|voyageur|transport/.test(text)) return '🗺️';
         if (/science|vivant|corps|matiere|energie|technologie|nature|animaux/.test(text)) return '🔬';
+        if (/anglais/.test(text)) return '💬';
         if (/emc|citoyen|regle|respect|valeur|republique/.test(text)) return '🤝';
         if (item?.kind === 'lesson' || menuVariant === 'library') return '📘';
         if (menuVariant === 'exercises') return '✏️';
@@ -949,6 +950,7 @@ const UI = {
             </article>
         `;
 
+        this.bindSpeechButtons(container);
         this._bindLessonCheck(container, checkBlocks, {
             alreadyCompleted,
             onCompleted: context?.onLessonCompleted,
@@ -1121,6 +1123,16 @@ const UI = {
         });
     },
 
+    /** Boutons « écouter » : le texte à dire et sa langue sont portés par le bouton. */
+    bindSpeechButtons(container) {
+        container?.querySelectorAll('[data-say]').forEach((button) => {
+            button.onclick = () => window.App?.speak?.(button.dataset.say, {
+                lang: button.dataset.sayLang || 'fr',
+                rate: button.dataset.saySlow ? 0.55 : 0.85
+            });
+        });
+    },
+
     renderLessonBlock(block) {
         if (!block || typeof block !== 'object') return '';
         const esc = (v) => this._escapeText(v);
@@ -1172,6 +1184,24 @@ const UI = {
                                 ${rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}
                             </tbody>
                         </table>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Mots à écouter : un toucher, et l'enfant entend le mot.
+        if (block.type === 'listen') {
+            const lang = block.lang === 'fr' ? 'fr' : 'en';
+            const audible = window.App?.canSpeak?.(lang) !== false;
+            return `
+                <section class="lesson-block lesson-block--listen">
+                    <div class="lesson-block-label">${esc(block.label || 'Touche pour écouter')}</div>
+                    ${audible ? '' : `<p class="lesson-listen-note">Cet appareil n'a pas de voix anglaise : demande à un adulte de lire les mots avec toi.</p>`}
+                    <div class="lesson-listen-list">${(block.items || []).map((item) => `
+                        <button type="button" class="lesson-listen-item" data-say="${esc(item.text)}" data-say-lang="${lang}" ${audible ? '' : 'disabled'}>
+                            <span class="lesson-listen-icon" aria-hidden="true">${esc(item.icon || '🔊')}</span>
+                            <span class="lesson-listen-words"><strong lang="${lang}">${esc(item.text)}</strong><span>${esc(item.meaning)}</span></span>
+                        </button>`).join('')}
                     </div>
                 </section>
             `;
@@ -1376,6 +1406,8 @@ const UI = {
             'exercise-surface exercise-surface--formula'
         );
     }
+
+        this.bindSpeechButtons(problemZone);
 
 	    // 3. ZONE DE RÉPONSE (Barre du bas)
 	    // On masque la barre si c'est visuel ET textuel (Spelling/Conjugaison) OU si c'est un QCM
@@ -1790,6 +1822,7 @@ const UI = {
                 <button type="button" class="btn audio-spelling-replay${isUnsupported ? ' is-disabled' : ''}" data-action="replay-audio-spelling" ${isUnsupported || isPlaying ? 'disabled' : ''}>${isPlaying ? 'Lecture...' : 'Écouter à nouveau'}</button>
                 <div class="audio-spelling-speed-row">${speedButtons}</div>
                 <div class="audio-spelling-hint">${helperText}</div>
+                ${d.hint ? `<div class="audio-spelling-meaning">Ça veut dire : ${this._escapeText(d.hint)}</div>` : ''}
                 <div class="audio-spelling-slots">${slots}</div>
             </div>
         `;
@@ -1982,7 +2015,8 @@ const UI = {
         histoire: { colors: ['#ff9800', '#ffb300', '#8d6e63', '#ffca28', '#d4a373'], emojis: ['🏛️', '⏳', '👑'] },
         geo: { colors: ['#4caf50', '#2196f3', '#00bcd4', '#8bc34a', '#26a69a'], emojis: ['🌍', '🗺️', '🧭'] },
         sciences: { colors: ['#4caf50', '#8bc34a', '#cddc39', '#00e676', '#26c6da'], emojis: ['🔬', '🌱', '⚗️'] },
-        emc: { colors: ['#e91e63', '#ff7043', '#ffca28', '#f06292', '#ff8a65'], emojis: ['🤝', '❤️', '🕊️'] }
+        emc: { colors: ['#e91e63', '#ff7043', '#ffca28', '#f06292', '#ff8a65'], emojis: ['🤝', '❤️', '🕊️'] },
+        anglais: { colors: ['#b4540a', '#e07b39', '#ffb74d', '#d84315', '#4a90e2'], emojis: ['💬', '⭐', '🎈'] }
     },
 
     launchCelebration(subject = null) {
@@ -2968,7 +3002,7 @@ const UI = {
         }
 
         // Canonical subject order for display
-        const SUBJECT_ORDER = ['maths', 'francais', 'histoire', 'geo', 'sciences', 'emc'];
+        const SUBJECT_ORDER = ['maths', 'francais', 'anglais', 'histoire', 'geo', 'sciences', 'emc'];
         const subjectSortKey = (subjectId) => {
             const idx = SUBJECT_ORDER.findIndex((key) => subjectId.includes(key));
             return idx === -1 ? 99 : idx;

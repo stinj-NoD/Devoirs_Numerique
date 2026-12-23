@@ -5917,6 +5917,648 @@
             ]
         },
         {
+            "id": "cm2-anglais",
+            "title": "Anglais",
+            "icon": "💬",
+            "subthemes": [
+                {
+                    "id": "cm2-anglais-phrases-subtheme",
+                    "title": "Parler de sa vie",
+                    "icon": "🗓️",
+                    "exercises": [
+                        {
+                            "id": "cm2-anglais-routine",
+                            "title": "Avec ou sans « s » ?",
+                            "subtitle": "Le présent simple",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm2.json",
+                                "category": "cm2-anglais-routine",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm2-anglais-negation",
+                            "title": "Do, does, don't, doesn't",
+                            "subtitle": "Questions et négations",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm2.json",
+                                "category": "cm2-anglais-negation",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm2-anglais-en-train",
+                            "title": "Que font-ils ?",
+                            "subtitle": "Écouter une action en cours",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm2.json",
+                                "category": "cm2-anglais-en-train",
+                                "questions": 5
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "cm2-lesson-anglais-routine",
+                            "title": "My day",
+                            "subtitle": "Raconter sa journée au présent",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Pour parler d'habitudes, on utilise le présent simple. Il ne change presque pas : seul he, she ou it ajoute un « s »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "I get up at seven",
+                                            "meaning": "je me lève à sept heures",
+                                            "icon": "⏰"
+                                        },
+                                        {
+                                            "text": "I have breakfast",
+                                            "meaning": "je prends le petit déjeuner",
+                                            "icon": "🥣"
+                                        },
+                                        {
+                                            "text": "I go to school",
+                                            "meaning": "je vais à l'école",
+                                            "icon": "🏫"
+                                        },
+                                        {
+                                            "text": "I do my homework",
+                                            "meaning": "je fais mes devoirs",
+                                            "icon": "📝"
+                                        },
+                                        {
+                                            "text": "I play with my friends",
+                                            "meaning": "je joue avec mes amis",
+                                            "icon": "⚽"
+                                        },
+                                        {
+                                            "text": "I go to bed",
+                                            "meaning": "je vais au lit",
+                                            "icon": "🛏️"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "I play football. → He plays football. I go home. → She goes home."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "He, she, it : le « s » s'invite ! Go et do prennent « es » : goes, does. Have devient « has »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : My father ___ coffee in the morning.",
+                                    "choices": [
+                                        "drink",
+                                        "drinking",
+                                        "drinks"
+                                    ],
+                                    "answer": "drinks",
+                                    "explanation": "« My father » = he : le verbe prend un « s »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quelle phrase est juste ?",
+                                    "choices": [
+                                        "He live in Leeds.",
+                                        "They live in Leeds.",
+                                        "They lives in Leeds."
+                                    ],
+                                    "answer": "They live in Leeds.",
+                                    "explanation": "Avec they, pas de « s » ; avec he, il en faudrait un : he lives."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm2-lesson-anglais-negation",
+                            "title": "Do you…? I don't…",
+                            "subtitle": "Questionner et dire non",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Pour poser une question ou dire non, l'anglais fait appel à un petit mot d'aide : « do », ou « does » avec he, she, it."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "Do you like tea?",
+                                            "meaning": "Aimes-tu le thé ?",
+                                            "icon": "🫖"
+                                        },
+                                        {
+                                            "text": "Yes, I do.",
+                                            "meaning": "Oui.",
+                                            "icon": "✅"
+                                        },
+                                        {
+                                            "text": "No, I don't.",
+                                            "meaning": "Non.",
+                                            "icon": "❌"
+                                        },
+                                        {
+                                            "text": "Does she play tennis?",
+                                            "meaning": "Joue-t-elle au tennis ?",
+                                            "icon": "🎾"
+                                        },
+                                        {
+                                            "text": "He doesn't eat meat.",
+                                            "meaning": "Il ne mange pas de viande.",
+                                            "icon": "🥦"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "She plays tennis. → Does she play tennis? → She doesn't play tennis."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Quand « does » est là, il prend le « s » : le verbe redevient tout simple."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : ___ your brother like chocolate?",
+                                    "choices": [
+                                        "Is",
+                                        "Does",
+                                        "Do"
+                                    ],
+                                    "answer": "Does",
+                                    "explanation": "« Your brother » = he : on utilise « does »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quelle phrase est juste ?",
+                                    "choices": [
+                                        "He doesn't swim.",
+                                        "He doesn't swims.",
+                                        "He don't swim."
+                                    ],
+                                    "answer": "He doesn't swim.",
+                                    "explanation": "Le « s » est déjà dans « doesn't » : le verbe reste « swim »."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm2-lesson-anglais-en-train",
+                            "title": "I'm reading",
+                            "subtitle": "Dire ce que l'on est en train de faire",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Pour une action en cours, on utilise « be » + le verbe terminé par « ing »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "I'm reading",
+                                            "meaning": "je suis en train de lire",
+                                            "icon": "📖"
+                                        },
+                                        {
+                                            "text": "He's sleeping",
+                                            "meaning": "il est en train de dormir",
+                                            "icon": "😴"
+                                        },
+                                        {
+                                            "text": "She's eating",
+                                            "meaning": "elle est en train de manger",
+                                            "icon": "🍝"
+                                        },
+                                        {
+                                            "text": "We're playing",
+                                            "meaning": "nous sommes en train de jouer",
+                                            "icon": "🎲"
+                                        },
+                                        {
+                                            "text": "They're running",
+                                            "meaning": "ils sont en train de courir",
+                                            "icon": "🏃"
+                                        },
+                                        {
+                                            "text": "It's raining",
+                                            "meaning": "il pleut",
+                                            "icon": "🌧️"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "I read every day : je lis tous les jours (habitude). I'm reading now : je suis en train de lire (maintenant)."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Deux morceaux obligatoires : am, is ou are, ET le verbe en « ing »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Au téléphone : « Que fais-tu en ce moment ? » Tu réponds…",
+                                    "choices": [
+                                        "I cooking.",
+                                        "I'm cooking.",
+                                        "I cook."
+                                    ],
+                                    "answer": "I'm cooking.",
+                                    "explanation": "L'action a lieu maintenant : I'm + cooking. Sans « am », la phrase est incomplète."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : She plays tennis every Sunday, but today she ___.",
+                                    "choices": [
+                                        "is sleeping",
+                                        "sleeps",
+                                        "sleeping"
+                                    ],
+                                    "answer": "is sleeping",
+                                    "explanation": "« Today » montre ce qui se passe en ce moment : is + sleeping."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "cm2-anglais-ville-subtheme",
+                    "title": "En ville",
+                    "icon": "🏙️",
+                    "exercises": [
+                        {
+                            "id": "cm2-anglais-directions",
+                            "title": "Trouver son chemin",
+                            "subtitle": "Écoute les indications",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm2.json",
+                                "category": "cm2-anglais-directions",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm2-anglais-prix",
+                            "title": "Combien ça coûte ?",
+                            "subtitle": "Écoute et trouve le prix",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm2.json",
+                                "category": "cm2-anglais-prix",
+                                "questions": 5
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "cm2-lesson-anglais-directions",
+                            "title": "Turn left, go straight on",
+                            "subtitle": "Demander et indiquer son chemin",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« Excuse me, where is the station? » : pour demander son chemin, on commence poliment par « Excuse me »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "turn left",
+                                            "meaning": "tourne à gauche",
+                                            "icon": "⬅️"
+                                        },
+                                        {
+                                            "text": "turn right",
+                                            "meaning": "tourne à droite",
+                                            "icon": "➡️"
+                                        },
+                                        {
+                                            "text": "go straight on",
+                                            "meaning": "va tout droit",
+                                            "icon": "⬆️"
+                                        },
+                                        {
+                                            "text": "the station",
+                                            "meaning": "la gare",
+                                            "icon": "🚉"
+                                        },
+                                        {
+                                            "text": "the library",
+                                            "meaning": "la bibliothèque",
+                                            "icon": "📚"
+                                        },
+                                        {
+                                            "text": "the bookshop",
+                                            "meaning": "la librairie",
+                                            "icon": "📖"
+                                        },
+                                        {
+                                            "text": "the swimming pool",
+                                            "meaning": "la piscine",
+                                            "icon": "🏊"
+                                        },
+                                        {
+                                            "text": "the bakery",
+                                            "meaning": "la boulangerie",
+                                            "icon": "🥐"
+                                        },
+                                        {
+                                            "text": "the hospital",
+                                            "meaning": "l'hôpital",
+                                            "icon": "🏥"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« Go straight on, then turn left. The bakery is on your right. » : va tout droit, puis tourne à gauche. La boulangerie est à droite."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Piège ! « Library » ne veut pas dire « librairie » : c'est la bibliothèque. Une librairie se dit « bookshop »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tu veux emprunter un livre sans le payer. Où vas-tu ?",
+                                    "choices": [
+                                        "to the bookshop",
+                                        "to the bakery",
+                                        "to the library"
+                                    ],
+                                    "answer": "to the library",
+                                    "explanation": "On emprunte à la bibliothèque : « library ». Au « bookshop », on achète."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tu regardes vers le nord et on te dit « Turn right ». Vers où vas-tu ?",
+                                    "choices": [
+                                        "Vers le sud",
+                                        "Vers l'est",
+                                        "Vers l'ouest"
+                                    ],
+                                    "answer": "Vers l'est",
+                                    "explanation": "« Right », c'est la droite. Face au nord, la droite est à l'est."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm2-lesson-anglais-magasin",
+                            "title": "How much is it?",
+                            "subtitle": "Acheter et comprendre un prix",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« How much is it? » demande un prix. Au Royaume-Uni, on compte en « pounds » (£) et en « pence » : 100 pence font 1 livre."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "How much is it?",
+                                            "meaning": "Combien ça coûte ?",
+                                            "icon": "🏷️"
+                                        },
+                                        {
+                                            "text": "It's five pounds.",
+                                            "meaning": "C'est cinq livres.",
+                                            "icon": "💷"
+                                        },
+                                        {
+                                            "text": "It's cheap.",
+                                            "meaning": "Ce n'est pas cher.",
+                                            "icon": "🙂"
+                                        },
+                                        {
+                                            "text": "It's expensive.",
+                                            "meaning": "C'est cher.",
+                                            "icon": "😮"
+                                        },
+                                        {
+                                            "text": "Here you are.",
+                                            "meaning": "Voilà.",
+                                            "icon": "🤲"
+                                        },
+                                        {
+                                            "text": "Can I have a ticket, please?",
+                                            "meaning": "Puis-je avoir un billet, s'il vous plaît ?",
+                                            "icon": "🎫"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Sur l'étiquette : £2.50. On lit « two pounds fifty » : deux livres et cinquante pence."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« How much » demande un prix, « how many » demande un nombre d'objets."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Un livre coûte £4 et un stylo £3. Tu achètes les deux. Combien paies-tu ?",
+                                    "choices": [
+                                        "one pound",
+                                        "eight pounds",
+                                        "seven pounds"
+                                    ],
+                                    "answer": "seven pounds",
+                                    "explanation": "4 + 3 = 7 : seven pounds."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tu veux savoir combien d'élèves il y a dans la classe. Tu dis…",
+                                    "choices": [
+                                        "How old pupils?",
+                                        "How many pupils?",
+                                        "How much pupils?"
+                                    ],
+                                    "answer": "How many pupils?",
+                                    "explanation": "Les élèves se comptent un par un : « how many »."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "cm2-anglais-lire-ecrire-subtheme",
+                    "title": "Lire, écrire, découvrir",
+                    "icon": "🌍",
+                    "exercises": [
+                        {
+                            "id": "cm2-anglais-monde",
+                            "title": "Le tour du monde en anglais",
+                            "subtitle": "Pays, capitales et fêtes",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm2.json",
+                                "category": "cm2-anglais-monde",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm2-anglais-lire",
+                            "title": "Lire un message",
+                            "subtitle": "Courriel, affiche, recette, règlement",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm2.json",
+                                "category": "cm2-anglais-lire",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cm2-anglais-dictee",
+                            "title": "Dictée de mots anglais",
+                            "subtitle": "Écoute, comprends et écris",
+                            "engine": "audio-spelling",
+                            "params": {
+                                "category": "english_words_cm2",
+                                "lang": "en",
+                                "speechRate": 0.8,
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm2-anglais-ordre-mots",
+                            "title": "Phrases mélangées",
+                            "subtitle": "Questions, négations, actions en cours",
+                            "engine": "word-order",
+                            "params": {
+                                "dataFile": "data/english_cm2.json",
+                                "category": "cm2-anglais-ordre-mots",
+                                "questions": 5
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "cm2-lesson-anglais-monde",
+                            "title": "English around the world",
+                            "subtitle": "Les pays où l'on parle anglais",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "L'anglais n'est pas parlé qu'en Angleterre. C'est une langue officielle ou courante dans des dizaines de pays, sur tous les continents habités."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "the United States",
+                                            "meaning": "les États-Unis",
+                                            "icon": "🗽"
+                                        },
+                                        {
+                                            "text": "Canada",
+                                            "meaning": "le Canada",
+                                            "icon": "🍁"
+                                        },
+                                        {
+                                            "text": "Australia",
+                                            "meaning": "l'Australie",
+                                            "icon": "🦘"
+                                        },
+                                        {
+                                            "text": "New Zealand",
+                                            "meaning": "la Nouvelle-Zélande",
+                                            "icon": "🥝"
+                                        },
+                                        {
+                                            "text": "Ireland",
+                                            "meaning": "l'Irlande",
+                                            "icon": "☘️"
+                                        },
+                                        {
+                                            "text": "India",
+                                            "meaning": "l'Inde",
+                                            "icon": "🐅"
+                                        },
+                                        {
+                                            "text": "South Africa",
+                                            "meaning": "l'Afrique du Sud",
+                                            "icon": "🦁"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Au Canada, on parle anglais et français. En Inde, l'anglais côtoie l'hindi et de nombreuses autres langues."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Une même langue peut avoir plusieurs accents et des mots différents : « football » se dit « soccer » aux États-Unis."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Un ami de Sydney t'écrit en décembre. Quelle saison est-ce chez lui ?",
+                                    "choices": [
+                                        "autumn",
+                                        "summer",
+                                        "winter"
+                                    ],
+                                    "answer": "summer",
+                                    "explanation": "L'Australie est dans l'hémisphère Sud : les saisons y sont inversées."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Pourquoi un Indien et un Canadien peuvent-ils se parler en anglais ?",
+                                    "choices": [
+                                        "Cette langue leur est commune",
+                                        "Leurs pays sont des voisins",
+                                        "Ils habitent en Angleterre"
+                                    ],
+                                    "answer": "Cette langue leur est commune",
+                                    "explanation": "L'anglais sert de langue commune à des personnes de pays très éloignés."
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "id": "cm2-histoire-subject",
             "title": "Histoire",
             "icon": "📘",

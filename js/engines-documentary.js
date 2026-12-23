@@ -24,6 +24,8 @@ const EnginesDocumentary = {
                 prompt: item.question,
                 context: item.context || item.text || "",
                 // Schéma facultatif (aire d'une figure composée) : décrit par des nombres, dessiné par ui-documentary.js
+                // Texte à écouter (compréhension orale) ; la langue vient du fichier
+                audio: item.audio ? { text: String(item.audio), lang: p.dataSet?.lang === 'en' ? 'en' : 'fr' } : null,
                 figure: item.figure && typeof item.figure === 'object' ? item.figure : null,
                 subjectTitle: p.dataSet?.title || "Culture générale",
                 subjectId: p.dataSet?.subjectId || "general"

@@ -499,6 +499,9 @@ function Validate-Exercise($path, $themeId, $exercise) {
             }
         }
     }
+    if ($exercise.engine -eq 'audio-spelling' -and $null -ne $exercise.params.lang -and $exercise.params.lang -cnotin @('fr', 'en')) {
+        Add-Issue("${path}: lang invalide pour audio-spelling ($($exercise.id))")
+    }
     if ($exercise.engine -eq 'audio-spelling' -and $null -ne $exercise.params.unit) {
         # unit : ce que la dictee fait ecrire (mot ou syllabe) ; une phrase est reconnue a ses espaces.
         if ($exercise.params.unit -notin @('mot', 'syllabe')) {
@@ -569,6 +572,23 @@ function Validate-LessonBlock($path, $subthemeId, $lessonId, $block) {
         }
         if (-not $valid) {
             Add-Issue("${path}: bloc bullets invalide dans ${subthemeId}/${lessonId}")
+        }
+        return
+    }
+
+    if ($type -eq 'listen') {
+        $valid = ($block.items -is [System.Collections.IList]) -and $block.items.Count -gt 0
+        if ($null -ne $block.lang -and $block.lang -cnotin @('fr', 'en')) { $valid = $false }
+        if ($valid) {
+            foreach ($item in $block.items) {
+                if (-not (Is-PlainObject $item) -or -not (Is-SafeLessonText $item.text) -or -not (Is-SafeLessonText $item.meaning) -or ($null -ne $item.icon -and -not (Is-SafeLessonText $item.icon))) {
+                    $valid = $false
+                    break
+                }
+            }
+        }
+        if (-not $valid) {
+            Add-Issue("${path}: bloc listen invalide dans ${subthemeId}/${lessonId} (text et meaning attendus, lang fr ou en)")
         }
         return
     }
@@ -862,7 +882,8 @@ function Validate-FactualDataset($ref, $dataSet) {
         $choicesSafe = ($item.choices -is [System.Collections.IList]) -and $item.choices.Count -ge 2 -and (@($item.choices) | Where-Object { -not (Is-SafeLessonText $_) }).Count -eq 0
         $contextSafe = ($null -eq $item.context) -or (Is-SafeLessonText $item.context)
         $explanationSafe = ($null -eq $item.explanation) -or (Is-SafeLessonText $item.explanation)
-        if (-not (Is-PlainObject $item) -or -not (Is-SafeLessonText $item.question) -or -not $choicesSafe -or -not (Is-NonEmptyString $item.answer) -or $item.answer -notin $item.choices -or -not $contextSafe -or -not $explanationSafe) {
+        $audioSafe = ($null -eq $item.audio) -or (Is-SafeLessonText $item.audio)
+        if (-not $audioSafe -or -not (Is-PlainObject $item) -or -not (Is-SafeLessonText $item.question) -or -not $choicesSafe -or -not (Is-NonEmptyString $item.answer) -or $item.answer -notin $item.choices -or -not $contextSafe -or -not $explanationSafe) {
             Add-Issue("$($ref.DataFile): question documentaire invalide ou non sure dans $($ref.Category)")
             break
         }

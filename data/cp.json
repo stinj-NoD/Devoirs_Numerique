@@ -3844,6 +3844,720 @@
             ]
         },
         {
+            "id": "cp-anglais",
+            "title": "Anglais",
+            "icon": "💬",
+            "subthemes": [
+                {
+                    "id": "cp-anglais-parler-subtheme",
+                    "title": "Dire bonjour en anglais",
+                    "icon": "👋",
+                    "exercises": [
+                        {
+                            "id": "cp-anglais-saluer",
+                            "title": "Hello! Goodbye!",
+                            "subtitle": "Écoute les mots polis",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cp.json",
+                                "category": "cp-anglais-saluer",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cp-anglais-consignes",
+                            "title": "Écoute la consigne",
+                            "subtitle": "Stand up! Sit down!",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cp.json",
+                                "category": "cp-anglais-consignes",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cp-anglais-dialogues",
+                            "title": "Que répondre ?",
+                            "subtitle": "Petites conversations",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cp.json",
+                                "category": "cp-anglais-dialogues",
+                                "questions": 5
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "cp-lesson-anglais-saluer",
+                            "title": "Hello! Goodbye!",
+                            "subtitle": "Les mots pour être poli",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "En Angleterre, les enfants parlent anglais. Écoute ces petits mots et répète-les à voix haute."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "Hello!",
+                                            "meaning": "Bonjour !",
+                                            "icon": "👋"
+                                        },
+                                        {
+                                            "text": "Goodbye!",
+                                            "meaning": "Au revoir !",
+                                            "icon": "🚪"
+                                        },
+                                        {
+                                            "text": "Good morning!",
+                                            "meaning": "Bonjour ! (le matin)",
+                                            "icon": "🌅"
+                                        },
+                                        {
+                                            "text": "Good night!",
+                                            "meaning": "Bonne nuit !",
+                                            "icon": "🌙"
+                                        },
+                                        {
+                                            "text": "Please",
+                                            "meaning": "S'il te plaît",
+                                            "icon": "🙏"
+                                        },
+                                        {
+                                            "text": "Thank you!",
+                                            "meaning": "Merci !",
+                                            "icon": "💝"
+                                        },
+                                        {
+                                            "text": "Yes",
+                                            "meaning": "Oui",
+                                            "icon": "✅"
+                                        },
+                                        {
+                                            "text": "No",
+                                            "meaning": "Non",
+                                            "icon": "❌"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Le matin, Tom arrive à l'école. Il dit : « Good morning! »"
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Écoute d'abord, répète ensuite : c'est la voix qui montre comment dire le mot."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Papa te dit « Good night! ». Où es-tu ?",
+                                    "choices": [
+                                        "🛏️ Dans mon lit",
+                                        "🏫 En classe",
+                                        "🚗 Dans la rue"
+                                    ],
+                                    "answer": "🛏️ Dans mon lit",
+                                    "explanation": "« Night », c'est la nuit. On dit « Good night! » juste avant de dormir."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Mia te dit « Thank you! ». Que viens-tu de faire ?",
+                                    "choices": [
+                                        "🚪 Je suis parti sans elle",
+                                        "🧦 J'ai rangé mes chaussettes",
+                                        "🍰 Je lui ai donné un gâteau"
+                                    ],
+                                    "answer": "🍰 Je lui ai donné un gâteau",
+                                    "explanation": "Quand on reçoit quelque chose, on remercie : « Thank you! »"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cp-lesson-anglais-consignes",
+                            "title": "Stand up! Sit down!",
+                            "subtitle": "Comprendre les consignes",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "En classe d'anglais, on bouge ! Écoute la consigne et fais le geste."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "Stand up!",
+                                            "meaning": "Lève-toi !",
+                                            "icon": "🧍"
+                                        },
+                                        {
+                                            "text": "Sit down!",
+                                            "meaning": "Assieds-toi !",
+                                            "icon": "🪑"
+                                        },
+                                        {
+                                            "text": "Listen!",
+                                            "meaning": "Écoute !",
+                                            "icon": "👂"
+                                        },
+                                        {
+                                            "text": "Look!",
+                                            "meaning": "Regarde !",
+                                            "icon": "👀"
+                                        },
+                                        {
+                                            "text": "Be quiet!",
+                                            "meaning": "Fais silence !",
+                                            "icon": "🤫"
+                                        },
+                                        {
+                                            "text": "Come here!",
+                                            "meaning": "Viens ici !",
+                                            "icon": "🫴"
+                                        },
+                                        {
+                                            "text": "Clap your hands!",
+                                            "meaning": "Tape dans tes mains !",
+                                            "icon": "👏"
+                                        },
+                                        {
+                                            "text": "Open your book!",
+                                            "meaning": "Ouvre ton livre !",
+                                            "icon": "📖"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "La maîtresse dit : « Clap your hands! » Tous les enfants tapent dans leurs mains."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Faire le geste en écoutant aide à se souvenir du mot."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tu es debout. On te dit « Sit down! ». Que fais-tu ?",
+                                    "choices": [
+                                        "Je prends ma chaise",
+                                        "Je tape des mains",
+                                        "Je vais dehors"
+                                    ],
+                                    "answer": "Je prends ma chaise",
+                                    "explanation": "« Sit down » veut dire « assieds-toi » : on va donc sur sa chaise."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Le maître dit « Be quiet! ». Que se passe-t-il ?",
+                                    "choices": [
+                                        "La classe est en retard",
+                                        "La classe a très faim",
+                                        "La classe fait du bruit"
+                                    ],
+                                    "answer": "La classe fait du bruit",
+                                    "explanation": "« Quiet » veut dire calme, sans bruit. « Be quiet! » demande le silence."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "cp-anglais-mots-subtheme",
+                    "title": "Mes premiers mots anglais",
+                    "icon": "🎨",
+                    "exercises": [
+                        {
+                            "id": "cp-anglais-couleurs",
+                            "title": "Les couleurs",
+                            "subtitle": "Écoute et trouve la couleur",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cp.json",
+                                "category": "cp-anglais-couleurs",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cp-anglais-nombres",
+                            "title": "Compter jusqu'à 10",
+                            "subtitle": "Écoute et trouve le nombre",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cp.json",
+                                "category": "cp-anglais-nombres",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cp-anglais-animaux",
+                            "title": "Les animaux",
+                            "subtitle": "Écoute et trouve l'animal",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cp.json",
+                                "category": "cp-anglais-animaux",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cp-anglais-aliments",
+                            "title": "À table !",
+                            "subtitle": "Écoute et trouve l'aliment",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cp.json",
+                                "category": "cp-anglais-aliments",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cp-anglais-gouts",
+                            "title": "J'aime, je n'aime pas",
+                            "subtitle": "I like, I don't like",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cp.json",
+                                "category": "cp-anglais-gouts",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cp-anglais-mots-ensemble",
+                            "title": "Défi : deux mots à la fois",
+                            "subtitle": "A red bird, three cats…",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cp.json",
+                                "category": "cp-anglais-mots-ensemble",
+                                "questions": 5
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "cp-lesson-anglais-couleurs",
+                            "title": "Les couleurs",
+                            "subtitle": "Red, blue, yellow…",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Voici les couleurs en anglais. Touche une couleur, écoute et répète."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "red",
+                                            "meaning": "rouge",
+                                            "icon": "🔴"
+                                        },
+                                        {
+                                            "text": "blue",
+                                            "meaning": "bleu",
+                                            "icon": "🔵"
+                                        },
+                                        {
+                                            "text": "yellow",
+                                            "meaning": "jaune",
+                                            "icon": "🟡"
+                                        },
+                                        {
+                                            "text": "green",
+                                            "meaning": "vert",
+                                            "icon": "🟢"
+                                        },
+                                        {
+                                            "text": "orange",
+                                            "meaning": "orange",
+                                            "icon": "🟠"
+                                        },
+                                        {
+                                            "text": "purple",
+                                            "meaning": "violet",
+                                            "icon": "🟣"
+                                        },
+                                        {
+                                            "text": "brown",
+                                            "meaning": "marron",
+                                            "icon": "🟤"
+                                        },
+                                        {
+                                            "text": "black",
+                                            "meaning": "noir",
+                                            "icon": "⚫"
+                                        },
+                                        {
+                                            "text": "white",
+                                            "meaning": "blanc",
+                                            "icon": "⚪"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Une fraise est « red ». L'herbe est « green »."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Le mot « orange » s'écrit pareil en français, mais il se dit autrement : écoute bien !"
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "De quelle couleur est une banane mûre ?",
+                                    "choices": [
+                                        "black",
+                                        "yellow",
+                                        "blue"
+                                    ],
+                                    "answer": "yellow",
+                                    "explanation": "Une banane mûre est jaune : « yellow »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "De quelle couleur est la neige ?",
+                                    "choices": [
+                                        "white",
+                                        "brown",
+                                        "red"
+                                    ],
+                                    "answer": "white",
+                                    "explanation": "La neige est blanche : « white »."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cp-lesson-anglais-nombres",
+                            "title": "Compter jusqu'à 10",
+                            "subtitle": "One, two, three…",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "On compte en anglais de 1 à 10. Écoute, puis compte sur tes doigts."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "one",
+                                            "meaning": "un",
+                                            "icon": "1"
+                                        },
+                                        {
+                                            "text": "two",
+                                            "meaning": "deux",
+                                            "icon": "2"
+                                        },
+                                        {
+                                            "text": "three",
+                                            "meaning": "trois",
+                                            "icon": "3"
+                                        },
+                                        {
+                                            "text": "four",
+                                            "meaning": "quatre",
+                                            "icon": "4"
+                                        },
+                                        {
+                                            "text": "five",
+                                            "meaning": "cinq",
+                                            "icon": "5"
+                                        },
+                                        {
+                                            "text": "six",
+                                            "meaning": "six",
+                                            "icon": "6"
+                                        },
+                                        {
+                                            "text": "seven",
+                                            "meaning": "sept",
+                                            "icon": "7"
+                                        },
+                                        {
+                                            "text": "eight",
+                                            "meaning": "huit",
+                                            "icon": "8"
+                                        },
+                                        {
+                                            "text": "nine",
+                                            "meaning": "neuf",
+                                            "icon": "9"
+                                        },
+                                        {
+                                            "text": "ten",
+                                            "meaning": "dix",
+                                            "icon": "10"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Tu as deux mains : « two ». Tu as dix doigts : « ten »."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Récite toujours les nombres dans l'ordre, comme une comptine."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Combien de pattes a un chat ?",
+                                    "choices": [
+                                        "two",
+                                        "six",
+                                        "four"
+                                    ],
+                                    "answer": "four",
+                                    "explanation": "Un chat a 4 pattes : « four »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tu comptes : seven, eight… Que dis-tu après ?",
+                                    "choices": [
+                                        "ten",
+                                        "nine",
+                                        "six"
+                                    ],
+                                    "answer": "nine",
+                                    "explanation": "Après 8 vient 9 : « nine ». « Ten » vient encore après."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cp-lesson-anglais-animaux",
+                            "title": "Les animaux",
+                            "subtitle": "Cat, dog, bird…",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Écoute le nom des animaux. Tu peux imiter l'animal en répétant !"
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "cat",
+                                            "meaning": "chat",
+                                            "icon": "🐱"
+                                        },
+                                        {
+                                            "text": "dog",
+                                            "meaning": "chien",
+                                            "icon": "🐶"
+                                        },
+                                        {
+                                            "text": "bird",
+                                            "meaning": "oiseau",
+                                            "icon": "🐦"
+                                        },
+                                        {
+                                            "text": "fish",
+                                            "meaning": "poisson",
+                                            "icon": "🐟"
+                                        },
+                                        {
+                                            "text": "rabbit",
+                                            "meaning": "lapin",
+                                            "icon": "🐰"
+                                        },
+                                        {
+                                            "text": "horse",
+                                            "meaning": "cheval",
+                                            "icon": "🐴"
+                                        },
+                                        {
+                                            "text": "cow",
+                                            "meaning": "vache",
+                                            "icon": "🐮"
+                                        },
+                                        {
+                                            "text": "duck",
+                                            "meaning": "canard",
+                                            "icon": "🦆"
+                                        },
+                                        {
+                                            "text": "pig",
+                                            "meaning": "cochon",
+                                            "icon": "🐷"
+                                        },
+                                        {
+                                            "text": "mouse",
+                                            "meaning": "souris",
+                                            "icon": "🐭"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« It's a cat » veut dire « C'est un chat »."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Pour dire « un » ou « une » devant un animal, on dit « a » : a cat, a dog."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Il vit dans l'eau et il nage. Qui est-ce ?",
+                                    "choices": [
+                                        "bird",
+                                        "horse",
+                                        "fish"
+                                    ],
+                                    "answer": "fish",
+                                    "explanation": "Le poisson vit dans l'eau : « fish »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Il aboie et garde la maison. Qui est-ce ?",
+                                    "choices": [
+                                        "cow",
+                                        "dog",
+                                        "duck"
+                                    ],
+                                    "answer": "dog",
+                                    "explanation": "C'est le chien qui aboie : « dog »."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cp-lesson-anglais-gouts",
+                            "title": "I like, I don't like",
+                            "subtitle": "Dire ce qu'on aime",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« I like » veut dire « j'aime ». « I don't like » veut dire « je n'aime pas ». Écoute les aliments."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "apple",
+                                            "meaning": "pomme",
+                                            "icon": "🍎"
+                                        },
+                                        {
+                                            "text": "banana",
+                                            "meaning": "banane",
+                                            "icon": "🍌"
+                                        },
+                                        {
+                                            "text": "pear",
+                                            "meaning": "poire",
+                                            "icon": "🍐"
+                                        },
+                                        {
+                                            "text": "strawberry",
+                                            "meaning": "fraise",
+                                            "icon": "🍓"
+                                        },
+                                        {
+                                            "text": "lemon",
+                                            "meaning": "citron",
+                                            "icon": "🍋"
+                                        },
+                                        {
+                                            "text": "carrot",
+                                            "meaning": "carotte",
+                                            "icon": "🥕"
+                                        },
+                                        {
+                                            "text": "tomato",
+                                            "meaning": "tomate",
+                                            "icon": "🍅"
+                                        },
+                                        {
+                                            "text": "bread",
+                                            "meaning": "pain",
+                                            "icon": "🥖"
+                                        },
+                                        {
+                                            "text": "cheese",
+                                            "meaning": "fromage",
+                                            "icon": "🧀"
+                                        },
+                                        {
+                                            "text": "milk",
+                                            "meaning": "lait",
+                                            "icon": "🥛"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« I like bananas » : j'aime les bananes. « I don't like milk » : je n'aime pas le lait."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« I like » : le pouce en l'air. « I don't like » : le pouce en bas."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Léo fait la grimace devant une tomate. Que dit-il ?",
+                                    "choices": [
+                                        "I like bread, please",
+                                        "I don't like tomatoes",
+                                        "I like red tomatoes"
+                                    ],
+                                    "answer": "I don't like tomatoes",
+                                    "explanation": "La grimace montre qu'il n'aime pas. « Don't » change tout : c'est « ne… pas »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Zoé dit « I like apples ». Que lui donnes-tu ?",
+                                    "choices": [
+                                        "🍎",
+                                        "🍋",
+                                        "🧀"
+                                    ],
+                                    "answer": "🍎",
+                                    "explanation": "Zoé aime les pommes : « apples »."
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "id": "cp-histoire-subject",
             "title": "Questionner le temps",
             "icon": "📘",

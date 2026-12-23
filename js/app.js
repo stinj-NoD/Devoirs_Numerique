@@ -393,7 +393,7 @@ const App = {
         const problem = this.state.problemData;
         if (problem?.visualType === 'audioSpelling' && problem.data) {
             problem.data.audioStatus = status;
-            problem.data.audioSupported = this.supportsSpeechSynthesis();
+            problem.data.audioSupported = this.canSpeak(problem.data.lang);
             this.refreshUI();
         }
     },
@@ -417,9 +417,9 @@ const App = {
         if (!matchingVoices.length) return null;
 
         const preferredNames = langCode === 'en'
-            ? [/samantha/i, /karen/i, /daniel/i, /moira/i, /tessa/i]
+            ? [/sonia/i, /libby/i, /daniel/i, /kate/i, /serena/i, /hazel/i, /samantha/i, /karen/i]
             : [/hortense/i, /denise/i, /amelie/i, /audrey/i, /brigitte/i, /thomas/i, /paul/i];
-        const preferredLocale = langCode === 'en' ? 'en-us' : 'fr-fr';
+        const preferredLocale = langCode === 'en' ? 'en-gb' : 'fr-fr';
 
         const ranked = [...matchingVoices].sort((a, b) => {
             const score = (voice) => {
@@ -448,29 +448,66 @@ const App = {
         const text = (problem.data?.audioText || this.state.targetAnswer || "").toString().trim();
         if (!text) return false;
 
-        this.stopSpeech();
         this.setAudioSpellingStatus('playing');
-        const lang = (problem.data?.lang || 'fr').toString().toLowerCase();
-        const baseRate = Number.isFinite(Number(problem.data?.speechRate)) ? Number(problem.data.speechRate) : 0.72;
-        const multiplier = Storage.getSpeechRateMultiplier();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = lang === 'en' ? 'en-US' : 'fr-FR';
-        utterance.rate = Math.min(2, Math.max(0.4, baseRate * multiplier));
-        utterance.pitch = Number.isFinite(Number(problem.data?.speechPitch)) ? Number(problem.data.speechPitch) : 1.15;
-        utterance.volume = Number.isFinite(Number(problem.data?.speechVolume)) ? Number(problem.data.speechVolume) : 0.9;
-        const voice = this.getVoiceForLang(lang);
+        const number = (value, fallback) => (Number.isFinite(Number(value)) ? Number(value) : fallback);
+        const spoken = this.speak(text, {
+            lang: problem.data?.lang,
+            rate: number(problem.data?.speechRate, 0.72),
+            pitch: number(problem.data?.speechPitch, 1.15),
+            volume: number(problem.data?.speechVolume, 0.9),
+            onend: () => this.setAudioSpellingStatus('ready'),
+            onerror: () => this.setAudioSpellingStatus('error')
+        });
+        if (!spoken) this.setAudioSpellingStatus('error');
+        return spoken;
+    },
+
+    /**
+     * L'appareil sait-il dire cette langue ? Une voix française qui lit de
+     * l'anglais apprendrait une prononciation fausse : mieux vaut dire non.
+     * La liste des voix arrive parfois en retard ; tant qu'elle est vide, on
+     * laisse sa chance au navigateur.
+     */
+    canSpeak(lang = 'fr') {
+        if (!this.supportsSpeechSynthesis()) return false;
+        if (lang === 'fr') return true;
+        const voices = window.speechSynthesis.getVoices?.() || [];
+        return voices.length === 0 || !!this.getVoiceForLang(lang);
+    },
+
+    /** Dit un texte à voix haute. Renvoie false si rien ne sera entendu. */
+    speak(text, { lang = 'fr', rate = 0.85, pitch = 1, volume = 1, onend = null, onerror = null } = {}) {
+        const code = (lang || 'fr').toString().toLowerCase();
+        const content = (text || '').toString().trim();
+        if (!content || !this.canSpeak(code)) return false;
+
+        this.stopSpeech();
+        const utterance = new SpeechSynthesisUtterance(content);
+        utterance.lang = code === 'en' ? 'en-GB' : 'fr-FR';
+        utterance.rate = Math.min(2, Math.max(0.4, rate * Storage.getSpeechRateMultiplier()));
+        utterance.pitch = pitch;
+        utterance.volume = volume;
+        const voice = this.getVoiceForLang(code);
         if (voice) utterance.voice = voice;
-        utterance.onend = () => this.setAudioSpellingStatus('ready');
-        utterance.onerror = () => this.setAudioSpellingStatus('error');
+        utterance.onend = onend;
+        utterance.onerror = onerror;
 
         try {
             window.speechSynthesis.speak(utterance);
             return true;
         } catch (error) {
             console.warn("Lecture audio impossible", error);
-            this.setAudioSpellingStatus('error');
             return false;
         }
+    },
+
+    /** Question à écouter : on la dit une première fois dès son affichage. */
+    autoSpeakQuestion(problem) {
+        const audio = problem?.data?.audio;
+        if (!audio?.text) return;
+        setTimeout(() => {
+            if (this.state.problemData === problem) this.speak(audio.text, { lang: audio.lang });
+        }, 320);
     },
 
     setSpeechRateLevel(level) {
@@ -522,6 +559,7 @@ const App = {
             currentExercise.title
         ].map(normalize).join(' ');
 
+        if (/\benglish\b|-anglais-/.test(haystack)) return 'english';
         if (/(history|histoire|chrono|frise)/.test(haystack)) return 'history';
         if (/(geography|geographie|geo\b)/.test(haystack)) return 'geography';
         if (/(science|sciences)/.test(haystack)) return 'science';
@@ -1332,7 +1370,8 @@ const App = {
         { version: 4, icon: '➕', text: "En CE1 : poser une addition ou une soustraction, et les signes < = > ont enfin leur leçon. Le quadrillage affiche ses numéros !" },
         { version: 5, icon: '🚀', text: "L'application démarre bien plus vite, et tu peux répondre avec le clavier de l'ordinateur." },
         { version: 5, icon: '🌱', text: "En CP, CE1 et CE2 : suites de nombres, monuments, symboles de la République, naissance des animaux…" },
-        { version: 5, icon: '🎓', text: "En CM1 et CM2 : comparer des fractions, le hasard, le conditionnel, la Renaissance, le cycle de l'eau…" }
+        { version: 5, icon: '🎓', text: "En CM1 et CM2 : comparer des fractions, le hasard, le conditionnel, la Renaissance, le cycle de l'eau…" },
+        { version: 6, icon: '💬', text: "L'anglais arrive, du CP au CM2 : touche un mot, écoute-le et répète !" }
     ],
 
     get latestNewsVersion() {
@@ -2167,7 +2206,7 @@ const App = {
         this.state.problemData = problem; 
         this.state.targetAnswer = problem.answer;
         if (problem.visualType === 'audioSpelling' && problem.data) {
-            problem.data.audioSupported = this.supportsSpeechSynthesis();
+            problem.data.audioSupported = this.canSpeak(problem.data.lang);
             problem.data.audioStatus = problem.data.audioSupported ? 'ready' : 'unsupported';
         }
         if (problem.visualType === 'timelineOrder' && Array.isArray(problem.data?.currentOrder)) {
@@ -2180,6 +2219,7 @@ const App = {
 
         UI.updateKeyboardLayout(problem.inputType || "numeric", problem);
         this.refreshUI();
+        this.autoSpeakQuestion(problem);
         if (problem.visualType === 'audioSpelling') {
             setTimeout(() => {
                 if (this.state.problemData === problem) this.replayAudioSpelling();

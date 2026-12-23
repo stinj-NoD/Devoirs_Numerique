@@ -139,6 +139,7 @@ Object.assign(App, {
         this.applyVisualContext();
         UI.updateKeyboardLayout(problem.inputType || "numeric", problem);
         this.refreshChampionUI();
+        this.autoSpeakQuestion(problem);
         this.state.isValidating = false;
     },
 

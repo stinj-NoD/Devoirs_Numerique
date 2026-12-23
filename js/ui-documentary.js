@@ -376,6 +376,16 @@ const UIDocumentary = {
         const figure = d.figure && d.figure.forme === 'quadrillage' ? this._figureQuadrillage(d.figure)
             : (d.figure && d.figure.forme === 'plan' ? this._figurePlan(d.figure) : this._figureAire(d.figure));
 
+        const audio = d.audio?.text ? d.audio : null;
+        const say = audio ? `data-say="${this._escape(audio.text)}" data-say-lang="${audio.lang === 'en' ? 'en' : 'fr'}"` : '';
+        // Sans voix dans cette langue, on montre le texte : la question reste faisable.
+        const listen = !audio ? '' : (window.App?.canSpeak?.(audio.lang) === false
+            ? `<div class="factual-listen-text" lang="${audio.lang === 'en' ? 'en' : 'fr'}">« ${this._escape(audio.text)} »</div>`
+            : `<div class="factual-listen">
+                    <button type="button" class="btn factual-listen-btn" ${say}>🔊 Écouter</button>
+                    <button type="button" class="btn factual-listen-btn" ${say} data-say-slow="1">🐢 Lentement</button>
+                </div>`);
+
         return `
             <div class="factual-card factual-card-${subjectId}">
                 <div class="factual-badge">${subjectTitle}</div>
@@ -387,6 +397,7 @@ const UIDocumentary = {
                 ` : ""}
                 <div class="factual-question-label">Question</div>
                 <div class="factual-question">${prompt}</div>
+                ${listen}
                 ${figure}
             </div>
         `;

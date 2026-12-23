@@ -104,8 +104,8 @@
     "audio-spelling": {
       "label": "Dictée audio",
       "sourceKind": "library",
-      "commonParams": ["questions", "unit"],
-      "note": "s'appuie sur la bibliothèque français ; unit = mot (défaut) | syllabe fixe la consigne (« Écoute la syllabe puis écris-la ») ; une réponse à espaces est reconnue comme phrase",
+      "commonParams": ["questions", "unit", "lang"],
+      "note": "s'appuie sur la bibliothèque français ; lang = fr (défaut) | en choisit la voix, champ d'item `hint` = sens du mot affiché ; unit = mot (défaut) | syllabe fixe la consigne (« Écoute la syllabe puis écris-la ») ; une réponse à espaces est reconnue comme phrase",
       "paramsTypes": {}
     },
     "cloze-fill-in": {

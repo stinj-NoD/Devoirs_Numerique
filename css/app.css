@@ -173,6 +173,13 @@ input {
     --subject-accent-glow: rgba(39, 99, 196, 0.16);
 }
 
+#app[data-subject="english"] {
+    --subject-accent: #b4540a;
+    --subject-accent-strong: #8f4307;
+    --subject-accent-soft: #fdeedd;
+    --subject-accent-glow: rgba(180, 84, 10, 0.15);
+}
+
 #app[data-subject="emc"] {
     --subject-accent: #9a3d7a;
     --subject-accent-strong: #7d2f62;
@@ -4451,6 +4458,14 @@ button,
     --factual-glow: rgba(39, 99, 196, 0.18);
 }
 
+.factual-card-english {
+    --factual-accent: #8f4307;
+    --factual-soft: #fdeedd;
+    --factual-border: #f0d9c2;
+    --factual-shadow: rgba(180, 84, 10, 0.08);
+    --factual-glow: rgba(180, 84, 10, 0.12);
+}
+
 .factual-card-emc {
     --factual-accent: #9a3d7a;
     --factual-soft: #f7e2ef;
@@ -8423,7 +8438,7 @@ button.collection-map--fact {
 .word-order-token--available {
     color: color-mix(in srgb, var(--subject-accent-strong) 88%, black);
 }
-.factual-card:not(.factual-card-history):not(.factual-card-geography):not(.factual-card-science):not(.factual-card-emc) {
+.factual-card:not(.factual-card-history):not(.factual-card-geography):not(.factual-card-science):not(.factual-card-emc):not(.factual-card-english) {
     --factual-accent: #2a62a3;
 }
 .conversion-target,
@@ -8494,3 +8509,55 @@ button.collection-map--fact {
     background: var(--color-surface-muted);
     border-color: var(--color-border-strong);
 }
+
+/* --- Écoute (anglais) : mots de leçon et questions à écouter --- */
+.lesson-listen-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-2);
+}
+.lesson-listen-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 56px;
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.lesson-listen-item:hover:not(:disabled),
+.lesson-listen-item:focus-visible { border-color: var(--subject-accent); }
+.lesson-listen-item:active:not(:disabled) { transform: scale(0.97); }
+.lesson-listen-item:disabled { cursor: default; }
+.lesson-listen-icon { font-size: 1.5rem; line-height: 1; }
+.lesson-listen-words { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.lesson-listen-words > span { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.lesson-listen-note { margin: 0 0 var(--space-3); color: var(--color-text-muted); }
+.factual-listen {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+}
+.factual-listen-btn {
+    min-height: 48px;
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid var(--factual-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 700;
+}
+#app.theme-dark .factual-listen-btn {
+    background: #223043;
+    border-color: rgba(148, 163, 184, 0.4);
+}
+.factual-listen-text { position: relative; z-index: 1; font-size: 1.3rem; font-weight: 700; text-align: center; }
+.audio-spelling-meaning { font-weight: 700; color: var(--color-text); text-align: center; }

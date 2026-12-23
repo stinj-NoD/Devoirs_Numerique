@@ -4754,6 +4754,741 @@
             ]
         },
         {
+            "id": "ce2-anglais",
+            "title": "Anglais",
+            "icon": "💬",
+            "subthemes": [
+                {
+                    "id": "ce2-anglais-quotidien-subtheme",
+                    "title": "Tous les jours en anglais",
+                    "icon": "🍽️",
+                    "exercises": [
+                        {
+                            "id": "ce2-anglais-menu",
+                            "title": "Au restaurant",
+                            "subtitle": "Écouter, lire et commander",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce2.json",
+                                "category": "ce2-anglais-menu",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "ce2-anglais-vetements",
+                            "title": "Les vêtements",
+                            "subtitle": "Écoute et trouve le vêtement",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce2.json",
+                                "category": "ce2-anglais-vetements",
+                                "questions": 6
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "ce2-lesson-anglais-menu",
+                            "title": "At the restaurant",
+                            "subtitle": "Lire un menu et commander",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Pour commander poliment, on dit « I'd like… », « Je voudrais… », et on termine par « please »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "chicken",
+                                            "meaning": "le poulet",
+                                            "icon": "🍗"
+                                        },
+                                        {
+                                            "text": "fish and chips",
+                                            "meaning": "le poisson-frites",
+                                            "icon": "🐟"
+                                        },
+                                        {
+                                            "text": "soup",
+                                            "meaning": "la soupe",
+                                            "icon": "🥣"
+                                        },
+                                        {
+                                            "text": "salad",
+                                            "meaning": "la salade",
+                                            "icon": "🥗"
+                                        },
+                                        {
+                                            "text": "eggs",
+                                            "meaning": "les œufs",
+                                            "icon": "🥚"
+                                        },
+                                        {
+                                            "text": "rice",
+                                            "meaning": "le riz",
+                                            "icon": "🍚"
+                                        },
+                                        {
+                                            "text": "ice cream",
+                                            "meaning": "la glace",
+                                            "icon": "🍦"
+                                        },
+                                        {
+                                            "text": "cake",
+                                            "meaning": "le gâteau",
+                                            "icon": "🍰"
+                                        },
+                                        {
+                                            "text": "water",
+                                            "meaning": "l'eau",
+                                            "icon": "💧"
+                                        },
+                                        {
+                                            "text": "orange juice",
+                                            "meaning": "le jus d'orange",
+                                            "icon": "🧃"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« I'd like some soup, please. » — « Here you are! » : Je voudrais de la soupe, s'il vous plaît. — Voilà !"
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« I like » : j'aime. « I'd like » : je voudrais. Le petit « d » change le sens."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Au restaurant, tu demandes un gâteau. Quelle phrase est polie ?",
+                                    "choices": [
+                                        "I don't like cakes.",
+                                        "Give me a cake!",
+                                        "I'd like a cake, please."
+                                    ],
+                                    "answer": "I'd like a cake, please.",
+                                    "explanation": "« I'd like… please » demande gentiment. « Give me! » est un ordre."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Sur le menu, tu lis « Drinks ». Que trouves-tu dessous ?",
+                                    "choices": [
+                                        "eggs",
+                                        "water",
+                                        "rice"
+                                    ],
+                                    "answer": "water",
+                                    "explanation": "« Drinks », ce sont les boissons. Seule l'eau se boit : « water »."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce2-lesson-anglais-vetements",
+                            "title": "My clothes",
+                            "subtitle": "Dire ce que l'on porte",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« I'm wearing… » veut dire « Je porte… ». La couleur se place avant le vêtement."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "T-shirt",
+                                            "meaning": "un tee-shirt",
+                                            "icon": "👕"
+                                        },
+                                        {
+                                            "text": "trousers",
+                                            "meaning": "un pantalon",
+                                            "icon": "👖"
+                                        },
+                                        {
+                                            "text": "dress",
+                                            "meaning": "une robe",
+                                            "icon": "👗"
+                                        },
+                                        {
+                                            "text": "shoes",
+                                            "meaning": "des chaussures",
+                                            "icon": "👟"
+                                        },
+                                        {
+                                            "text": "socks",
+                                            "meaning": "des chaussettes",
+                                            "icon": "🧦"
+                                        },
+                                        {
+                                            "text": "hat",
+                                            "meaning": "un chapeau",
+                                            "icon": "👒"
+                                        },
+                                        {
+                                            "text": "coat",
+                                            "meaning": "un manteau",
+                                            "icon": "🧥"
+                                        },
+                                        {
+                                            "text": "scarf",
+                                            "meaning": "une écharpe",
+                                            "icon": "🧣"
+                                        },
+                                        {
+                                            "text": "gloves",
+                                            "meaning": "des gants",
+                                            "icon": "🧤"
+                                        },
+                                        {
+                                            "text": "glasses",
+                                            "meaning": "des lunettes",
+                                            "icon": "👓"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« I'm wearing a blue T-shirt » : je porte un tee-shirt bleu."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "En français : un tee-shirt bleu. En anglais : a blue T-shirt. La couleur passe devant !"
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Comment dit-on « une robe rouge » ?",
+                                    "choices": [
+                                        "a red dress",
+                                        "a dress red",
+                                        "red a dress"
+                                    ],
+                                    "answer": "a red dress",
+                                    "explanation": "En anglais, la couleur vient avant le nom : red, puis dress."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Il neige et tu as froid aux mains. Que mets-tu ?",
+                                    "choices": [
+                                        "socks",
+                                        "glasses",
+                                        "gloves"
+                                    ],
+                                    "answer": "gloves",
+                                    "explanation": "Aux mains, on met des gants : « gloves ». « Glasses », ce sont les lunettes."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "ce2-anglais-temps-subtheme",
+                    "title": "Le calendrier et les nombres",
+                    "icon": "📅",
+                    "exercises": [
+                        {
+                            "id": "ce2-anglais-mois",
+                            "title": "Les mois de l'année",
+                            "subtitle": "Écoute et trouve le mois",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce2.json",
+                                "category": "ce2-anglais-mois",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "ce2-anglais-nombres",
+                            "title": "Compter jusqu'à 100",
+                            "subtitle": "Écoute et trouve le nombre",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce2.json",
+                                "category": "ce2-anglais-nombres",
+                                "questions": 6
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "ce2-lesson-anglais-mois",
+                            "title": "Les mois et les saisons",
+                            "subtitle": "My birthday is in…",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Les mois anglais ressemblent aux mois français, mais ils se prononcent autrement et prennent une majuscule."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "January",
+                                            "meaning": "janvier",
+                                            "icon": "1"
+                                        },
+                                        {
+                                            "text": "February",
+                                            "meaning": "février",
+                                            "icon": "2"
+                                        },
+                                        {
+                                            "text": "March",
+                                            "meaning": "mars",
+                                            "icon": "3"
+                                        },
+                                        {
+                                            "text": "April",
+                                            "meaning": "avril",
+                                            "icon": "4"
+                                        },
+                                        {
+                                            "text": "May",
+                                            "meaning": "mai",
+                                            "icon": "5"
+                                        },
+                                        {
+                                            "text": "June",
+                                            "meaning": "juin",
+                                            "icon": "6"
+                                        },
+                                        {
+                                            "text": "July",
+                                            "meaning": "juillet",
+                                            "icon": "7"
+                                        },
+                                        {
+                                            "text": "August",
+                                            "meaning": "août",
+                                            "icon": "8"
+                                        },
+                                        {
+                                            "text": "September",
+                                            "meaning": "septembre",
+                                            "icon": "9"
+                                        },
+                                        {
+                                            "text": "October",
+                                            "meaning": "octobre",
+                                            "icon": "10"
+                                        },
+                                        {
+                                            "text": "November",
+                                            "meaning": "novembre",
+                                            "icon": "11"
+                                        },
+                                        {
+                                            "text": "December",
+                                            "meaning": "décembre",
+                                            "icon": "12"
+                                        },
+                                        {
+                                            "text": "spring",
+                                            "meaning": "le printemps",
+                                            "icon": "🌷"
+                                        },
+                                        {
+                                            "text": "summer",
+                                            "meaning": "l'été",
+                                            "icon": "🏖️"
+                                        },
+                                        {
+                                            "text": "autumn",
+                                            "meaning": "l'automne",
+                                            "icon": "🍂"
+                                        },
+                                        {
+                                            "text": "winter",
+                                            "meaning": "l'hiver",
+                                            "icon": "⛄"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« My birthday is in March » : mon anniversaire est en mars."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Attention, « June » (juin) et « July » (juillet) se ressemblent : écoute la fin du mot."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "En France, dans quelle saison tombe le mois d'août ?",
+                                    "choices": [
+                                        "winter",
+                                        "spring",
+                                        "summer"
+                                    ],
+                                    "answer": "summer",
+                                    "explanation": "Août (« August ») est en été : « summer »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Noël est en « December ». Quel mois vient juste après ?",
+                                    "choices": [
+                                        "June",
+                                        "January",
+                                        "November"
+                                    ],
+                                    "answer": "January",
+                                    "explanation": "Après décembre, une nouvelle année commence avec janvier."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce2-lesson-anglais-nombres",
+                            "title": "Compter jusqu'à 100",
+                            "subtitle": "Twenty, thirty, forty…",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Les dizaines finissent par « ty ». Pour 21, on dit « twenty-one » : 20 et 1."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "twenty",
+                                            "meaning": "le nombre 20",
+                                            "icon": "🔢"
+                                        },
+                                        {
+                                            "text": "thirty",
+                                            "meaning": "le nombre 30",
+                                            "icon": "🔢"
+                                        },
+                                        {
+                                            "text": "forty",
+                                            "meaning": "le nombre 40",
+                                            "icon": "🔢"
+                                        },
+                                        {
+                                            "text": "fifty",
+                                            "meaning": "le nombre 50",
+                                            "icon": "🔢"
+                                        },
+                                        {
+                                            "text": "sixty",
+                                            "meaning": "le nombre 60",
+                                            "icon": "🔢"
+                                        },
+                                        {
+                                            "text": "seventy",
+                                            "meaning": "le nombre 70",
+                                            "icon": "🔢"
+                                        },
+                                        {
+                                            "text": "eighty",
+                                            "meaning": "le nombre 80",
+                                            "icon": "🔢"
+                                        },
+                                        {
+                                            "text": "ninety",
+                                            "meaning": "le nombre 90",
+                                            "icon": "🔢"
+                                        },
+                                        {
+                                            "text": "one hundred",
+                                            "meaning": "le nombre 100",
+                                            "icon": "🔢"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "35 : on dit 30 puis 5, « thirty-five »."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« Thirteen » (13) finit par « teen », « thirty » (30) finit par « ty ». Écoute bien la fin !"
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Comment dit-on 42 ?",
+                                    "choices": [
+                                        "fourteen",
+                                        "twenty-four",
+                                        "forty-two"
+                                    ],
+                                    "answer": "forty-two",
+                                    "explanation": "40, c'est « forty », et 2, « two » : forty-two. « Twenty-four », c'est 24."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "En français 70 se dit « soixante-dix ». Et en anglais ?",
+                                    "choices": [
+                                        "Trois mots, 7 fois 10",
+                                        "Un seul mot, à partir de 7",
+                                        "Deux mots, 60 puis 10"
+                                    ],
+                                    "answer": "Un seul mot, à partir de 7",
+                                    "explanation": "« Seventy » vient de « seven » (7) : c'est plus régulier qu'en français."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "ce2-anglais-maison-subtheme",
+                    "title": "Chez moi",
+                    "icon": "🏠",
+                    "exercises": [
+                        {
+                            "id": "ce2-anglais-ou",
+                            "title": "Où est le chat ?",
+                            "subtitle": "In, on, under, behind",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce2.json",
+                                "category": "ce2-anglais-ou",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "ce2-anglais-lire-carte",
+                            "title": "Lire une carte postale",
+                            "subtitle": "Qui écrit ? D'où ?",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce2.json",
+                                "category": "ce2-anglais-lire-carte",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "ce2-anglais-memoire",
+                            "title": "Jeu de mémoire anglais",
+                            "subtitle": "Retrouve toutes les paires",
+                            "engine": "board-interactive",
+                            "params": {
+                                "dataFile": "data/english_ce2.json",
+                                "category": "ce2-anglais-memoire",
+                                "type": "memory-match",
+                                "questions": 3
+                            }
+                        },
+                        {
+                            "id": "ce2-anglais-ordre-mots",
+                            "title": "Phrases mélangées",
+                            "subtitle": "Remets les mots anglais en ordre",
+                            "engine": "word-order",
+                            "params": {
+                                "dataFile": "data/english_ce2.json",
+                                "category": "ce2-anglais-ordre-mots",
+                                "questions": 4
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "ce2-lesson-anglais-ou",
+                            "title": "Where is the cat?",
+                            "subtitle": "Dire où se trouve quelque chose",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« Where is…? » veut dire « Où est… ? ». On répond avec un petit mot de position et un lieu."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "kitchen",
+                                            "meaning": "la cuisine",
+                                            "icon": "🍳"
+                                        },
+                                        {
+                                            "text": "bedroom",
+                                            "meaning": "la chambre",
+                                            "icon": "🛏️"
+                                        },
+                                        {
+                                            "text": "bathroom",
+                                            "meaning": "la salle de bains",
+                                            "icon": "🛁"
+                                        },
+                                        {
+                                            "text": "garden",
+                                            "meaning": "le jardin",
+                                            "icon": "🌳"
+                                        },
+                                        {
+                                            "text": "living room",
+                                            "meaning": "le salon",
+                                            "icon": "🛋️"
+                                        },
+                                        {
+                                            "text": "in",
+                                            "meaning": "dans",
+                                            "icon": "📥"
+                                        },
+                                        {
+                                            "text": "on",
+                                            "meaning": "sur",
+                                            "icon": "🔝"
+                                        },
+                                        {
+                                            "text": "under",
+                                            "meaning": "sous",
+                                            "icon": "⬇️"
+                                        },
+                                        {
+                                            "text": "behind",
+                                            "meaning": "derrière",
+                                            "icon": "🙈"
+                                        },
+                                        {
+                                            "text": "next to",
+                                            "meaning": "à côté de",
+                                            "icon": "↔️"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« Where is the cat? » — « It's under the table. » : Où est le chat ? Il est sous la table."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« In » : dedans. « On » : dessus. Une seule lettre change, et le chat change de place !"
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Le chat se cache et tu ne vois que ses pattes, sous le lit. Où est-il ?",
+                                    "choices": [
+                                        "in the garden",
+                                        "under the bed",
+                                        "on the bed"
+                                    ],
+                                    "answer": "under the bed",
+                                    "explanation": "Le chat est sous le lit : « under ». « On the bed » voudrait dire sur le lit."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Dans quelle pièce prépare-t-on le repas ?",
+                                    "choices": [
+                                        "kitchen",
+                                        "bedroom",
+                                        "bathroom"
+                                    ],
+                                    "answer": "kitchen",
+                                    "explanation": "On cuisine dans la cuisine : « kitchen »."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce2-lesson-anglais-se-presenter",
+                            "title": "All about me",
+                            "subtitle": "Lire et écrire une carte de présentation",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Avec quelques phrases, tu peux te présenter à un correspondant anglais."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "My name is Tom.",
+                                            "meaning": "Je m'appelle Tom.",
+                                            "icon": "🏷️"
+                                        },
+                                        {
+                                            "text": "I'm eight.",
+                                            "meaning": "J'ai huit ans.",
+                                            "icon": "🎂"
+                                        },
+                                        {
+                                            "text": "I live in London.",
+                                            "meaning": "J'habite à Londres.",
+                                            "icon": "🏙️"
+                                        },
+                                        {
+                                            "text": "I've got a dog.",
+                                            "meaning": "J'ai un chien.",
+                                            "icon": "🐶"
+                                        },
+                                        {
+                                            "text": "I like football.",
+                                            "meaning": "J'aime le football.",
+                                            "icon": "⚽"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Lily écrit : « Hi! I'm nine. I live in Paris. I've got two cats. » Elle a neuf ans, habite Paris et possède deux chats."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Pour l'âge, l'anglais utilise « être » : « I'm eight », jamais « I have eight »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Sam a dix ans. Que dit-il ?",
+                                    "choices": [
+                                        "I'm ten.",
+                                        "I have ten.",
+                                        "I like ten."
+                                    ],
+                                    "answer": "I'm ten.",
+                                    "explanation": "En anglais, on « est » son âge : I'm ten."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tu lis « I've got a sister ». Que sais-tu de cet enfant ?",
+                                    "choices": [
+                                        "Il habite avec son ami",
+                                        "Il aime beaucoup l'école",
+                                        "Il n'est pas enfant unique"
+                                    ],
+                                    "answer": "Il n'est pas enfant unique",
+                                    "explanation": "« I've got » veut dire « j'ai », et « sister », « sœur » : il a donc une sœur."
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "id": "ce2-histoire-subject",
             "title": "Questionner le temps",
             "icon": "📘",

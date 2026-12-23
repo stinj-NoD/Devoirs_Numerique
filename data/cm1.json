@@ -6490,6 +6490,673 @@
             ]
         },
         {
+            "id": "cm1-anglais",
+            "title": "Anglais",
+            "icon": "💬",
+            "subthemes": [
+                {
+                    "id": "cm1-anglais-phrases-subtheme",
+                    "title": "Construire des phrases",
+                    "icon": "🧱",
+                    "exercises": [
+                        {
+                            "id": "cm1-anglais-be",
+                            "title": "Am, is ou are ?",
+                            "subtitle": "Le verbe « be »",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm1.json",
+                                "category": "cm1-anglais-be",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm1-anglais-description",
+                            "title": "Qui est-ce ?",
+                            "subtitle": "Écouter une description",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm1.json",
+                                "category": "cm1-anglais-description",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cm1-anglais-can",
+                            "title": "Can ou can't ?",
+                            "subtitle": "Savoir ou ne pas savoir faire",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm1.json",
+                                "category": "cm1-anglais-can",
+                                "questions": 5
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "cm1-lesson-anglais-be",
+                            "title": "I am, you are, he is",
+                            "subtitle": "Le verbe « be » (être)",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le verbe « be » veut dire « être ». Au présent, il n'a que trois formes : am, are et is."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "I am ready",
+                                            "meaning": "je suis prêt",
+                                            "icon": "🙋"
+                                        },
+                                        {
+                                            "text": "you are kind",
+                                            "meaning": "tu es gentil",
+                                            "icon": "👉"
+                                        },
+                                        {
+                                            "text": "he is tall",
+                                            "meaning": "il est grand",
+                                            "icon": "👦"
+                                        },
+                                        {
+                                            "text": "she is English",
+                                            "meaning": "elle est anglaise",
+                                            "icon": "👧"
+                                        },
+                                        {
+                                            "text": "we are friends",
+                                            "meaning": "nous sommes amis",
+                                            "icon": "👫"
+                                        },
+                                        {
+                                            "text": "they are late",
+                                            "meaning": "ils sont en retard",
+                                            "icon": "👥"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "À l'oral, on raccourcit : I am → I'm ; he is → he's ; they are → they're."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« Am » ne va qu'avec I. « Is » va avec une seule personne ou chose (he, she, it). « Are » va avec you, we et they."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : My brother ___ nine.",
+                                    "choices": [
+                                        "are",
+                                        "is",
+                                        "am"
+                                    ],
+                                    "answer": "is",
+                                    "explanation": "« My brother » se remplace par « he » : he is."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : Tom and Lucy ___ happy.",
+                                    "choices": [
+                                        "are",
+                                        "is",
+                                        "am"
+                                    ],
+                                    "answer": "are",
+                                    "explanation": "Tom et Lucy, c'est « they » : they are."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm1-lesson-anglais-description",
+                            "title": "He's got blue eyes",
+                            "subtitle": "Décrire une personne",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« Have got » veut dire « avoir ». On dit « I've got », mais « he's got » et « she's got »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "long hair",
+                                            "meaning": "les cheveux longs",
+                                            "icon": "💇"
+                                        },
+                                        {
+                                            "text": "short hair",
+                                            "meaning": "les cheveux courts",
+                                            "icon": "✂️"
+                                        },
+                                        {
+                                            "text": "blue eyes",
+                                            "meaning": "les yeux bleus",
+                                            "icon": "👁️"
+                                        },
+                                        {
+                                            "text": "tall",
+                                            "meaning": "grand",
+                                            "icon": "🦒"
+                                        },
+                                        {
+                                            "text": "small",
+                                            "meaning": "petit",
+                                            "icon": "🐁"
+                                        },
+                                        {
+                                            "text": "young",
+                                            "meaning": "jeune",
+                                            "icon": "👶"
+                                        },
+                                        {
+                                            "text": "old",
+                                            "meaning": "vieux",
+                                            "icon": "👴"
+                                        },
+                                        {
+                                            "text": "glasses",
+                                            "meaning": "des lunettes",
+                                            "icon": "👓"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« She's tall. She's got short hair and brown eyes. » : elle est grande, elle a les cheveux courts et les yeux marron."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "L'adjectif ne prend jamais de « s » : a blue eye, two blue eyes."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Comment dit-on « deux chats noirs » ?",
+                                    "choices": [
+                                        "two cats blacks",
+                                        "two black cats",
+                                        "two blacks cats"
+                                    ],
+                                    "answer": "two black cats",
+                                    "explanation": "L'adjectif va devant et reste invariable ; seul « cats » prend un « s »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : She ___ long hair.",
+                                    "choices": [
+                                        "has got",
+                                        "have got",
+                                        "is got"
+                                    ],
+                                    "answer": "has got",
+                                    "explanation": "Avec she, « have » devient « has »."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm1-lesson-anglais-can",
+                            "title": "I can swim",
+                            "subtitle": "Dire ce que l'on sait faire",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« Can » veut dire « savoir » ou « pouvoir ». Le contraire est « can't »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "swim",
+                                            "meaning": "nager",
+                                            "icon": "🏊"
+                                        },
+                                        {
+                                            "text": "run",
+                                            "meaning": "courir",
+                                            "icon": "🏃"
+                                        },
+                                        {
+                                            "text": "jump",
+                                            "meaning": "sauter",
+                                            "icon": "🤸"
+                                        },
+                                        {
+                                            "text": "sing",
+                                            "meaning": "chanter",
+                                            "icon": "🎤"
+                                        },
+                                        {
+                                            "text": "dance",
+                                            "meaning": "danser",
+                                            "icon": "💃"
+                                        },
+                                        {
+                                            "text": "cook",
+                                            "meaning": "cuisiner",
+                                            "icon": "👩‍🍳"
+                                        },
+                                        {
+                                            "text": "ride a bike",
+                                            "meaning": "faire du vélo",
+                                            "icon": "🚲"
+                                        },
+                                        {
+                                            "text": "play the guitar",
+                                            "meaning": "jouer de la guitare",
+                                            "icon": "🎸"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« I can swim, but I can't cook. » : je sais nager, mais je ne sais pas cuisiner."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« Can » ne change jamais : I can, he can, they can. Le verbe qui suit ne change pas non plus."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Complète : My sister ___ (elle sait chanter).",
+                                    "choices": [
+                                        "can sing",
+                                        "cans sing",
+                                        "can sings"
+                                    ],
+                                    "answer": "can sing",
+                                    "explanation": "Ni « can » ni « sing » ne prennent de « s », même avec she."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "On te demande « Can you fly? ». Que réponds-tu ?",
+                                    "choices": [
+                                        "Yes, I am.",
+                                        "No, I don't like.",
+                                        "No, I can't."
+                                    ],
+                                    "answer": "No, I can't.",
+                                    "explanation": "À « Can you…? », on répond « Yes, I can » ou « No, I can't ». Et tu ne sais pas voler !"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "cm1-anglais-echanger-subtheme",
+                    "title": "Poser des questions",
+                    "icon": "❓",
+                    "exercises": [
+                        {
+                            "id": "cm1-anglais-questions",
+                            "title": "La bonne question",
+                            "subtitle": "Who, what, where, when…",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm1.json",
+                                "category": "cm1-anglais-questions",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm1-anglais-heure",
+                            "title": "Quelle heure est-il ?",
+                            "subtitle": "Écoute et trouve l'heure",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm1.json",
+                                "category": "cm1-anglais-heure",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cm1-anglais-ordre-mots",
+                            "title": "Phrases mélangées",
+                            "subtitle": "Remets les mots anglais en ordre",
+                            "engine": "word-order",
+                            "params": {
+                                "dataFile": "data/english_cm1.json",
+                                "category": "cm1-anglais-ordre-mots",
+                                "questions": 5
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "cm1-lesson-anglais-questions",
+                            "title": "Who, what, where, when?",
+                            "subtitle": "Les mots pour questionner",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Ces petits mots se placent au début de la question. Ils disent ce que l'on cherche à savoir."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "Who?",
+                                            "meaning": "Qui ?",
+                                            "icon": "👤"
+                                        },
+                                        {
+                                            "text": "What?",
+                                            "meaning": "Quoi ? Que ?",
+                                            "icon": "📦"
+                                        },
+                                        {
+                                            "text": "Where?",
+                                            "meaning": "Où ?",
+                                            "icon": "📍"
+                                        },
+                                        {
+                                            "text": "When?",
+                                            "meaning": "Quand ?",
+                                            "icon": "📅"
+                                        },
+                                        {
+                                            "text": "How?",
+                                            "meaning": "Comment ?",
+                                            "icon": "🤔"
+                                        },
+                                        {
+                                            "text": "Why?",
+                                            "meaning": "Pourquoi ?",
+                                            "icon": "💡"
+                                        },
+                                        {
+                                            "text": "How many?",
+                                            "meaning": "Combien ?",
+                                            "icon": "🔢"
+                                        },
+                                        {
+                                            "text": "How old?",
+                                            "meaning": "Quel âge ?",
+                                            "icon": "🎂"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« Where do you live? » — « In Lyon. » On demande un lieu, on répond par un lieu."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« Where » demande un lieu, « when » un moment, « who » une personne."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "La réponse est « On Monday ». Quelle était la question ?",
+                                    "choices": [
+                                        "When is the party?",
+                                        "Where is the party?",
+                                        "Who is at the party?"
+                                    ],
+                                    "answer": "When is the party?",
+                                    "explanation": "« Lundi » est un moment : la question commence par « When »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "On te demande « How many books? ». Que réponds-tu ?",
+                                    "choices": [
+                                        "Yesterday",
+                                        "My uncle",
+                                        "Twelve"
+                                    ],
+                                    "answer": "Twelve",
+                                    "explanation": "« How many » demande une quantité. « How old » demande un âge."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "cm1-lesson-anglais-heure",
+                            "title": "What time is it?",
+                            "subtitle": "Dire l'heure",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« What time is it? » veut dire « Quelle heure est-il ? ». Pour une heure pile, on ajoute « o'clock »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "It's one o'clock",
+                                            "meaning": "Il est une heure",
+                                            "icon": "🕐"
+                                        },
+                                        {
+                                            "text": "It's three o'clock",
+                                            "meaning": "Il est trois heures",
+                                            "icon": "🕒"
+                                        },
+                                        {
+                                            "text": "It's half past four",
+                                            "meaning": "Il est quatre heures et demie",
+                                            "icon": "🕟"
+                                        },
+                                        {
+                                            "text": "It's quarter past two",
+                                            "meaning": "Il est deux heures et quart",
+                                            "icon": "⏰"
+                                        },
+                                        {
+                                            "text": "It's quarter to six",
+                                            "meaning": "Il est six heures moins le quart",
+                                            "icon": "⏰"
+                                        },
+                                        {
+                                            "text": "It's midday",
+                                            "meaning": "Il est midi",
+                                            "icon": "☀️"
+                                        },
+                                        {
+                                            "text": "It's midnight",
+                                            "meaning": "Il est minuit",
+                                            "icon": "🌙"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "3 h 30 se dit « half past three » : la moitié d'une heure après trois heures."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« Past » veut dire « après » et « to » veut dire « avant ». « Quarter to six » : un quart d'heure avant six heures."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Il est 7 h 30. Que dit-on ?",
+                                    "choices": [
+                                        "seven o'clock",
+                                        "half past seven",
+                                        "half past eight"
+                                    ],
+                                    "answer": "half past seven",
+                                    "explanation": "La demi-heure se compte après l'heure passée : half past seven."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Il est 8 h 45. Quelle heure approche ?",
+                                    "choices": [
+                                        "quarter to nine",
+                                        "quarter past eight",
+                                        "quarter to eight"
+                                    ],
+                                    "answer": "quarter to nine",
+                                    "explanation": "Il manque un quart d'heure pour arriver à neuf heures."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "cm1-anglais-lire-ecrire-subtheme",
+                    "title": "Lire, écrire, découvrir",
+                    "icon": "🌍",
+                    "exercises": [
+                        {
+                            "id": "cm1-anglais-royaume-uni",
+                            "title": "Découvrir le Royaume-Uni",
+                            "subtitle": "Lieux, fêtes et habitudes",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm1.json",
+                                "category": "cm1-anglais-royaume-uni",
+                                "questions": 6
+                            }
+                        },
+                        {
+                            "id": "cm1-anglais-lire",
+                            "title": "Lire un petit message",
+                            "subtitle": "Comprendre l'essentiel",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_cm1.json",
+                                "category": "cm1-anglais-lire",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "cm1-anglais-dictee",
+                            "title": "Dictée de mots anglais",
+                            "subtitle": "Écoute, comprends et écris",
+                            "engine": "audio-spelling",
+                            "params": {
+                                "category": "english_words_cm1",
+                                "lang": "en",
+                                "speechRate": 0.75,
+                                "questions": 6
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "cm1-lesson-anglais-royaume-uni",
+                            "title": "Welcome to the UK",
+                            "subtitle": "Découvrir le Royaume-Uni",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Le Royaume-Uni (« the United Kingdom ») réunit quatre nations : l'Angleterre, l'Écosse, le pays de Galles et l'Irlande du Nord."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "England",
+                                            "meaning": "l'Angleterre",
+                                            "icon": "🏰"
+                                        },
+                                        {
+                                            "text": "Scotland",
+                                            "meaning": "l'Écosse",
+                                            "icon": "⛰️"
+                                        },
+                                        {
+                                            "text": "Wales",
+                                            "meaning": "le pays de Galles",
+                                            "icon": "🐉"
+                                        },
+                                        {
+                                            "text": "Northern Ireland",
+                                            "meaning": "l'Irlande du Nord",
+                                            "icon": "🍀"
+                                        },
+                                        {
+                                            "text": "a double-decker bus",
+                                            "meaning": "un bus à étage",
+                                            "icon": "🚌"
+                                        },
+                                        {
+                                            "text": "a pound",
+                                            "meaning": "une livre (la monnaie)",
+                                            "icon": "💷"
+                                        },
+                                        {
+                                            "text": "a cup of tea",
+                                            "meaning": "une tasse de thé",
+                                            "icon": "🫖"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "À Londres, on paie en livres (« pounds »), et non en euros. Les voitures roulent à gauche."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Londres est la capitale de l'Angleterre et de tout le Royaume-Uni."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Au bord d'une rue de Londres, que dois-tu faire avant de traverser ?",
+                                    "choices": [
+                                        "Traverser sans regarder",
+                                        "Regarder d'abord à droite",
+                                        "Regarder d'abord à gauche"
+                                    ],
+                                    "answer": "Regarder d'abord à droite",
+                                    "explanation": "Comme on roule à gauche, les premières voitures arrivent de la droite."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Emma vit à Édimbourg, en Écosse. Dans quel État vit-elle ?",
+                                    "choices": [
+                                        "Au Royaume-Uni",
+                                        "En Angleterre",
+                                        "En Irlande"
+                                    ],
+                                    "answer": "Au Royaume-Uni",
+                                    "explanation": "L'Écosse est une nation du Royaume-Uni, mais ce n'est pas l'Angleterre."
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "id": "cm1-histoire-subject",
             "title": "Histoire",
             "icon": "📘",

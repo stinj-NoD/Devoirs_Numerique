@@ -61,7 +61,8 @@ Object.assign(App, {
         { keywords: ['sciences', 'science'], icon: '🔬', label: 'Champion de sciences' },
         { keywords: ['histoire'], icon: '🏛️', label: "Champion d'histoire" },
         { keywords: ['géographie', 'geographie'], icon: '🗺️', label: 'Champion de géographie' },
-        { keywords: ['emc', 'morale', 'civique'], icon: '🤝', label: 'Champion EMC' }
+        { keywords: ['emc', 'morale', 'civique'], icon: '🤝', label: 'Champion EMC' },
+        { keywords: ['anglais'], icon: '💬', label: "Champion d'anglais" }
     ],
 
     /**

@@ -40,7 +40,8 @@ function blockProse(block) {
     if (typeof block.text === 'string') parts.push(block.text);
     if (typeof block.content === 'string') parts.push(block.content);
     if (typeof block.label === 'string') parts.push(block.label);
-    if (Array.isArray(block.items)) parts.push(block.items.join(' '));
+    // Bloc `listen` : ses items sont des objets { text, meaning }.
+    if (Array.isArray(block.items)) parts.push(block.items.map((i) => (i && typeof i === 'object' ? `${i.text} ${i.meaning}` : i)).join(' '));
     if (Array.isArray(block.rows)) {
         for (const row of block.rows) {
             parts.push(Array.isArray(row) ? row.join(' ') : String(row));

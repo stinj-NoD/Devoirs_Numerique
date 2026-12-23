@@ -351,6 +351,17 @@
                 : { valid: false, reason: 'bloc bullets invalide.' };
         }
 
+        // Mots à écouter : texte dit par la voix de l'appareil + sa traduction.
+        if (type === 'listen') {
+            return (block.lang === undefined || ['fr', 'en'].includes(block.lang))
+                && Array.isArray(block.items) && block.items.length > 0
+                && block.items.every((item) => this.isPlainObject(item)
+                    && this.isSafeLessonText(item.text) && this.isSafeLessonText(item.meaning)
+                    && (item.icon === undefined || this.isSafeLessonText(item.icon)))
+                ? { valid: true }
+                : { valid: false, reason: 'bloc listen invalide (text et meaning attendus, lang fr ou en).' };
+        }
+
         if (type === 'mini-table') {
             const hasHeaders = Array.isArray(block.headers)
                 && block.headers.length >= 2
@@ -702,6 +713,9 @@
             }
         }
 
+        if (exercise.engine === 'audio-spelling' && exercise.params.lang !== undefined && !['fr', 'en'].includes(exercise.params.lang)) {
+            return { valid: false, reason: 'lang invalide pour audio-spelling (fr ou en attendu).' };
+        }
         if (exercise.engine === 'audio-spelling' && exercise.params.unit !== undefined && !['mot', 'syllabe'].includes(exercise.params.unit)) {
             // unit : ce que la dictée fait écrire (la consigne le dit) ; une phrase est reconnue à ses espaces.
             return { valid: false, reason: 'unit invalide pour audio-spelling (mot ou syllabe attendu).' };
@@ -769,6 +783,7 @@
             !this.isNonEmptyString(item.answer) ||
             !item.choices.includes(item.answer) ||
             (item.context !== undefined && !this.isSafeLessonText(item.context)) ||
+            (item.audio !== undefined && !this.isSafeLessonText(item.audio)) ||
             (item.explanation !== undefined && !this.isSafeLessonText(item.explanation))
         );
 

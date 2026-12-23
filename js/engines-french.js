@@ -149,6 +149,8 @@
                 speechPitch: Number.isFinite(Number(p.speechPitch)) ? Number(p.speechPitch) : 1.15,
                 speechVolume: Number.isFinite(Number(p.speechVolume)) ? Number(p.speechVolume) : 0.9,
                 category: cat,
+                // Sens du mot (dictée en langue étrangère) : reste jouable sans voix.
+                hint: (picked.hint || '').toString(),
                 unit
             }
         };

@@ -3878,6 +3878,788 @@
             ]
         },
         {
+            "id": "ce1-anglais",
+            "title": "Anglais",
+            "icon": "💬",
+            "subthemes": [
+                {
+                    "id": "ce1-anglais-jour-subtheme",
+                    "title": "Le jour et le temps qu'il fait",
+                    "icon": "🌤️",
+                    "exercises": [
+                        {
+                            "id": "ce1-anglais-semaine",
+                            "title": "Les jours de la semaine",
+                            "subtitle": "Écoute et trouve le jour",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce1.json",
+                                "category": "ce1-anglais-semaine",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "ce1-anglais-meteo",
+                            "title": "Quel temps fait-il ?",
+                            "subtitle": "It's sunny, it's rainy…",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce1.json",
+                                "category": "ce1-anglais-meteo",
+                                "questions": 5
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "ce1-lesson-anglais-semaine",
+                            "title": "Les jours de la semaine",
+                            "subtitle": "Monday, Tuesday…",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "La semaine a sept jours. En anglais, tous finissent par « day », qui veut dire « jour »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "Monday",
+                                            "meaning": "lundi",
+                                            "icon": "1"
+                                        },
+                                        {
+                                            "text": "Tuesday",
+                                            "meaning": "mardi",
+                                            "icon": "2"
+                                        },
+                                        {
+                                            "text": "Wednesday",
+                                            "meaning": "mercredi",
+                                            "icon": "3"
+                                        },
+                                        {
+                                            "text": "Thursday",
+                                            "meaning": "jeudi",
+                                            "icon": "4"
+                                        },
+                                        {
+                                            "text": "Friday",
+                                            "meaning": "vendredi",
+                                            "icon": "5"
+                                        },
+                                        {
+                                            "text": "Saturday",
+                                            "meaning": "samedi",
+                                            "icon": "6"
+                                        },
+                                        {
+                                            "text": "Sunday",
+                                            "meaning": "dimanche",
+                                            "icon": "7"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« Today is Monday » veut dire « Aujourd'hui, c'est lundi »."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "En anglais, les jours s'écrivent toujours avec une majuscule."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Aujourd'hui, c'est « Friday ». Quel jour sera demain ?",
+                                    "choices": [
+                                        "Thursday",
+                                        "Sunday",
+                                        "Saturday"
+                                    ],
+                                    "answer": "Saturday",
+                                    "explanation": "Friday, c'est vendredi. Le lendemain, c'est samedi : « Saturday »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel jour n'a-t-on pas école ?",
+                                    "choices": [
+                                        "Tuesday",
+                                        "Sunday",
+                                        "Monday"
+                                    ],
+                                    "answer": "Sunday",
+                                    "explanation": "« Sunday », c'est dimanche : l'école est fermée."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce1-lesson-anglais-meteo",
+                            "title": "What's the weather like?",
+                            "subtitle": "Dire le temps qu'il fait",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« What's the weather like? » veut dire « Quel temps fait-il ? ». On répond avec « It's… »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "It's sunny",
+                                            "meaning": "Il y a du soleil",
+                                            "icon": "☀️"
+                                        },
+                                        {
+                                            "text": "It's rainy",
+                                            "meaning": "Il pleut",
+                                            "icon": "🌧️"
+                                        },
+                                        {
+                                            "text": "It's cloudy",
+                                            "meaning": "C'est nuageux",
+                                            "icon": "☁️"
+                                        },
+                                        {
+                                            "text": "It's windy",
+                                            "meaning": "Il y a du vent",
+                                            "icon": "💨"
+                                        },
+                                        {
+                                            "text": "It's snowy",
+                                            "meaning": "Il neige",
+                                            "icon": "❄️"
+                                        },
+                                        {
+                                            "text": "It's hot",
+                                            "meaning": "Il fait chaud",
+                                            "icon": "🥵"
+                                        },
+                                        {
+                                            "text": "It's cold",
+                                            "meaning": "Il fait froid",
+                                            "icon": "🥶"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Le ciel est tout gris, sans pluie : « It's cloudy »."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« Sun », c'est le soleil : on l'entend dans « sunny »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Ton amie anglaise dit « It's rainy ». Que prends-tu pour sortir ?",
+                                    "choices": [
+                                        "Un éventail",
+                                        "Un parapluie",
+                                        "Des sandales"
+                                    ],
+                                    "answer": "Un parapluie",
+                                    "explanation": "« Rain », c'est la pluie : le parapluie en protège."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "On te dit « It's snowy ». Que peux-tu faire dehors ?",
+                                    "choices": [
+                                        "De la luge",
+                                        "De la plongée",
+                                        "Une sieste"
+                                    ],
+                                    "answer": "De la luge",
+                                    "explanation": "« Snow », c'est la neige : on peut y faire de la luge."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "ce1-anglais-moi-subtheme",
+                    "title": "Moi et ma famille",
+                    "icon": "👨‍👩‍👧",
+                    "exercises": [
+                        {
+                            "id": "ce1-anglais-famille",
+                            "title": "Ma famille",
+                            "subtitle": "Écoute et trouve la personne",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce1.json",
+                                "category": "ce1-anglais-famille",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "ce1-anglais-corps",
+                            "title": "Mon corps",
+                            "subtitle": "Écoute et trouve la partie du corps",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce1.json",
+                                "category": "ce1-anglais-corps",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "ce1-anglais-emotions",
+                            "title": "Comment ça va ?",
+                            "subtitle": "Écoute comment chacun se sent",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce1.json",
+                                "category": "ce1-anglais-emotions",
+                                "questions": 4
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "ce1-lesson-anglais-famille",
+                            "title": "Ma famille",
+                            "subtitle": "My mother, my brother…",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Pour présenter quelqu'un, on dit « This is my… » : « Voici mon… » ou « Voici ma… »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "mother",
+                                            "meaning": "la mère",
+                                            "icon": "👩"
+                                        },
+                                        {
+                                            "text": "father",
+                                            "meaning": "le père",
+                                            "icon": "👨"
+                                        },
+                                        {
+                                            "text": "sister",
+                                            "meaning": "la sœur",
+                                            "icon": "👧"
+                                        },
+                                        {
+                                            "text": "brother",
+                                            "meaning": "le frère",
+                                            "icon": "👦"
+                                        },
+                                        {
+                                            "text": "grandmother",
+                                            "meaning": "la grand-mère",
+                                            "icon": "👵"
+                                        },
+                                        {
+                                            "text": "grandfather",
+                                            "meaning": "le grand-père",
+                                            "icon": "👴"
+                                        },
+                                        {
+                                            "text": "baby",
+                                            "meaning": "le bébé",
+                                            "icon": "👶"
+                                        },
+                                        {
+                                            "text": "friend",
+                                            "meaning": "l'ami, l'amie",
+                                            "icon": "🤝"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« This is my sister, Emma » : voici ma sœur, Emma."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« My » veut dire « mon », « ma » ou « mes » : le mot ne change jamais !"
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "La maman de ta maman, qui est-ce ?",
+                                    "choices": [
+                                        "sister",
+                                        "mother",
+                                        "grandmother"
+                                    ],
+                                    "answer": "grandmother",
+                                    "explanation": "La maman de maman est la grand-mère : « grandmother »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Comment dit-on « ma » dans « ma mère » ?",
+                                    "choices": [
+                                        "I",
+                                        "my",
+                                        "a"
+                                    ],
+                                    "answer": "my",
+                                    "explanation": "« My » sert pour mon, ma et mes : my mother, my father, my friends."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce1-lesson-anglais-corps",
+                            "title": "Mon corps",
+                            "subtitle": "Head, eyes, nose…",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Touche chaque partie de ton corps en répétant le mot anglais."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "head",
+                                            "meaning": "la tête",
+                                            "icon": "🙂"
+                                        },
+                                        {
+                                            "text": "eyes",
+                                            "meaning": "les yeux",
+                                            "icon": "👀"
+                                        },
+                                        {
+                                            "text": "nose",
+                                            "meaning": "le nez",
+                                            "icon": "👃"
+                                        },
+                                        {
+                                            "text": "mouth",
+                                            "meaning": "la bouche",
+                                            "icon": "👄"
+                                        },
+                                        {
+                                            "text": "ears",
+                                            "meaning": "les oreilles",
+                                            "icon": "👂"
+                                        },
+                                        {
+                                            "text": "hands",
+                                            "meaning": "les mains",
+                                            "icon": "🙌"
+                                        },
+                                        {
+                                            "text": "arm",
+                                            "meaning": "le bras",
+                                            "icon": "💪"
+                                        },
+                                        {
+                                            "text": "leg",
+                                            "meaning": "la jambe",
+                                            "icon": "🦵"
+                                        },
+                                        {
+                                            "text": "foot",
+                                            "meaning": "le pied",
+                                            "icon": "🦶"
+                                        },
+                                        {
+                                            "text": "hair",
+                                            "meaning": "les cheveux",
+                                            "icon": "💇"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« Touch your nose! » veut dire « Touche ton nez ! »."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "Un pied : « foot ». Deux pieds : « feet ». Ce mot change au pluriel."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Avec quoi sens-tu une fleur ?",
+                                    "choices": [
+                                        "hair",
+                                        "nose",
+                                        "ears"
+                                    ],
+                                    "answer": "nose",
+                                    "explanation": "On sent les odeurs avec le nez : « nose »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "On te dit « Touch your head! ». Où poses-tu la main ?",
+                                    "choices": [
+                                        "Sur mon bonnet",
+                                        "Sur ma chaussure",
+                                        "Sur mon genou"
+                                    ],
+                                    "answer": "Sur mon bonnet",
+                                    "explanation": "« Head », c'est la tête : là où l'on met un bonnet."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce1-lesson-anglais-emotions",
+                            "title": "How are you?",
+                            "subtitle": "Dire comment on se sent",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "À la question « How are you? », on peut répondre « I'm fine » (je vais bien), ou être plus précis."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "I'm happy",
+                                            "meaning": "Je suis content",
+                                            "icon": "😊"
+                                        },
+                                        {
+                                            "text": "I'm sad",
+                                            "meaning": "Je suis triste",
+                                            "icon": "😢"
+                                        },
+                                        {
+                                            "text": "I'm angry",
+                                            "meaning": "Je suis en colère",
+                                            "icon": "😠"
+                                        },
+                                        {
+                                            "text": "I'm scared",
+                                            "meaning": "J'ai peur",
+                                            "icon": "😨"
+                                        },
+                                        {
+                                            "text": "I'm tired",
+                                            "meaning": "Je suis fatigué",
+                                            "icon": "😴"
+                                        },
+                                        {
+                                            "text": "I'm hungry",
+                                            "meaning": "J'ai faim",
+                                            "icon": "🍽️"
+                                        },
+                                        {
+                                            "text": "I'm thirsty",
+                                            "meaning": "J'ai soif",
+                                            "icon": "🥤"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "Tom a perdu son jouet. Il dit : « I'm sad »."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "En français on dit « j'ai faim ». En anglais on dit « I'm hungry », avec « I'm » : je suis."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Lily dit « I'm tired ». Que lui proposes-tu ?",
+                                    "choices": [
+                                        "De boire du sirop",
+                                        "De faire une sieste",
+                                        "De faire la course"
+                                    ],
+                                    "answer": "De faire une sieste",
+                                    "explanation": "« Tired » veut dire « fatigué » : elle a besoin de se reposer."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Ben dit « I'm thirsty ». Que lui donnes-tu ?",
+                                    "choices": [
+                                        "Un verre d'eau",
+                                        "Une tartine",
+                                        "Un pull chaud"
+                                    ],
+                                    "answer": "Un verre d'eau",
+                                    "explanation": "« Thirsty », c'est avoir soif. Pour la faim, il dirait « hungry »."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "ce1-anglais-classe-subtheme",
+                    "title": "En classe",
+                    "icon": "✏️",
+                    "exercises": [
+                        {
+                            "id": "ce1-anglais-classe",
+                            "title": "Dans mon cartable",
+                            "subtitle": "Écoute et trouve l'objet",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce1.json",
+                                "category": "ce1-anglais-classe",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "ce1-anglais-nombres",
+                            "title": "Compter jusqu'à 20",
+                            "subtitle": "Écoute et trouve le nombre",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce1.json",
+                                "category": "ce1-anglais-nombres",
+                                "questions": 5
+                            }
+                        },
+                        {
+                            "id": "ce1-anglais-consignes",
+                            "title": "Écoute et agis",
+                            "subtitle": "Des consignes plus longues",
+                            "engine": "choice-engine",
+                            "params": {
+                                "type": "factual-qcm",
+                                "dataFile": "data/english_ce1.json",
+                                "category": "ce1-anglais-consignes",
+                                "questions": 5
+                            }
+                        }
+                    ],
+                    "lessons": [
+                        {
+                            "id": "ce1-lesson-anglais-classe",
+                            "title": "What's this?",
+                            "subtitle": "Les objets de la classe",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "« What's this? » veut dire « Qu'est-ce que c'est ? ». On répond « It's a… » : « C'est un… »."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "pen",
+                                            "meaning": "un stylo",
+                                            "icon": "🖊️"
+                                        },
+                                        {
+                                            "text": "pencil",
+                                            "meaning": "un crayon",
+                                            "icon": "✏️"
+                                        },
+                                        {
+                                            "text": "book",
+                                            "meaning": "un livre",
+                                            "icon": "📖"
+                                        },
+                                        {
+                                            "text": "ruler",
+                                            "meaning": "une règle",
+                                            "icon": "📏"
+                                        },
+                                        {
+                                            "text": "scissors",
+                                            "meaning": "des ciseaux",
+                                            "icon": "✂️"
+                                        },
+                                        {
+                                            "text": "schoolbag",
+                                            "meaning": "un cartable",
+                                            "icon": "🎒"
+                                        },
+                                        {
+                                            "text": "chair",
+                                            "meaning": "une chaise",
+                                            "icon": "🪑"
+                                        },
+                                        {
+                                            "text": "computer",
+                                            "meaning": "un ordinateur",
+                                            "icon": "💻"
+                                        },
+                                        {
+                                            "text": "door",
+                                            "meaning": "une porte",
+                                            "icon": "🚪"
+                                        },
+                                        {
+                                            "text": "paper",
+                                            "meaning": "du papier",
+                                            "icon": "📄"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "« What's this? » — « It's a book. » : Qu'est-ce que c'est ? C'est un livre."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "On dit « a pen », mais « scissors » se dit sans « a » : il y a deux lames."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Tu veux tracer un trait bien droit. Que prends-tu ?",
+                                    "choices": [
+                                        "ruler",
+                                        "chair",
+                                        "door"
+                                    ],
+                                    "answer": "ruler",
+                                    "explanation": "On trace un trait droit avec une règle : « ruler »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Où ranges-tu tes livres pour rentrer à la maison ?",
+                                    "choices": [
+                                        "pencil",
+                                        "computer",
+                                        "schoolbag"
+                                    ],
+                                    "answer": "schoolbag",
+                                    "explanation": "On les met dans le cartable : « schoolbag ». « Bag » veut dire « sac »."
+                                }
+                            ]
+                        },
+                        {
+                            "id": "ce1-lesson-anglais-nombres",
+                            "title": "Compter jusqu'à 20",
+                            "subtitle": "Eleven, twelve, thirteen…",
+                            "format": "lesson-card",
+                            "blocks": [
+                                {
+                                    "type": "paragraph",
+                                    "text": "Après « ten », on continue. De 13 à 19, on entend « teen » à la fin."
+                                },
+                                {
+                                    "type": "listen",
+                                    "label": "Touche pour écouter, puis répète",
+                                    "lang": "en",
+                                    "items": [
+                                        {
+                                            "text": "eleven",
+                                            "meaning": "onze",
+                                            "icon": "11"
+                                        },
+                                        {
+                                            "text": "twelve",
+                                            "meaning": "douze",
+                                            "icon": "12"
+                                        },
+                                        {
+                                            "text": "thirteen",
+                                            "meaning": "treize",
+                                            "icon": "13"
+                                        },
+                                        {
+                                            "text": "fourteen",
+                                            "meaning": "quatorze",
+                                            "icon": "14"
+                                        },
+                                        {
+                                            "text": "fifteen",
+                                            "meaning": "quinze",
+                                            "icon": "15"
+                                        },
+                                        {
+                                            "text": "sixteen",
+                                            "meaning": "seize",
+                                            "icon": "16"
+                                        },
+                                        {
+                                            "text": "seventeen",
+                                            "meaning": "dix-sept",
+                                            "icon": "17"
+                                        },
+                                        {
+                                            "text": "eighteen",
+                                            "meaning": "dix-huit",
+                                            "icon": "18"
+                                        },
+                                        {
+                                            "text": "nineteen",
+                                            "meaning": "dix-neuf",
+                                            "icon": "19"
+                                        },
+                                        {
+                                            "text": "twenty",
+                                            "meaning": "vingt",
+                                            "icon": "20"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "example",
+                                    "label": "Exemple",
+                                    "content": "6, c'est « six ». 16, c'est « sixteen » : on ajoute « teen »."
+                                },
+                                {
+                                    "type": "tip",
+                                    "label": "À retenir",
+                                    "content": "« Eleven » (11) et « twelve » (12) sont à apprendre par cœur : on n'y entend pas « teen »."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Comment dit-on 14 ?",
+                                    "choices": [
+                                        "four",
+                                        "forty",
+                                        "fourteen"
+                                    ],
+                                    "answer": "fourteen",
+                                    "explanation": "14 = « four » + « teen » : fourteen. « Forty », c'est 40."
+                                },
+                                {
+                                    "type": "check",
+                                    "question": "Quel nombre vient juste après « nineteen » ?",
+                                    "choices": [
+                                        "10",
+                                        "20",
+                                        "18"
+                                    ],
+                                    "answer": "20",
+                                    "explanation": "« Nineteen », c'est 19 ; après vient 20."
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "id": "ce1-histoire-subject",
             "title": "Questionner le temps",
             "icon": "📘",

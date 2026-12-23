@@ -1,10 +1,10 @@
 {
   "_comment": "Index machine-lisible généré par scripts/build-content-index.js. Ne pas éditer à la main : relancer le script après tout ajout de contenu. Artefact d'outillage, NON embarqué dans le bundle runtime.",
   "totals": {
-    "exercises": 1172,
-    "lessons": 555,
+    "exercises": 1215,
+    "lessons": 586,
     "levels": 5,
-    "banks": 79
+    "banks": 84
   },
   "entries": [
     {
@@ -1777,6 +1777,171 @@
       "paramsType": null,
       "pool": null,
       "contractHash": "conjugation|{\"category\":\"etre_avoir_p\",\"persons\":[\"Je\",\"Tu\",\"Il\",\"Elle\"],\"tenses\":\"présent\",\"verbs\":[\"être\",\"avoir\"]}"
+    },
+    {
+      "id": "cp-lesson-anglais-saluer",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-parler-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cp-lesson-anglais-consignes",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-parler-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cp-anglais-saluer",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-parler-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cp.json::cp-anglais-saluer",
+      "contractHash": "choice-engine|{\"category\":\"cp-anglais-saluer\",\"dataFile\":\"data/english_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-anglais-consignes",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-parler-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cp.json::cp-anglais-consignes",
+      "contractHash": "choice-engine|{\"category\":\"cp-anglais-consignes\",\"dataFile\":\"data/english_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-anglais-dialogues",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-parler-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cp.json::cp-anglais-dialogues",
+      "contractHash": "choice-engine|{\"category\":\"cp-anglais-dialogues\",\"dataFile\":\"data/english_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-lesson-anglais-couleurs",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cp-lesson-anglais-nombres",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cp-lesson-anglais-animaux",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cp-lesson-anglais-gouts",
+      "kind": "lesson",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cp-anglais-couleurs",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cp.json::cp-anglais-couleurs",
+      "contractHash": "choice-engine|{\"category\":\"cp-anglais-couleurs\",\"dataFile\":\"data/english_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-anglais-nombres",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cp.json::cp-anglais-nombres",
+      "contractHash": "choice-engine|{\"category\":\"cp-anglais-nombres\",\"dataFile\":\"data/english_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-anglais-animaux",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cp.json::cp-anglais-animaux",
+      "contractHash": "choice-engine|{\"category\":\"cp-anglais-animaux\",\"dataFile\":\"data/english_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-anglais-aliments",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cp.json::cp-anglais-aliments",
+      "contractHash": "choice-engine|{\"category\":\"cp-anglais-aliments\",\"dataFile\":\"data/english_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-anglais-gouts",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cp.json::cp-anglais-gouts",
+      "contractHash": "choice-engine|{\"category\":\"cp-anglais-gouts\",\"dataFile\":\"data/english_cp.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cp-anglais-mots-ensemble",
+      "kind": "exercise",
+      "level": "cp",
+      "subjectId": "cp-anglais",
+      "subthemeId": "cp-anglais-mots-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cp.json::cp-anglais-mots-ensemble",
+      "contractHash": "choice-engine|{\"category\":\"cp-anglais-mots-ensemble\",\"dataFile\":\"data/english_cp.json\",\"type\":\"factual-qcm\"}"
     },
     {
       "id": "cp-lesson-temps-qui-passe",
@@ -5145,6 +5310,171 @@
       "contractHash": "conjugation|{\"category\":\"present_1\"}"
     },
     {
+      "id": "ce1-lesson-anglais-semaine",
+      "kind": "lesson",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-jour-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce1-lesson-anglais-meteo",
+      "kind": "lesson",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-jour-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce1-anglais-semaine",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-jour-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce1.json::ce1-anglais-semaine",
+      "contractHash": "choice-engine|{\"category\":\"ce1-anglais-semaine\",\"dataFile\":\"data/english_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce1-anglais-meteo",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-jour-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce1.json::ce1-anglais-meteo",
+      "contractHash": "choice-engine|{\"category\":\"ce1-anglais-meteo\",\"dataFile\":\"data/english_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce1-lesson-anglais-famille",
+      "kind": "lesson",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-moi-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce1-lesson-anglais-corps",
+      "kind": "lesson",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-moi-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce1-lesson-anglais-emotions",
+      "kind": "lesson",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-moi-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce1-anglais-famille",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-moi-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce1.json::ce1-anglais-famille",
+      "contractHash": "choice-engine|{\"category\":\"ce1-anglais-famille\",\"dataFile\":\"data/english_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce1-anglais-corps",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-moi-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce1.json::ce1-anglais-corps",
+      "contractHash": "choice-engine|{\"category\":\"ce1-anglais-corps\",\"dataFile\":\"data/english_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce1-anglais-emotions",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-moi-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce1.json::ce1-anglais-emotions",
+      "contractHash": "choice-engine|{\"category\":\"ce1-anglais-emotions\",\"dataFile\":\"data/english_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce1-lesson-anglais-classe",
+      "kind": "lesson",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-classe-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce1-lesson-anglais-nombres",
+      "kind": "lesson",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-classe-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce1-anglais-classe",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-classe-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce1.json::ce1-anglais-classe",
+      "contractHash": "choice-engine|{\"category\":\"ce1-anglais-classe\",\"dataFile\":\"data/english_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce1-anglais-nombres",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-classe-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce1.json::ce1-anglais-nombres",
+      "contractHash": "choice-engine|{\"category\":\"ce1-anglais-nombres\",\"dataFile\":\"data/english_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce1-anglais-consignes",
+      "kind": "exercise",
+      "level": "ce1",
+      "subjectId": "ce1-anglais",
+      "subthemeId": "ce1-anglais-classe-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce1.json::ce1-anglais-consignes",
+      "contractHash": "choice-engine|{\"category\":\"ce1-anglais-consignes\",\"dataFile\":\"data/english_ce1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
       "id": "ce1-lesson-hier-aujourdhui-demain",
       "kind": "lesson",
       "level": "ce1",
@@ -8366,6 +8696,160 @@
       "paramsType": null,
       "pool": null,
       "contractHash": "audio-spelling|{\"category\":\"house_ce2\",\"speechRate\":0.8}"
+    },
+    {
+      "id": "ce2-lesson-anglais-menu",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-quotidien-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce2-lesson-anglais-vetements",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-quotidien-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce2-anglais-menu",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-quotidien-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce2.json::ce2-anglais-menu",
+      "contractHash": "choice-engine|{\"category\":\"ce2-anglais-menu\",\"dataFile\":\"data/english_ce2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce2-anglais-vetements",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-quotidien-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce2.json::ce2-anglais-vetements",
+      "contractHash": "choice-engine|{\"category\":\"ce2-anglais-vetements\",\"dataFile\":\"data/english_ce2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce2-lesson-anglais-mois",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-temps-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce2-lesson-anglais-nombres",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-temps-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce2-anglais-mois",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-temps-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce2.json::ce2-anglais-mois",
+      "contractHash": "choice-engine|{\"category\":\"ce2-anglais-mois\",\"dataFile\":\"data/english_ce2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce2-anglais-nombres",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-temps-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce2.json::ce2-anglais-nombres",
+      "contractHash": "choice-engine|{\"category\":\"ce2-anglais-nombres\",\"dataFile\":\"data/english_ce2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce2-lesson-anglais-ou",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-maison-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce2-lesson-anglais-se-presenter",
+      "kind": "lesson",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-maison-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "ce2-anglais-ou",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-maison-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce2.json::ce2-anglais-ou",
+      "contractHash": "choice-engine|{\"category\":\"ce2-anglais-ou\",\"dataFile\":\"data/english_ce2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce2-anglais-lire-carte",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-maison-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_ce2.json::ce2-anglais-lire-carte",
+      "contractHash": "choice-engine|{\"category\":\"ce2-anglais-lire-carte\",\"dataFile\":\"data/english_ce2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "ce2-anglais-memoire",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-maison-subtheme",
+      "engine": "board-interactive",
+      "paramsType": "memory-match",
+      "pool": "data/english_ce2.json::ce2-anglais-memoire",
+      "contractHash": "board-interactive|{\"category\":\"ce2-anglais-memoire\",\"dataFile\":\"data/english_ce2.json\",\"type\":\"memory-match\"}"
+    },
+    {
+      "id": "ce2-anglais-ordre-mots",
+      "kind": "exercise",
+      "level": "ce2",
+      "subjectId": "ce2-anglais",
+      "subthemeId": "ce2-anglais-maison-subtheme",
+      "engine": "word-order",
+      "paramsType": null,
+      "pool": "data/english_ce2.json::ce2-anglais-ordre-mots",
+      "contractHash": "word-order|{\"category\":\"ce2-anglais-ordre-mots\",\"dataFile\":\"data/english_ce2.json\"}"
     },
     {
       "id": "ce2-lesson-situer-temps",
@@ -12513,6 +12997,171 @@
       "paramsType": null,
       "pool": null,
       "contractHash": "audio-spelling|{\"category\":\"cm1_orthographe_defi\",\"speechRate\":1}"
+    },
+    {
+      "id": "cm1-lesson-anglais-be",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-phrases-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-lesson-anglais-description",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-phrases-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-lesson-anglais-can",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-phrases-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-anglais-be",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-phrases-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm1.json::cm1-anglais-be",
+      "contractHash": "choice-engine|{\"category\":\"cm1-anglais-be\",\"dataFile\":\"data/english_cm1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm1-anglais-description",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-phrases-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm1.json::cm1-anglais-description",
+      "contractHash": "choice-engine|{\"category\":\"cm1-anglais-description\",\"dataFile\":\"data/english_cm1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm1-anglais-can",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-phrases-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm1.json::cm1-anglais-can",
+      "contractHash": "choice-engine|{\"category\":\"cm1-anglais-can\",\"dataFile\":\"data/english_cm1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm1-lesson-anglais-questions",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-echanger-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-lesson-anglais-heure",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-echanger-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-anglais-questions",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-echanger-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm1.json::cm1-anglais-questions",
+      "contractHash": "choice-engine|{\"category\":\"cm1-anglais-questions\",\"dataFile\":\"data/english_cm1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm1-anglais-heure",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-echanger-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm1.json::cm1-anglais-heure",
+      "contractHash": "choice-engine|{\"category\":\"cm1-anglais-heure\",\"dataFile\":\"data/english_cm1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm1-anglais-ordre-mots",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-echanger-subtheme",
+      "engine": "word-order",
+      "paramsType": null,
+      "pool": "data/english_cm1.json::cm1-anglais-ordre-mots",
+      "contractHash": "word-order|{\"category\":\"cm1-anglais-ordre-mots\",\"dataFile\":\"data/english_cm1.json\"}"
+    },
+    {
+      "id": "cm1-lesson-anglais-royaume-uni",
+      "kind": "lesson",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-lire-ecrire-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm1-anglais-royaume-uni",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-lire-ecrire-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm1.json::cm1-anglais-royaume-uni",
+      "contractHash": "choice-engine|{\"category\":\"cm1-anglais-royaume-uni\",\"dataFile\":\"data/english_cm1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm1-anglais-lire",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-lire-ecrire-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm1.json::cm1-anglais-lire",
+      "contractHash": "choice-engine|{\"category\":\"cm1-anglais-lire\",\"dataFile\":\"data/english_cm1.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm1-anglais-dictee",
+      "kind": "exercise",
+      "level": "cm1",
+      "subjectId": "cm1-anglais",
+      "subthemeId": "cm1-anglais-lire-ecrire-subtheme",
+      "engine": "audio-spelling",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "audio-spelling|{\"category\":\"english_words_cm1\",\"lang\":\"en\",\"speechRate\":0.75}"
     },
     {
       "id": "cm1-lesson-prehistoire",
@@ -16926,6 +17575,171 @@
       "contractHash": "audio-spelling|{\"category\":\"cm2_orthographe_avancee_defi\",\"speechRate\":1}"
     },
     {
+      "id": "cm2-lesson-anglais-routine",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-phrases-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-anglais-negation",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-phrases-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-anglais-en-train",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-phrases-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-anglais-routine",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-phrases-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm2.json::cm2-anglais-routine",
+      "contractHash": "choice-engine|{\"category\":\"cm2-anglais-routine\",\"dataFile\":\"data/english_cm2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-anglais-negation",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-phrases-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm2.json::cm2-anglais-negation",
+      "contractHash": "choice-engine|{\"category\":\"cm2-anglais-negation\",\"dataFile\":\"data/english_cm2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-anglais-en-train",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-phrases-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm2.json::cm2-anglais-en-train",
+      "contractHash": "choice-engine|{\"category\":\"cm2-anglais-en-train\",\"dataFile\":\"data/english_cm2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-lesson-anglais-directions",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-ville-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-lesson-anglais-magasin",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-ville-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-anglais-directions",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-ville-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm2.json::cm2-anglais-directions",
+      "contractHash": "choice-engine|{\"category\":\"cm2-anglais-directions\",\"dataFile\":\"data/english_cm2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-anglais-prix",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-ville-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm2.json::cm2-anglais-prix",
+      "contractHash": "choice-engine|{\"category\":\"cm2-anglais-prix\",\"dataFile\":\"data/english_cm2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-lesson-anglais-monde",
+      "kind": "lesson",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-lire-ecrire-subtheme",
+      "engine": null,
+      "paramsType": null,
+      "pool": null,
+      "contractHash": null
+    },
+    {
+      "id": "cm2-anglais-monde",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-lire-ecrire-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm2.json::cm2-anglais-monde",
+      "contractHash": "choice-engine|{\"category\":\"cm2-anglais-monde\",\"dataFile\":\"data/english_cm2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-anglais-lire",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-lire-ecrire-subtheme",
+      "engine": "choice-engine",
+      "paramsType": "factual-qcm",
+      "pool": "data/english_cm2.json::cm2-anglais-lire",
+      "contractHash": "choice-engine|{\"category\":\"cm2-anglais-lire\",\"dataFile\":\"data/english_cm2.json\",\"type\":\"factual-qcm\"}"
+    },
+    {
+      "id": "cm2-anglais-dictee",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-lire-ecrire-subtheme",
+      "engine": "audio-spelling",
+      "paramsType": null,
+      "pool": null,
+      "contractHash": "audio-spelling|{\"category\":\"english_words_cm2\",\"lang\":\"en\",\"speechRate\":0.8}"
+    },
+    {
+      "id": "cm2-anglais-ordre-mots",
+      "kind": "exercise",
+      "level": "cm2",
+      "subjectId": "cm2-anglais",
+      "subthemeId": "cm2-anglais-lire-ecrire-subtheme",
+      "engine": "word-order",
+      "paramsType": null,
+      "pool": "data/english_cm2.json::cm2-anglais-ordre-mots",
+      "contractHash": "word-order|{\"category\":\"cm2-anglais-ordre-mots\",\"dataFile\":\"data/english_cm2.json\"}"
+    },
+    {
       "id": "cm2-lesson-temps-modernes",
       "kind": "lesson",
       "level": "cm2",
@@ -19321,6 +20135,67 @@
         "matching_emc_cm2_institutions": 4,
         "matching_emc_cm2_engagement": 5,
         "matching_emc_ce1_emotions": 4
+      }
+    },
+    "data/english_ce1.json": {
+      "categories": {
+        "ce1-anglais-semaine": 10,
+        "ce1-anglais-meteo": 10,
+        "ce1-anglais-famille": 8,
+        "ce1-anglais-corps": 10,
+        "ce1-anglais-emotions": 7,
+        "ce1-anglais-classe": 10,
+        "ce1-anglais-nombres": 10,
+        "ce1-anglais-consignes": 8
+      }
+    },
+    "data/english_ce2.json": {
+      "categories": {
+        "ce2-anglais-menu": 13,
+        "ce2-anglais-vetements": 12,
+        "ce2-anglais-mois": 12,
+        "ce2-anglais-nombres": 17,
+        "ce2-anglais-ou": 12,
+        "ce2-anglais-lire-carte": 10,
+        "ce2-anglais-memoire": 6,
+        "ce2-anglais-ordre-mots": 8
+      }
+    },
+    "data/english_cm1.json": {
+      "categories": {
+        "cm1-anglais-be": 12,
+        "cm1-anglais-description": 8,
+        "cm1-anglais-can": 8,
+        "cm1-anglais-questions": 14,
+        "cm1-anglais-heure": 10,
+        "cm1-anglais-ordre-mots": 8,
+        "cm1-anglais-royaume-uni": 10,
+        "cm1-anglais-lire": 10
+      }
+    },
+    "data/english_cm2.json": {
+      "categories": {
+        "cm2-anglais-routine": 12,
+        "cm2-anglais-negation": 10,
+        "cm2-anglais-en-train": 8,
+        "cm2-anglais-directions": 13,
+        "cm2-anglais-prix": 10,
+        "cm2-anglais-monde": 10,
+        "cm2-anglais-lire": 10,
+        "cm2-anglais-ordre-mots": 8
+      }
+    },
+    "data/english_cp.json": {
+      "categories": {
+        "cp-anglais-saluer": 8,
+        "cp-anglais-consignes": 8,
+        "cp-anglais-dialogues": 8,
+        "cp-anglais-couleurs": 9,
+        "cp-anglais-nombres": 10,
+        "cp-anglais-animaux": 10,
+        "cp-anglais-aliments": 10,
+        "cp-anglais-gouts": 8,
+        "cp-anglais-mots-ensemble": 8
       }
     },
     "data/french_ce2_reading.json": {

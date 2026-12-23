@@ -10,6 +10,7 @@
  *   - data-bundle.js n'est PAS chargé en ligne, mais l'est en file:// ;
  *   - chaque exercice des 5 niveaux est lisible (contraste ≥ 4,5) et tient en
  *     largeur sur téléphone, en thème clair et sombre ;
+ *   - l'anglais est dit par une voix anglaise, ou écrit s'il n'y en a pas ;
  *   - l'application démarre et joue sans réseau, une fois installée.
  *
  * Même convention que smoke-exercises.js (Playwright du cache npx).
@@ -235,6 +236,52 @@ async function lisibilite(browser, rang) {
     await contexte.close();
 }
 
+// Anglais : la question est dite en anglais, jamais par une voix française.
+async function ecouteAnglais(browser) {
+    for (const [voix, attendu] of [['en-GB', true], ['fr-FR', false]]) {
+        const contexte = await browser.newContext({ viewport: { width: 375, height: 740 } });
+        await contexte.addInitScript((lang) => {
+            window.__dits = [];
+            window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+            Object.defineProperty(window, 'speechSynthesis', { value: {
+                getVoices: () => [{ lang, name: lang === 'en-GB' ? 'Sonia' : 'Hortense', localService: true }],
+                speak: (u) => window.__dits.push({ text: u.text, lang: u.lang, voix: u.voice && u.voice.lang }), cancel() {}, addEventListener() {}
+            } });
+        }, voix);
+        const page = await contexte.newPage();
+        page.on('pageerror', (e) => erreurs.push(`anglais (${voix}) : erreur JS ${e.message}`));
+        await page.goto(`http://localhost:${PORT}/`);
+        await page.waitForTimeout(1500);
+        await page.waitForFunction(() => window.App && window.Storage && window.UI);
+        await page.evaluate(() => { Storage.addProfile('Test'); Storage.setCurrentUser('Test'); });
+        await page.evaluate(ouvrirNiveau, 'cp');
+        await page.evaluate(() => { window.__dits = []; });
+        await page.evaluate(demarrer, 'cp-anglais-animaux');
+        await page.waitForTimeout(500);
+        const mot = await page.evaluate(() => App.state.problemData.data.audio.text);
+        const dits = await page.evaluate(() => window.__dits);
+        if (attendu) {
+            verifier(dits.length === 1 && dits[0].text === mot && dits[0].voix === 'en-GB', `anglais : question non dite (${JSON.stringify(dits)})`);
+            await page.locator('.factual-listen-btn').nth(1).click();
+            // L'app dit aussi un blanc au premier toucher (déblocage du son sur iOS) : on ne compte que le mot.
+            verifier(await page.evaluate((m) => window.__dits.filter((d) => d.text === m).length, mot) === 2, 'anglais : « Lentement » ne dit rien');
+        } else {
+            verifier(dits.length === 0, 'anglais : lu par une voix française');
+            verifier((await page.locator('.factual-listen-text').textContent()).includes(mot), 'anglais : sans voix, le mot doit être écrit');
+        }
+        await page.evaluate(() => { window.__dits = []; });
+        await page.evaluate(demarrer, 'cp-lesson-anglais-animaux');
+        const mots = page.locator('.lesson-listen-item');
+        verifier(await mots.count() === 10, 'anglais : mots de la leçon absents');
+        if (attendu) {
+            await mots.first().click();
+            verifier((await page.evaluate(() => window.__dits[0] || {})).text === 'cat', 'anglais : le mot de la leçon ne se dit pas');
+        } else verifier(await mots.first().isDisabled(), 'anglais : bouton actif sans voix');
+        if (process.env.SMOKE_UI_SHOTS) await page.screenshot({ path: path.join(process.env.SMOKE_UI_SHOTS, `anglais-${voix}.png`) });
+        await contexte.close();
+    }
+}
+
 // 127.0.0.2 : comme smoke-update.js, pour que le service worker reste actif.
 async function horsLigne(browser) {
     const contexte = await browser.newContext();
@@ -263,6 +310,7 @@ async function horsLigne(browser) {
         parcours(browser, { nom: 'ordinateur', width: 1280, height: 800, sombre: false }),
         fichierLocal(browser),
         horsLigne(browser),
+        ecouteAnglais(browser),
         ...[0, 1, 2, 3, 4].map((rang) => lisibilite(browser, rang))
     ];
     for (const r of await Promise.allSettled(taches)) if (r.status === 'rejected') erreurs.push(r.reason.message.split('\n')[0]);
