@@ -152,6 +152,7 @@ Object.assign(App, {
             let totalStars = 0;
             let lastTimestamp = 0;
             const toReview = [];
+            let latest = null; // classe du dernier exercice fait : celle dont on détaille les matières
 
             grades.forEach((grade) => {
                 const gradeData = gradeDataById[grade.id];
@@ -165,7 +166,10 @@ Object.assign(App, {
                                 totalDone++;
                                 totalStars += record.stars || 0;
                                 const ts = record.lastTimestamp || record.timestamp || 0;
-                                if (ts > lastTimestamp) lastTimestamp = ts;
+                                if (ts > lastTimestamp || !latest) {
+                                    lastTimestamp = Math.max(ts, lastTimestamp);
+                                    latest = { grade, subjects };
+                                }
 
                                 const percent = Math.round((record.lastPercent ?? record.percent) || 0);
                                 if (percent < 50) {
@@ -195,6 +199,16 @@ Object.assign(App, {
                 badges: Storage.getBadges(name),
                 lastTimestamp,
                 weekly: Storage.getWeeklyActivity(name),
+                days: Storage.getLastSevenDays(name),
+                gradeTitle: latest ? (latest.grade.title || latest.grade.id) : '',
+                subjects: (latest?.subjects || []).map((subject) => {
+                    const exercises = (subject?.subthemes || []).flatMap((st) => st?.exercises || []);
+                    return {
+                        title: subject?.title || 'Matière',
+                        total: exercises.length,
+                        done: exercises.filter((e) => Storage.getRecord(e.id, latest.grade.id, name)).length
+                    };
+                }),
                 toReview: toReview.slice(0, 5)
             };
         });
@@ -202,7 +216,13 @@ Object.assign(App, {
 
     async showParentsDashboard() {
         const data = await this.getParentDashboardData();
-        UI.renderParentsDashboard(data);
+        const select = (name) => {
+            UI.renderParentsDashboard(data, name, (next) => {
+                select(next);
+                document.querySelector('.parents-child[aria-pressed="true"]')?.focus();
+            });
+        };
+        select(Storage.getCurrentUser());
         UI.showScreen('screen-parents');
     },
 

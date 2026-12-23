@@ -128,26 +128,47 @@
 
     <section id="screen-parents" class="screen">
         <h2>Suivi des enfants</h2>
-        <p class="screen-lead">Progression cumulée sur toutes les classes, profil par profil.</p>
+        <div id="parents-children" class="parents-children" role="group" aria-label="Choisir un enfant"></div>
         <div id="parents-dashboard-list" class="parents-dashboard-list"></div>
-        <button id="btn-parents-export" type="button" class="btn card card--action">
-            <span class="card-title">💾 EXPORTER LES DONNÉES</span>
-        </button>
+        <div class="parents-actions">
+            <div>
+                <h3 class="me-section-title">Sauvegarde</h3>
+                <div class="me-rows">
+                    <button id="btn-parents-export" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">💾</span>
+                        <span class="me-row-text"><span class="me-row-title">Exporter les données</span><span class="me-row-subtitle">Pour changer d'appareil sans rien perdre</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                    <button id="btn-parents-import" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">📥</span>
+                        <span class="me-row-text"><span class="me-row-title">Restaurer une sauvegarde</span><span class="me-row-subtitle">Depuis un fichier exporté</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <h3 class="me-section-title">Aide et sécurité</h3>
+                <div class="me-rows">
+                    <button id="btn-parents-program" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">📘</span>
+                        <span class="me-row-text"><span class="me-row-title">Programme couvert</span><span class="me-row-subtitle">Les notions, classe par classe</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                    <button id="btn-parents-guide" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">❓</span>
+                        <span class="me-row-text"><span class="me-row-title">Mode d'emploi</span><span class="me-row-subtitle">L'essentiel en une page</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                    <button id="btn-parents-change-pin" type="button" class="me-row">
+                        <span class="me-row-icon" aria-hidden="true">🔑</span>
+                        <span class="me-row-text"><span class="me-row-title">Changer le code parent</span><span class="me-row-subtitle">4 chiffres</span></span>
+                        <span class="me-row-arrow" aria-hidden="true">›</span>
+                    </button>
+                </div>
+            </div>
+        </div>
         <a id="parents-export-link" class="u-hidden" download="devoir-numerique-export.json" aria-hidden="true"></a>
-        <button id="btn-parents-import" type="button" class="btn card card--action">
-            <span class="card-title">📥 RESTAURER UNE SAUVEGARDE</span>
-        </button>
         <input id="parents-import-file" type="file" accept=".json,application/json" class="u-hidden" aria-hidden="true">
-
-        <button id="btn-parents-program" type="button" class="btn card card--action">
-            <span class="card-title">📘 VOIR LE PROGRAMME COUVERT</span>
-        </button>
-        <button id="btn-parents-guide" type="button" class="btn card card--action">
-            <span class="card-title">❓ MODE D'EMPLOI</span>
-        </button>
-        <button id="btn-parents-change-pin" type="button" class="btn card card--action">
-            <span class="card-title">CHANGER LE CODE PARENT</span>
-        </button>
     </section>
 
     <section id="screen-parents-guide" class="screen">

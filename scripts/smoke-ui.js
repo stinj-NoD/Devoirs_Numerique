@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const PORT = Number(process.env.SMOKE_UI_PORT || 8907);
-const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
+const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
 const erreurs = [];
 let verifies = 0;
 const verifier = (ok, message) => { verifies++; if (!ok) erreurs.push(message); };
@@ -187,6 +187,7 @@ async function fichierLocal(browser) {
     verifier(await page.evaluate(() => App.state.currentGrade.subjects.length) > 0, 'file:// : niveau CM2 vide');
     verifier(await page.evaluate(demarrer, 'cm2-emc-nationalite-citoyennete'), 'file:// : exercice introuvable (bundle périmé ?)');
     verifier(await page.evaluate(() => !!App.state.problemData), 'file:// : exercice non démarré');
+    verifier(await page.evaluate(() => document.fonts.load('16px Lexend').then((f) => f.length > 0, () => false)), 'file:// : police absente');
 }
 
 // Tous les exercices d'un niveau, sur téléphone : aucun débordement, aucun texte
@@ -306,6 +307,15 @@ async function navigation(browser, sombre) {
     await page.waitForFunction(() => document.querySelector('.screen.active')?.id === 'screen-library', null, { timeout: 5000 }).catch(() => {});
     verifier(await actif() === 'screen-library', `menu (${theme}) : la classe choisie ne mène pas aux leçons`);
 
+    // Deux enfants, des exercices réussis et ratés : cartes à étoiles et suivi remplis
+    await page.evaluate(() => {
+        const exos = App.state.currentGrade.subjects[0].subthemes.find((t) => (t.exercises || []).length > 3).exercises;
+        [10, 5, 2].forEach((note, i) => Storage.saveRecord('ce1', exos[i].id, note, 10));
+        Storage.recordDailyActivity(3);
+        Storage.addProfile('Zoé');
+    });
+    verifier(await page.evaluate(() => document.fonts.ready.then(() => [...document.fonts].some((f) => f.family.includes('Lexend') && f.status === 'loaded'))), `menu (${theme}) : police Lexend non chargée`);
+
     const ecrans = [['home', 'screen-mode'], ['learn', 'screen-library'], ['train', 'screen-themes'], ['grimoire', 'screen-grimoire'], ['me', 'screen-me']];
     for (const [width, height] of FORMATS) {
         await page.setViewportSize({ width, height });
@@ -342,11 +352,33 @@ async function navigation(browser, sombre) {
             }, onglet);
             defauts.forEach((d) => verifier(false, `${nom} / ${onglet} : ${d}`));
             verifier(true, '');
-            for (const s of ['.tab:not([aria-current])', '.tab[aria-current]', '#btn-coins', '#app-title', ...(onglet === 'me' ? ['.me-row-subtitle', '.me-class', '.me-section-title'] : []), ...(onglet === 'home' ? ['#mode-extras .mode-card-subtitle'] : [])]) {
+            for (const s of ['.tab:not([aria-current])', '.tab[aria-current]', '#btn-coins', '#app-title', ...(onglet === 'me' ? ['.me-row-subtitle', '.me-class', '.me-section-title'] : []), ...(onglet === 'home' ? ['#mode-extras .mode-card-subtitle'] : []), ...(onglet === 'learn' ? ['.menu-section-title', '.menu-section-subtitle', '#library-list .card-subtitle'] : [])]) {
                 const c = await page.evaluate(contraste, s);
                 verifier(c >= 4.5, `${nom} : ${s} contraste ${c.toFixed(1)}`);
             }
             if (process.env.SMOKE_UI_SHOTS) await page.screenshot({ path: path.join(process.env.SMOKE_UI_SHOTS, `menu-${theme}-${width}-${onglet}.png`) });
+        }
+        // Listes en lignes et suivi des parents : rien ne dépasse, rien n'est coupé
+        const profonds = {
+            exercices: () => { const s = App.state.currentGrade.subjects[0]; App.state.currentSubject = s; App.openTab('train'); document.querySelector('#themes-list .menu-card').click(); [...document.querySelectorAll('#levels-list .menu-card')][s.subthemes.filter((t) => (t.exercises || []).length).findIndex((t) => t.exercises.length > 3)].click(); },
+            parents: () => App.showParentsDashboard()
+        };
+        for (const [libelle, ouvrir] of Object.entries(profonds)) {
+            await page.evaluate(ouvrir);
+            const attendu = libelle === 'parents' ? 'screen-parents' : 'screen-exercises';
+            await page.waitForFunction((id) => document.querySelector('.screen.active')?.id === id, attendu, { timeout: 5000 }).catch(() => {});
+            verifier(await actif() === attendu, `${nom} : ${libelle} ouvre ${await actif()}`);
+            await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+            const coupes = await page.evaluate(() => {
+                const ecran = document.querySelector('.screen.active');
+                return [...(ecran.scrollWidth > ecran.clientWidth ? ['écran trop large'] : []), ...[...ecran.querySelectorAll('.menu-card, .me-row, .parents-panel, .parents-child')].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2 || (e.tagName === 'BUTTON' && e.getBoundingClientRect().height < 44)).map((e) => e.textContent.trim().replace(/\s+/g, ' ').slice(0, 30))];
+            });
+            verifier(!coupes.length, `${nom} / ${libelle} : ${coupes.join(' ; ')}`);
+            for (const s of libelle === 'parents' ? ['.parents-note', '.parents-day', '.parents-panel h3', '.parents-child[aria-pressed="true"]'] : ['.menu-stars', '#exercises-list .card-subtitle', '.menu-badge--review']) {
+                const c = await page.evaluate(contraste, s);
+                verifier(c >= 4.5, `${nom} / ${libelle} : ${s} contraste ${c.toFixed(1)}`);
+            }
+            if (process.env.SMOKE_UI_SHOTS) await page.screenshot({ path: path.join(process.env.SMOKE_UI_SHOTS, `menu-${theme}-${width}-${libelle}.png`) });
         }
         // Un exercice garde tout l'écran
         await page.evaluate(demarrer, 'ce1-anglais-meteo');
@@ -355,6 +387,14 @@ async function navigation(browser, sombre) {
         if (process.env.SMOKE_UI_SHOTS) await page.screenshot({ path: path.join(process.env.SMOKE_UI_SHOTS, `menu-${theme}-${width}-exercice.png`) });
         await page.evaluate(() => App.openTab('home'));
     }
+
+    // Suivi : on passe d'un enfant à l'autre, sans mélanger leurs chiffres
+    await page.evaluate(() => App.showParentsDashboard());
+    const semaine = () => page.evaluate(() => [document.querySelector('.parents-name').textContent, document.querySelector('.parents-week b').textContent, document.querySelectorAll('.parents-review').length].join(' '));
+    verifier(await semaine() === 'Maximilien 1 1', `parents (${theme}) : ${await semaine()}`);
+    await page.locator('.parents-child', { hasText: 'Zoé' }).click();
+    verifier(await semaine() === 'Zoé 0 0', `parents (${theme}) : ${await semaine()}`);
+    await page.evaluate(() => App.openTab('home'));
 
     // Clavier, interrupteurs, retours
     await page.locator('[data-tab="me"]').focus();
@@ -392,6 +432,7 @@ async function horsLigne(browser) {
         await page.evaluate(ouvrirNiveau, niveau);
         verifier(await page.evaluate(demarrer, id) && await page.evaluate(() => !!App.state.problemData), `hors ligne : ${id} injouable`);
     }
+    verifier(await page.evaluate(() => document.fonts.load('16px Lexend').then((f) => f.length > 0, () => false)), 'hors ligne : police absente');
     verifier(await page.evaluate(() => !window.DataBundle), 'hors ligne : données absentes du précache (repli sur le bundle)');
     await contexte.close();
 }

@@ -17,6 +17,7 @@ const APP_ASSETS = [
   './offline.html',
   './manifest.json',
   './css/app.css',
+  './css/fonts/lexend-latin.woff2',
   './icon-192.png',
   './icon-512.png',
   './js/app.js',

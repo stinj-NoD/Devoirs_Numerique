@@ -1383,7 +1383,8 @@ const App = {
         { version: 5, icon: '🌱', text: "En CP, CE1 et CE2 : suites de nombres, monuments, symboles de la République, naissance des animaux…" },
         { version: 5, icon: '🎓', text: "En CM1 et CM2 : comparer des fractions, le hasard, le conditionnel, la Renaissance, le cycle de l'eau…" },
         { version: 6, icon: '💬', text: "L'anglais arrive, du CP au CM2 : touche un mot, écoute-le et répète !" },
-        { version: 7, icon: '🧭', text: "Nouveau menu : tes cinq rubriques sont toujours sous la main, et tes réglages sont dans « Moi »." }
+        { version: 7, icon: '🧭', text: "Nouveau menu : tes cinq rubriques sont toujours sous la main, et tes réglages sont dans « Moi »." },
+        { version: 8, icon: '✨', text: "Leçons et exercices plus faciles à trouver, et une écriture plus lisible." }
     ],
 
     get latestNewsVersion() {

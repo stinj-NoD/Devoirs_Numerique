@@ -1312,6 +1312,20 @@ const Storage = {
         };
     },
 
+    /** Exercices faits par jour, du plus ancien à aujourd'hui (jours comptés en UTC, comme le journal). */
+    getLastSevenDays(name = this.getCurrentUser()) {
+        const key = this._getActivityLogKey(name);
+        const log = key ? this._safeParseObject(this._getItem(key)) : {};
+        const today = this._dayNumber(Date.now());
+        return Array.from({ length: 7 }, (_, i) => {
+            const day = today - 6 + i;
+            return {
+                name: new Date(day * 86400000).toLocaleDateString('fr-FR', { weekday: 'long', timeZone: 'UTC' }),
+                attempts: Math.max(0, Number(log[day]?.attempts) || 0)
+            };
+        });
+    },
+
     getWeeklyActivity(name = this.getCurrentUser()) {
         const key = this._getActivityLogKey(name);
         const today = this._dayNumber(Date.now());

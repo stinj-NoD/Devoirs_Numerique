@@ -503,8 +503,7 @@ const UI = {
         if (!container) return;
         container.innerHTML = "";
         const menuVariant = (id || '').replace('-list', '');
-        // Le titre de l'écran dit déjà « Choisis une matière » : la pastille ne sert
-        // qu'à donner un état, donc uniquement sur les exercices.
+        // Seuls les exercices ont un état : étoiles (creuses si peu réussies) une fois faits.
         const showStatus = menuVariant === 'exercises';
 
         let sectionIndex = -1;
@@ -545,17 +544,16 @@ const UI = {
         } catch (e) { console.warn("UI: Erreur de lecture des étoiles", e); }
 
             const isLockedBonus = item.isBonus && !item.bonusUnlocked;
-            const starsHtml = (stars > 0 && !isLockedBonus) ? `<div class="menu-stars">${'★'.repeat(stars)}</div>` : "";
+            const starsHtml = (showStatus && isDone && !isLockedBonus) ? `<div class="menu-stars">${'★'.repeat(stars)}${'☆'.repeat(Math.max(0, 3 - stars))}</div>` : "";
             const reviewBadgeHtml = (menuVariant === 'exercises' && needsReview && !isLockedBonus)
                 ? `<div class="menu-badge menu-badge--review">À revoir</div>`
                 : "";
-            const bonusBadgeHtml = item.isBonus
-                ? `<div class="menu-badge ${isLockedBonus ? 'menu-badge--bonus-locked' : 'menu-badge--bonus'}">${isLockedBonus ? '🔒 Bonus' : '✨ Bonus'}</div>`
+            const bonusBadgeHtml = item.isBonus && !isLockedBonus
+                ? '<div class="menu-badge menu-badge--bonus">✨ Bonus</div>'
                 : "";
-            const badgeHtml = bonusBadgeHtml || (item.kind === 'lesson'
+            const badgeHtml = bonusBadgeHtml || (item.kind === 'lesson' && menuVariant !== 'library'
                 ? `<div class="menu-badge menu-badge--lesson">Leçon</div>`
                 : "");
-            const menuKicker = !showStatus ? '' : (isDone ? 'Déjà fait' : 'À faire');
             const footerHtml = `${reviewBadgeHtml}${badgeHtml}${starsHtml}`;
 
             const itemTitle = isLockedBonus ? 'Exercice bonus' : (item.title || item.nom || 'Exercice');
@@ -574,7 +572,6 @@ const UI = {
             if (isLockedBonus) card.setAttribute('aria-disabled', 'true');
             card.innerHTML = `
                 <span class="card-icon" aria-hidden="true">${isLockedBonus ? '🔒' : this.safeIcon(this.resolveMenuIcon(item, menuVariant), '\u{1F4DD}')}</span>
-                ${menuKicker && !isLockedBonus ? `<span class="menu-card-kicker${isDone ? ' is-done' : ''}">${menuKicker}</span>` : ''}
                 ${this.buildCardContent(itemTitle, itemSubtitle)}
                 ${footerHtml ? `<div class="menu-card-footer">${footerHtml}</div>` : ''}`;
             card.onclick = () => { if (!isLockedBonus) callback(item); };
@@ -2911,64 +2908,70 @@ const UI = {
         });
     },
 
-    renderParentsDashboard(profiles) {
+    renderParentsDashboard(profiles, selectedName, onSelect) {
         const container = document.getElementById('parents-dashboard-list');
-        if (!container) return;
+        const children = document.getElementById('parents-children');
+        if (!container || !children) return;
+        children.innerHTML = '';
 
         if (!profiles || profiles.length === 0) {
             container.innerHTML = `<p class="screen-lead">Aucun profil enfant pour le moment.</p>`;
             return;
         }
 
-        container.innerHTML = profiles.map((profile) => {
-            const percent = profile.maxStars > 0 ? Math.round((profile.totalStars / profile.maxStars) * 100) : 0;
-            const unlockedBadges = (profile.badges || []).filter((b) => b.unlocked).length;
-            const lastActivityText = profile.lastTimestamp
-                ? new Date(profile.lastTimestamp).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
-                : 'Jamais';
-            const streakText = profile.streak?.current > 0
-                ? `🔥 ${profile.streak.current} jour${profile.streak.current > 1 ? 's' : ''}`
-                : 'Pas de série en cours';
+        const profile = profiles.find((p) => p.name === selectedName) || profiles[0];
+        if (profiles.length > 1) {
+            profiles.forEach((p) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'parents-child';
+                button.setAttribute('aria-pressed', String(p === profile));
+                button.innerHTML = `<span aria-hidden="true">${this._escapeText(p.appearance?.avatar || '🐣')}</span>${this._escapeText(p.name)}`;
+                button.onclick = () => onSelect(p.name);
+                children.appendChild(button);
+            });
+        }
 
-            const weekly = profile.weekly || { attempts: 0, stars: 0, activeDays: 0 };
-            const weeklyText = weekly.attempts > 0
-                ? `Cette semaine : ${weekly.attempts} exercice${weekly.attempts > 1 ? 's' : ''} fait${weekly.attempts > 1 ? 's' : ''} sur ${weekly.activeDays} jour${weekly.activeDays > 1 ? 's' : ''}, ${weekly.stars} ★ gagnées.`
-                : "Cette semaine : pas encore d'activité.";
+        const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+        const { weekly, days, toReview, subjects } = profile;
+        const busiest = Math.max(1, ...days.map((d) => d.attempts));
+        const badges = (profile.badges || []).filter((b) => b.unlocked).length;
+        const lastActivity = profile.lastTimestamp
+            ? new Date(profile.lastTimestamp).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+            : 'jamais';
+        const daysLabel = days.map((d) => `${d.name} : ${d.attempts}`).join(', ');
 
-            const toReview = Array.isArray(profile.toReview) ? profile.toReview : [];
-            const toReviewHtml = toReview.length > 0 ? `
-                <div class="parents-profile-review">
-                    <div class="parents-profile-review-title">À réviser en priorité</div>
-                    ${toReview.map((entry) => `
-                        <div class="parents-profile-review-item">
-                            <span>${this._escapeText(entry.title)}</span>
-                            <span class="parents-profile-review-meta">${this._escapeText(entry.subjectTitle)} · ${this._escapeText(entry.gradeTitle)} · ${entry.percent}%</span>
-                        </div>
-                    `).join('')}
-                </div>` : '';
-
-            return `
-                <div class="parents-profile-card">
-                    <div class="parents-profile-head">
-                        <span class="parents-profile-avatar" aria-hidden="true">${this._escapeText(profile.appearance?.avatar || '🐣')}</span>
-                        <span class="parents-profile-name">${this._escapeText(profile.name)}</span>
+        container.innerHTML = `
+            <section class="parents-panel">
+                <div class="parents-head">
+                    <div>
+                        <strong class="parents-name">${this._escapeText(profile.name)}</strong>
+                        <span class="parents-note">${profile.gradeTitle ? `${this._escapeText(profile.gradeTitle)} · ` : ''}${pluriel(weekly.activeDays, 'jour')} sur 7</span>
                     </div>
-                    <div class="progress-bar-track">
-                        <div class="progress-bar-fill" style="width: ${percent}%"></div>
-                    </div>
-                    <div class="parents-profile-stats">
-                        <span>${profile.totalDone}/${profile.totalExercises} exercices</span>
-                        <span>${profile.totalStars}/${profile.maxStars} ★</span>
-                        <span>${unlockedBadges} badge${unlockedBadges > 1 ? 's' : ''}</span>
-                    </div>
-                    <div class="parents-profile-footer">
-                        <span>${streakText}</span>
-                        <span>Dernière activité : ${lastActivityText}</span>
-                    </div>
-                    <div class="parents-profile-weekly">${this._escapeText(weeklyText)}</div>
-                    ${toReviewHtml}
-                </div>`;
-        }).join('');
+                    <div class="parents-week"><b>${weekly.attempts}</b><span class="parents-note">exercice${weekly.attempts > 1 ? 's' : ''} en 7 jours</span></div>
+                </div>
+                <div class="parents-days" role="img" aria-label="Exercices par jour. ${this._escapeText(daysLabel)}">
+                    ${days.map((d, i) => `<span class="parents-day${d.attempts ? ' is-active' : ''}${i === days.length - 1 ? ' is-today' : ''}">${d.attempts || ''}<i style="height:${Math.round(d.attempts / busiest * 56)}px"></i>${this._escapeText(d.name.charAt(0).toUpperCase())}</span>`).join('')}
+                </div>
+                <p class="parents-note">Depuis le début : ${pluriel(profile.totalDone, 'exercice')}, ${pluriel(profile.totalStars, 'étoile')}, ${pluriel(badges, 'badge')}.<br>${profile.streak?.current > 0 ? `Série en cours : ${pluriel(profile.streak.current, 'jour')}. ` : ''}Dernière activité : ${this._escapeText(lastActivity)}.</p>
+            </section>
+            <section class="parents-panel">
+                <h3>À revoir ensemble</h3>
+                ${toReview.length ? toReview.map((entry) => `
+                    <p class="parents-review">
+                        <strong>${this._escapeText(entry.title)}</strong>
+                        <span class="parents-note">${this._escapeText(entry.subjectTitle)} · ${this._escapeText(entry.gradeTitle)} · ${entry.percent} % au dernier essai</span>
+                    </p>`).join('') : '<p class="parents-note">Rien à revoir pour le moment.</p>'}
+            </section>
+            ${subjects.length ? `
+            <section class="parents-panel">
+                <h3>Exercices faits en ${this._escapeText(profile.gradeTitle)}</h3>
+                ${subjects.map((s) => `
+                    <div class="parents-subject">
+                        <span>${this._escapeText(s.title)}</span><span>${s.done} sur ${s.total}</span>
+                        <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${s.total ? Math.round(s.done / s.total * 100) : 0}%"></div></div>
+                    </div>`).join('')}
+            </section>` : ''}`;
     },
 
     renderProgramOverview(grades, gradeDataById) {

@@ -40,7 +40,7 @@ const PORT = Number(process.env.SMOKE_UPDATE_PORT || 8898);
 const HOST = '127.0.0.2';
 const ORIGIN = `http://${HOST}:${PORT}`;
 const MIME = {
-    '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css',
+    '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2',
     '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp',
     '.png': 'image/png', '.ico': 'image/x-icon'
 };

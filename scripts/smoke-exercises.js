@@ -35,7 +35,7 @@ const ROOT = path.join(__dirname, '..');
 const PORT = Number(process.env.SMOKE_PORT || 8899);
 const LEVELS = ['cp', 'ce1', 'ce2', 'cm1', 'cm2'];
 const MIME = {
-    '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css',
+    '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2',
     '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp',
     '.png': 'image/png', '.ico': 'image/x-icon'
 };
