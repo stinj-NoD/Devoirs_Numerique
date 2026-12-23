@@ -51,6 +51,7 @@ if (!RAPIDE) {
     controles.push(node('exercices en navigateur', 'scripts/smoke-exercises.js'));
     controles.push(node('mise à jour (service worker)', 'scripts/smoke-update.js'));
     controles.push(node('interface et clavier', 'scripts/smoke-ui.js'));
+    controles.push(node('téléphones et tablettes', 'scripts/smoke-devices.js'));
 }
 
 function lancer({ nom, cmd, args }) {

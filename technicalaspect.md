@@ -239,6 +239,10 @@ contrôlée par `scripts/check-lesson-quiz.js`.
 - Espace parents (v4.80.0) : un enfant à la fois (`UI.renderParentsDashboard(profils, nom, onSelect)`). `Storage.getLastSevenDays` donne les sept derniers jours ; le détail par matière porte sur la classe du dernier exercice fait.
 - Police : Lexend, livrée dans `css/fonts/` et précachée par `sw.js`. Aucun appel à un serveur externe. Les caractères absents du fichier (→, ★, émojis) viennent de la police de l'appareil.
 - `node scripts/smoke-ui.js` contrôle les cinq rubriques, une liste d'exercices et l'espace parents sur dix formats (320 à 2560 px), dans les deux thèmes.
+- `node scripts/smoke-devices.js` (v4.81.0) contrôle 19 écrans et 22 exercices ou leçons sur 23 appareils, de 320 à 1366 px, debout et couchés, avec encoches simulées et texte à 130 % : rien ne dépasse, clavier et réponse tapée visibles, énoncé non masqué, version visible à l'accueil. `SMOKE_DEVICES_SHOTS=<dossier>` enregistre les captures.
+- Écran d'exercice (v4.81.0) : clavier collé en bas (`position: sticky`), réponse collée juste au-dessus (`--clavier-h`, tenue à jour par `UIKeyboards`). En paysage jusqu'à 860 px de haut : énoncé à gauche, clavier à droite.
+- Accueil des profils (v4.81.0) : logo dans l'en-tête tant qu'aucun profil n'est choisi ; la suppression d'un profil est dans « Personnaliser » (crayon), plus sur la carte.
+- Couleur des barres du système : `manifest.json` (blanc) au lancement, puis `App.applyPreferences` suit le thème. L'orientation du manifeste est libre (`any`).
 
 Flux actuel :
 

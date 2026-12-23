@@ -21,11 +21,12 @@ node scripts/build-content-index.js --write   # régénère CONTENT_INDEX.json (
 ```
 Puis vérifier manuellement au minimum : une leçon, un exercice maths, un exercice français, un exercice documentaire, un retour vers résultats.
 
-**Tout contrôler en une commande (≈ 25 s, en parallèle)** — à lancer avant chaque commit :
+**Tout contrôler en une commande (≈ 1 min, en parallèle)** — à lancer avant chaque commit :
 ```bash
 node scripts/check-all.js            # données, index, quiz, audits, syntaxe, navigateur ; attendu : CHECK_ALL_OK
 node scripts/check-all.js --rapide   # sans les tests navigateur
 node scripts/smoke-ui.js             # interface seule : clavier physique, contraste ≥ 4,5 (tous les exercices, 2 thèmes), file://, hors ligne
+node scripts/smoke-devices.js        # 23 téléphones et tablettes, debout et couchés, encoches et texte agrandi ; attendu : SMOKE_DEVICES_OK
 ```
 
 **Validateurs complémentaires (Node, sans dépendance) :**
