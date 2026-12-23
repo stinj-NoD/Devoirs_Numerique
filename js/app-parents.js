@@ -85,7 +85,14 @@ Object.assign(App, {
 
     // --- ESPACE PARENTS ---
 
-    openParentsGate() {
+    leaveParents() {
+        const fromMe = this.state.parentsOrigin === 'screen-me' && Storage.getCurrentUser();
+        this.state.parentsOrigin = null;
+        return fromMe ? this.showMeScreen() : this.renderProfilesScreen();
+    },
+
+    openParentsGate(origin = 'screen-profiles') {
+        this.state.parentsOrigin = origin;
         this.state.parentsPinInput = "";
         UI.renderParentsPinPad(
             (digit) => this.parentsPinInput(digit),

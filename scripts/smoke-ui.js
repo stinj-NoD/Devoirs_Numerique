@@ -10,6 +10,7 @@
  *   - data-bundle.js n'est PAS chargé en ligne, mais l'est en file:// ;
  *   - chaque exercice des 5 niveaux est lisible (contraste ≥ 4,5) et tient en
  *     largeur sur téléphone, en thème clair et sombre ;
+ *   - le menu à onglets tient sur dix formats d'écran, de 320 à 2560 px ;
  *   - l'anglais est dit par une voix anglaise, ou écrit s'il n'y en a pas ;
  *   - l'application démarre et joue sans réseau, une fois installée.
  *
@@ -282,6 +283,100 @@ async function ecouteAnglais(browser) {
     }
 }
 
+// Menu à onglets : du petit téléphone au grand écran, chaque rubrique est
+// visible, entière, touchable et mène au bon écran.
+const FORMATS = [[320, 568], [375, 740], [430, 932], [568, 320], [844, 390], [700, 900], [820, 1180], [1180, 820], [1440, 900], [2560, 1300]];
+async function navigation(browser, sombre) {
+    const contexte = await browser.newContext({ viewport: { width: 375, height: 740 } });
+    const page = await contexte.newPage();
+    const theme = sombre ? 'sombre' : 'clair';
+    page.on('pageerror', (e) => erreurs.push(`menu (${theme}) : erreur JS ${e.message}`));
+    await page.goto(`http://localhost:${PORT}/`);
+    await page.waitForTimeout(1500);
+    await page.waitForFunction(() => window.App && window.Storage && window.UI);
+    await page.evaluate((d) => { Storage.addProfile('Maximilien'); Storage.setCurrentUser('Maximilien'); Storage.addCoins(12345); Storage.setPreference('dark_mode', d); Storage.setPreference('reduced_motion', true); App.applyPreferences(); }, sombre);
+    const actif = () => page.evaluate(() => document.querySelector('.screen.active, .screen.active--back').id);
+
+    // Sans classe choisie : « Apprendre » la demande, puis reprend sa route
+    await page.evaluate(() => App.loadGradesMenu());
+    await page.click('[data-tab="learn"]');
+    await page.waitForTimeout(150);
+    verifier(await actif() === 'screen-grades', `menu (${theme}) : Apprendre sans classe`);
+    await page.locator('#grades-list .menu-card').nth(1).click();
+    await page.waitForFunction(() => document.querySelector('.screen.active')?.id === 'screen-library', null, { timeout: 5000 }).catch(() => {});
+    verifier(await actif() === 'screen-library', `menu (${theme}) : la classe choisie ne mène pas aux leçons`);
+
+    const ecrans = [['home', 'screen-mode'], ['learn', 'screen-library'], ['train', 'screen-themes'], ['grimoire', 'screen-grimoire'], ['me', 'screen-me']];
+    for (const [width, height] of FORMATS) {
+        await page.setViewportSize({ width, height });
+        const nom = `menu ${width}×${height} (${theme})`;
+        for (const [onglet, ecran] of ecrans) {
+            await page.click(`[data-tab="${onglet}"]`);
+            await page.waitForFunction((id) => document.querySelector('.screen.active')?.id === id, ecran, { timeout: 5000 }).catch(() => {});
+            verifier(await actif() === ecran, `${nom} : ${onglet} ouvre ${await actif()}`);
+            // L'écran arrive en glissant : on mesure une fois posé
+            await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+            const defauts = await page.evaluate((onglet) => {
+                const d = [], boite = (e) => e.getBoundingClientRect();
+                const tabs = [...document.querySelectorAll('.tab')], barre = boite(document.getElementById('tab-bar'));
+                const ecran = document.querySelector('.screen.active'), zone = boite(ecran);
+                if (document.documentElement.scrollWidth > innerWidth) d.push('page trop large');
+                if (ecran.scrollWidth > ecran.clientWidth) d.push(`contenu trop large (${ecran.scrollWidth - ecran.clientWidth} px)`);
+                tabs.forEach((t) => {
+                    const r = boite(t), l = t.querySelector('.tab-label'), n = l.textContent;
+                    if (r.height < 44 || r.width < 44) d.push(`${n} trop petit (${Math.round(r.width)}×${Math.round(r.height)})`);
+                    if (r.left < 0 || r.right > innerWidth || r.bottom > innerHeight) d.push(`${n} hors écran`);
+                    if (boite(l).width > r.width + 0.5) d.push(`${n} coupé`);
+                });
+                for (let i = 1; i < tabs.length; i++) if (boite(tabs[i]).left < boite(tabs[i - 1]).right - 0.5) d.push('onglets qui se chevauchent');
+                if (barre.top > innerHeight / 2 && zone.bottom > barre.top + 0.5) d.push('contenu caché sous la barre');
+                const tete = [document.getElementById('btn-back'), document.querySelector('.header-title-group'), document.getElementById('btn-coins')].map(boite);
+                if (barre.top < innerHeight / 2) tete.splice(2, 0, barre);
+                for (let i = 1; i < tete.length; i++) if (tete[i].left < tete[i - 1].right - 0.5) d.push('en-tête qui se chevauche');
+                if (tete[tete.length - 1].right > innerWidth) d.push('en-tête trop large');
+                const courant = document.querySelectorAll('.tab[aria-current="page"]');
+                if (courant.length !== 1 || courant[0].dataset.tab !== onglet) d.push('mauvais onglet allumé');
+                // Aucun texte posé sur un autre : le défaut de l'ancien panneau
+                ecran.querySelectorAll('.me-row, .mode-card, .menu-card').forEach((c) => { if (c.scrollHeight > c.clientHeight + 2 && !c.classList.contains('mode-card--lessons') && !c.classList.contains('mode-card--exercises')) d.push(`texte débordant : ${c.textContent.trim().slice(0, 30)}`); });
+                return [...new Set(d)];
+            }, onglet);
+            defauts.forEach((d) => verifier(false, `${nom} / ${onglet} : ${d}`));
+            verifier(true, '');
+            for (const s of ['.tab:not([aria-current])', '.tab[aria-current]', '#btn-coins', '#app-title', ...(onglet === 'me' ? ['.me-row-subtitle', '.me-class', '.me-section-title'] : []), ...(onglet === 'home' ? ['#mode-extras .mode-card-subtitle'] : [])]) {
+                const c = await page.evaluate(contraste, s);
+                verifier(c >= 4.5, `${nom} : ${s} contraste ${c.toFixed(1)}`);
+            }
+            if (process.env.SMOKE_UI_SHOTS) await page.screenshot({ path: path.join(process.env.SMOKE_UI_SHOTS, `menu-${theme}-${width}-${onglet}.png`) });
+        }
+        // Un exercice garde tout l'écran
+        await page.evaluate(demarrer, 'ce1-anglais-meteo');
+        verifier(!(await page.locator('#tab-bar').isVisible()), `${nom} : onglets visibles pendant un exercice`);
+        verifier(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${nom} : exercice trop large`);
+        if (process.env.SMOKE_UI_SHOTS) await page.screenshot({ path: path.join(process.env.SMOKE_UI_SHOTS, `menu-${theme}-${width}-exercice.png`) });
+        await page.evaluate(() => App.openTab('home'));
+    }
+
+    // Clavier, interrupteurs, retours
+    await page.locator('[data-tab="me"]').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(100);
+    verifier(await actif() === 'screen-me', `menu (${theme}) : Entrée n'ouvre pas l'onglet`);
+    const son = page.getByRole('switch', { name: /Sons/ });
+    await son.click();
+    verifier(await son.getAttribute('aria-checked') === 'false' && await page.evaluate(() => Storage.getPreference('sound_muted')) === true, `menu (${theme}) : interrupteur des sons`);
+    await page.getByRole('switch', { name: /Thème sombre/ }).click();
+    verifier(await page.evaluate(() => document.getElementById('app').classList.contains('theme-dark')) === !sombre, `menu (${theme}) : interrupteur du thème`);
+    for (const [ligne, ecran] of [[/Ma progression/, 'screen-progress'], [/Ma collection/, 'screen-collection'], [/Espace parents/, 'screen-parents-pin']]) {
+        await page.getByRole('button', { name: ligne }).first().click();
+        await page.waitForFunction((id) => document.querySelector('.screen.active')?.id === id, ecran, { timeout: 5000 }).catch(() => {});
+        verifier(await actif() === ecran, `menu (${theme}) : ${ligne} ouvre ${await actif()}`);
+        await page.click('#btn-back');
+        await page.waitForFunction(() => document.querySelector('.screen.active--back')?.id === 'screen-me', null, { timeout: 5000 }).catch(() => {});
+        verifier(await actif() === 'screen-me', `menu (${theme}) : retour depuis ${ecran}`);
+    }
+    await contexte.close();
+}
+
 // 127.0.0.2 : comme smoke-update.js, pour que le service worker reste actif.
 async function horsLigne(browser) {
     const contexte = await browser.newContext();
@@ -311,6 +406,8 @@ async function horsLigne(browser) {
         fichierLocal(browser),
         horsLigne(browser),
         ecouteAnglais(browser),
+        navigation(browser, false),
+        navigation(browser, true),
         ...[0, 1, 2, 3, 4].map((rang) => lisibilite(browser, rang))
     ];
     for (const r of await Promise.allSettled(taches)) if (r.status === 'rejected') erreurs.push(r.reason.message.split('\n')[0]);

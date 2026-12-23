@@ -8,12 +8,7 @@ const UI = {
     // Getters sécurisés (retournent null si élément absent)
     get screens() { return document.querySelectorAll('.screen'); },
     get btnBack() { return document.getElementById('btn-back'); },
-    get btnHome() { return document.getElementById('btn-home'); },
-    get navSheet() { return document.getElementById('nav-sheet'); },
-    get navSheetActions() { return document.getElementById('nav-sheet-actions'); },
-    lastFocusedElement: null,
-    navSheetHideTimer: null,
-    _navInitialized: false,
+    get tabBar() { return document.getElementById('tab-bar'); },
 
     /**
      * Gestionnaire d'affichage des écrans
@@ -53,10 +48,7 @@ const UI = {
         const model = {
             showBack: state.showBack !== false,
             backLabel: state.backLabel || '←',
-            backTitle: state.backTitle || 'Retour',
-            showMenu: state.showMenu !== false,
-            menuLabel: state.menuLabel || '☰',
-            menuTitle: state.menuTitle || 'Menu'
+            backTitle: state.backTitle || 'Retour'
         };
 
         if (this.btnBack) {
@@ -67,13 +59,27 @@ const UI = {
             this.btnBack.setAttribute('title', model.backTitle);
         }
 
-        if (this.btnHome) {
-            this.btnHome.style.visibility = model.showMenu ? 'visible' : 'hidden';
-            this.btnHome.disabled = !model.showMenu;
-            this.btnHome.textContent = model.menuLabel;
-            this.btnHome.setAttribute('aria-label', model.menuTitle);
-            this.btnHome.setAttribute('title', model.menuTitle);
+        // Barre d'onglets : `tab` vaut null là où elle gênerait (profils,
+        // exercice en cours, espace parents).
+        const tabBar = this.tabBar;
+        if (tabBar) {
+            tabBar.hidden = !state.tab;
+            tabBar.querySelectorAll('[data-tab]').forEach((button) => {
+                if (button.dataset.tab === state.tab) button.setAttribute('aria-current', 'page');
+                else button.removeAttribute('aria-current');
+            });
         }
+        document.getElementById('app')?.classList.toggle('has-tabs', !!state.tab);
+        const coins = document.getElementById('btn-coins');
+        if (coins) coins.hidden = !state.tab;
+        this.updateHeaderCoins();
+    },
+
+    updateHeaderCoins(count = Storage.getCoins()) {
+        const button = document.getElementById('btn-coins');
+        if (!button) return;
+        button.textContent = `🪙 ${count}`;
+        button.setAttribute('aria-label', `${count} pièce${count > 1 ? 's' : ''}, ouvrir le Grimoire`);
     },
 
     /**
@@ -97,86 +103,6 @@ const UI = {
             document.removeEventListener('keydown', onKeydown);
             if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
         };
-    },
-
-    openNavSheet(actions = []) {
-        if (!this.navSheet || !this.navSheetActions) return;
-        if (this.navSheetHideTimer) {
-            clearTimeout(this.navSheetHideTimer);
-            this.navSheetHideTimer = null;
-        }
-        this.navSheetActions.innerHTML = '';
-        this.lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-        const normalizedActions = Array.isArray(actions) ? actions : [];
-        normalizedActions.forEach((action) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'btn btn--soft nav-sheet-action';
-            if (action?.variant) button.classList.add(`nav-sheet-action--${action.variant}`);
-            const title = document.createElement('span');
-            title.className = 'nav-sheet-action-title';
-            title.textContent = action?.title || 'Action';
-            button.appendChild(title);
-            if (action?.subtitle) {
-                const subtitle = document.createElement('span');
-                subtitle.className = 'nav-sheet-action-subtitle';
-                subtitle.textContent = action.subtitle;
-                button.appendChild(subtitle);
-            }
-            button.onclick = () => {
-                this.closeNavSheet();
-                if (typeof action?.onSelect === 'function') action.onSelect();
-            };
-            this.navSheetActions.appendChild(button);
-        });
-
-        if (!normalizedActions.length) {
-            const empty = document.createElement('p');
-            empty.className = 'nav-sheet-empty';
-            empty.textContent = 'Aucune action disponible ici.';
-            this.navSheetActions.appendChild(empty);
-        }
-
-        this.navSheet.hidden = false;
-        this.navSheet.setAttribute('aria-hidden', 'false');
-        this.navSheet.classList.add('is-open');
-        const firstButton = this.navSheetActions.querySelector('button');
-        if (firstButton instanceof HTMLButtonElement) firstButton.focus();
-    },
-
-    closeNavSheet(refocus = true) {
-        if (!this.navSheet) return;
-        this.navSheet.classList.remove('is-open');
-        this.navSheet.setAttribute('aria-hidden', 'true');
-        this.navSheetHideTimer = setTimeout(() => {
-            if (this.navSheet && !this.navSheet.classList.contains('is-open')) {
-                this.navSheet.hidden = true;
-            }
-            this.navSheetHideTimer = null;
-        }, 190);
-        // refocus=false quand un changement d'écran suit immédiatement (goHome/goBack) :
-        // refocaliser un <button> d'un écran qui va disparaître casse la chaîne
-        // d'activation utilisateur attendue par iOS Safari pour le clavier virtuel
-        // du prochain input tapé (aucun souci sur Android).
-        if (refocus && this.lastFocusedElement && typeof this.lastFocusedElement.focus === 'function') {
-            this.lastFocusedElement.focus();
-        }
-        this.lastFocusedElement = null;
-    },
-
-    initNavSheet() {
-        if (this._navInitialized) return;
-        this._navInitialized = true;
-        const backdrop = document.getElementById('nav-sheet-backdrop');
-        const closeBtn = document.getElementById('nav-sheet-close');
-        if (backdrop) backdrop.onclick = () => this.closeNavSheet();
-        if (closeBtn) closeBtn.onclick = () => this.closeNavSheet();
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && this.navSheet && !this.navSheet.hidden) {
-                this.closeNavSheet();
-            }
-        });
     },
 
     updateHeader(text) {
@@ -881,6 +807,62 @@ const UI = {
         });
     },
 
+    /**
+     * Page « Moi ». `sections` : [{ title, rows: [{ icon, title, subtitle, onSelect, checked? }] }].
+     * Une ligne qui porte `checked` est un interrupteur ; les autres mènent ailleurs.
+     */
+    renderMe({ name, className, stats = [], sections = [] }) {
+        const container = document.getElementById('me-view');
+        if (!container) return;
+        const esc = (v) => this._escapeText(v);
+        container.innerHTML = `
+            <div class="me-card">
+                <div class="me-id">
+                    <strong class="me-name">${esc(name)}</strong>
+                    <span class="me-class">${esc(className)}</span>
+                </div>
+                <div class="me-stats">${stats.map((s) => `<span class="me-stat"><b>${esc(s.value)}</b>${esc(s.label)}</span>`).join('')}</div>
+            </div>
+            ${sections.map((section, i) => `
+                <section class="me-section" aria-labelledby="me-title-${i}">
+                    <h3 id="me-title-${i}" class="me-section-title">${esc(section.title)}</h3>
+                    <div class="me-rows"></div>
+                </section>`).join('')}`;
+
+        // L'avatar de l'en-tête porte déjà carte, accessoire et prestige : on le reprend tel quel.
+        const avatar = document.getElementById('header-avatar')?.cloneNode(true);
+        if (avatar) {
+            avatar.removeAttribute('id');
+            avatar.classList.add('me-avatar');
+            container.querySelector('.me-card').prepend(avatar);
+        }
+
+        container.querySelectorAll('.me-rows').forEach((list, i) => {
+            sections[i].rows.forEach((row) => {
+                const isSwitch = typeof row.checked === 'boolean';
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'me-row';
+                button.innerHTML = `
+                    <span class="me-row-icon" aria-hidden="true">${this.safeIcon(row.icon, '•')}</span>
+                    <span class="me-row-text">
+                        <span class="me-row-title">${esc(row.title)}</span>
+                        <span class="me-row-subtitle">${esc(row.subtitle || '')}</span>
+                    </span>
+                    <span class="${isSwitch ? 'me-switch' : 'me-row-arrow'}" aria-hidden="true">${isSwitch ? '' : '›'}</span>`;
+                if (isSwitch) {
+                    button.setAttribute('role', 'switch');
+                    button.setAttribute('aria-checked', String(row.checked));
+                }
+                button.onclick = () => {
+                    row.onSelect();
+                    if (isSwitch) button.setAttribute('aria-checked', String(button.getAttribute('aria-checked') !== 'true'));
+                };
+                list.appendChild(button);
+            });
+        });
+    },
+
     renderLesson(lesson, onContinue, context = {}) {
         const container = document.getElementById('lesson-view');
         const btn = document.getElementById('btn-lesson-exercises');
@@ -1213,15 +1195,12 @@ const UI = {
     // --- NAVIGATION & CLAVIERS ---
 
     initNavigation() {
-        this.initNavSheet();
-        if (this.btnHome) {
-            this.btnHome.onclick = () => {
-                if (window.App?.openNavMenu) window.App.openNavMenu();
-                else if (window.App?.goHome) window.App.goHome();
-                else this.showScreen('screen-profiles');
-            };
-        }
-        
+        this.tabBar?.querySelectorAll('[data-tab]').forEach((button) => {
+            button.onclick = () => window.App?.openTab?.(button.dataset.tab);
+        });
+        const coins = document.getElementById('btn-coins');
+        if (coins) coins.onclick = () => window.App?.openTab?.('grimoire');
+
         if (this.btnBack) {
             this.btnBack.onclick = () => {
                 if (window.App?.goBack) window.App.goBack();

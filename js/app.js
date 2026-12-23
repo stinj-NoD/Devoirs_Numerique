@@ -187,8 +187,6 @@ const App = {
         if (btnParentsGuide) btnParentsGuide.onclick = () => this.showGuide('screen-parents');
         const btnOpenGuide = get('btn-open-guide');
         if (btnOpenGuide) btnOpenGuide.onclick = () => this.showGuide('screen-profiles');
-        const btnOpenGrimoire = get('btn-open-grimoire');
-        if (btnOpenGrimoire) btnOpenGrimoire.onclick = () => this.showGrimoire();
         const btnOpenQuiz = get('btn-open-quiz');
         if (btnOpenQuiz) btnOpenQuiz.onclick = () => this.showQuizHome();
         const btnNews = get('btn-news');
@@ -637,7 +635,6 @@ const App = {
 
     goHome() {
         this.stopCurrentExercise();
-        UI.closeNavSheet?.(false);
         this.state.currentGrade = null;
         this.state.currentBrowseMode = null;
         this.state.currentSubject = null;
@@ -660,100 +657,115 @@ const App = {
             showBack: !isProfileRoot,
             backLabel: '←',
             backTitle: isGame ? 'Quitter cet exercice' : 'Retour',
-            showMenu: !isProfileRoot,
-            menuLabel: '☰',
-            menuTitle: 'Navigation'
+            tab: this.getTabForScreen(screenId)
         };
+    },
+
+    /** Onglet allumé pour un écran ; null = écran sans onglets. */
+    getTabForScreen(screenId) {
+        const browse = this.state.currentBrowseMode === 'lessons' ? 'learn' : 'train';
+        const tabs = {
+            'screen-grades': 'home', 'screen-mode': 'home',
+            'screen-champion-setup': 'home', 'screen-champion-results': 'home',
+            'screen-quiz-home': 'home', 'screen-quiz-results': 'home',
+            'screen-library': 'learn', 'screen-lesson': 'learn',
+            'screen-themes': browse, 'screen-levels': browse, 'screen-exercises': browse,
+            'screen-results': 'train',
+            'screen-grimoire': 'grimoire',
+            'screen-me': 'me', 'screen-progress': 'me', 'screen-collection': 'me'
+        };
+        return tabs[screenId] || null;
+    },
+
+    /** Change de rubrique. Sans classe choisie, on la demande puis on reprend où l'enfant allait. */
+    openTab(tab) {
+        this.stopCurrentExercise();
+        this.state.quiz = null;
+        this.state.pendingBrowseMode = null;
+
+        if (tab === 'grimoire') return this.showGrimoire();
+        if (tab === 'me') return this.showMeScreen();
+
+        const mode = { learn: 'lessons', train: 'exercises' }[tab];
+        return mode ? this.openBrowseMode(mode) : this.showHome();
+    },
+
+    showHome() {
+        const grade = this.state.currentGrade;
+        if (!grade) return this.loadGradesMenu();
+        this.state.currentBrowseMode = null;
+        this.state.currentSubject = null;
+        this.state.currentTheme = null;
+        this.state.currentLessonOrigin = null;
+        this.applyVisualContext();
+        UI.updateHeader(`${grade.title || grade.gradeId || 'Classe'}`);
+        return this.showBrowseModeMenu();
+    },
+
+    openBrowseMode(mode) {
+        const grade = this.state.currentGrade;
+        if (!grade) {
+            this.state.pendingBrowseMode = mode;
+            return this.loadGradesMenu();
+        }
+        UI.updateHeader(`${grade.title || grade.gradeId || 'Classe'}`);
+        this.state.currentSubject = null;
+        this.state.currentTheme = null;
+        this.applyVisualContext();
+        return this.selectBrowseMode(mode);
+    },
+
+    showMeScreen() {
+        const grade = this.state.currentGrade;
+        const streak = Storage.getStreak()?.current || 0;
+        const stars = Storage.getTotalStars();
+        const coins = Storage.getCoins();
+        const s = (n) => (n > 1 ? 's' : '');
+        const version = typeof window.APP_VERSION === 'string' ? `Version ${window.APP_VERSION}` : 'Chercher la dernière version';
+
+        UI.renderMe({
+            name: Storage.getCurrentUser() || 'Invité',
+            className: grade ? `Classe : ${grade.title || grade.gradeId}` : 'Classe à choisir',
+            stats: [
+                { value: stars, label: `étoile${s(stars)}` },
+                { value: coins, label: `pièce${s(coins)}` },
+                { value: streak, label: `jour${s(streak)} de suite` }
+            ],
+            sections: [
+                {
+                    title: 'Mon parcours',
+                    rows: [
+                        { icon: '📊', title: 'Ma progression', subtitle: 'Mes étoiles et mes scores', onSelect: () => this.openBrowseMode('progress') },
+                        { icon: '🏅', title: 'Ma collection', subtitle: 'Mes badges et mes cartes du monde', onSelect: () => this.showCollectionScreen() },
+                        { icon: '🎒', title: 'Changer de classe', subtitle: 'Du CP au CM2', onSelect: () => this.loadGradesMenu() },
+                        { icon: '👋', title: 'Changer de profil', subtitle: "Laisser la place à quelqu'un d'autre", onSelect: () => this.goHome() }
+                    ]
+                },
+                {
+                    title: 'Réglages',
+                    rows: [
+                        { icon: '🌙', title: 'Thème sombre', subtitle: 'Plus doux le soir', checked: !!Storage.getPreference('dark_mode'), onSelect: () => this.toggleDarkMode() },
+                        { icon: '🔔', title: 'Sons', subtitle: 'Quand la réponse est juste ou fausse', checked: !Storage.getPreference('sound_muted'), onSelect: () => this.toggleSoundMuted() },
+                        { icon: '✨', title: 'Animations', subtitle: 'Mouvements et effets', checked: !Storage.getPreference('reduced_motion'), onSelect: () => this.toggleReducedMotion() },
+                        { icon: '🎉', title: 'Récompenses', subtitle: 'Badges, confettis et défi du jour', checked: !Storage.getPreference('quiet_mode'), onSelect: () => this.toggleQuietMode() }
+                    ]
+                },
+                {
+                    title: 'Pour les adultes',
+                    rows: [
+                        { icon: '🔒', title: 'Espace parents', subtitle: 'Suivi protégé par un code', onSelect: () => this.openParentsGate('screen-me') },
+                        { icon: '🔄', title: "Mettre à jour l'application", subtitle: version, onSelect: () => this.forceAppUpdate() }
+                    ]
+                }
+            ]
+        });
+        UI.showScreen('screen-me');
     },
 
     confirmLeaveExercise() {
         const currentScreen = document.querySelector('.screen.active, .screen.active--back')?.id || '';
         if (currentScreen !== 'screen-game') return true;
         return confirm("Quitter cet exercice et perdre la progression en cours ?");
-    },
-
-    openNavMenu() {
-        const currentScreen = document.querySelector('.screen.active, .screen.active--back')?.id || '';
-        const actions = [];
-
-        if (currentScreen !== 'screen-profiles') {
-            actions.push({
-                title: 'Retour',
-                subtitle: currentScreen === 'screen-game' ? "Revenir sans terminer l'exercice" : 'Écran précédent',
-                onSelect: () => this.goBack()
-            });
-        }
-
-        if (this.state.currentGrade) {
-            actions.push({
-                title: 'Parcours',
-                subtitle: 'Revenir à la matière / aux thèmes',
-                onSelect: () => {
-                    if (!this.confirmLeaveExercise()) return;
-                    this.returnToThemes();
-                }
-            });
-            actions.push({
-                title: 'Changer de classe',
-                subtitle: 'Revenir au choix de classe',
-                onSelect: () => {
-                    if (!this.confirmLeaveExercise()) return;
-                    this.stopCurrentExercise();
-                    UI.showScreen('screen-grades');
-                }
-            });
-        }
-
-        actions.push({
-            title: 'Changer de profil',
-            subtitle: 'Retour à la sélection des profils',
-            variant: 'warning',
-            onSelect: () => {
-                if (!this.confirmLeaveExercise()) return;
-                this.goHome();
-            }
-        });
-
-        actions.push({
-            title: 'Espace parents',
-            subtitle: 'Suivi de progression protégé par code',
-            onSelect: () => {
-                if (!this.confirmLeaveExercise()) return;
-                this.openParentsGate();
-            }
-        });
-
-        actions.push({
-            title: Storage.getPreference('dark_mode') ? 'Mode clair' : 'Mode sombre',
-            subtitle: 'Changer l\'apparence de l\'application',
-            onSelect: () => this.toggleDarkMode()
-        });
-
-        actions.push({
-            title: Storage.getPreference('reduced_motion') ? 'Réactiver les animations' : 'Réduire les animations',
-            subtitle: 'Limiter les effets visuels et mouvements',
-            onSelect: () => this.toggleReducedMotion()
-        });
-
-        actions.push({
-            title: Storage.getPreference('sound_muted') ? 'Réactiver les sons' : 'Couper les sons',
-            subtitle: 'Sons de validation et de réussite',
-            onSelect: () => this.toggleSoundMuted()
-        });
-
-        actions.push({
-            title: Storage.getPreference('quiet_mode') ? 'Réactiver la gamification' : 'Mode sans distraction',
-            subtitle: 'Masquer badges, confettis et défi du jour',
-            onSelect: () => this.toggleQuietMode()
-        });
-
-        actions.push({
-            title: 'Mettre à jour l\'application',
-            subtitle: (typeof window.APP_VERSION === 'string' ? `Version actuelle : ${window.APP_VERSION} — ` : '') + 'forcer le téléchargement des dernières nouveautés',
-            onSelect: () => this.forceAppUpdate()
-        });
-
-        UI.openNavSheet?.(actions);
     },
 
     /**
@@ -873,26 +885,23 @@ const App = {
         if (this._goBackInFlight) return;
         if (!this.confirmLeaveExercise()) return;
         this._goBackInFlight = true;
-        UI.closeNavSheet?.(false);
         const wasChampionMode = !!this.state.championMode;
         const currentScreen = document.querySelector('.screen.active, .screen.active--back')?.id;
         this.stopCurrentExercise();
         const actions = {
-            'screen-progress': () => UI.showScreen('screen-mode'),
-            'screen-collection': () => UI.showScreen('screen-progress'),
-            'screen-parents-pin': () => this.renderProfilesScreen(),
-            'screen-parents': () => this.renderProfilesScreen(),
+            'screen-me': () => this.showHome(),
+            'screen-progress': () => this.showMeScreen(),
+            'screen-collection': () => this.showMeScreen(),
+            'screen-parents-pin': () => this.leaveParents(),
+            'screen-parents': () => this.leaveParents(),
             'screen-parents-program': () => UI.showScreen('screen-parents'),
             'screen-parents-guide': () => this.leaveGuide(),
-            'screen-grimoire': () => {
-                this.refreshCoinsDisplays();
-                UI.showScreen('screen-grades');
-            },
+            'screen-grimoire': () => this.showHome(),
             'screen-champion-setup': () => UI.showScreen('screen-mode'),
             'screen-champion-results': () => UI.showScreen('screen-mode'),
             'screen-quiz-home': () => {
                 this.state.quiz = null;
-                UI.showScreen('screen-grades');
+                return this.showHome();
             },
             'screen-quiz-play': () => {
                 this.state.quiz = null;
@@ -1114,8 +1123,6 @@ const App = {
             if (check && !check.valid) throw new Error(check.reason);
             this.applyVisualContext();
             UI.renderMenu('grades-list', d.grades, (g) => this.loadGrade(g));
-            const coinsEl = document.getElementById('grimoire-entry-coins');
-            if (coinsEl) coinsEl.textContent = `🪙 ${Storage.getCoins()}`;
             UI.renderStreakBanner(Storage.getStreak(), Storage.getPreference('quiet_mode'));
             this.refreshNewsBadge();
             UI.showScreen('screen-grades');
@@ -1141,7 +1148,10 @@ const App = {
             this.state.currentSubject = null;
             this.state.currentTheme = null;
             this.applyVisualContext();
-            this.showBrowseModeMenu();
+            const pending = this.state.pendingBrowseMode;
+            this.state.pendingBrowseMode = null;
+            if (pending) this.selectBrowseMode(pending);
+            else this.showBrowseModeMenu();
         } catch (e) {
             console.error(e);
             alert(`Impossible de charger ce niveau.\n${e.message || ""}`.trim());
@@ -1184,17 +1194,6 @@ const App = {
             });
         }
 
-        if (exercisesCount > 0) {
-            modes.push({
-                id: 'browse-progress',
-                mode: 'progress',
-                icon: '📊',
-                title: 'Ma progression',
-                subtitle: 'Mes étoiles et mes scores',
-                helper: 'Je regarde ce que j\'ai déjà réussi.'
-            });
-        }
-
         if (this.getAllNormalExercises().length >= 5) {
             modes.push({
                 id: 'browse-champion',
@@ -1217,6 +1216,15 @@ const App = {
             });
         }
 
+        modes.push({
+            id: 'browse-quiz',
+            mode: 'quiz',
+            icon: '🧠',
+            title: 'Le Grand Quiz',
+            subtitle: 'Culture générale, en famille',
+            helper: "Je défie quelqu'un de la maison."
+        });
+
         const weakCount = this.getWeakExercises().length;
         if (weakCount > 0) {
             modes.push({
@@ -1229,7 +1237,10 @@ const App = {
             });
         }
 
-        UI.renderBrowseModes(modes, (entry) => this.selectBrowseMode(entry.mode));
+        const isMain = (entry) => entry.mode === 'lessons' || entry.mode === 'exercises';
+        const onSelect = (entry) => this.selectBrowseMode(entry.mode);
+        UI.renderBrowseModes(modes.filter(isMain), onSelect);
+        UI.renderBrowseModes(modes.filter((entry) => !isMain(entry)), onSelect, 'mode-extras');
         UI.showScreen('screen-mode');
     },
 
@@ -1371,7 +1382,8 @@ const App = {
         { version: 5, icon: '🚀', text: "L'application démarre bien plus vite, et tu peux répondre avec le clavier de l'ordinateur." },
         { version: 5, icon: '🌱', text: "En CP, CE1 et CE2 : suites de nombres, monuments, symboles de la République, naissance des animaux…" },
         { version: 5, icon: '🎓', text: "En CM1 et CM2 : comparer des fractions, le hasard, le conditionnel, la Renaissance, le cycle de l'eau…" },
-        { version: 6, icon: '💬', text: "L'anglais arrive, du CP au CM2 : touche un mot, écoute-le et répète !" }
+        { version: 6, icon: '💬', text: "L'anglais arrive, du CP au CM2 : touche un mot, écoute-le et répète !" },
+        { version: 7, icon: '🧭', text: "Nouveau menu : tes cinq rubriques sont toujours sous la main, et tes réglages sont dans « Moi »." }
     ],
 
     get latestNewsVersion() {
@@ -1414,6 +1426,10 @@ const App = {
     selectBrowseMode(mode) {
         if (mode === 'progress') {
             this.showProgressScreen();
+            return;
+        }
+        if (mode === 'quiz') {
+            this.showQuizHome();
             return;
         }
         if (mode === 'champion') {

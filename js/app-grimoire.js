@@ -188,8 +188,7 @@ Object.assign(App, {
     // ou dépense de pièces.
     refreshCoinsDisplays() {
         const coins = Storage.getCoins();
-        const entry = document.getElementById('grimoire-entry-coins');
-        if (entry) entry.textContent = `🪙 ${coins}`;
+        UI.updateHeaderCoins(coins);
         UI.updateGrimoireCoins(coins);
     },
 
