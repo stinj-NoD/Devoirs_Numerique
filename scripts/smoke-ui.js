@@ -1,0 +1,266 @@
+/*
+ * smoke-ui.js — ce que l'enfant voit et touche, contrôlé dans un vrai navigateur.
+ *
+ * Vérifie, sur téléphone clair, téléphone sombre et ordinateur :
+ *   - aucun écran ne déborde en largeur, aucun bouton visible sans nom ;
+ *   - le titre et le sous-titre d'une leçon sont lisibles (contraste ≥ 4,5) ;
+ *   - la leçon précède la liste des autres leçons ;
+ *   - le clavier physique répond comme le clavier affiché ;
+ *   - la touche virgule est absente au CP et présente au CM1 ;
+ *   - data-bundle.js n'est PAS chargé en ligne, mais l'est en file:// ;
+ *   - chaque exercice des 5 niveaux est lisible (contraste ≥ 4,5) et tient en
+ *     largeur sur téléphone, en thème clair et sombre ;
+ *   - l'application démarre et joue sans réseau, une fois installée.
+ *
+ * Même convention que smoke-exercises.js (Playwright du cache npx).
+ * Attendu : SMOKE_UI_OK.
+ */
+'use strict';
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { pathToFileURL } = require('url');
+const { chromium } = require('playwright');
+
+const ROOT = path.join(__dirname, '..');
+const PORT = Number(process.env.SMOKE_UI_PORT || 8907);
+const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
+const erreurs = [];
+let verifies = 0;
+const verifier = (ok, message) => { verifies++; if (!ok) erreurs.push(message); };
+
+const serveur = http.createServer((req, res) => {
+    const url = decodeURIComponent(req.url.split('?')[0]);
+    const file = path.join(ROOT, url === '/' ? 'index.html' : url);
+    if (!file.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }
+    fs.readFile(file, (err, data) => {
+        res.writeHead(err ? 404 : 200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
+        res.end(err ? '404' : data);
+    });
+});
+
+// Exécutées dans la page
+const ouvrirNiveau = async (id) => {
+    const index = await App.fetchJson('data/index.json');
+    await App.loadGrade(index.grades.find((g) => g.id === id));
+};
+const demarrer = async (id) => {
+    for (const s of App.state.currentGrade.subjects) for (const t of s.subthemes) {
+        const e = (t.exercises || []).find((x) => x.id === id), l = (t.lessons || []).find((x) => x.id === id);
+        if (!e && !l) continue;
+        App.state.currentSubject = s; App.state.currentTheme = t;
+        if (e) await App.startExercise(e); else App.startLesson(l);
+        return true;
+    }
+    return false;
+};
+const inspecter = () => {
+    const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+    return {
+        debord: document.documentElement.scrollWidth - innerWidth,
+        sansNom: [...document.querySelectorAll('button')].filter((b) => visible(b) && !(b.getAttribute('aria-label') || b.textContent).trim()).length
+    };
+};
+// Contraste réel : premier fond opaque trouvé en remontant (dégradé : première couleur)
+const contraste = (selecteur) => {
+    const e = document.querySelector(selecteur); if (!e) return 0;
+    const lire = (s) => (s.match(/rgba?\([^)]+\)/) || [''])[0].match(/[\d.]+/g)?.map(Number);
+    const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    let n = e, fond = null;
+    while (n && !fond) {
+        const st = getComputedStyle(n);
+        for (const v of [st.backgroundColor, st.backgroundImage]) { const c = lire(v); if (c && (c[3] === undefined || c[3] > 0.9)) fond = c; }
+        n = n.parentElement;
+    }
+    const a = lum(lire(getComputedStyle(e).color)), b = lum(fond || [255, 255, 255]);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+};
+
+async function parcours(browser, { nom, width, height, sombre }) {
+    const contexte = await browser.newContext({ viewport: { width, height } });
+    const page = await contexte.newPage();
+    page.on('pageerror', (e) => erreurs.push(`${nom} : erreur JS ${e.message}`));
+    await page.goto(`http://localhost:${PORT}/`);
+    // En local, bootstrap.js recharge la page une fois : attendre que ce soit fait.
+    await page.waitForTimeout(1500);
+    await page.waitForFunction(() => window.App && window.Storage && window.UI);
+    await page.evaluate((d) => { Storage.addProfile('Test'); Storage.setCurrentUser('Test'); Storage.setPreference('dark_mode', d); App.applyPreferences(); }, sombre);
+
+    const ecran = async (libelle) => {
+        const r = await page.evaluate(inspecter);
+        verifier(r.debord <= 0, `${nom} / ${libelle} : déborde de ${r.debord} px`);
+        verifier(r.sansNom === 0, `${nom} / ${libelle} : ${r.sansNom} bouton(s) sans nom`);
+        if (process.env.SMOKE_UI_SHOTS) {
+            await page.waitForTimeout(400);
+            await page.screenshot({ path: path.join(process.env.SMOKE_UI_SHOTS, `${nom}-${libelle}.png`) });
+        }
+    };
+
+    await page.evaluate(() => App.loadGradesMenu()); await ecran('1-classes');
+    await page.evaluate(ouvrirNiveau, 'cp'); await ecran('2-parcours');
+    await page.evaluate(() => App.showProgressScreen()); await ecran('3-progression');
+    await page.evaluate(() => App.showGrimoire()); await page.waitForTimeout(300); await ecran('4-grimoire');
+
+    verifier(await page.evaluate(demarrer, 'cp-lesson-solides'), 'leçon témoin absente'); await ecran('5-lecon');
+    for (const s of ['.lesson-card-title', '.lesson-card-subtitle', '.lesson-chip']) {
+        const c = await page.evaluate(contraste, s);
+        verifier(c >= 4.5, `${nom} : ${s} contraste ${c.toFixed(1)} (4,5 attendu)`);
+    }
+    verifier(await page.evaluate(() => {
+        const corps = document.querySelector('.lesson-card-body'), liste = document.querySelector('.lesson-outline');
+        return !!corps && !!liste && !!(corps.compareDocumentPosition(liste) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }), `${nom} : la liste des leçons passe avant la leçon`);
+
+    await page.evaluate(demarrer, 'add-1'); await ecran('6-calcul');
+    const fond = await page.evaluate(() => getComputedStyle(document.querySelector('.exercise-surface--formula')).backgroundImage);
+    verifier(!sombre || !fond.includes('255, 255, 255'), `${nom} : cadre blanc autour du calcul`);
+    verifier(await page.locator('.key-comma').count() === 0, `${nom} : virgule affichée au CP`);
+    // Réponse juste, tapée au clavier physique
+    const avant = await page.evaluate(() => App.state.currentQuestion);
+    const attendu = await page.evaluate(() => String(App.state.problemData.answer));
+    await page.keyboard.type('9'); await page.keyboard.press('Backspace'); await page.keyboard.type(attendu);
+    const saisi = await page.evaluate(() => document.getElementById('user-answer').textContent.trim());
+    verifier(saisi === attendu, `${nom} : clavier physique, « ${saisi} » saisi au lieu de « ${attendu} »`);
+    await page.keyboard.press('Enter');
+    const passe = await page.waitForFunction((n) => App.state.currentQuestion > n, avant, { timeout: 5000 }).then(() => true, () => false);
+    verifier(passe, `${nom} : Entrée ne valide pas la réponse`);
+    verifier(await page.evaluate(() => App.state.score) >= 1, `${nom} : bonne réponse au clavier non comptée`);
+
+    // QCM : la touche « n » choisit la n-ième réponse
+    await page.evaluate(demarrer, 'cp-suites-nombres'); await ecran('7-qcm');
+    const ecart = await page.evaluate(() => {
+        const c = document.querySelector('.factual-card').getBoundingClientRect(), z = document.querySelector('.game-zone').getBoundingClientRect();
+        return Math.abs((c.left + c.right) - (z.left + z.right)) / 2;
+    });
+    verifier(ecart <= 2, `${nom} : carte de question décentrée de ${Math.round(ecart)} px`);
+    const q = await page.evaluate(() => ({ n: App.state.currentQuestion, rang: [...document.querySelectorAll('#keyboard-num .key')].findIndex((k) => k.dataset.val === String(App.state.problemData.answer)) }));
+    const score = await page.evaluate(() => App.state.score);
+    await page.keyboard.press(String(q.rang + 1));
+    const choisi = await page.waitForFunction((n) => App.state.currentQuestion > n, q.n, { timeout: 5000 }).then(() => true, () => false);
+    verifier(choisi && await page.evaluate(() => App.state.score) === score + 1, `${nom} : touche ${q.rang + 1} sans effet sur le QCM`);
+
+    // Fin de série : le titre et le score restent lisibles dans les deux thèmes
+    for (let i = 0; i < 15 && await page.evaluate(() => document.querySelector('.screen.active').id === 'screen-game'); i++) {
+        const etat = await page.evaluate(() => ({ n: App.state.currentQuestion, rang: [...document.querySelectorAll('#keyboard-num .key')].findIndex((k) => k.dataset.val === String(App.state.problemData.answer)) }));
+        await page.keyboard.press(String(etat.rang + 1));
+        await page.waitForFunction((n) => App.state.currentQuestion > n || document.querySelector('.screen.active').id !== 'screen-game', etat.n, { timeout: 5000 }).catch(() => {});
+    }
+    verifier(await page.evaluate(() => document.querySelector('.screen.active').id) === 'screen-results', `${nom} : la série ne se termine pas`);
+    await ecran('7b-resultat');
+    for (const s of ['#result-title', '#result-lead', '#result-score']) {
+        const c = await page.evaluate(contraste, s);
+        verifier(c >= 4.5, `${nom} : ${s} contraste ${c.toFixed(1)} (4,5 attendu)`);
+    }
+
+    await page.evaluate(ouvrirNiveau, 'cm1');
+    await page.evaluate(demarrer, 'cm1-additions-de-tete');
+    verifier(await page.locator('.key-comma').count() === 1, `${nom} : virgule absente au CM1`);
+    await page.evaluate(ouvrirNiveau, 'cm2');
+    await page.evaluate(demarrer, 'cm2-sciences-digestion-circulation'); await ecran('8-qcm-long');
+    await page.evaluate(ouvrirNiveau, 'ce1');
+    await page.evaluate(demarrer, 'ce1-geo-deplacements-quadrillage'); await ecran('9-quadrillage');
+
+    // On juge la page finale : le rechargement forcé du mode développement coupe
+    // des lectures en cours, ce qui déclenche (à raison) le repli sur le bundle.
+    verifier(await page.evaluate(() => !window.DataBundle), `${nom} : data-bundle.js chargé en ligne`);
+    await contexte.close();
+}
+
+async function fichierLocal(browser) {
+    const page = await (await browser.newContext()).newPage();
+    page.on('pageerror', (e) => erreurs.push(`file:// : erreur JS ${e.message}`));
+    await page.goto(pathToFileURL(path.join(ROOT, 'index.html')).href);
+    await page.waitForFunction(() => window.App && window.Storage && window.UI);
+    await page.evaluate(() => { Storage.addProfile('Test'); Storage.setCurrentUser('Test'); });
+    await page.evaluate(ouvrirNiveau, 'cm2');
+    verifier(await page.evaluate(() => App.state.currentGrade.subjects.length) > 0, 'file:// : niveau CM2 vide');
+    verifier(await page.evaluate(demarrer, 'cm2-emc-nationalite-citoyennete'), 'file:// : exercice introuvable (bundle périmé ?)');
+    verifier(await page.evaluate(() => !!App.state.problemData), 'file:// : exercice non démarré');
+}
+
+// Tous les exercices d'un niveau, sur téléphone : aucun débordement, aucun texte
+// sous 4,5 de contraste, dans les deux thèmes.
+async function lisibilite(browser, rang) {
+    const contexte = await browser.newContext({ viewport: { width: 375, height: 740 } });
+    const page = await contexte.newPage();
+    await page.goto(`http://localhost:${PORT}/`);
+    await page.waitForTimeout(1500);
+    await page.waitForFunction(() => window.App && window.Storage && window.UI);
+    for (const sombre of [false, true]) {
+        const r = await page.evaluate(async ([rang, sombre]) => {
+            if (!Storage.getCurrentUser()) { Storage.addProfile('Test'); Storage.setCurrentUser('Test'); }
+            Storage.setPreference('dark_mode', sombre); App.applyPreferences();
+            const index = await App.fetchJson('data/index.json');
+            await App.loadGrade(index.grades[rang]);
+            const couleurs = (s) => (s.match(/(?:rgba?|color\(srgb)[^)]*\)/g) || []).map((c) => {
+                const v = c.replace('srgb', '').match(/[\d.]+/g).map(Number);
+                return c.startsWith('color') ? v.map((x, i) => (i < 3 ? x * 255 : x)) : v;
+            });
+            const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+            const defauts = new Map(); let testes = 0;
+            const noter = (cle, id) => { if (!defauts.has(cle)) defauts.set(cle, id); };
+            for (const s of App.state.currentGrade.subjects) for (const t of s.subthemes) for (const e of t.exercises || []) {
+                App.state.currentSubject = s; App.state.currentTheme = t;
+                await App.startExercise(e); testes++;
+                if (document.documentElement.scrollWidth > innerWidth) noter('débordement horizontal', e.id);
+                for (const el of document.querySelectorAll('#screen-game *')) {
+                    if (el.closest('svg') || el.disabled) continue;
+                    if (![...el.childNodes].some((n) => n.nodeType === 3 && /[\p{L}\d]/u.test(n.textContent))) continue;
+                    const boite = el.getBoundingClientRect(); if (boite.width < 4 || boite.height < 4) continue;
+                    let n = el, fond = null;
+                    while (n && !fond) {
+                        const st = getComputedStyle(n);
+                        fond = [...couleurs(st.backgroundImage), ...couleurs(st.backgroundColor)].find((c) => c[3] === undefined || c[3] > 0.9);
+                        n = n.parentElement;
+                    }
+                    const a = lum(couleurs(getComputedStyle(el).color)[0]), b = lum(fond || [255, 255, 255]);
+                    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+                    if (ratio < 4.5) noter(`contraste ${ratio.toFixed(1)} sur « ${el.className || el.tagName} »`, e.id);
+                }
+            }
+            return { niveau: index.grades[rang].id, testes, defauts: [...defauts] };
+        }, [rang, sombre]);
+        verifier(r.testes > 100, `lisibilité ${r.niveau} : ${r.testes} exercices seulement`);
+        verifier(!r.defauts.length, r.defauts.map(([cle, id]) => `${r.niveau} ${sombre ? 'sombre' : 'clair'} : ${cle} (ex. ${id})`).join('\n  '));
+    }
+    await contexte.close();
+}
+
+// 127.0.0.2 : comme smoke-update.js, pour que le service worker reste actif.
+async function horsLigne(browser) {
+    const contexte = await browser.newContext();
+    const page = await contexte.newPage();
+    page.on('pageerror', (e) => erreurs.push(`hors ligne : erreur JS ${e.message}`));
+    await page.goto(`http://127.0.0.2:${PORT}/`);
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await contexte.setOffline(true);
+    await page.reload();
+    await page.waitForFunction(() => window.App && window.Storage && window.UI);
+    await page.evaluate(() => { Storage.addProfile('Test'); Storage.setCurrentUser('Test'); });
+    for (const [niveau, id] of [['cp', 'cp-suites-nombres'], ['cm2', 'cm2-emc-nationalite-citoyennete']]) {
+        await page.evaluate(ouvrirNiveau, niveau);
+        verifier(await page.evaluate(demarrer, id) && await page.evaluate(() => !!App.state.problemData), `hors ligne : ${id} injouable`);
+    }
+    verifier(await page.evaluate(() => !window.DataBundle), 'hors ligne : données absentes du précache (repli sur le bundle)');
+    await contexte.close();
+}
+
+(async () => {
+    await new Promise((resolve, reject) => { serveur.on('error', reject); serveur.listen(PORT, resolve); });
+    const browser = await chromium.launch();
+    const taches = [
+        parcours(browser, { nom: 'telephone', width: 375, height: 740, sombre: false }),
+        parcours(browser, { nom: 'telephone-sombre', width: 375, height: 740, sombre: true }),
+        parcours(browser, { nom: 'ordinateur', width: 1280, height: 800, sombre: false }),
+        fichierLocal(browser),
+        horsLigne(browser),
+        ...[0, 1, 2, 3, 4].map((rang) => lisibilite(browser, rang))
+    ];
+    for (const r of await Promise.allSettled(taches)) if (r.status === 'rejected') erreurs.push(r.reason.message.split('\n')[0]);
+    await browser.close(); serveur.close();
+    erreurs.forEach((e) => console.log('✗ ' + e));
+    console.log(`${verifies} vérifications, ${erreurs.length} en échec`);
+    console.log(erreurs.length || !verifies ? 'SMOKE_UI_FAILED' : 'SMOKE_UI_OK');
+    process.exit(erreurs.length || !verifies ? 1 : 0);
+})();

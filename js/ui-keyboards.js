@@ -33,6 +33,8 @@ const UIKeyboards = {
         numKb.style.display = "none";
         if (boolKb) boolKb.style.display = "none";
         if (answerZone) answerZone.style.display = "flex";
+        numKb.dataset.layout = (type === 'boolean' || type === 'qcm') ? 'choices' : 'keys';
+        numKb.classList.remove('is-long-choices');
 
         try {
             if (type === "boolean" || type === "qcm") {
@@ -85,7 +87,11 @@ const UIKeyboards = {
             `<button class="btn key" data-val="${this._safeAttr(v)}">${this._escape(v)}</button>`
         ).join("");
 
-        html += `<button class="btn key key-comma" data-val=",">,</button>`;
+        // Au CP, aucun nombre à virgule : la touche ne ferait que tromper l'enfant.
+        const gradeId = window.App?.state?.currentGrade?.gradeId;
+        html += gradeId === 'cp'
+            ? `<span class="key-spacer" aria-hidden="true"></span>`
+            : `<button class="btn key key-comma" data-val="," aria-label="Virgule">,</button>`;
         html += `<button class="btn key" data-val="0">0</button>`;
         html += `<button class="btn btn--danger key del key-delete" data-val="backspace" aria-label="Effacer">&#9003;</button>`;
         html += `<button class="btn btn--success key action ok key-ok key-ok-wide" data-val="ok" aria-label="Valider la réponse">OK</button>`;
@@ -190,9 +196,10 @@ const UIKeyboards = {
         const kb = document.getElementById('keyboard-num');
         if (!kb || !Array.isArray(choices) || choices.length === 0) return;
 
-        // Use 2 columns when any label is long (> 18 chars) or there are more than 3 choices,
-        // to prevent text overflow on narrow screens.
-        const hasLongLabel = choices.some(v => String(v).length > 18);
+        // Libellés longs : 2 colonnes sur grand écran, une seule sur téléphone (voir
+        // .is-long-choices), pour garder un texte lisible sans le rétrécir.
+        const hasLongLabel = choices.some(v => String(v).length > 12);
+        kb.classList.toggle('is-long-choices', hasLongLabel);
         const cols = (choices.length > 3 || hasLongLabel) ? 2 : Math.min(choices.length, 3);
         kb.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
         kb.style.gap = "10px";

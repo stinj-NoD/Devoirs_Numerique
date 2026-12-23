@@ -576,17 +576,9 @@ const UI = {
         if (!container) return;
         container.innerHTML = "";
         const menuVariant = (id || '').replace('-list', '');
-        const menuKicker = menuVariant === 'grades'
-            ? 'Classe'
-            : menuVariant === 'themes'
-                ? 'Matière'
-                : menuVariant === 'library'
-                    ? 'Leçon'
-                : menuVariant === 'levels'
-                    ? 'Sous-thème'
-                    : menuVariant === 'exercises'
-                        ? 'À faire'
-                        : '';
+        // Le titre de l'écran dit déjà « Choisis une matière » : la pastille ne sert
+        // qu'à donner un état, donc uniquement sur les exercices.
+        const showStatus = menuVariant === 'exercises';
 
         let sectionIndex = -1;
         (data || []).forEach(item => {
@@ -612,12 +604,14 @@ const UI = {
             // Accès sécurisé au Storage
             let stars = 0;
             let needsReview = false;
+            let isDone = false;
             try {
                 if (Storage.getRecord) {
                     const gradeId = window.App?.state?.currentGrade?.gradeId || null;
                     const record = Storage.getRecord(item.id, gradeId);
                     if (record) {
                         stars = record.stars || 0;
+                        isDone = true;
                         needsReview = typeof record.lastPercent === 'number' && record.lastPercent < 50;
                     }
                 }
@@ -633,15 +627,16 @@ const UI = {
                 : "";
             const badgeHtml = bonusBadgeHtml || (item.kind === 'lesson'
                 ? `<div class="menu-badge menu-badge--lesson">Leçon</div>`
-                : menuVariant === 'exercises'
-                    ? `<div class="menu-badge menu-badge--exercise">Exercice</div>`
-                    : "");
+                : "");
+            const menuKicker = !showStatus ? '' : (isDone ? 'Déjà fait' : 'À faire');
+            const footerHtml = `${reviewBadgeHtml}${badgeHtml}${starsHtml}`;
 
             const itemTitle = isLockedBonus ? 'Exercice bonus' : (item.title || item.nom || 'Exercice');
             const itemSubtitle = isLockedBonus ? 'Termine les autres exercices pour le débloquer' : item.subtitle;
             const ariaParts = [itemTitle];
             if (itemSubtitle) ariaParts.push(itemSubtitle);
             if (stars > 0 && !isLockedBonus) ariaParts.push(`${stars} étoile${stars > 1 ? 's' : ''} sur 3`);
+            if (showStatus && !isLockedBonus) ariaParts.push(isDone ? 'déjà fait' : 'à faire');
             if (needsReview && !isLockedBonus) ariaParts.push('à revoir');
             if (isLockedBonus) ariaParts.push('verrouillé');
 
@@ -652,13 +647,9 @@ const UI = {
             if (isLockedBonus) card.setAttribute('aria-disabled', 'true');
             card.innerHTML = `
                 <span class="card-icon" aria-hidden="true">${isLockedBonus ? '🔒' : this.safeIcon(this.resolveMenuIcon(item, menuVariant), '\u{1F4DD}')}</span>
-                ${menuKicker && !isLockedBonus ? `<span class="menu-card-kicker">${menuKicker}</span>` : ''}
+                ${menuKicker && !isLockedBonus ? `<span class="menu-card-kicker${isDone ? ' is-done' : ''}">${menuKicker}</span>` : ''}
                 ${this.buildCardContent(itemTitle, itemSubtitle)}
-                <div class="menu-card-footer">
-                    ${reviewBadgeHtml}
-                    ${badgeHtml}
-                    ${starsHtml}
-                </div>`;
+                ${footerHtml ? `<div class="menu-card-footer">${footerHtml}</div>` : ''}`;
             card.onclick = () => { if (!isLockedBonus) callback(item); };
             container.appendChild(card);
         });
@@ -942,19 +933,19 @@ const UI = {
 
         container.innerHTML = `
             <article class="lesson-card">
-                <header class="lesson-card-header">
+                <div class="lesson-card-header">
                     <div class="lesson-eyebrow">Leçon</div>
                     <h3 class="lesson-card-title">${this._escapeText(lesson?.title || 'Leçon')}</h3>
                     ${lesson?.subtitle ? `<p class="lesson-card-subtitle">${this._escapeText(lesson.subtitle)}</p>` : ''}
                     ${chips ? `<div class="lesson-chips">${chips}</div>` : ''}
-                </header>
-                ${outlineHtml}
+                </div>
                 <section class="lesson-summary">
                     <div class="lesson-summary-icon">🧭</div>
                     <p class="lesson-summary-text">${summaryText}</p>
                 </section>
                 <div class="lesson-card-body">${blocksHtml}</div>
                 ${this.renderLessonCheck(checkBlocks, alreadyCompleted)}
+                ${outlineHtml}
             </article>
         `;
 
@@ -1995,6 +1986,9 @@ const UI = {
     },
 
     launchCelebration(subject = null) {
+        // Les confettis sont posés sur <body>, hors de #app : la règle CSS du mode
+        // sans distraction ne les atteint pas.
+        if (Storage.getPreference('quiet_mode')) return;
         const theme = this._celebrationThemes[subject] || null;
         const colors = theme?.colors
             || ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];

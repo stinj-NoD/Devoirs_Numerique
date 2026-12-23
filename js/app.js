@@ -148,6 +148,8 @@ const App = {
             };
         }
 
+        document.addEventListener('keydown', (event) => this.handlePhysicalKey(event));
+
         // Navigation retour
         const btnRes = get('btn-results-menu');
         if (btnRes) btnRes.onclick = () => this.returnToThemes();
@@ -219,108 +221,118 @@ const App = {
         return { spelling, conjugation, homophones, grammar, reading };
     },
 
-    async fetchJson(paths) {
-        const list = Array.isArray(paths) ? paths : [paths];
-        let lastError = null;
-        const useBundledFirst = window.location.protocol === 'file:';
-
-        for (const path of list) {
-            const readBundled = () => {
-                const normalizedPath = (path || "").toString().replace(/\\/g, '/').replace(/^\.\//, '');
-                const bundleKeys = [path, normalizedPath, `./${normalizedPath}`];
-
-                for (const key of bundleKeys) {
-                    const bundled = window.DataBundle?.[key];
-                    if (!bundled) continue;
-
-                    const binary = window.atob(bundled);
-                    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-                    const jsonText = new TextDecoder('utf-8').decode(bytes).replace(/^\uFEFF/, '');
-                    return JSON.parse(jsonText);
-                }
-
-                return null;
-            };
-
-            if (useBundledFirst) {
-                const bundledData = readBundled();
-                if (bundledData) return bundledData;
-            }
-
-            try {
-                const response = await fetch(path);
-                if (!response.ok) throw new Error(`Erreur réseau ${path}`);
-                const jsonText = (await response.text()).replace(/^\uFEFF/, '');
-                return JSON.parse(jsonText);
-            } catch (error) {
-                lastError = error;
-                if (!useBundledFirst) {
-                    try {
-                        const bundledData = readBundled();
-                        if (bundledData) return bundledData;
-                    } catch (bundleError) {
-                        lastError = bundleError;
-                    }
-                }
-            }
+    /**
+     * Charge js/data-bundle.js (≈ 12 Mo) seulement quand il sert : en file://,
+     * où fetch() est interdit, ou en secours si le réseau échoue. Le charger à
+     * chaque démarrage retardait l'application de plusieurs secondes sur un
+     * téléphone, pour des données jamais lues en ligne.
+     */
+    ensureDataBundle() {
+        if (window.DataBundle?.__meta) return Promise.resolve(true);
+        if (!this._dataBundlePromise) {
+            this._dataBundlePromise = new Promise((resolve) => {
+                const script = document.createElement('script');
+                script.src = 'js/data-bundle.js';
+                script.onload = () => resolve(true);
+                script.onerror = () => {
+                    // Un échec réseau n'est pas définitif : on pourra réessayer.
+                    script.remove();
+                    this._dataBundlePromise = null;
+                    resolve(false);
+                };
+                document.head.appendChild(script);
+            });
         }
-
-        if (window.location.protocol === 'file:') {
-            throw new Error("Chargement impossible en mode fichier local sans données embarquées.");
-        }
-
-        throw lastError || new Error("Chargement JSON impossible");
+        return this._dataBundlePromise;
     },
 
-    async fetchText(paths) {
+    async _readBundledText(path) {
+        if (!(await this.ensureDataBundle())) return null;
+        const normalizedPath = (path || '').toString().replace(/\\/g, '/').replace(/^\.\//, '');
+        const bundled = window.DataBundle?.[path] || window.DataBundle?.[normalizedPath];
+        if (!bundled) return null;
+        const bytes = Uint8Array.from(window.atob(bundled), (char) => char.charCodeAt(0));
+        return new TextDecoder('utf-8').decode(bytes);
+    },
+
+    /** Lecture d'une ressource de data/ : réseau d'abord en ligne, bundle d'abord en file://. */
+    async _fetchResource(paths, parse, label) {
         const list = Array.isArray(paths) ? paths : [paths];
+        const isLocalFile = window.location.protocol === 'file:';
+        const clean = (text) => parse(text.replace(/^\uFEFF/, ''));
+        const fromNetwork = async (path) => {
+            const response = await fetch(path);
+            if (!response.ok) throw new Error(`Erreur réseau ${path}`);
+            return clean(await response.text());
+        };
+        const fromBundle = async (path) => {
+            const text = await this._readBundledText(path);
+            if (text === null) throw new Error(`Absent des données embarquées : ${path}`);
+            return clean(text);
+        };
+        const sources = isLocalFile ? [fromBundle, fromNetwork] : [fromNetwork, fromBundle];
         let lastError = null;
-        const useBundledFirst = window.location.protocol === 'file:';
 
         for (const path of list) {
-            const readBundled = () => {
-                const normalizedPath = (path || "").toString().replace(/\\/g, '/').replace(/^\.\//, '');
-                const bundleKeys = [path, normalizedPath, `./${normalizedPath}`];
-
-                for (const key of bundleKeys) {
-                    const bundled = window.DataBundle?.[key];
-                    if (!bundled) continue;
-
-                    const binary = window.atob(bundled);
-                    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-                    return new TextDecoder('utf-8').decode(bytes).replace(/^﻿/, '');
-                }
-
-                return null;
-            };
-
-            if (useBundledFirst) {
-                const bundledText = readBundled();
-                if (bundledText) return bundledText;
-            }
-
-            try {
-                const response = await fetch(path);
-                if (!response.ok) throw new Error(`Erreur réseau ${path}`);
-                return (await response.text()).replace(/^﻿/, '');
-            } catch (error) {
-                lastError = error;
-                if (!useBundledFirst) {
-                    try {
-                        const bundledText = readBundled();
-                        if (bundledText) return bundledText;
-                    } catch (bundleError) {
-                        lastError = bundleError;
-                    }
+            for (const read of sources) {
+                try {
+                    return await read(path);
+                } catch (error) {
+                    lastError = error;
                 }
             }
         }
 
-        if (window.location.protocol === 'file:') {
+        if (isLocalFile) {
             throw new Error("Chargement impossible en mode fichier local sans données embarquées.");
         }
+        throw lastError || new Error(`Chargement ${label} impossible`);
+    },
 
-        throw lastError || new Error("Chargement texte impossible");
+    fetchJson(paths) {
+        return this._fetchResource(paths, JSON.parse, 'JSON');
+    },
+
+    fetchText(paths) {
+        return this._fetchResource(paths, (text) => text, 'texte');
+    },
+
+    /**
+     * Clavier physique (ordinateur, tablette avec clavier) : chaque touche
+     * actionne la touche correspondante du clavier affiché. Passer par le
+     * bouton garantit exactement le même comportement qu'au doigt.
+     */
+    handlePhysicalKey(event) {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.repeat && event.key !== 'Backspace') return;
+        const screen = document.getElementById('screen-game');
+        const keyboard = document.getElementById('keyboard-num');
+        if (!screen || !keyboard || !keyboard.offsetParent) return;
+        if (document.querySelector('[role="dialog"]:not([hidden]):not(.is-hidden)')?.offsetParent) return;
+        const focused = document.activeElement;
+        if (focused?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+
+        const focusOnKey = !!focused && keyboard.contains(focused);
+        const isEnter = event.key === 'Enter';
+        // Un bouton atteint avec Tab garde son Entrée / Espace natif.
+        if ((isEnter || event.key === ' ') && focused?.matches?.('button, a, [data-val]') && (!focusOnKey || focused.matches(':focus-visible'))) return;
+
+        const keys = Array.from(keyboard.querySelectorAll('.key[data-val]'));
+        let target = null;
+        if (keyboard.dataset.layout === 'choices') {
+            // Réponses à choix : 1, 2, 3… désignent la 1re, la 2e, la 3e réponse.
+            if (/^[1-9]$/.test(event.key)) target = keys[Number(event.key) - 1] || null;
+        } else {
+            const wanted = isEnter ? 'ok'
+                : event.key === 'Backspace' ? 'backspace'
+                    : event.key === '.' ? ','
+                        : event.key === '’' ? "'"
+                            : event.key.length === 1 ? event.key.toLowerCase() : null;
+            if (wanted) target = keys.find((key) => (key.getAttribute('data-val') || '').toLowerCase() === wanted) || null;
+        }
+        if (!target || target.disabled) return;
+        event.preventDefault();
+        if (focusOnKey) focused.blur();
+        target.click();
     },
 
     stopCurrentExercise() {
@@ -1317,7 +1329,10 @@ const App = {
         { version: 2, icon: '🤝', text: "En EMC : stéréotypes et préjugés au CE1, la République et le maire au CE2." },
         { version: 2, icon: '💻', text: "En CM : bien se comporter en ligne, et comprendre les traces qu'on y laisse." },
         { version: 3, icon: '🔟', text: "En CM1 : les grands nombres jusqu'aux millions, la soustraction de fractions et la symétrie, chacun avec sa leçon." },
-        { version: 4, icon: '➕', text: "En CE1 : poser une addition ou une soustraction, et les signes < = > ont enfin leur leçon. Le quadrillage affiche ses numéros !" }
+        { version: 4, icon: '➕', text: "En CE1 : poser une addition ou une soustraction, et les signes < = > ont enfin leur leçon. Le quadrillage affiche ses numéros !" },
+        { version: 5, icon: '🚀', text: "L'application démarre bien plus vite, et tu peux répondre avec le clavier de l'ordinateur." },
+        { version: 5, icon: '🌱', text: "En CP, CE1 et CE2 : suites de nombres, monuments, symboles de la République, naissance des animaux…" },
+        { version: 5, icon: '🎓', text: "En CM1 et CM2 : comparer des fractions, le hasard, le conditionnel, la Renaissance, le cycle de l'eau…" }
     ],
 
     get latestNewsVersion() {

@@ -79,12 +79,12 @@ const EnginesMath = {
                 }
                 const numberStr = `${intPart},${decPart}`;
                 const targets = withThousandths ? [
-                    { label: "chiffre des <b style='color:#e91e63'>dixièmes</b>", textLabel: "chiffre des dixièmes", ans: Math.floor(decPart / 100) },
-                    { label: "chiffre des <b style='color:#e91e63'>centièmes</b>", textLabel: "chiffre des centièmes", ans: Math.floor(decPart / 10) % 10 },
-                    { label: "chiffre des <b style='color:#e91e63'>millièmes</b>", textLabel: "chiffre des millièmes", ans: decPart % 10 }
+                    { label: "chiffre des <b style='color:var(--color-accent-text)'>dixièmes</b>", textLabel: "chiffre des dixièmes", ans: Math.floor(decPart / 100) },
+                    { label: "chiffre des <b style='color:var(--color-accent-text)'>centièmes</b>", textLabel: "chiffre des centièmes", ans: Math.floor(decPart / 10) % 10 },
+                    { label: "chiffre des <b style='color:var(--color-accent-text)'>millièmes</b>", textLabel: "chiffre des millièmes", ans: decPart % 10 }
                 ] : [
-                    { label: "chiffre des <b style='color:#e91e63'>dixièmes</b>", textLabel: "chiffre des dixièmes", ans: Math.floor(decPart / 10) },
-                    { label: "chiffre des <b style='color:#e91e63'>centièmes</b>", textLabel: "chiffre des centièmes", ans: decPart % 10 }
+                    { label: "chiffre des <b style='color:var(--color-accent-text)'>dixièmes</b>", textLabel: "chiffre des dixièmes", ans: Math.floor(decPart / 10) },
+                    { label: "chiffre des <b style='color:var(--color-accent-text)'>centièmes</b>", textLabel: "chiffre des centièmes", ans: decPart % 10 }
                 ];
                 if (trapMode) {
                     targets.push(

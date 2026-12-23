@@ -14,6 +14,7 @@
     --color-primary: #4a90e2;
     --color-primary-strong: #2f6fb8;
     --color-primary-soft: #eaf4ff;
+    --color-accent-text: #2a62a3;
     --color-secondary: #ff6b6b;
     --color-secondary-strong: #cf5252;
     --color-success: #48bb78;
@@ -191,6 +192,7 @@ input {
     --color-text-muted: #aab4c2;
     --color-text-soft: #8a97a8;
     --color-primary-soft: #25344a;
+    --color-accent-text: #93c5fd;
     --color-success-soft: #1c3329;
     --color-danger-soft: #3a2326;
     --color-warning-soft: #3a3220;
@@ -209,6 +211,10 @@ input {
        boutons blancs (texte illisible) en thème sombre alors que
        .menu-card, lui, a déjà son propre correctif (ligne ~257). */
     --panel-bg: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
+    /* Même piège : bordures de carte et relief des touches restaient blancs. */
+    --panel-border-color: var(--color-border);
+    --shadow-press: 0 1px 2px rgba(0, 0, 0, 0.45);
+    --color-primary-strong-on-soft: #8ab8f0;
 }
 
 #app.theme-dark body,
@@ -281,7 +287,7 @@ body:has(#app.theme-dark) {
     color: #8ab8f0;
 }
 
-#app.theme-dark .menu-card--exercises .menu-card-kicker {
+#app.theme-dark .menu-card--exercises .menu-card-kicker:not(.is-done) {
     background: rgba(38, 166, 154, 0.18);
     color: #5ecdc5;
 }
@@ -320,8 +326,33 @@ body:has(#app.theme-dark) {
 }
 
 /* ── Dark mode : cartes de mode (Exercices / Leçons / Progression) ── */
+#app.theme-dark .mode-card {
+    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-muted) 100%);
+    color: var(--color-text);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+#app.theme-dark .mode-card--lessons {
+    background: linear-gradient(135deg, #3d3017 0%, #57431a 100%);
+    color: #ffe3a3;
+}
+
+#app.theme-dark .mode-card--exercises {
+    background: linear-gradient(135deg, #17324a 0%, #1d4566 100%);
+    color: #c3e4ff;
+}
+
+#app.theme-dark .mode-card::after {
+    background: rgba(255, 255, 255, 0.05);
+}
+
 #app.theme-dark .mode-card-helper {
-    color: var(--color-text-muted);
+    color: inherit;
+    opacity: 0.85;
+}
+
+#app.theme-dark .lesson-outline-index {
+    color: var(--color-primary-strong-on-soft);
 }
 
 #app.theme-dark .mode-card-icon {
@@ -345,7 +376,7 @@ body:has(#app.theme-dark) {
     background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
 }
 
-header {
+#app > header {
     background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-strong) 100%);
     color: white;
     padding: var(--space-4);
@@ -737,6 +768,12 @@ button,
     box-shadow: inset 0 0 0 1px rgba(47, 111, 184, 0.08);
 }
 
+.menu-card-kicker.is-done {
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    box-shadow: none;
+}
+
 .menu-card-footer {
     width: 100%;
     display: flex;
@@ -775,7 +812,7 @@ button,
     background: rgba(47, 111, 184, 0.12);
 }
 
-.menu-card--exercises .menu-card-kicker {
+.menu-card--exercises .menu-card-kicker:not(.is-done) {
     background: rgba(38, 166, 154, 0.14);
     color: #0f766e;
     box-shadow: inset 0 0 0 1px rgba(38, 166, 154, 0.12);
@@ -4288,7 +4325,7 @@ button,
 .spelling-slots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .letter-slot { width: 35px; height: 45px; background: var(--color-surface-muted); border-bottom: 4px solid var(--subject-accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: bold; color: var(--subject-accent); }
 .spelling-slot-fill { display: inline-flex; width: 30px; height: 40px; margin: 2px; text-align: center; border-bottom-width: 2px; border-bottom-color: #333; }
-.word-full { font-size: 3rem; font-weight: bold; letter-spacing: 2px; margin-top: 15px; text-align: center; color: #333; }
+.word-full { font-size: 3rem; font-weight: bold; letter-spacing: 2px; margin-top: 15px; text-align: center; color: var(--color-text); }
 .factual-card {
     --factual-accent: var(--primary);
     --factual-soft: #ebf4ff;
@@ -4435,7 +4472,7 @@ button,
 }
 
 #app.theme-dark .factual-card::after {
-    opacity: 0.16;
+    opacity: 0.05;
 }
 
 #app.theme-dark .factual-badge {
@@ -4692,7 +4729,7 @@ button,
 .matching-helper {
     text-align: center;
     font-size: 0.95rem;
-    color: var(--text-soft, #4a5568);
+    color: var(--color-text-muted);
 }
 
 .matching-columns {
@@ -5370,11 +5407,11 @@ button,
 
 .key {
     min-height: var(--keyboard-key-min);
-    background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
-    border: 2px solid transparent;
-    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
     padding: 12px 0;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     font-weight: bold;
     color: var(--color-text);
     box-shadow: var(--shadow-press);
@@ -5391,10 +5428,10 @@ button,
     min-height: 74px;
     border: 2px solid var(--color-border);
     border-radius: var(--radius-lg);
-    box-shadow: 0 6px 0 #cbd5e0;
-    line-height: 1.2;
-    padding: 12px 10px;
-    font-size: clamp(0.8rem, 2.5vw, 1.4rem);
+    box-shadow: var(--shadow-press);
+    line-height: 1.25;
+    padding: 12px 14px;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
     white-space: normal;
     word-break: break-word;
     text-align: center;
@@ -5402,7 +5439,7 @@ button,
 }
 
 .btn-neutral {
-    background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
+    background: var(--color-surface);
     color: var(--color-text);
 }
 
@@ -5497,13 +5534,22 @@ button,
     font-weight: bold;
 }
 
-.key:active { transform: translateY(4px); box-shadow: none; }
+.key:active { transform: scale(0.96); box-shadow: none; background: var(--color-primary-soft); }
+.key-spacer { display: block; }
+
+@media (max-width: 640px) {
+    #keyboard-num.is-long-choices { grid-template-columns: 1fr !important; }
+    #keyboard-num.is-long-choices .btn-neutral { min-height: 54px; }
+}
 
 @media (hover: hover) and (pointer: fine) {
-    .key:hover { filter: brightness(1.05); }
+    .key:hover { border-color: var(--color-primary); }
 }
-.key.action.del { background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary-strong) 100%); color: white; box-shadow: 0 4px 0 #b63e3e; border-color: transparent; }
-.key.action.ok { background: linear-gradient(180deg, var(--color-success) 0%, var(--color-success-strong) 100%); color: white; box-shadow: 0 4px 0 #2F855A; border-color: transparent; }
+.key.action.del,
+.key.key-delete { background: var(--color-danger-soft); color: var(--color-danger-strong); border-color: transparent; box-shadow: none; }
+#app.theme-dark .key.action.del,
+#app.theme-dark .key.key-delete { color: #f0a3a3; }
+.key.action.ok { background: var(--color-success-strong); color: white; box-shadow: none; border-color: transparent; }
 .wide-btn { grid-column: 1 / -1; font-size: 1.2rem; }
 .roman-action-key-delete {
     flex: 1;
@@ -5538,10 +5584,19 @@ button,
 }
 
 .onboarding-screen {
-    justify-content: center;
+    /* safe : sans lui, le titre passe sous l'en-tête quand l'écran est court. */
+    justify-content: safe center;
     align-items: center;
     padding-top: var(--space-7);
     padding-bottom: var(--space-7);
+}
+
+#btn-onboarding-start {
+    min-height: var(--control-height-lg);
+    max-width: 420px;
+    margin-top: 0;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .onboarding-steps {
@@ -7851,7 +7906,7 @@ button.collection-map--fact {
     border-color: #ecd39b;
 }
 
-.confetti { position: absolute; width: 10px; height: 10px; top: -10px; z-index: 100; animation: fall linear forwards; }
+.confetti { position: fixed; pointer-events: none; width: 10px; height: 10px; top: -10px; z-index: 100; animation: fall linear forwards; }
 .confetti--emoji { width: auto; height: auto; background: transparent; font-size: 1.3rem; line-height: 1; }
 @keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }
 .victory-bounce { animation: victoryJump 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -7893,7 +7948,7 @@ button.collection-map--fact {
 
 @media (max-width: 640px) {
     #app { max-width: none; box-shadow: none; }
-    header {
+    #app > header {
         padding: 12px 14px;
     }
     .screen { padding: 16px; gap: var(--space-4); }
@@ -8088,7 +8143,7 @@ button.collection-map--fact {
         padding: 10px 8px;
         /* Re-assert after the .key mobile rule above (same specificity, later
            source order wins) so long QCM labels keep shrinking on phones. */
-        font-size: clamp(0.75rem, 3.2vw, 1.2rem);
+        font-size: clamp(1rem, 4vw, 1.2rem);
     }
     .qcm-symbol {
         /* Keep < > = symbols large and distinguishable on phones. */
@@ -8322,4 +8377,120 @@ button.collection-map--fact {
     font-weight: 800;
     fill: var(--color-text);
     pointer-events: none;
+}
+
+/* Carte de question centrée quand la surface est plus large qu'elle (ordinateur) */
+.exercise-surface--documentary > .factual-card {
+    margin-inline: auto;
+}
+
+/* Thème sombre : cadre des calculs et étiquettes de leçon, blancs codés en dur */
+#app.theme-dark .exercise-surface--formula,
+#app.theme-dark .exercise-surface--choice,
+#app.theme-dark .exercise-surface--language {
+    background: var(--color-surface-soft, #223043);
+    border-color: rgba(148, 163, 184, 0.28);
+}
+#app.theme-dark .lesson-chip,
+#app.theme-dark .lesson-chip--accent {
+    background: rgba(148, 163, 184, 0.14);
+    border-color: rgba(148, 163, 184, 0.32);
+    color: var(--color-text);
+}
+#app.theme-dark .board-action:not(.btn--success),
+#app.theme-dark .audio-spelling-replay,
+#app.theme-dark .board-zoom-btn,
+#app.theme-dark .division-quotient-value,
+#app.theme-dark .clock-digit-block,
+#app.theme-dark .time-memo-badge,
+#app.theme-dark .timeline-badge {
+    background: #223043;
+    border-color: rgba(148, 163, 184, 0.4);
+    color: var(--color-text);
+}
+
+/* ------------------------------------------------------------------
+   Lisibilité : contraste ≥ 4,5 pour les textes d'exercice.
+   Les couleurs d'accent (--primary, --subject-accent) sont faites pour les
+   fonds et les bordures ; en couleur de TEXTE elles sont trop pâles sur
+   blanc et trop sombres en thème nuit. Mesuré sur les 1172 exercices.
+   ------------------------------------------------------------------ */
+.answer-display.is-idle,
+.selection-answer-value,
+.fraction-answer-current,
+.fraction-answer > span,
+.audio-spelling-hint,
+.word-order-token--available {
+    color: color-mix(in srgb, var(--subject-accent-strong) 88%, black);
+}
+.factual-card:not(.factual-card-history):not(.factual-card-geography):not(.factual-card-science):not(.factual-card-emc) {
+    --factual-accent: #2a62a3;
+}
+.conversion-target,
+.conversion-unit--active,
+.fraction-op-result-placeholder {
+    color: #2a62a3;
+}
+.btn--success {
+    background: linear-gradient(180deg, #2f855a 0%, #276f4b 100%);
+}
+.target-badge {
+    background: linear-gradient(180deg, #c94a4a 0%, #b23f3f 100%);
+}
+.tense-badge,
+.period-badge {
+    background: var(--subject-accent-strong);
+}
+.audio-spelling-speed-btn.is-active,
+#app.theme-dark .audio-spelling-speed-btn.is-active {
+    background: var(--color-primary-strong);
+    border-color: var(--color-primary-strong);
+}
+.syll-1 { color: #b93f3f; }
+.word-order-placeholder,
+.timeline-helper,
+.timeline-ruler-ends,
+.matching-helper { color: #5a6879; }
+
+#app.theme-dark .answer-display.is-idle,
+#app.theme-dark .selection-answer-value,
+#app.theme-dark .fraction-answer-current,
+#app.theme-dark .fraction-answer > span,
+#app.theme-dark .audio-spelling-hint {
+    color: color-mix(in srgb, var(--subject-accent) 40%, white);
+}
+#app.theme-dark .syll-0,
+#app.theme-dark .conversion-target,
+#app.theme-dark .conversion-unit--active,
+#app.theme-dark .fraction-op-result-placeholder { color: #93c5fd; }
+#app.theme-dark .syll-1,
+#app.theme-dark .operation-cell--carry,
+#app.theme-dark .division-cell-next { color: #ff9c9c; }
+#app.theme-dark .word-order-placeholder,
+#app.theme-dark .timeline-helper,
+#app.theme-dark .timeline-ruler-ends,
+#app.theme-dark .matching-helper { color: var(--color-text-muted); }
+#app.theme-dark .prompt-card--formula .small-question b { color: #93c5fd; }
+/* La bulle de l'oiseau reste blanche (ciel de jour) : son texte reste sombre. */
+.bird-bubble { color: #243447; }
+
+/* Écrans de résultat : ils gardaient leur fond crème en thème sombre, avec des
+   textes clairs dessus (« Bravo ! » illisible). */
+#app.theme-dark .screen-results {
+    background:
+        radial-gradient(circle at top right, rgba(255, 214, 102, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg-page) 100%);
+}
+.screen-results .result-score {
+    color: var(--color-accent-text);
+}
+.screen-results > .card--action {
+    min-height: var(--control-height-lg);
+    max-width: 420px;
+    justify-content: center;
+    flex-shrink: 0;
+}
+#app.theme-dark .screen-results .result-score {
+    background: var(--color-surface-muted);
+    border-color: var(--color-border-strong);
 }

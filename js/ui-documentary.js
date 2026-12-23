@@ -296,7 +296,7 @@ const UIDocumentary = {
         for (let c = 0; c <= largeur; c++) graduations.push(`<text class="factual-figure-graduation" x="${X(c)}" y="${Y(0) - 8}" text-anchor="middle">${c}</text>`);
         for (let l = 0; l <= hauteur; l++) graduations.push(`<text class="factual-figure-graduation" x="${X(0) - 8}" y="${Y(l) + 4}" text-anchor="end">${l}</text>`);
         const reperes = points.map(({ x, y, nom }) =>
-            `<circle class="factual-figure-point" cx="${X(x)}" cy="${Y(y)}" r="5" /><text class="factual-figure-cote" x="${X(x) + 8}" y="${Y(y) - 7}" text-anchor="start">${nom}</text>`);
+            `<circle class="factual-figure-point" cx="${X(x)}" cy="${Y(y)}" r="5" /><text class="factual-figure-cote" x="${X(x) + 8}" y="${Y(y) + (y === 0 ? 17 : -7)}" text-anchor="start">${nom}</text>`);
         return `
             <svg class="factual-figure" viewBox="0 0 ${vw} ${vh}" role="img" aria-label="Quadrillage avec des points repérés par des lettres">
                 ${traits.join('')}
