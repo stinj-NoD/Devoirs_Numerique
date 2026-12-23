@@ -11,6 +11,7 @@ Une couche de gamification annexe (le **Grimoire**) vient soutenir l'engagement 
 ## État actuel
 
 Le socle est aujourd'hui stable sur quatre axes :
+- cinq onglets toujours visibles (Accueil, Apprendre, S'entraîner, Grimoire, Moi), en bas sur téléphone, en haut sur grand écran
 - navigation locale profils -> classe -> parcours -> matière -> sous-thème
 - bibliothèque globale de leçons par niveau
 - corpus de **1112 exercices et 457 leçons** CP à CM2 sur maths, français, histoire, géographie, sciences et EMC (chiffres de [CONTENT_ARCHITECTURE.md](CONTENT_ARCHITECTURE.md), généré depuis `data/`)

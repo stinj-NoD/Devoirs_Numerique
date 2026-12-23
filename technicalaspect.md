@@ -229,6 +229,14 @@ contrôlée par `scripts/check-lesson-quiz.js`.
 
 ## 5. Navigation produit
 
+### Onglets (v4.79.0)
+
+- Cinq rubriques dans `#tab-bar` : Accueil, Apprendre, S'entraîner, Grimoire, Moi. `App.openTab(id)` y mène, `App.getTabForScreen(ecran)` dit laquelle est allumée. **Tout nouvel écran doit y être déclaré** ; absent de la table, il s'affiche sans onglets (profils, exercice, espace parents).
+- Sans classe choisie, « Apprendre » et « S'entraîner » la demandent (`state.pendingBrowseMode`), puis reprennent leur route.
+- La page « Moi » (`App.showMeScreen`, `UI.renderMe`) regroupe progression, collection, changement de classe ou de profil, réglages (interrupteurs) et accès des adultes. Elle remplace l'ancien panneau latéral.
+- Mise en page : barre fixée en bas sur téléphone debout ; dans l'en-tête à partir de 700 px ou en paysage peu haut (≤ 500 px). `#app` occupe toute la largeur ; le contenu est borné par `--screen-max` (1120 px, 816 px pour lire et jouer).
+- `node scripts/smoke-ui.js` contrôle les cinq rubriques sur dix formats (320 à 2560 px), dans les deux thèmes.
+
 Flux actuel :
 
 1. profils
@@ -286,7 +294,7 @@ Le service worker :
 - `registration.update()` est appelé au chargement, au retour au premier plan (si ≥ 10 min), à la reconnexion et toutes les 30 min tant que la page est visible ; le précache de l'installation utilise `cache: 'no-cache'` (revalidation ETag) pour ne pas figer une copie HTTP périmée ;
 - une version installée et en attente affiche le bandeau « ✨ Nouvelle version disponible — Actualiser » (jamais pendant `screen-game` / `screen-quiz-play`) ; « Actualiser » envoie `SKIP_WAITING` puis la page se recharge sur `controllerchange`. Le rechargement n'a lieu que si l'utilisateur l'a demandé ;
 - `UI.showScreen()` émet `dn:screenchange`, qui masque ou réaffiche le bandeau ;
-- le bouton « Mettre à jour l'application » (menu ☰, `App.forceAppUpdate()` dans [app.js](js/app.js)) passe par `window.dnUpdates.checkNow()` : vérification immédiate, téléchargement puis activation et rechargement sans attendre le bandeau.
+- le bouton « Mettre à jour l'application » (onglet « Moi », `App.forceAppUpdate()` dans [app.js](js/app.js)) passe par `window.dnUpdates.checkNow()` : vérification immédiate, téléchargement puis activation et rechargement sans attendre le bandeau.
 
 Filet anti-régression : `node scripts/smoke-update.js` (Playwright emprunté au cache npx, serveur local en 127.0.0.2 car `bootstrap.js` désactive le service worker sur localhost) rejoue installation, détection, bandeau, mise à jour et migration des cartes.
 
