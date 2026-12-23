@@ -913,6 +913,15 @@ const UIBoard = {
         `;
     },
 
+    // Le tracé est une suite de nombres, jamais du texte : escapeHtml() le couperait à
+    // 5 000 caractères. On contrôle donc ses caractères.
+    _mapPath(node, onlyData = false) {
+        const d = node.getAttribute('d') || '';
+        if (!/^[MmLlHhVvCcSsQqTtAaZz0-9.,\-\s]+$/.test(d)) return '';
+        if (onlyData) return d;
+        return `<path d="${d}"${node.hasAttribute('data-join') ? ' class="board-map-join"' : ''} />`;
+    },
+
     renderMapLocate(problem) {
         const data = problem.data || {};
         const mapSvgRaw = (data.mapSvg || '').toString();
@@ -924,6 +933,10 @@ const UIBoard = {
         let viewBox = '0 0 800 800';
         let svgFullViewBox = viewBox;
         let pathsHtml = '<text x="400" y="400" text-anchor="middle" class="board-map-error">Carte indisponible</text>';
+        let landHtml = '';
+        let contextHtml = '';
+        let ringsHtml = '';
+        let tagsHtml = '';
 
         try {
             const parser = new DOMParser();
@@ -932,6 +945,10 @@ const UIBoard = {
             const parserError = doc.querySelector('parsererror');
             if (svgEl && !parserError) {
                 viewBox = svgEl.getAttribute('viewBox') || viewBox;
+                // Un peu de mer autour : aucune côte ne touche le bord de l'écran.
+                const [vx, vy, vw, vh] = viewBox.split(/\s+/).map(Number);
+                const pad = Math.max(vw, vh) * 0.03;
+                if (pad > 0) viewBox = [vx - pad, vy - pad, vw + 2 * pad, vh + 2 * pad].map((n) => +n.toFixed(2)).join(' ');
                 svgFullViewBox = viewBox;
 
                 if (data.computedViewBox) {
@@ -955,27 +972,38 @@ const UIBoard = {
                 }
 
                 const paths = Array.from(doc.querySelectorAll('path[id]'));
+                const zoneName = (node) => node.getAttribute('data-name') || node.id;
+                // Pastille cliquable autour des tout petits pays : leur rayon est tenu à jour par UI.bindMapPan.
+                const anchor = (node) => (node.getAttribute('data-c') || '').split(' ').map(Number);
+                // Continents et régions sont des assemblages : un second aplat bouche les fentes entre leurs morceaux.
+                const composite = !/-countries$/.test(data.mapId || '');
+                landHtml = paths.map((node) => this._mapPath(node)).join('');
                 pathsHtml = paths.map((node) => {
-                    const zoneId = node.getAttribute('id') || '';
-                    const d = node.getAttribute('d') || '';
-                    // The path geometry is numeric drawing data, never user-facing
-                    // text: HTML-escaping it would be meaningless and the shared
-                    // escapeHtml() truncates at 5000 chars, which silently cuts
-                    // long country/region outlines mid-command and renders as a
-                    // stray line. Validate the character set instead.
-                    if (!/^[MmLlHhVvCcSsQqTtAaZz0-9.,\-\s]*$/.test(d)) return '';
-                    const zoneName = node.getAttribute('data-name') || zoneId;
-                    let stateCls = '';
-                    if (revealed) {
-                        if (zoneId === targetZoneId) stateCls = 'is-correct';
-                        else if (zoneId === selectedZoneId) stateCls = 'is-incorrect';
-                    } else if (zoneId === selectedZoneId) {
-                        stateCls = 'is-selected';
-                    }
+                    const zoneId = node.id;
+                    const zone = this._mapPath(node, true);
+                    if (!zone) return '';
+                    let stateCls = `tone-${Number(node.getAttribute('data-tone')) % 5 || 0}`;
+                    if (revealed && zoneId === targetZoneId) stateCls += ' is-correct';
+                    else if (revealed && zoneId === selectedZoneId) stateCls += ' is-incorrect';
                     const safeZoneId = SecurityUtils.sanitizeId ? SecurityUtils.sanitizeId(zoneId) : zoneId.replace(/[^a-zA-Z0-9-]/g, '');
-                    const interactiveAttrs = revealed ? '' : `data-val="board-select-zone:${safeZoneId}" role="button" tabindex="0" aria-label="${this._escape(zoneName)}"`;
-                    return `<path class="board-map-zone ${stateCls}" d="${d}" data-zone-name="${this._escape(zoneName)}" ${interactiveAttrs} />`;
+                    const pick = revealed ? '' : `data-val="board-select-zone:${safeZoneId}"`;
+                    const interactiveAttrs = revealed ? '' : `${pick} role="button" tabindex="0" aria-label="${this._escape(zoneName(node))}"`;
+                    const [cx, cy] = anchor(node);
+                    const placed = Number.isFinite(cx) && Number.isFinite(cy);
+                    if (placed && node.hasAttribute('data-small')) {
+                        ringsHtml += `<circle class="board-map-ring ${stateCls}" cx="${cx}" cy="${cy}" r="0" aria-hidden="true" ${pick} />`;
+                    }
+                    if (placed && /is-(in)?correct/.test(stateCls)) {
+                        tagsHtml += `<span class="map-tag ${stateCls}" data-map-tag="${cx} ${cy}">${zoneId === targetZoneId ? '✓' : '✗'} ${this._escape(zoneName(node))}</span>`;
+                    }
+                    return `<path class="board-map-zone ${stateCls}" d="${zone}" data-zone-name="${this._escape(zoneName(node))}" ${placed ? `data-anchor="${cx} ${cy}"` : ''} ${interactiveAttrs} />`
+                        + (composite ? `<path class="board-map-fill ${stateCls}" d="${zone}" />` : '');
                 }).join('');
+
+                const context = data.mapContextSvg ? parser.parseFromString(data.mapContextSvg, 'image/svg+xml') : null;
+                if (context && !context.querySelector('parsererror')) {
+                    contextHtml = Array.from(context.querySelectorAll('path')).map((node) => this._mapPath(node)).join('');
+                }
             }
         } catch (err) {
             pathsHtml = '<text x="400" y="400" text-anchor="middle" class="board-map-error">Carte indisponible</text>';
@@ -991,19 +1019,29 @@ const UIBoard = {
         // cadrage initial actuellement affiché.
         const baseViewBox = svgFullViewBox || viewBox;
 
+        const [, , baseW, baseH] = baseViewBox.split(/\s+/).map(Number);
+        const ratio = baseW > 0 && baseH > 0 ? (baseW / baseH).toFixed(3) : 1;
+
+        // De bas en haut : hauts-fonds autour des côtes, tranche du relief, voisins, zones à toucher.
         return `
-            <div class="board-card">
-                <div class="board-toolbar">
-                    <div class="board-status">${statusText}</div>
-                    <div class="board-zoom-controls">
-                        <button type="button" class="btn board-zoom-btn" data-val="board-zoom-out" aria-label="Dézoomer">−</button>
-                        <button type="button" class="btn board-zoom-btn" data-val="board-zoom-in" aria-label="Zoomer">+</button>
+            <div class="board-card board-card--map">
+                <p class="map-status" aria-live="polite">${statusText}</p>
+                <div class="map-stage" style="--map-ratio: ${ratio}">
+                    <div class="board-panel--map">
+                        <svg class="board-map-svg${revealed ? ' is-revealed' : ''}" viewBox="${this._escape(viewBox)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte interactive, glisser pour se déplacer" data-board-map-svg data-base-viewbox="${this._escape(baseViewBox)}">
+                            <defs><g id="board-map-land">${landHtml}</g><g id="board-map-context">${contextHtml}</g></defs>
+                            <g class="board-map-shore"><use href="#board-map-context" /><use href="#board-map-land" /></g>
+                            <use class="board-map-context" href="#board-map-context" />
+                            <use class="board-map-edge" href="#board-map-land" />
+                            ${pathsHtml}
+                            ${ringsHtml}
+                        </svg>
                     </div>
+                    ${tagsHtml}
                 </div>
-                <div class="board-panel board-panel--map">
-                    <svg class="board-svg board-map-svg${(data.mapId || '') === 'france-regions' ? ' board-map-svg--flat' : ''}" viewBox="${this._escape(viewBox)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte interactive, glisser pour se déplacer" data-board-map-svg data-base-viewbox="${this._escape(baseViewBox)}">
-                        ${pathsHtml}
-                    </svg>
+                <div class="board-zoom-controls">
+                    <button type="button" class="btn board-zoom-btn" data-val="board-zoom-in" aria-label="Zoomer">+</button>
+                    <button type="button" class="btn board-zoom-btn" data-val="board-zoom-out" aria-label="Dézoomer">−</button>
                 </div>
             </div>
         `;

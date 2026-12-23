@@ -45,7 +45,7 @@
         if (/<!--/.test(text)) return false;
 
         const allowedTags = new Set(['svg', 'path', 'g']);
-        const allowedAttrs = new Set(['xmlns', 'viewbox', 'role', 'aria-label', 'id', 'data-name', 'd', 'class']);
+        const allowedAttrs = new Set(['xmlns', 'viewbox', 'role', 'aria-label', 'id', 'data-name', 'd', 'class', 'data-tone', 'data-c', 'data-small', 'data-join']);
         const tagPattern = /<\/?([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
         let match;
         while ((match = tagPattern.exec(text)) !== null) {

@@ -1485,6 +1485,11 @@ const UI = {
         const baseBox = (svg.dataset.baseViewbox || '').split(/\s+/).map(Number);
         if (baseBox.length !== 4 || !baseBox.every(Number.isFinite)) return;
 
+        const placeMarks = () => this.placeMapMarks(panel.parentElement, svg);
+        new MutationObserver(placeMarks).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+        if (window.ResizeObserver) new ResizeObserver(placeMarks).observe(svg);
+        placeMarks();
+
         const getCurrentBox = () => (svg.getAttribute('viewBox') || '').split(/\s+/).map(Number);
         const getScale = (box, rect) => Math.min(rect.width / box[2], rect.height / box[3]);
 
@@ -1604,10 +1609,18 @@ const UI = {
         // erreur. On avale ce click une seule fois juste après.
         let suppressNextClick = false;
         const onClickCapture = (event) => {
-            if (!suppressNextClick) return;
-            suppressNextClick = false;
+            if (suppressNextClick) {
+                suppressNextClick = false;
+                event.stopPropagation();
+                event.preventDefault();
+                return;
+            }
+            // Au doigt, le navigateur recale le clic sur l'élément cliquable le plus proche : on
+            // repart donc du point réellement touché pour savoir si c'était la mer.
+            if (!event.isTrusted || !startPoint || p.data.revealed) return;
+            if (document.elementFromPoint(startPoint.x, startPoint.y) !== svg) return;
             event.stopPropagation();
-            event.preventDefault();
+            touchSea(startPoint.x, startPoint.y);
         };
 
         const onPointerUp = (event) => {
@@ -1646,6 +1659,29 @@ const UI = {
         panel.onpointercancel = onPointerUp;
         panel.addEventListener('click', onClickCapture, true);
 
+        // Toucher la mer juste à côté d'une île ou d'une côte compte pour elle : un doigt d'enfant
+        // couvre bien plus que la Jamaïque. S'il y a plusieurs pays autour, on ne devine pas : la
+        // carte s'agrandit à cet endroit, et la mer n'est jamais comptée comme une erreur.
+        const touchSea = (x, y) => {
+            const near = new Map();
+            for (let reach = 3; reach <= 24; reach += 3) {
+                for (let a = 0; a < 16; a++) {
+                    const zone = document.elementFromPoint(x + reach * Math.cos(a * Math.PI / 8), y + reach * Math.sin(a * Math.PI / 8));
+                    const pick = zone && svg.contains(zone) ? zone.dataset.val : null;
+                    if (pick && !near.has(pick)) near.set(pick, zone);
+                }
+            }
+            if (near.size === 1) {
+                [...near.values()][0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+            } else if (near.size > 1) {
+                const box = getCurrentBox();
+                const matrix = svg.getScreenCTM();
+                const next = UIBoard.zoomViewBox(box, baseBox, 2, (x - matrix.e) / matrix.a, (y - matrix.f) / matrix.d);
+                svg.setAttribute('viewBox', next.join(' '));
+                p.data.computedViewBox = next.join(' ');
+            }
+        };
+
         // Molette souris : zoom centré sur la position du curseur, comme un
         // clic sur les boutons +/- mais localisé au point survolé.
         panel.onwheel = (event) => {
@@ -1670,6 +1706,28 @@ const UI = {
     },
 
     /** Appelé par App.handleInput sur clic des boutons +/- de la carte. */
+    /** Pastilles des petits pays et étiquettes : une taille fixe à l'écran, quel que soit le zoom. */
+    placeMapMarks(stage, svg) {
+        const matrix = svg.getScreenCTM();
+        if (!stage || !matrix?.a) return;
+        svg.querySelectorAll('.board-map-ring').forEach((ring) => ring.setAttribute('r', 9 / matrix.a));
+        svg.style.setProperty('--px', 1 / matrix.a);
+        const box = stage.getBoundingClientRect();
+        // Deux noms (le bon et l'erreur) : celui du sud passe sous son pays, pour ne pas se chevaucher.
+        const tags = [...stage.querySelectorAll('[data-map-tag]')];
+        const south = tags.length > 1 ? tags.reduce((a, b) => (Number(a.dataset.mapTag.split(' ')[1]) > Number(b.dataset.mapTag.split(' ')[1]) ? a : b)) : null;
+        tags.forEach((tag) => {
+            tag.classList.toggle('is-below', tag === south);
+            const [x, y] = tag.dataset.mapTag.split(' ').map(Number);
+            const left = matrix.a * x + matrix.e - box.left;
+            const top = matrix.d * y + matrix.f - box.top;
+            const half = tag.offsetWidth / 2 + 6;
+            tag.style.left = `${Math.min(Math.max(left, half), box.width - half)}px`;
+            tag.style.top = `${tag === south ? Math.min(top, box.height - tag.offsetHeight - 14) : Math.max(top, tag.offsetHeight + 14)}px`;
+            tag.hidden = left < 0 || top < 0 || left > box.width || top > box.height;
+        });
+    },
+
     zoomMap(problemZone, p, factor) {
         const svg = problemZone?.querySelector('[data-board-map-svg]');
         if (!svg) return;

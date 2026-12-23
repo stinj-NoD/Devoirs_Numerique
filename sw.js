@@ -71,6 +71,7 @@ const DATA_ASSETS = [
   './data/maps/africa-countries.svg',
   './data/maps/asia-countries.svg',
   './data/maps/europe-countries.svg',
+  './data/maps/france-neighbours.svg',
   './data/maps/france-regions.svg',
   './data/maps/north-america-countries.svg',
   './data/maps/south-america-countries.svg',

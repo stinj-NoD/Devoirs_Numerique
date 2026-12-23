@@ -312,6 +312,7 @@ const EnginesBoard = {
                 boardKind: 'map-locate',
                 mapId: (p.mapId || entry.mapId || '').toString(),
                 mapSvg: (p.mapSvg || '').toString(),
+                mapContextSvg: (p.mapContextSvg || '').toString(),
                 targetZoneId,
                 targetLabel: (entry.targetLabel || '').toString(),
                 userState: {

@@ -1471,7 +1471,8 @@ const App = {
         { version: 7, icon: '🧭', text: "Nouveau menu : tes cinq rubriques sont toujours sous la main, et tes réglages sont dans « Moi »." },
         { version: 8, icon: '✨', text: "Leçons et exercices plus faciles à trouver, et une écriture plus lisible." },
         { version: 9, icon: '🎨', text: "Chaque rubrique a maintenant sa couleur : ocre pour apprendre, vert pour s'entraîner." },
-        { version: 10, icon: '🎒', text: "L'application se souvient de ta classe. Tu peux toujours visiter les autres !" }
+        { version: 10, icon: '🎒', text: "L'application se souvient de ta classe. Tu peux toujours visiter les autres !" },
+        { version: 11, icon: '🗺️', text: "Les cartes de géographie sont toutes neuves, et elles t'apprennent le nom des pays que tu touches." }
     ],
 
     get latestNewsVersion() {
@@ -2263,8 +2264,21 @@ const App = {
             }
         }
 
+        // Pays voisins, en gris derrière la carte : un décor, dont l'absence n'empêche pas de jouer.
+        let mapContextSvg = "";
+        const contextFile = mapSvg && this.getMapContextFile(e.params.mapId);
+        if (contextFile) {
+            try {
+                const decor = await this.fetchText([contextFile, `./${contextFile}`]);
+                if (window.Validators?.isSafeSvgMarkup?.(decor)) mapContextSvg = decor;
+            } catch (error) {
+                console.warn('Carte sans ses voisins', error);
+            }
+        }
+
         // Reset propre de l'état
         this.state.currentExercise = e;
+        this.state.currentExerciseMapContextSvg = mapContextSvg;
         this.state.currentExerciseMapSvg = mapSvg;
         this.state.currentExerciseData = exerciseData;
         this.state.currentQuestion = 0;
@@ -2302,6 +2316,7 @@ const App = {
             ...(this.state.currentExercise.params || {}),
             dataSet: this.state.currentExerciseData,
             mapSvg: this.state.currentExerciseMapSvg || "",
+            mapContextSvg: this.state.currentExerciseMapContextSvg || "",
             usedSet: this.state.usedQuestionsSet
         };
         const problem = Engines.run(this.state.currentExercise.engine, cfg, this.state.frenchLib);
@@ -2799,6 +2814,12 @@ const App = {
         const total = this.getQuestionTarget() || 10;
         const prog = (this.state.currentQuestion / total) * 100;
         UI.updateGameDisplay(this.state.problemData, this.state.userInput, prog);
+    },
+
+    /** Les cartes de pays sont découpées dans le même planisphère : il sert de décor sans aucun calage. */
+    getMapContextFile(mapId) {
+        if (mapId === 'france-regions') return 'data/maps/france-neighbours.svg';
+        return /-countries$/.test(mapId || '') ? 'data/maps/world-continents.svg' : '';
     },
 
     validateAnswer(hasAnswered = true) {
